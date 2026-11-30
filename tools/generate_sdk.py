@@ -25,6 +25,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import sys
 from collections import Counter
 
@@ -1282,7 +1283,27 @@ def render_methods(
     return lines
 
 
-def render_layout(
+def type_relative_path(name: str) -> str:
+    ident = sanitize_ident(name)
+    letter = ident[0].upper() if ident[0].isalpha() else "_"
+    return f"game/types/{letter}/{ident}.h"
+
+
+def type_file_dependencies(text: str) -> tuple[set[str], set[str]]:
+    """Splits referenced generated types into by-value and by-pointer ones."""
+    by_value: set[str] = set()
+    forward: set[str] = set()
+    # Array elements only need a declaration: the field holds a pointer to the
+    # Il2CppArray instantiation, which does not require a complete element type.
+    for match in re.finditer(r"Il2CppArray<\s*::pha::game::(\w+)\s*\*?\s*>", text):
+        forward.add(match.group(1))
+    cleaned = re.sub(r"Il2CppArray<[^>]*>", "ARRAY", text)
+    for match in re.finditer(r"::pha::game::(\w+)(\*)?", cleaned):
+        (forward if match.group(2) else by_value).add(match.group(1))
+    return by_value, forward
+
+
+def render_type_files(
     layout: dict[str, LayoutClass],
     mapper: Mapper,
     dumps: dict[str, DumpType],
@@ -1290,7 +1311,7 @@ def render_layout(
     stats: Counter,
     enums: set[str],
     clamped: set[str],
-) -> tuple[str, list[str]]:
+) -> tuple[dict[str, str], list[str]]:
     order: list[str] = []
     visiting: set[str] = set()
     done: set[str] = set()
@@ -1320,16 +1341,9 @@ def render_layout(
         n for n in order if not layout[n].is_value_type
     ]
 
-    chunks: list[str] = []
     emitted_size: dict[str, int] = {}
     skipped: list[str] = []
-
-    forward = [
-        f"struct {sanitize_ident(name)};"
-        for name in order
-        if not layout[name].is_value_type and name not in skip and name not in RENAME
-    ]
-    chunks.append("\n".join(forward))
+    files: dict[str, str] = {}
 
     for name in order:
         if name in skip or name in RENAME:
@@ -1347,8 +1361,13 @@ def render_layout(
             base = " : ::pha::il2cpp::Il2CppObject"
 
         lines = [f"struct {ident}{base} {{"]
-        base_size = emitted_size.get(info.base, 0) if info.base else 0
-        cursor = max(header + (layout[info.base].fields_size if info.base in layout else 0), base_size)
+        # The base as actually emitted wins over the database's field-area
+        # size: for sequentially laid out bases the two can differ, and the
+        # compiler will honour the emitted one.
+        if info.base and info.base in emitted_size:
+            cursor = emitted_size[info.base]
+        else:
+            cursor = header + (layout[info.base].fields_size if info.base in layout else 0)
 
         # Game types (present in SharpDump) carry authoritative metadata offsets.
         # Everything else (Unity, Photon, third party) is laid out sequentially
@@ -1376,9 +1395,6 @@ def render_layout(
             lines[0] = f"struct alignas({info.alignment}) {ident}{base} {{"
 
         field_offsets: list[tuple[str, int]] = []
-        # A base whose size SharpDump contradicts is truncated at the proven
-        # bound: the remaining members cannot be placed without corrupting
-        # every derived class.
         ordered_members = (
             sorted(info.members, key=lambda m: m[1]) if exact else info.members
         )
@@ -1430,22 +1446,68 @@ def render_layout(
             lines.append(f"    uint8_t _tail_{cursor:#x}[{body_size - cursor:#x}];")
         lines.append("};")
         emitted_size[name] = body_size
-        if not exact:
-            # Sequential layout: the compiler decides the final size, so there
-            # is nothing to assert beyond the fields themselves.
-            chunks.append("\n".join(lines))
-            continue
-        chunks.append("\n".join(lines))
 
+        body = "\n".join(lines)
+        asserts: list[str] = []
         if exact:
             for member_name, absolute in field_offsets:
-                chunks.append(
+                asserts.append(
                     f"static_assert(offsetof({ident}, {sanitize_ident(member_name)}) == {absolute:#x}, "
                     f'"{name}.{member_name}");'
                 )
-        chunks.append(f'static_assert(sizeof({ident}) == {body_size:#x}, "sizeof({name})");')
+        asserts.append(f'static_assert(sizeof({ident}) == {body_size:#x}, "sizeof({name})");')
 
-    return "\n\n".join(chunks), skipped
+        by_value, forward = type_file_dependencies(body)
+        if info.base and info.base in layout and info.base not in RENAME:
+            by_value.add(info.base)
+        by_value.discard(name)
+        forward.discard(name)
+        for target in list(by_value) + list(forward):
+            if target not in layout or target in skip or target in RENAME:
+                by_value.discard(target)
+                forward.discard(target)
+        forward -= by_value
+
+        includes = "\n".join(
+            f'#include "{type_relative_path(dep)}"' for dep in sorted(by_value)
+        )
+        forwards = "\n".join(
+            f"struct {sanitize_ident(dep)};" for dep in sorted(forward)
+        )
+
+        files[type_relative_path(name)] = (
+            "// Generated by tools/generate_sdk.py -- do not edit.\n"
+            f"// Managed type: {name}\n"
+            "#pragma once\n\n"
+            "#include <cstddef>\n"
+            "#include <cstdint>\n\n"
+            '#include "game/GameEnums.h"\n'
+            '#include "il2cpp/Array.h"\n'
+            '#include "il2cpp/Class.h"\n'
+            '#include "il2cpp/Method.h"\n'
+            '#include "il2cpp/Types.h"\n'
+            '#include "unity/Camera.h"\n'
+            '#include "unity/Component.h"\n'
+            '#include "unity/Components.h"\n'
+            '#include "unity/GameObject.h"\n'
+            '#include "unity/Math.h"\n'
+            '#include "unity/Object.h"\n'
+            '#include "unity/Physics.h"\n'
+            '#include "unity/Transform.h"\n'
+            '#include "unity/Types.h"\n'
+            + (f"\n{includes}\n" if includes else "")
+            + "\nnamespace pha::game {\n\n"
+            "using il2cpp::Il2CppArray;\n"
+            "using il2cpp::Il2CppClass;\n"
+            "using il2cpp::Il2CppObject;\n"
+            "using il2cpp::Il2CppString;\n"
+            + (f"\n{forwards}\n" if forwards else "")
+            + f"\n{body}\n\n"
+            + "\n".join(asserts)
+            + "\n\n}  // namespace pha::game\n"
+        )
+
+    return files, skipped
 
 
 def main() -> int:
@@ -1476,7 +1538,7 @@ def main() -> int:
     compute_alignments(layout, mapper)
 
     enums_body, enum_names = render_enums(dumps)
-    body, overlaps = render_layout(
+    files, overlaps = render_type_files(
         layout, mapper, dumps, enum_names, stats, enum_names, clamped_bases
     )
     if overlaps:
@@ -1489,41 +1551,19 @@ def main() -> int:
 
     os.makedirs(OUT_DIR, exist_ok=True)
 
-    with open(os.path.join(OUT_DIR, "GameLayout.h"), "w", encoding="utf-8") as handle:
-        handle.write(
-            """// Generated by tools/generate_sdk.py -- do not edit.
-//
-// Layout of every managed type in the game, taken from the IDA type database.
-// Field offsets are absolute (object header included) and verified with
-// static_assert. Method wrappers dispatch through il2cpp metadata.
-#pragma once
+    # Regenerate from scratch so removed types do not linger as stale headers.
+    types_root = os.path.join(OUT_DIR, "types")
+    shutil.rmtree(types_root, ignore_errors=True)
+    for include_path, text in files.items():
+        relative = include_path[len("game/"):]
+        destination = os.path.join(OUT_DIR, relative)
+        os.makedirs(os.path.dirname(destination), exist_ok=True)
+        with open(destination, "w", encoding="utf-8") as handle:
+            handle.write(text)
 
-#include <cstddef>
-#include <cstdint>
-
-#include "il2cpp/Array.h"
-#include "il2cpp/Class.h"
-#include "il2cpp/Method.h"
-#include "il2cpp/Types.h"
-#include "unity/Camera.h"
-#include "unity/Component.h"
-#include "unity/Components.h"
-#include "unity/GameObject.h"
-#include "unity/Math.h"
-#include "unity/Object.h"
-#include "unity/Transform.h"
-
-namespace pha::game {
-
-using il2cpp::Il2CppArray;
-using il2cpp::Il2CppClass;
-using il2cpp::Il2CppObject;
-using il2cpp::Il2CppString;
-
-"""
-            + body
-            + "\n\n}  // namespace pha::game\n"
-        )
+    legacy = os.path.join(OUT_DIR, "GameLayout.h")
+    if os.path.exists(legacy):
+        os.remove(legacy)
 
     with open(os.path.join(OUT_DIR, "GameEnums.h"), "w", encoding="utf-8") as handle:
         handle.write(
@@ -1542,14 +1582,17 @@ namespace pha::game {
     with open(os.path.join(OUT_DIR, "Game.h"), "w", encoding="utf-8") as handle:
         handle.write(
             """// Generated by tools/generate_sdk.py -- do not edit.
+//
+// Umbrella header: every managed type lives in its own file under
+// game/types/<letter>/. Include this to get the whole SDK surface.
 #pragma once
 
 #include "game/GameEnums.h"
-#include "game/GameLayout.h"
 """
+            + "".join(f'#include "{path}"\n' for path in sorted(files))
         )
 
-    log("  wrote GameLayout.h, GameEnums.h, Game.h")
+    log(f"  wrote {len(files)} type headers, GameEnums.h, Game.h")
     return 0
 
 

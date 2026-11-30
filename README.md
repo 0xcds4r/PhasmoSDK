@@ -4,7 +4,15 @@ SDK for Phasmophobia (Unity IL2CPP, build `CURSEDHOLLOW`): typed access to the
 game's managed classes, fields and methods from native code.
 
 Everything under `src/game/` is generated from the game's own metadata, so the
-whole managed class tree is available, not just a hand-picked subset:
+whole managed class tree is available, not just a hand-picked subset. Each type
+lives in its own header (with its own includes and forward declarations), so a
+file can be browsed or included on its own:
+
+```cpp
+#include "game/types/P/Player.h"   // just Player and its dependencies
+```
+
+Summary of the generated surface:
 
 * **22,900 layout structs** with absolute field offsets
 * **5,266 method/property wrappers** for game code (115 of them resolved by exact
@@ -36,9 +44,10 @@ src/
     Components.*        Renderer / Collider / Rigidbody / AudioSource /
                         NavMeshAgent (native-backed, no managed fields)
   game/                 generated, committed
-    GameLayout.h        every managed type: fields at exact offsets + methods
+    types/<L>/<Type>.h  one header per managed type (22,900 files, sharded by
+                        first letter): fields at exact offsets + method wrappers
     GameEnums.h         every enum
-    Game.h              umbrella header
+    Game.h              umbrella header including every type
 examples/example.cpp    compile-checked usage example
 tools/generate_sdk.py   regenerates src/game/
 tools/verify_sdk.py     cross-checks offsets against a second source
