@@ -30,9 +30,10 @@ import sys
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TYPES_JSON = os.path.join(ROOT, ".decompiled", "dump", "types.json")
-SHARPDUMP = os.path.join(ROOT, ".decompiled", "sharpdump", "Assembly-CSharp")
-OUT_DIR = os.path.join(ROOT, "src", "game")
+_ANALYSIS = os.environ.get("PHA_ANALYSIS_ROOT", os.path.join(ROOT, ".decompiled"))
+TYPES_JSON = os.path.join(_ANALYSIS, "dump", "types.json")
+SHARPDUMP = os.path.join(_ANALYSIS, "sharpdump", "Assembly-CSharp")
+OUT_DIR = os.environ.get("PHA_OUT_DIR", os.path.join(ROOT, "src", "game"))
 
 HEADER_SIZE = 0x10  # Il2CppObject: klass + monitor
 
@@ -777,6 +778,9 @@ class Mapper:
         return "::pha::game::" + sanitize_ident(name)
 
     def field_type(self, ida_type: str) -> str:
+        # Layout entries may carry a C# type instead of an IDA one.
+        if ida_type.startswith("cs:"):
+            return self.csharp_type(ida_type[3:], lifetime="value") or "Il2CppObject*"
         # IDA sometimes qualifies a nested type with its enclosing struct:
         # "struct Outer_Fields::Inner_o *". Only the inner name is meaningful.
         if "::" in ida_type:
@@ -1289,7 +1293,7 @@ def render_methods(
     return lines
 
 
-FUNCS_JSONL = os.path.join(ROOT, ".decompiled", "dump", "funcs.jsonl")
+FUNCS_JSONL = os.path.join(_ANALYSIS, "dump", "funcs.jsonl")
 
 
 def load_dotted_names() -> dict[str, str]:

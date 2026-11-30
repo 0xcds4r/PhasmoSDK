@@ -1,0 +1,400 @@
+#!/usr/bin/env python3
+"""Recovers names in an obfuscated Il2CppDumper dump.
+
+The game ships obfuscated (Beebyte): field and method identifiers are replaced
+with Unicode names, some type names too. We do have a reference build with
+meaningful names, so names are recovered by structural matching:
+
+  * types   -- same kind + base + field-type sequence + method-signature sequence
+  * fields  -- sequence alignment on (type, offset delta) inside a matched type
+  * methods -- sequence alignment on (static, return type, parameter types)
+  * enums   -- member names are usually intact; when not, values pin them
+
+Usage:
+    python3 tools/deobfuscate.py [--dump .latest_dumps/dump/dump.cs]
+                                 [--out .latest_dumps/deobfuscated]
+"""
+
+from __future__ import annotations
+
+import argparse
+import difflib
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import dumpcs  # noqa: E402
+import generate_sdk as gen  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+CS_ALIASES = {
+    "string": "System.String",
+    "object": "Object",
+    "bool": "Boolean",
+    "byte": "Byte",
+    "sbyte": "SByte",
+    "short": "Int16",
+    "ushort": "UInt16",
+    "int": "Int32",
+    "uint": "UInt32",
+    "long": "Int64",
+    "ulong": "UInt64",
+    "float": "Single",
+    "double": "Double",
+    "char": "Char",
+    "void": "Void",
+}
+
+IDA_PRIMITIVES = {
+    "bool": "Boolean",
+    "char": "Char",
+    "int8_t": "SByte",
+    "uint8_t": "Byte",
+    "int16_t": "Int16",
+    "uint16_t": "UInt16",
+    "int32_t": "Int32",
+    "uint32_t": "UInt32",
+    "int64_t": "Int64",
+    "uint64_t": "UInt64",
+    "float": "Single",
+    "double": "Double",
+    "intptr_t": "IntPtr",
+    "uintptr_t": "UIntPtr",
+    "Il2CppObject *": "Object",
+    "void": "Void",
+}
+
+
+# ---------------------------------------------------------------------------
+# Canonical type names used for structural comparison
+# ---------------------------------------------------------------------------
+def split_generic_args(text: str) -> list[str]:
+    parts, current, depth = [], [], 0
+    for char in text:
+        if char == "<":
+            depth += 1
+        elif char == ">":
+            depth -= 1
+        if char == "," and depth == 0:
+            parts.append("".join(current))
+            current = []
+        else:
+            current.append(char)
+    parts.append("".join(current))
+    return [p.strip() for p in parts if p.strip()]
+
+
+class Canonicalizer:
+    """Maps a type mention from either source to a comparable short name."""
+
+    def __init__(self, old_to_new: dict[str, str], new_types: dict[str, dumpcs.DumpType]):
+        self.old_to_new = old_to_new
+        self.new_types = new_types
+
+    def new_flat_of_old(self, old_flat: str) -> str:
+        return self.old_to_new.get(old_flat, old_flat)
+
+    def old(self, ida_type: str) -> str:
+        text = ida_type.strip()
+        if text.endswith("_array *"):
+            return self.old("struct " + text[len("struct "): -len("_array *")] + "_o") + "[]"
+        if text.startswith("struct ") and text.endswith("_o *"):
+            return self._name(text[len("struct "): -len("_o *")], self.short_of_old)
+        if text.startswith("struct ") and text.endswith("_o"):
+            return self._name(text[len("struct "): -len("_o")], self.short_of_old)
+        if text in IDA_PRIMITIVES:
+            return IDA_PRIMITIVES[text]
+        if text.endswith(" *"):
+            return "Object"
+        return IDA_PRIMITIVES.get(text, text)
+
+    def new(self, cs_type: str) -> str:
+        text = cs_type.strip().rstrip("&")
+        if text.endswith("[]"):
+            return self.new(text[:-2]) + "[]"
+        if "<" in text and text.endswith(">"):
+            base, _, args = text.partition("<")
+            inner = ",".join(self.new(arg) for arg in split_generic_args(args[:-1]))
+            return f"{self._name(base.strip().split('.')[-1], lambda n: n)}<{inner}>"
+        return self._name(text.split(".")[-1], lambda n: n)
+
+    def short_of_old(self, old_flat: str) -> str:
+        new_flat = self.old_to_new.get(old_flat)
+        if new_flat is None:
+            return "?"
+        dumped = self.new_types.get(new_flat)
+        return dumped.short_name if dumped is not None else new_flat.rsplit("_", 1)[-1]
+
+    @staticmethod
+    def _name(name: str, transform) -> str:
+        name = name.strip()
+        if name in CS_ALIASES:
+            return CS_ALIASES[name]
+        return transform(name)
+
+
+# ---------------------------------------------------------------------------
+# Reference model (the shipped SDK build) and the new dump
+# ---------------------------------------------------------------------------
+class OldType:
+    __slots__ = ("name", "kind", "fields", "methods", "enum_values")
+
+    def __init__(self, name: str, kind: str) -> None:
+        self.name = name
+        self.kind = kind
+        self.fields: list[tuple[int, str, str]] = []   # offset, ida type, name
+        self.methods: list[tuple[bool, str, tuple[str, ...], str]] = []
+        self.enum_values: list[tuple[str, int]] = []
+
+
+def load_old() -> dict[str, OldType]:
+    layout = gen.load_layout()
+    dumps, _stats = gen.parse_sharpdump()
+    result: dict[str, OldType] = {}
+
+    for name, info in layout.items():
+        dumped = dumps.get(name)
+        offsets = {offset: type_name for _n, offset, _s, type_name in info.members}
+        names = {}
+        if dumped is not None:
+            names = {offset: field_name for field_name, offset in dumped.fields}
+        old = OldType(name, "class")
+        for offset in sorted(offsets):
+            old.fields.append((offset, offsets[offset], names.get(offset, "")))
+        if dumped is not None:
+            for method in dumped.methods:
+                old.methods.append(
+                    (
+                        method.is_static,
+                        method.return_type,
+                        tuple(text for _kind, text in method.params),
+                        method.name,
+                    )
+                )
+            old.enum_values = list(dumped.enum_values)
+        result[name] = old
+    return result
+
+
+# ---------------------------------------------------------------------------
+# Matching
+# ---------------------------------------------------------------------------
+class Matcher:
+    def __init__(self, old: dict[str, OldType], new: dict[str, dumpcs.DumpType]) -> None:
+        self.old = old
+        self.new = new
+        self.type_map: dict[str, str] = {}       # old flat -> new flat
+        self.new_to_old: dict[str, str] = {}     # new flat -> old flat
+        self.field_names: dict[str, dict[int, str]] = {}
+        self.method_names: dict[str, list[str]] = {}
+
+    # -- canonicalizer is rebuilt whenever the type map grows ----------------
+    def canon(self) -> Canonicalizer:
+        return Canonicalizer(self.type_map, self.new)
+
+    def seed_types(self) -> None:
+        """Types that kept their name are matched directly."""
+        for new_flat, dumped in self.new.items():
+            if dumpcs.is_obfuscated(dumped.short_name):
+                continue
+            if new_flat in self.old:
+                self.link(new_flat, new_flat)
+
+    def link(self, new_flat: str, old_flat: str) -> None:
+        self.type_map.setdefault(old_flat, new_flat)
+        self.new_to_old.setdefault(new_flat, old_flat)
+
+    def signature(self, dumped: dumpcs.DumpType, canon: Canonicalizer) -> tuple:
+        fields = tuple(canon.new(f.type) for f in dumped.fields if not f.is_static)
+        methods = tuple(
+            (m.is_static, canon.new(m.return_type), tuple(canon.new(p) for p in m.params))
+            for m in dumped.methods
+        )
+        base = canon.new(dumped.bases[0]) if dumped.bases else ""
+        return (dumped.kind, base, len(dumped.enum_values), fields, methods)
+
+    def old_signature(self, old: OldType, canon: Canonicalizer) -> tuple:
+        fields = tuple(canon.old(f[1]) for f in old.fields)
+        methods = tuple(
+            (static, canon.new(ret), tuple(canon.new(p) for p in params))
+            for static, ret, params, _name in old.methods
+        )
+        return ("class", "", len(old.enum_values), fields, methods)
+
+    def match_enums(self) -> None:
+        """Enums usually keep their member names, which identify them exactly."""
+        old_by_values: dict[frozenset, list[str]] = {}
+        for old_flat, old in self.old.items():
+            if not old.enum_values:
+                continue
+            old_by_values.setdefault(frozenset(n for n, _v in old.enum_values), []).append(old_flat)
+        for new_flat, dumped in self.new.items():
+            if new_flat in self.new_to_old or not dumped.enum_values:
+                continue
+            key = frozenset(n for n, _v in dumped.enum_values)
+            candidates = [c for c in old_by_values.get(key, []) if c not in self.type_map]
+            if len(candidates) == 1:
+                self.link(new_flat, candidates[0])
+
+    def match_types(self) -> None:
+        """Matches still-unnamed types against same-shaped reference types."""
+        old_by_sig: dict[tuple, list[str]] = {}
+        canon = self.canon()
+        for old_flat, old in self.old.items():
+            if old_flat in self.type_map:
+                continue
+            if not old.fields and not old.methods:
+                continue
+            old_by_sig.setdefault(self.old_signature(old, canon), []).append(old_flat)
+
+        progress = True
+        while progress:
+            progress = False
+            canon = self.canon()
+            for new_flat, dumped in self.new.items():
+                if new_flat in self.new_to_old or not dumpcs.is_obfuscated(dumped.short_name):
+                    continue
+                if dumped.parent:
+                    parent_old = self.new_to_old.get(
+                        dumped.namespace + "_" + dumped.parent if dumped.namespace else dumped.parent
+                    )
+                    if parent_old is None:
+                        continue
+                    prefix = parent_old + "_"
+                    candidates = [
+                        old_flat
+                        for old_flat in self.old
+                        if old_flat.startswith(prefix) and old_flat not in self.type_map
+                    ]
+                else:
+                    candidates = old_by_sig.get(self.signature(dumped, canon), [])
+                candidates = [c for c in candidates if c not in self.type_map]
+                if len(candidates) != 1:
+                    continue
+                self.link(new_flat, candidates[0])
+                progress = True
+
+    def match_members(self) -> None:
+        canon = self.canon()
+        for new_flat, old_flat in self.new_to_old.items():
+            dumped = self.new[new_flat]
+            old = self.old[old_flat]
+            self.field_names[new_flat] = self.align_fields(old, dumped, canon)
+            self.method_names[new_flat] = self.align_methods(old, dumped, canon)
+
+    def align_fields(
+        self, old: OldType, dumped: dumpcs.DumpType, canon: Canonicalizer
+    ) -> dict[int, str]:
+        old_fields = sorted(old.fields, key=lambda f: f[0])
+        new_fields = sorted(
+            (f for f in dumped.fields if not f.is_static), key=lambda f: f.offset
+        )
+        old_keys = [canon.old(f[1]) for f in old_fields]
+        new_keys = [canon.new(f.type) for f in new_fields]
+        result: dict[int, str] = {}
+        matcher = difflib.SequenceMatcher(a=old_keys, b=new_keys, autojunk=False)
+        for block in matcher.get_matching_blocks():
+            if block.size == 0:
+                continue
+            # Only trust a block when the offset shift is constant across it:
+            # then every field in it provably moved by the same amount.
+            deltas = {
+                new_fields[block.b + index].offset - old_fields[block.a + index][0]
+                for index in range(block.size)
+            }
+            if len(deltas) != 1:
+                continue
+            for index in range(block.size):
+                old_field = old_fields[block.a + index]
+                new_field = new_fields[block.b + index]
+                if old_field[2]:
+                    result[new_field.offset] = old_field[2]
+        return result
+
+    def align_methods(
+        self, old: OldType, dumped: dumpcs.DumpType, canon: Canonicalizer
+    ) -> list[str]:
+        old_keys = [
+            (static, canon.new(ret), tuple(canon.new(p) for p in params))
+            for static, ret, params, _name in old.methods
+        ]
+        new_keys = [
+            (m.is_static, canon.new(m.return_type), tuple(canon.new(p) for p in m.params))
+            for m in dumped.methods
+        ]
+        names = [""] * len(dumped.methods)
+        # A signature is a much better key than the position: the update adds
+        # and removes methods, which breaks sequence alignment.
+        old_by_key: dict[tuple, list[str]] = {}
+        for key, (_static, _ret, _params, name) in zip(old_keys, old.methods):
+            old_by_key.setdefault(key, []).append(name)
+        new_by_key: dict[tuple, list[int]] = {}
+        for index, key in enumerate(new_keys):
+            new_by_key.setdefault(key, []).append(index)
+        for key, indices in new_by_key.items():
+            candidates = old_by_key.get(key, [])
+            # Ambiguous duplicates (identical signatures) are only trusted when
+            # the counts agree, so we never shift a name onto a wrong method.
+            if len(candidates) == len(indices):
+                for index, name in zip(indices, candidates):
+                    names[index] = name
+        return names
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dump", default=os.path.join(ROOT, ".latest_dumps", "dump", "dump.cs"))
+    parser.add_argument("--out", default=os.path.join(ROOT, ".latest_dumps", "deobfuscated"))
+    args = parser.parse_args()
+
+    print("loading reference model...")
+    old = load_old()
+    print(f"  {len(old)} reference types")
+
+    print("parsing dump.cs...")
+    new = dumpcs.parse(args.dump)
+    print(f"  {len(new)} types in the new build")
+
+    matcher = Matcher(old, new)
+    matcher.seed_types()
+    print(f"  {len(matcher.new_to_old)} types matched by name")
+
+    matcher.match_enums()
+    print(f"  {len(matcher.new_to_old)} types matched after enum pass")
+
+    matcher.match_types()
+    print(f"  {len(matcher.new_to_old)} types matched after structural pass")
+
+    matcher.match_members()
+
+    os.makedirs(args.out, exist_ok=True)
+    mapping = {
+        "types": matcher.new_to_old,
+        "field_names": matcher.field_names,
+        "method_names": matcher.method_names,
+    }
+    with open(os.path.join(args.out, "mapping.json"), "w", encoding="utf-8") as handle:
+        json.dump(mapping, handle)
+
+    fields_total = sum(
+        1 for t in new.values() for f in t.fields if not f.is_static and dumpcs.is_obfuscated(f.name)
+    )
+    fields_named = sum(
+        1
+        for flat, names in matcher.field_names.items()
+        for offset, field_name in names.items()
+        if field_name
+    )
+    methods_total = sum(1 for t in new.values() for m in t.methods if dumpcs.is_obfuscated(m.name))
+    methods_named = sum(1 for names in matcher.method_names.values() for n in names if n)
+    print(f"fields named:  {fields_named}/{fields_total} ({100 * fields_named / max(fields_total, 1):.1f}%)")
+    print(f"methods named: {methods_named}/{methods_total} ({100 * methods_named / max(methods_total, 1):.1f}%)")
+    print(f"written to {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

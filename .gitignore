@@ -1,6 +1,9 @@
 # Game decompilation artifacts (large, proprietary)
 .decompiled/
 
+# Latest game dumps (analysed binaries, metadata, generated dumps)
+.latest_dumps/
+
 # Agent scratch and memory
 .memories/
 tests/

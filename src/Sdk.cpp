@@ -2,6 +2,7 @@
 
 #include <array>
 #include <cstddef>
+#include <utility>
 
 #include <string>
 
@@ -62,6 +63,21 @@ bool Sdk::Validate() {
     }
     for (const char* name : kRequiredClasses) {
         if (!il2cpp::Class::Find(name)) {
+            return false;
+        }
+    }
+    // Names of fields the generated layout relies on. A build that obfuscates
+    // member names (or renames things) keeps the classes but not the fields, so
+    // this catches a layout that would otherwise be silently misread.
+    static constexpr std::array<std::pair<const char*, const char*>, 4> kRequiredFields = {{
+        {"Player", "isDead"},
+        {"Player", "movementSpeed"},
+        {"GhostAI", "currentState"},
+        {"LevelRoom", "roomName"},
+    }};
+    for (const auto& [class_name, field_name] : kRequiredFields) {
+        il2cpp::Class klass = il2cpp::Class::Find(class_name);
+        if (!klass || klass.GetField(field_name) == nullptr) {
             return false;
         }
     }
