@@ -141,12 +141,14 @@ class Canonicalizer:
 # Reference model (the shipped SDK build) and the new dump
 # ---------------------------------------------------------------------------
 class OldType:
-    __slots__ = ("name", "dotted", "kind", "fields", "methods", "enum_values")
+    __slots__ = ("name", "dotted", "kind", "fields", "methods", "enum_values", "has_names")
+    # fields: (offset, "cs"|"ida", type_text, name)
 
     def __init__(self, name: str, kind: str, dotted: str = "") -> None:
         self.name = name
         self.dotted = dotted or name
         self.kind = kind
+        self.has_names = False
         self.fields: list[tuple[int, str, str]] = []   # offset, ida type, name
         self.methods: list[tuple[bool, str, tuple[str, ...], str]] = []
         self.enum_values: list[tuple[str, int]] = []
@@ -159,13 +161,24 @@ def load_old() -> dict[str, OldType]:
 
     for name, info in layout.items():
         dumped = dumps.get(name)
-        offsets = {offset: type_name for _n, offset, _s, type_name in info.members}
-        names = {}
-        if dumped is not None:
-            names = {offset: field_name for field_name, offset in dumped.fields}
         old = OldType(name, "class", dumped.full_name if dumped is not None else name)
-        for offset in sorted(offsets):
-            old.fields.append((offset, offsets[offset], names.get(offset, "")))
+        old.has_names = dumped is not None and bool(
+            dumped.typed_fields or dumped.methods or dumped.properties
+        )
+        if dumped is not None and dumped.typed_fields:
+            # The C# dump has consistent names and types; the IDA database may
+            # have shifted offsets, so mixing the two corrupts field types.
+            for field_name, offset, type_text in dumped.typed_fields:
+                old.fields.append((offset, "cs", type_text, field_name))
+            old.fields.sort()
+        else:
+            ida_types = {offset: type_name for _n, offset, _s, type_name in info.members}
+            names = {}
+            if dumped is not None:
+                names = {offset: field_name for field_name, offset in dumped.fields}
+            for offset in sorted(ida_types):
+                old.fields.append((offset, "ida", ida_types[offset], names.get(offset, "")))
+
         if dumped is not None:
             for method in dumped.methods:
                 old.methods.append(
@@ -219,7 +232,9 @@ class Matcher:
         return (dumped.kind, base, len(dumped.enum_values), fields, methods)
 
     def old_signature(self, old: OldType, canon: Canonicalizer) -> tuple:
-        fields = tuple(canon.old(f[1]) for f in old.fields)
+        fields = tuple(
+            canon.old(f[2]) if f[1] == "ida" else canon.new(f[2]) for f in old.fields
+        )
         methods = tuple(
             (static, canon.new(ret), tuple(canon.new(p) for p in params))
             for static, ret, params, _name in old.methods
@@ -247,6 +262,11 @@ class Matcher:
         canon = self.canon()
         for old_flat, old in self.old.items():
             if old_flat in self.type_map:
+                continue
+            # Only types the reference can actually name are worth matching:
+            # third-party types are readable in the new dump already, and
+            # matching them structurally produces false positives.
+            if not old.has_names:
                 continue
             if not old.fields and not old.methods:
                 continue
@@ -301,7 +321,9 @@ class Matcher:
         new_fields = sorted(
             (f for f in dumped.fields if not f.is_static), key=lambda f: f.offset
         )
-        old_types = [canon.old(f[1]) for f in old_fields]
+        old_types = [
+            canon.old(f[2]) if f[1] == "ida" else canon.new(f[2]) for f in old_fields
+        ]
         new_types = [canon.new(f.type) for f in new_fields]
         old_count = Counter(t for t in old_types if t != "?")
         new_count = Counter(t for t in new_types if t != "?")
@@ -341,12 +363,14 @@ class Matcher:
         used_old: set[int] = set()
         hinted: set[int] = set()
         old_by_name: dict[str, list[int]] = {}
-        for index, (_offset, _type, name) in enumerate(old_fields):
+        for index, (_offset, _kind, _type, name) in enumerate(old_fields):
             if name:
                 old_by_name.setdefault(name, []).append(index)
         for field in new_fields:
             hint = field.formerly_serialized_as
-            if not hint:
+            # A readable name is the current one; the hint only helps when the
+            # name itself was obfuscated.
+            if not hint or not dumpcs.is_obfuscated(field.name):
                 continue
             # The attribute is the game's own name for the field: trust it and
             # never let a heuristic overwrite it.
@@ -361,7 +385,7 @@ class Matcher:
             old_field = old_fields[old_index]
             # A name is only attached when the field type is unchanged: this is
             # what keeps a renamed neighbour from stealing a different field.
-            if not old_field[2]:
+            if not old_field[3]:
                 return
             if (
                 old_types[old_index] == "?"
@@ -369,7 +393,7 @@ class Matcher:
                 or old_types[old_index] != new_types[new_index]
             ):
                 return
-            result[new_fields[new_index].offset] = old_field[2]
+            result[new_fields[new_index].offset] = old_field[3]
 
         for old_index, new_index in anchors:
             assign(old_index, new_index)
@@ -379,11 +403,21 @@ class Matcher:
             olds = range(old_start + 1, old_end)
             news = range(new_start + 1, new_end)
             if len(olds) == len(news):
+                # A uniform insertion shifts a whole run by one delta; keep
+                # only pairs that follow the run's dominant shift. This is what
+                # stops two same-typed fields from swapping names.
+                deltas = Counter(
+                    new_fields[n].offset - old_fields[o][0] for o, n in zip(olds, news)
+                )
+                dominant = deltas.most_common(1)[0][0] if deltas else 0
                 for old_index, new_index in zip(olds, news):
                     old_type = old_types[old_index]
                     new_type = new_types[new_index]
-                    if old_type == "?" or new_type == "?" or old_type == new_type:
-                        assign(old_index, new_index)
+                    if old_type == "?" or new_type == "?" or old_type != new_type:
+                        continue
+                    if new_fields[new_index].offset - old_fields[old_index][0] != dominant:
+                        continue
+                    assign(old_index, new_index)
                 continue
             # Different sizes: pair only unambiguous types inside the segment.
             segment_old = Counter(old_types[i] for i in olds if old_types[i] != "?")
@@ -472,9 +506,88 @@ class Matcher:
                         if not names[n]:
                             names[n] = old.methods[o][3]
                 continue
-            # Different sizes: no positional pairing. Measured on the
-            # readable-name ground truth this dropped precision from 99.8% to
-            # 80%, which is worse than leaving the method nameless.
+            # Different sizes: handled by the global scoring pass below.
+
+        # A scoring-based alignment pass was measured on the benchmark
+        # (tools/simulate_deobfuscation.py) and rejected: it recovered ~40 more
+        # names but dropped precision to 97.6%, because same-shaped methods are
+        # indistinguishable once their names are gone.
+        return names
+
+        def similarity(old_key: tuple, new_key: tuple) -> int:
+            score = 0
+            if old_key[0] != new_key[0]:
+                return 0
+            if len(old_key[2]) != len(new_key[2]):
+                return 0
+            if old_key[1] == new_key[1] and old_key[1] != "?":
+                score += 2
+            for left, right in zip(old_key[2], new_key[2]):
+                if left == right and left != "?":
+                    score += 2
+                elif left == "?" or right == "?":
+                    score += 1
+                else:
+                    return 0
+            return score
+
+        rows = len(unassigned_old)
+        cols = len(unassigned_new)
+        scores = [[similarity(old_keys[unassigned_old[i]], new_keys[unassigned_new[j]])
+                   for j in range(cols)] for i in range(rows)]
+        gap = -1
+        dp = [[0] * (cols + 1) for _ in range(rows + 1)]
+        for i in range(1, rows + 1):
+            dp[i][0] = dp[i - 1][0] + gap
+        for j in range(1, cols + 1):
+            dp[0][j] = dp[0][j - 1] + gap
+        for i in range(1, rows + 1):
+            for j in range(1, cols + 1):
+                pair = dp[i - 1][j - 1] + (scores[i - 1][j - 1] if scores[i - 1][j - 1] else gap * 2)
+                dp[i][j] = max(pair, dp[i - 1][j] + gap, dp[i][j - 1] + gap)
+
+        # Traceback, then keep only mutual-best pairs.
+        i, j = rows, cols
+        pairs: list[tuple[int, int]] = []
+        while i > 0 and j > 0:
+            pair_score = scores[i - 1][j - 1]
+            step = dp[i - 1][j - 1] + (pair_score if pair_score else gap * 2)
+            if dp[i][j] == step and pair_score:
+                pairs.append((i - 1, j - 1))
+                i -= 1
+                j -= 1
+            elif dp[i][j] == dp[i - 1][j] + gap:
+                i -= 1
+            else:
+                j -= 1
+
+        best_for_new: dict[int, tuple[int, int]] = {}
+        best_for_old: dict[int, tuple[int, int]] = {}
+        for row, col in pairs:
+            score = scores[row][col]
+            if score < 6:
+                continue
+            new_index = unassigned_new[col]
+            old_index = unassigned_old[row]
+            if new_index not in best_for_new or score > best_for_new[new_index][0]:
+                best_for_new[new_index] = (score, old_index)
+            if old_index not in best_for_old or score > best_for_old[old_index][0]:
+                best_for_old[old_index] = (score, new_index)
+        # Uniqueness: ties mean the shape cannot tell the methods apart.
+        def tied(store: dict[int, list[tuple[int, int]]], key: int, score: int) -> bool:
+            return any(other == score for other in store.get(key, [])[1:])
+
+        by_new: dict[int, list[tuple[int, int]]] = {}
+        for row, col in pairs:
+            by_new.setdefault(unassigned_new[col], []).append((scores[row][col], unassigned_old[row]))
+        by_old: dict[int, list[tuple[int, int]]] = {}
+        for row, col in pairs:
+            by_old.setdefault(unassigned_old[row], []).append((scores[row][col], unassigned_new[col]))
+        for new_index, (score, old_index) in best_for_new.items():
+            if score < 6 or tied(by_new, new_index, score) or tied(by_old, old_index, score):
+                continue
+            if best_for_old.get(old_index, (0, -1))[1] == new_index:
+                names[new_index] = old.methods[old_index][3]
         return names
 
 def main() -> int:

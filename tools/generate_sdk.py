@@ -513,7 +513,7 @@ class Property:
 class DumpType:
     __slots__ = (
         "namespace", "name", "kind", "methods", "properties", "enum_values",
-        "fields", "static_fields"
+        "fields", "typed_fields", "static_fields"
     )
 
     def __init__(self) -> None:
@@ -524,6 +524,8 @@ class DumpType:
         self.properties: list[Property] = []
         self.enum_values: list[tuple[str, int]] = []
         self.fields: list[tuple[str, int]] = []
+        # Field declarations as (name, offset, C# type) from the reference dump.
+        self.typed_fields: list[tuple[str, int, str]] = []
         self.static_fields: list[tuple[str, str]] = []
 
     @property
@@ -658,7 +660,13 @@ def _parse_type_body(
                     )
                     stats["static_fields"] += 1
                 else:
+                    declared_type = re.sub(
+                        r"^(?:(?:public|private|internal|protected|static|readonly|const)\s+)+",
+                        "", line.strip(),
+                    )
+                    declared_type = declared_type.split(field_name)[0].strip()
                     dumped.fields.append((field_name, pending_field_offset))
+                    dumped.typed_fields.append((field_name, pending_field_offset, declared_type))
                     stats["fields"] += 1
             pending_field_offset = None
             continue

@@ -43,7 +43,7 @@ def main() -> int:
         if old_flat is None:
             continue
         reference = old[old_flat]
-        reference_names = {name for _offset, _type, name in reference.fields if name}
+        reference_names = {name for _offset, _kind, _type, name in reference.fields if name}
         assigned = matcher.field_names.get(flat, {})
         for field in dumped.fields:
             hint = field.formerly_serialized_as
@@ -88,6 +88,34 @@ def main() -> int:
                 method_wrong += 1
                 if len(method_examples) < 5:
                     method_examples.append(f"{flat}: expected {method.name}, got {got}")
+    # Third check: fields whose names survived obfuscation. A heuristic must
+    # not contradict them any more than a method heuristic may.
+    field_ok = field_wrong = 0
+    field_examples: list[str] = []
+    for flat, old_flat in matcher.new_to_old.items():
+        dumped = new[flat]
+        assigned = matcher.field_names.get(flat, {})
+        for field in dumped.fields:
+            if field.is_static or dumpcs.is_obfuscated(field.name):
+                continue
+            hint = assigned.get(field.offset)
+            if not hint:
+                continue
+            if hint == field.name:
+                field_ok += 1
+            else:
+                field_wrong += 1
+                if len(field_examples) < 5:
+                    field_examples.append(f"{flat}.{field.offset:#x}: expected {field.name}, got {hint}")
+    field_precision = 100.0 * field_ok / max(field_ok + field_wrong, 1)
+    print(
+        f"fields verified against surviving names: {field_ok + field_wrong} "
+        f"(correct {field_ok}, wrong {field_wrong})"
+    )
+    print(f"field precision: {field_precision:.1f}%")
+    for entry in field_examples:
+        print("  ", entry)
+
     method_precision = 100.0 * method_ok / max(method_ok + method_wrong, 1)
     print(
         f"methods verified against surviving names: {method_ok + method_wrong} "

@@ -311,9 +311,23 @@ Measured on the build (reproduce with `tools/eval_deobfuscation.py`):
 types matched:                    10197 / 23011
 reference methods assigned:        528      precision 99.8% (455 verified against
                                             method names that survived obfuscation)
-FormerlySerializedAs field hints:  282      precision 100% (4 verifiable cases)
-obfuscated fields named:          2420 / 5768
+obfuscated fields named:          4076 / 5768   precision 99.1% (2376 verified)
+FormerlySerializedAs hints used:   282
 ```
+
+Two benchmark harnesses back the numbers:
+
+* `tools/eval_deobfuscation.py` compares against names that survived obfuscation
+  and against `FormerlySerializedAs` hints;
+* `tools/simulate_deobfuscation.py` hides the surviving names and re-runs the
+  matcher, which turns thousands of known answers into a recall test
+  (currently 53,901 method cases).
+
+Method recall is inherently low: the update changed signatures in the classes
+that matter and two same-shaped methods cannot be told apart once their names
+are gone. The matcher therefore declines rather than guesses; a scoring-based
+alignment pass (Needleman-Wunsch over signatures) was implemented and measured
+but rejected because it traded ~40 extra names for 2.4 points of precision.
 
 The deobfuscator deliberately declines when unsure: a wrong name would make a
 wrapper call a different game method, which is worse than a missing wrapper.
