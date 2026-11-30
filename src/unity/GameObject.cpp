@@ -16,26 +16,26 @@ il2cpp::Class GameObject::StaticClass() {
     return klass;
 }
 
-GameObject GameObject::Create(std::string_view name) {
+GameObject* GameObject::Create(std::string_view name) {
     const auto& api = il2cpp::api::Get();
     if (api.object_new == nullptr || !StaticClass()) {
-        return {};
+        return nullptr;
     }
     Il2CppObject* object = api.object_new(StaticClass().raw());
     if (object == nullptr) {
-        return {};
+        return nullptr;
     }
     static const il2cpp::Method ctor = StaticClass().GetMethod(".ctor", 1);
     if (ctor) {
         il2cpp::String text = il2cpp::String::FromUtf8(name);
         ctor.Invoke<void>(object, text.raw());
     }
-    return GameObject(object);
+    return reinterpret_cast<GameObject*>(object);
 }
 
-Transform GameObject::GetTransform() const {
+Transform* GameObject::GetTransform() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_transform", 0);
-    return Transform(method ? method.Invoke<Il2CppObject*>(raw()) : nullptr);
+    return method ? reinterpret_cast<Transform*>(method.Invoke<Il2CppObject*>(const_cast<GameObject*>(this))) : nullptr;
 }
 
 bool GameObject::SetActive(bool value) {
@@ -43,23 +43,23 @@ bool GameObject::SetActive(bool value) {
     if (!method) {
         return false;
     }
-    method.Invoke<void>(raw(), value);
+    method.Invoke<void>(const_cast<GameObject*>(this), value);
     return true;
 }
 
 bool GameObject::activeSelf() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_activeSelf", 0);
-    return method ? method.Invoke<bool>(raw()) : false;
+    return method ? method.Invoke<bool>(const_cast<GameObject*>(this)) : false;
 }
 
 bool GameObject::activeInHierarchy() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_activeInHierarchy", 0);
-    return method ? method.Invoke<bool>(raw()) : false;
+    return method ? method.Invoke<bool>(const_cast<GameObject*>(this)) : false;
 }
 
 int32_t GameObject::layer() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_layer", 0);
-    return method ? method.Invoke<int32_t>(raw()) : 0;
+    return method ? method.Invoke<int32_t>(const_cast<GameObject*>(this)) : 0;
 }
 
 bool GameObject::SetLayer(int32_t layer) {
@@ -67,13 +67,13 @@ bool GameObject::SetLayer(int32_t layer) {
     if (!method) {
         return false;
     }
-    method.Invoke<void>(raw(), layer);
+    method.Invoke<void>(const_cast<GameObject*>(this), layer);
     return true;
 }
 
 il2cpp::String GameObject::GetTag() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_tag", 0);
-    return method ? il2cpp::String(method.Invoke<Il2CppString*>(raw())) : il2cpp::String();
+    return method ? il2cpp::String(method.Invoke<Il2CppString*>(const_cast<GameObject*>(this))) : il2cpp::String();
 }
 
 bool GameObject::SetTag(std::string_view tag) {
@@ -82,7 +82,7 @@ bool GameObject::SetTag(std::string_view tag) {
         return false;
     }
     il2cpp::String value = il2cpp::String::FromUtf8(tag);
-    method.Invoke<void>(raw(), value.raw());
+    method.Invoke<void>(const_cast<GameObject*>(this), value.raw());
     return true;
 }
 
@@ -92,43 +92,43 @@ bool GameObject::CompareTag(std::string_view tag) const {
         return false;
     }
     il2cpp::String value = il2cpp::String::FromUtf8(tag);
-    return method.Invoke<bool>(raw(), value.raw());
+    return method.Invoke<bool>(const_cast<GameObject*>(this), value.raw());
 }
 
-Object GameObject::AddComponent(il2cpp::Class type) {
+Object* GameObject::AddComponent(il2cpp::Class type) {
     static const il2cpp::Method method = StaticClass().GetMethod("AddComponent", 1);
     Il2CppReflectionType* reflection = ReflectionType(type);
     if (!method || reflection == nullptr) {
-        return {};
+        return nullptr;
     }
-    return Object(method.Invoke<Il2CppObject*>(raw(), reflection));
+    return reinterpret_cast<Object*>(method.Invoke<Il2CppObject*>(const_cast<GameObject*>(this), reflection));
 }
 
-Object GameObject::GetComponent(il2cpp::Class type) const {
+Object* GameObject::GetComponent(il2cpp::Class type) const {
     static const il2cpp::Method method = StaticClass().GetMethod("GetComponent", 1);
     Il2CppReflectionType* reflection = ReflectionType(type);
     if (!method || reflection == nullptr) {
-        return {};
+        return nullptr;
     }
-    return Object(method.Invoke<Il2CppObject*>(raw(), reflection));
+    return reinterpret_cast<Object*>(method.Invoke<Il2CppObject*>(const_cast<GameObject*>(this), reflection));
 }
 
-Object GameObject::GetComponentInChildren(il2cpp::Class type) const {
+Object* GameObject::GetComponentInChildren(il2cpp::Class type) const {
     static const il2cpp::Method method = StaticClass().GetMethod("GetComponentInChildren", 1);
     Il2CppReflectionType* reflection = ReflectionType(type);
     if (!method || reflection == nullptr) {
-        return {};
+        return nullptr;
     }
-    return Object(method.Invoke<Il2CppObject*>(raw(), reflection));
+    return reinterpret_cast<Object*>(method.Invoke<Il2CppObject*>(const_cast<GameObject*>(this), reflection));
 }
 
-Object GameObject::GetComponentInParent(il2cpp::Class type) const {
+Object* GameObject::GetComponentInParent(il2cpp::Class type) const {
     static const il2cpp::Method method = StaticClass().GetMethod("GetComponentInParent", 1);
     Il2CppReflectionType* reflection = ReflectionType(type);
     if (!method || reflection == nullptr) {
-        return {};
+        return nullptr;
     }
-    return Object(method.Invoke<Il2CppObject*>(raw(), reflection));
+    return reinterpret_cast<Object*>(method.Invoke<Il2CppObject*>(const_cast<GameObject*>(this), reflection));
 }
 
 il2cpp::ArrayView<Il2CppObject*> GameObject::GetComponents(il2cpp::Class type) const {
@@ -138,30 +138,30 @@ il2cpp::ArrayView<Il2CppObject*> GameObject::GetComponents(il2cpp::Class type) c
         return {};
     }
     return il2cpp::ArrayView<Il2CppObject*>(
-        method.Invoke<Il2CppArray<Il2CppObject*>*>(raw(), reflection));
+        method.Invoke<Il2CppArray<Il2CppObject*>*>(const_cast<GameObject*>(this), reflection));
 }
 
-bool GameObject::TryGetComponent(il2cpp::Class type, Object* out) const {
+bool GameObject::TryGetComponent(il2cpp::Class type, Object** out) const {
     static const il2cpp::Method method = StaticClass().GetMethod("TryGetComponent", 2);
     Il2CppReflectionType* reflection = ReflectionType(type);
     if (!method || reflection == nullptr) {
         return false;
     }
     Il2CppObject* result = nullptr;
-    const bool found = method.Invoke<bool>(raw(), reflection, &result);
+    const bool found = method.Invoke<bool>(const_cast<GameObject*>(this), reflection, &result);
     if (found && out != nullptr) {
-        *out = Object(result);
+        *out = reinterpret_cast<Object*>(result);
     }
     return found;
 }
 
-GameObject GameObject::Find(std::string_view name) {
+GameObject* GameObject::Find(std::string_view name) {
     static const il2cpp::Method method = StaticClass().GetMethod("Find", 1);
     if (!method) {
-        return {};
+        return nullptr;
     }
     il2cpp::String value = il2cpp::String::FromUtf8(name);
-    return GameObject(method.InvokeStatic<Il2CppObject*>(value.raw()));
+    return reinterpret_cast<GameObject*>(method.InvokeStatic<Il2CppObject*>(value.raw()));
 }
 
 il2cpp::ArrayView<Il2CppObject*> GameObject::FindGameObjectsWithTag(std::string_view tag) {

@@ -5,6 +5,7 @@
 #pragma once
 
 #include <cmath>
+#include <cstdint>
 
 namespace pha::unity {
 
@@ -79,11 +80,20 @@ struct Color {
     float a = 1.0f;
 };
 
+// Unity stores Color32 as four bytes behind an explicit-layout union
+// (int rgba / byte r,g,b,a). The IDA database flattened that union into eight
+// sequential bytes, which shifted every layout containing a Color32; the
+// SharpDump metadata offsets prove it is four bytes.
 struct Color32 {
-    unsigned char r = 0;
-    unsigned char g = 0;
-    unsigned char b = 0;
-    unsigned char a = 0;
+    uint8_t r = 0;
+    uint8_t g = 0;
+    uint8_t b = 0;
+    uint8_t a = 0;
+
+    int32_t rgba() const {
+        return static_cast<int32_t>(r) | (static_cast<int32_t>(g) << 8) |
+               (static_cast<int32_t>(b) << 16) | (static_cast<int32_t>(a) << 24);
+    }
 };
 
 struct Rect {
@@ -104,6 +114,23 @@ struct Matrix4x4 {
     }
 };
 
+struct Vector2Int {
+    int32_t x = 0;
+    int32_t y = 0;
+
+    Vector2Int() = default;
+    Vector2Int(int32_t x, int32_t y) : x(x), y(y) {}
+};
+
+struct Vector3Int {
+    int32_t x = 0;
+    int32_t y = 0;
+    int32_t z = 0;
+
+    Vector3Int() = default;
+    Vector3Int(int32_t x, int32_t y, int32_t z) : x(x), y(y), z(z) {}
+};
+
 struct Ray {
     Vector3 origin;
     Vector3 direction;
@@ -118,14 +145,40 @@ struct RaycastHit {
     int collider = 0;
 };
 
+struct Bounds {
+    Vector3 center;
+    Vector3 extents;
+};
+
+struct BoundsInt {
+    Vector3Int position;
+    Vector3Int size;
+};
+
+struct Plane {
+    Vector3 normal;
+    float distance = 0.0f;
+};
+
+struct LayerMask {
+    int32_t m_Mask = 0;
+};
+
 static_assert(sizeof(Vector2) == 0x08, "Vector2 layout");
 static_assert(sizeof(Vector3) == 0x0C, "Vector3 layout");
 static_assert(sizeof(Vector4) == 0x10, "Vector4 layout");
 static_assert(sizeof(Quaternion) == 0x10, "Quaternion layout");
 static_assert(sizeof(Color) == 0x10, "Color layout");
+static_assert(sizeof(Color32) == 0x04, "Color32 layout");
 static_assert(sizeof(Rect) == 0x10, "Rect layout");
 static_assert(sizeof(Matrix4x4) == 0x40, "Matrix4x4 layout");
 static_assert(sizeof(Ray) == 0x18, "Ray layout");
 static_assert(sizeof(RaycastHit) == 0x2C, "RaycastHit layout");
+static_assert(sizeof(Bounds) == 0x18, "Bounds layout");
+static_assert(sizeof(BoundsInt) == 0x18, "BoundsInt layout");
+static_assert(sizeof(Plane) == 0x10, "Plane layout");
+static_assert(sizeof(LayerMask) == 0x04, "LayerMask layout");
+static_assert(sizeof(Vector2Int) == 0x08, "Vector2Int layout");
+static_assert(sizeof(Vector3Int) == 0x0C, "Vector3Int layout");
 
 }  // namespace pha::unity

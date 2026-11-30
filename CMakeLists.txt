@@ -5,12 +5,6 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-if(MSVC)
-    add_compile_options(/W4 /permissive-)
-else()
-    add_compile_options(-Wall -Wextra -Wpedantic)
-endif()
-
 add_library(PhasmoSDK STATIC
     src/Sdk.cpp
     src/il2cpp/Api.cpp
@@ -27,7 +21,21 @@ add_library(PhasmoSDK STATIC
 
 target_include_directories(PhasmoSDK PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
+if(MSVC)
+    target_compile_options(PhasmoSDK PUBLIC /W4 /permissive-)
+else()
+    target_compile_options(PhasmoSDK PUBLIC -Wall -Wextra -Wpedantic)
+    # Generated layout structs use inheritance plus offsetof, which is
+    # conditionally supported but well-defined for these standard-layout
+    # members on every compiler we target.
+    target_compile_options(PhasmoSDK PUBLIC -Wno-invalid-offsetof)
+endif()
+
 if(WIN32)
     target_compile_definitions(PhasmoSDK PRIVATE _CRT_SECURE_NO_WARNINGS)
     target_link_libraries(PhasmoSDK PUBLIC kernel32)
 endif()
+
+# Compile-only check that the generated game surface is usable.
+add_library(PhasmoSDKExample OBJECT examples/example.cpp)
+target_link_libraries(PhasmoSDKExample PRIVATE PhasmoSDK)

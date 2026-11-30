@@ -16,7 +16,8 @@ namespace {
 
 // Every Unity class the wrappers rely on. If one of these fails to resolve the
 // SDK is running against an unexpected game build.
-constexpr std::array<const char*, 8> kRequiredClasses = {
+constexpr std::array<const char*, 12> kRequiredClasses = {
+    // Unity runtime types every wrapper depends on.
     "UnityEngine.Object",
     "UnityEngine.Component",
     "UnityEngine.Behaviour",
@@ -25,6 +26,11 @@ constexpr std::array<const char*, 8> kRequiredClasses = {
     "UnityEngine.Transform",
     "UnityEngine.Time",
     "UnityEngine.Camera",
+    // Game types: these also prove the generated layout matches this build.
+    "Player",
+    "GhostAI",
+    "GhostInfo",
+    "LevelRoom",
 };
 
 }  // namespace

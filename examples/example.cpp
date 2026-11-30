@@ -1,0 +1,75 @@
+// Compile-time smoke test for the generated SDK surface.
+//
+// The game only exists on Windows, so this file is not run anywhere: it exists
+// to make sure every generated wrapper (layout, methods, properties, enums)
+// actually compiles when instantiated.
+#include <cstdio>
+
+#include "Sdk.h"
+#include "game/Game.h"
+#include "unity/Time.h"
+
+using namespace pha;
+
+namespace {
+
+void PrintPlayer(const game::Player* player) {
+    if (player == nullptr) {
+        return;
+    }
+    std::printf("instance id: %d\n", player->GetInstanceID());
+    std::printf("position: %.2f %.2f %.2f\n", player->GetTransform()->position().x,
+                player->GetTransform()->position().y, player->GetTransform()->position().z);
+    std::printf("alive: %d\n", static_cast<int>(!player->isDead));
+    std::printf("speed: %.2f\n", player->movementSpeed);
+}
+
+}  // namespace
+
+int main() {
+    if (!Sdk::Initialize()) {
+        return 1;
+    }
+    if (!Sdk::Validate()) {
+        return 2;
+    }
+
+    auto* player = static_cast<game::Player*>(unity::Object::FindObjectOfType(game::Player::StaticClass()));
+    PrintPlayer(player);
+
+    if (player != nullptr) {
+        // Methods from the generated class itself.
+        player->Awake();
+        player->Update();
+
+        // Inherited Unity API through the layout hierarchy.
+        player->SetName("local-player");
+        unity::Transform* transform = player->GetTransform();
+        if (transform != nullptr) {
+            transform->SetPosition(unity::Vector3{0.0f, 1.0f, 0.0f});
+            transform->SetLocalEulerAngles(unity::Vector3{0.0f, 90.0f, 0.0f});
+        }
+
+        // Game-specific fields and enums.
+        if (player->currentRoom != nullptr) {
+            std::printf("room: %s\n", player->currentRoom->GetName().ToUtf8().c_str());
+            std::printf("room type: %d\n", static_cast<int>(player->currentRoom->roomType));
+        }
+        if (player->ghostRaycastMask.m_Mask != 0) {
+            std::printf("ghost mask: %d\n", player->ghostRaycastMask.m_Mask);
+        }
+    }
+
+    // Generated enum and static property wrappers.
+    game::Achievement achievement = game::Achievement::ACH_REACH_PRESTIGE_ONE;
+    std::printf("achievement: %d\n", static_cast<int>(achievement));
+    std::printf("frame: %d\n", unity::Time::frameCount());
+    std::printf("delta: %.4f\n", unity::Time::deltaTime());
+
+    auto* ghost = static_cast<game::GhostAI*>(unity::Object::FindObjectOfType(game::GhostAI::StaticClass()));
+    if (ghost != nullptr) {
+        ghost->Init(nullptr);
+        std::printf("ghost state: %d\n", static_cast<int>(ghost->currentState));
+    }
+    return 0;
+}

@@ -21,14 +21,14 @@ il2cpp::Class Camera::StaticClass() {
     return klass;
 }
 
-Camera Camera::main() {
+Camera* Camera::main() {
     static const il2cpp::Method method = StaticClass().GetMethod("get_main", 0);
-    return Camera(method ? method.InvokeStatic<Il2CppObject*>() : nullptr);
+    return method ? reinterpret_cast<Camera*>(method.InvokeStatic<Il2CppObject*>()) : nullptr;
 }
 
 float Camera::fieldOfView() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_fieldOfView", 0);
-    return method ? method.Invoke<float>(raw()) : 0.0f;
+    return method ? method.Invoke<float>(const_cast<Camera*>(this)) : 0.0f;
 }
 
 bool Camera::SetFieldOfView(float value) {
@@ -36,33 +36,33 @@ bool Camera::SetFieldOfView(float value) {
     if (!method) {
         return false;
     }
-    method.Invoke<void>(raw(), value);
+    method.Invoke<void>(const_cast<Camera*>(this), value);
     return true;
 }
 
 float Camera::depth() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_depth", 0);
-    return method ? method.Invoke<float>(raw()) : 0.0f;
+    return method ? method.Invoke<float>(const_cast<Camera*>(this)) : 0.0f;
 }
 
 float Camera::nearClipPlane() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_nearClipPlane", 0);
-    return method ? method.Invoke<float>(raw()) : 0.0f;
+    return method ? method.Invoke<float>(const_cast<Camera*>(this)) : 0.0f;
 }
 
 float Camera::farClipPlane() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_farClipPlane", 0);
-    return method ? method.Invoke<float>(raw()) : 0.0f;
+    return method ? method.Invoke<float>(const_cast<Camera*>(this)) : 0.0f;
 }
 
 int32_t Camera::pixelWidth() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_pixelWidth", 0);
-    return method ? method.Invoke<int32_t>(raw()) : 0;
+    return method ? method.Invoke<int32_t>(const_cast<Camera*>(this)) : 0;
 }
 
 int32_t Camera::pixelHeight() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_pixelHeight", 0);
-    return method ? method.Invoke<int32_t>(raw()) : 0;
+    return method ? method.Invoke<int32_t>(const_cast<Camera*>(this)) : 0;
 }
 
 Vector3 Camera::WorldToScreenPoint(const Vector3& world_point) const {
@@ -71,7 +71,7 @@ Vector3 Camera::WorldToScreenPoint(const Vector3& world_point) const {
         return {};
     }
     Vector3 result{};
-    method.Invoke<void>(raw(), &world_point, &result);
+    method.Invoke<void>(const_cast<Camera*>(this), &world_point, &result);
     return result;
 }
 
@@ -81,7 +81,7 @@ Vector3 Camera::ScreenToWorldPoint(const Vector3& screen_point) const {
         return {};
     }
     Vector3 result{};
-    method.Invoke<void>(raw(), &screen_point, &result);
+    method.Invoke<void>(const_cast<Camera*>(this), &screen_point, &result);
     return result;
 }
 
@@ -91,7 +91,7 @@ Ray Camera::ScreenPointToRay(const Vector3& screen_point) const {
         return {};
     }
     Ray result{};
-    method.Invoke<void>(raw(), &screen_point, &result);
+    method.Invoke<void>(const_cast<Camera*>(this), &screen_point, &result);
     return result;
 }
 

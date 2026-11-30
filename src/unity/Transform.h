@@ -10,8 +10,7 @@ namespace pha::unity {
 
 class Transform : public Component {
 public:
-    Transform() = default;
-    explicit Transform(Il2CppObject* ptr) : Component(ptr) {}
+    Transform() = delete;
 
     static il2cpp::Class StaticClass();
 
@@ -43,19 +42,19 @@ public:
     Matrix4x4 localToWorldMatrix() const;
     Matrix4x4 worldToLocalMatrix() const;
 
-    Transform GetParent() const;
-    bool SetParent(Transform parent, bool world_position_stays = true);
+    Transform* GetParent() const;
+    bool SetParent(Transform* parent, bool world_position_stays = true);
 
     int32_t GetChildCount() const;
-    Transform GetChild(int32_t index) const;
-    Transform Find(std::string_view path) const;
-    Transform GetRoot() const;
+    Transform* GetChild(int32_t index) const;
+    Transform* Find(std::string_view path) const;
+    Transform* GetRoot() const;
 
     int32_t GetSiblingIndex() const;
     bool SetSiblingIndex(int32_t index);
     bool SetAsFirstSibling();
 
-    bool IsChildOf(Transform parent) const;
+    bool IsChildOf(Transform* parent) const;
 
     Vector3 TransformPoint(const Vector3& point) const;
     Vector3 InverseTransformPoint(const Vector3& point) const;

@@ -9,12 +9,11 @@ namespace pha::unity {
 
 class Camera : public Behaviour {
 public:
-    Camera() = default;
-    explicit Camera(Il2CppObject* ptr) : Behaviour(ptr) {}
+    Camera() = delete;
 
     static il2cpp::Class StaticClass();
 
-    static Camera main();
+    static Camera* main();
 
     float fieldOfView() const;
     bool SetFieldOfView(float value);

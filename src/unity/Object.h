@@ -1,4 +1,9 @@
-// UnityEngine.Object wrapper: the root of every managed Unity object.
+// UnityEngine.Object and friends: real layout classes, not handles.
+//
+// Each wrapper is the actual managed object layout (header + fields) with
+// member functions that dispatch through il2cpp metadata. Game classes
+// generated into pha::game inherit from these, so inherited API such as
+// GetComponent<T>() works out of the box.
 #pragma once
 
 #include <string>
@@ -14,17 +19,19 @@ namespace pha::unity {
 
 class Object {
 public:
-    Object() = default;
-    explicit Object(Il2CppObject* ptr) : m_ptr(ptr) {}
+    // 0x00: Il2CppObject header (klass + monitor)
+    Il2CppClass* klass;
+    void* monitor;
+    // 0x10: UnityEngine.Object::m_CachedPtr
+    void* m_CachedPtr;
+
+    Object() = delete;
 
     static il2cpp::Class StaticClass();
 
-    Il2CppObject* raw() const { return m_ptr; }
-    explicit operator bool() const { return m_ptr != nullptr; }
-    bool IsAlive() const { return m_ptr != nullptr && m_ptr->klass != nullptr; }
-
-    bool operator==(const Object& other) const { return m_ptr == other.m_ptr; }
-    bool operator!=(const Object& other) const { return m_ptr != other.m_ptr; }
+    Il2CppObject* raw() { return reinterpret_cast<Il2CppObject*>(this); }
+    const Il2CppObject* raw() const { return reinterpret_cast<const Il2CppObject*>(this); }
+    bool IsAlive() const { return klass != nullptr && m_CachedPtr != nullptr; }
 
     int32_t GetInstanceID() const;
     bool IsNativeObjectAlive() const;
@@ -36,18 +43,18 @@ public:
     il2cpp::String ToString() const;
     int32_t GetHashCode() const;
 
-    static void Destroy(Object object);
-    static void Destroy(Object object, float delay);
-    static void DestroyImmediate(Object object);
-    static void DontDestroyOnLoad(Object object);
+    static void Destroy(Object* object);
+    static void Destroy(Object* object, float delay);
+    static void DestroyImmediate(Object* object);
+    static void DontDestroyOnLoad(Object* object);
 
-    static Object FindObjectOfType(il2cpp::Class type);
-    static Object FindFirstObjectByType(il2cpp::Class type);
+    static Object* FindObjectOfType(il2cpp::Class type);
+    static Object* FindFirstObjectByType(il2cpp::Class type);
     static il2cpp::ArrayView<Il2CppObject*> FindObjectsOfType(il2cpp::Class type);
-    static Object Instantiate(Object original);
-
-protected:
-    Il2CppObject* m_ptr = nullptr;
+    static Object* Instantiate(Object* original);
 };
+
+static_assert(sizeof(Object) == 0x18, "UnityEngine.Object layout");
+static_assert(offsetof(Object, m_CachedPtr) == 0x10, "Object::m_CachedPtr");
 
 }  // namespace pha::unity

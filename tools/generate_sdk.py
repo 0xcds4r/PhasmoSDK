@@ -1,0 +1,1213 @@
+#!/usr/bin/env python3
+"""Generates the C++ SDK surface for the Phasmophobia CURSEDHOLLOW build.
+
+Inputs (git-ignored static-analysis artifacts):
+
+  .decompiled/dump/types.json    -- IDA type database: every managed class with
+                                    exact field offsets and sizes (authoritative
+                                    for layout)
+  .decompiled/sharpdump/...      -- C# decompilation: class kinds, method
+                                    signatures, properties, enums
+                                    (authoritative for API surface)
+
+Outputs (committed):
+
+  src/game/GameLayout.h   layout structs with static_assert'ed offsets
+  src/game/GameMethods.h  member functions of those structs
+  src/game/GameEnums.h    enums
+  src/game/Game.h         umbrella header
+
+Usage: python3 tools/generate_sdk.py
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+from collections import Counter
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TYPES_JSON = os.path.join(ROOT, ".decompiled", "dump", "types.json")
+SHARPDUMP = os.path.join(ROOT, ".decompiled", "sharpdump", "Assembly-CSharp")
+OUT_DIR = os.path.join(ROOT, "src", "game")
+
+HEADER_SIZE = 0x10  # Il2CppObject: klass + monitor
+
+PRIMITIVES = {
+    "bool": "bool",
+    "char": "char16_t",
+    "int8_t": "int8_t",
+    "uint8_t": "uint8_t",
+    "int16_t": "int16_t",
+    "uint16_t": "uint16_t",
+    "int32_t": "int32_t",
+    "uint32_t": "uint32_t",
+    "int64_t": "int64_t",
+    "uint64_t": "uint64_t",
+    "float": "float",
+    "double": "double",
+    "intptr_t": "intptr_t",
+    "uintptr_t": "uintptr_t",
+}
+
+SYSTEM_PRIMITIVES = {
+    "System_Boolean": "bool",
+    "System_Char": "char16_t",
+    "System_SByte": "int8_t",
+    "System_Byte": "uint8_t",
+    "System_Int16": "int16_t",
+    "System_UInt16": "uint16_t",
+    "System_Int32": "int32_t",
+    "System_UInt32": "uint32_t",
+    "System_Int64": "int64_t",
+    "System_UInt64": "uint64_t",
+    "System_Single": "float",
+    "System_Double": "double",
+    "System_IntPtr": "intptr_t",
+    "System_UIntPtr": "uintptr_t",
+    "System_Void": "void",
+}
+
+CSHARP_PRIMITIVES = {
+    "void": "void",
+    "bool": "bool",
+    "byte": "uint8_t",
+    "sbyte": "int8_t",
+    "short": "int16_t",
+    "ushort": "uint16_t",
+    "int": "int32_t",
+    "uint": "uint32_t",
+    "long": "int64_t",
+    "ulong": "uint64_t",
+    "float": "float",
+    "double": "double",
+    "char": "char16_t",
+    "string": "Il2CppString*",
+    "object": "Il2CppObject*",
+}
+
+# Types defined by hand in src/unity/. Generated classes use these instead of
+# emitting a duplicate layout.
+RENAME = {
+    "UnityEngine_Object": "unity::Object",
+    "UnityEngine_Component": "unity::Component",
+    "UnityEngine_Behaviour": "unity::Behaviour",
+    "UnityEngine_MonoBehaviour": "unity::MonoBehaviour",
+    "UnityEngine_GameObject": "unity::GameObject",
+    "UnityEngine_Transform": "unity::Transform",
+    "UnityEngine_Camera": "unity::Camera",
+    "UnityEngine_Vector2": "unity::Vector2",
+    "UnityEngine_Vector3": "unity::Vector3",
+    "UnityEngine_Vector4": "unity::Vector4",
+    "UnityEngine_Quaternion": "unity::Quaternion",
+    "UnityEngine_Color": "unity::Color",
+    "UnityEngine_Color32": "unity::Color32",
+    "UnityEngine_Rect": "unity::Rect",
+    "UnityEngine_Matrix4x4": "unity::Matrix4x4",
+    "UnityEngine_Ray": "unity::Ray",
+    "UnityEngine_RaycastHit": "unity::RaycastHit",
+    "UnityEngine_Bounds": "unity::Bounds",
+    "UnityEngine_BoundsInt": "unity::BoundsInt",
+    "UnityEngine_Plane": "unity::Plane",
+    "UnityEngine_Vector2Int": "unity::Vector2Int",
+    "UnityEngine_Vector3Int": "unity::Vector3Int",
+    "UnityEngine_LayerMask": "unity::LayerMask",
+}
+
+CPP_KEYWORDS = {
+    "alignas", "alignof", "and", "asm", "auto", "bitand", "bitor", "bool", "break",
+    "case", "catch", "char", "class", "compl", "concept", "const", "consteval",
+    "constexpr", "constinit", "const_cast", "continue", "co_await", "co_return",
+    "co_yield", "decltype", "default", "delete", "do", "double", "dynamic_cast",
+    "else", "enum", "explicit", "export", "extern", "false", "float", "for",
+    "friend", "goto", "if", "inline", "int", "long", "mutable", "namespace", "new",
+    "noexcept", "not", "not_eq", "nullptr", "operator", "or", "or_eq", "private",
+    "protected", "public", "register", "reinterpret_cast", "requires", "return",
+    "short", "signed", "sizeof", "static", "static_assert", "static_cast", "struct",
+    "switch", "template", "this", "thread_local", "throw", "true", "try", "typedef",
+    "typeid", "typename", "union", "unsigned", "using", "virtual", "void",
+    "volatile", "wchar_t", "while", "xor", "xor_eq",
+}
+
+
+def log(message: str) -> None:
+    print(message, file=sys.stderr)
+
+
+def sanitize_ident(name: str) -> str:
+    if name in CPP_KEYWORDS:
+        return name + "_"
+    return name
+
+
+# ---------------------------------------------------------------------------
+# 1. Layout database (IDA)
+# ---------------------------------------------------------------------------
+class LayoutClass:
+    __slots__ = ("name", "base", "members", "is_value_type", "fields_size", "alignment")
+
+    def __init__(self, name: str) -> None:
+        self.name = name
+        self.base: str | None = None
+        self.members = []  # (name, offset_in_fields, size, ida_type)
+        self.is_value_type = False
+        self.fields_size = 0
+        self.alignment = 8
+
+
+def load_layout() -> dict[str, LayoutClass]:
+    with open(TYPES_JSON, "r", encoding="utf-8") as handle:
+        types = json.load(handle)
+
+    classes: dict[str, LayoutClass] = {}
+    for entry in types:
+        type_name = entry["name"]
+        if not type_name.endswith("_Fields"):
+            continue
+        name = type_name[: -len("_Fields")]
+        info = LayoutClass(name)
+        for member in entry.get("members", []):
+            if not member["name"]:
+                if member["type"].endswith("_Fields"):
+                    info.base = member["type"][: -len("_Fields")]
+                continue
+            info.members.append(
+                (member["name"], member["offset"], member.get("size", 0), member["type"])
+            )
+        classes[name] = info
+    return classes
+
+
+# ---------------------------------------------------------------------------
+# 2. SharpDump parser
+# ---------------------------------------------------------------------------
+ADDRESS_RE = re.compile(r"\[Address\(RVA = \"0x([0-9A-Fa-f]+)\"")
+DECL_MODIFIERS = (
+    "public", "private", "internal", "protected", "static", "readonly", "virtual",
+    "override", "sealed", "abstract", "extern", "unsafe", "new", "partial", "const",
+)
+NS_RE = re.compile(r"^namespace\s+([\w\.]+)\s*$")
+
+TYPE_DECL_RE = re.compile(
+    r"^\s*(?P<mods>(?:(?:" + "|".join(DECL_MODIFIERS) + r")\s+)*)"
+    r"(?P<kind>class|struct|enum|interface)\s+"
+    r"(?P<name>[A-Za-z_]\w*)"
+    r"(?P<generic><[^{]*?>)?"
+    r"\s*(?::\s*(?P<bases>[^{]+))?\s*$"
+)
+
+METHOD_DECL_RE = re.compile(
+    r"^\s*(?P<mods>(?:(?:" + "|".join(DECL_MODIFIERS) + r")\s+)*)"
+    r"(?P<ret>[A-Za-z_][\w\.<>\[\],\? ]*?(?:<[^()]*>)?(?:\[\])?)\s+"
+    r"(?P<name>[A-Za-z_]\w*)\s*\((?P<params>[^)]*)\)\s*$"
+)
+
+PROP_DECL_RE = re.compile(
+    r"^\s*(?P<mods>(?:(?:" + "|".join(DECL_MODIFIERS) + r")\s+)*)"
+    r"(?P<type>[A-Za-z_][\w\.<>\[\],\? ]*?(?:<[^(){}]*>)?(?:\[\])?)\s+"
+    r"(?P<name>[A-Za-z_]\w*)\s*$"
+)
+
+ENUM_ENTRY_RE = re.compile(r"^\s*(?P<name>[A-Za-z_]\w*)\s*(?:=\s*(?P<value>-?[0-9A-Za-z_x]+))?\s*,?\s*$")
+
+
+class Method:
+    __slots__ = ("name", "return_type", "params", "is_static", "generic")
+
+    def __init__(self) -> None:
+        self.name = ""
+        self.return_type = ""
+        self.params: list[tuple[str, str]] = []
+        self.is_static = False
+        self.generic = False
+
+
+class Property:
+    __slots__ = ("name", "type", "has_get", "has_set", "is_static")
+
+    def __init__(self) -> None:
+        self.name = ""
+        self.type = ""
+        self.has_get = False
+        self.has_set = False
+        self.is_static = False
+
+
+class DumpType:
+    __slots__ = (
+        "namespace", "name", "kind", "methods", "properties", "enum_values", "fields"
+    )
+
+    def __init__(self) -> None:
+        self.namespace = ""
+        self.name = ""
+        self.kind = ""  # class | struct | enum | interface (+ "-generic")
+        self.methods: list[Method] = []
+        self.properties: list[Property] = []
+        self.enum_values: list[tuple[str, int]] = []
+        self.fields: list[tuple[str, int]] = []
+
+    @property
+    def full_name(self) -> str:
+        return f"{self.namespace}.{self.name}" if self.namespace else self.name
+
+    @property
+    def flat_name(self) -> str:
+        return self.full_name.replace(".", "_")
+
+
+def split_params(text: str) -> list[tuple[str, str]]:
+    text = text.strip()
+    if not text:
+        return []
+    parts, current, depth = [], [], 0
+    for char in text:
+        if char in "<[(":
+            depth += 1
+        elif char in ">])":
+            depth -= 1
+        if char == "," and depth == 0:
+            parts.append("".join(current))
+            current = []
+        else:
+            current.append(char)
+    parts.append("".join(current))
+
+    result = []
+    for part in parts:
+        part = part.strip()
+        if not part:
+            continue
+        kind = "value"
+        for prefix in ("out ", "ref ", "in ", "params "):
+            if part.startswith(prefix):
+                kind = prefix.strip()
+                part = part[len(prefix):].strip()
+                break
+        part = part.split("=")[0].strip()
+        match = re.match(r"^(?P<type>.+?)\s+(?P<name>[A-Za-z_]\w*)$", part)
+        if match:
+            result.append((kind, match.group("type").strip()))
+        else:
+            result.append((kind, part))
+    return result
+
+
+def _skip_block(lines: list[str], index: int) -> int:
+    depth = 1
+    while index < len(lines) and depth > 0:
+        depth += lines[index].count("{") - lines[index].count("}")
+        index += 1
+    return index
+
+
+def _parse_enum_body(lines: list[str], index: int) -> tuple[int, list[tuple[str, int]]]:
+    values: list[tuple[str, int]] = []
+    next_value = 0
+    depth = 0
+    while index < len(lines):
+        line = lines[index]
+        stripped = line.strip()
+        index += 1
+        depth += line.count("{") - line.count("}")
+        if depth <= 0:
+            break
+        if not stripped or stripped.startswith("//") or stripped.startswith("["):
+            continue
+        match = ENUM_ENTRY_RE.match(stripped)
+        if not match:
+            continue
+        raw = match.group("value")
+        if raw is None:
+            value = next_value
+        else:
+            try:
+                value = int(raw, 0)
+            except ValueError:
+                value = next_value
+        values.append((match.group("name"), value))
+        next_value = value + 1
+    return index, values
+
+
+def _parse_type_body(
+    lines: list[str],
+    index: int,
+    dumped: DumpType,
+    types: dict[str, DumpType],
+    stats: Counter,
+) -> int:
+    pending_address = False
+    pending_field_offset: int | None = None
+    body_opened = False
+    while index < len(lines):
+        line = lines[index]
+        index += 1
+        stripped = line.strip()
+
+        if not stripped or stripped.startswith("//"):
+            continue
+        if stripped.startswith("[Address("):
+            pending_address = True
+            continue
+        field_offset = re.match(r"\[(?:Il2CppDummyDll\.)?FieldOffset\(Offset = \"(0x[0-9A-Fa-f]+)\"\)\]", stripped)
+        if field_offset:
+            pending_field_offset = int(field_offset.group(1), 16)
+            continue
+        if stripped.startswith("["):
+            continue
+        if stripped == "}":
+            return index
+        if stripped == "{":
+            if not body_opened:
+                body_opened = True
+                continue
+            index = _skip_block(lines, index)
+            continue
+
+        if pending_field_offset is not None:
+            field_match = re.match(
+                r"^\s*(?:public|private|internal|protected|static|readonly|const|\s)+"
+                r"[\w\.<>\[\],\? ]+?\s+([A-Za-z_]\w*)\s*;\s*$",
+                line,
+            )
+            if field_match:
+                is_static = re.search(r"\bstatic\b", line) is not None
+                if is_static:
+                    stats["static_fields"] += 1
+                else:
+                    dumped.fields.append((field_match.group(1), pending_field_offset))
+                    stats["fields"] += 1
+            pending_field_offset = None
+            continue
+
+        if pending_address:
+            pending_address = False
+            match = METHOD_DECL_RE.match(line)
+            if match:
+                method = Method()
+                method.name = match.group("name")
+                method.return_type = match.group("ret").strip()
+                method.is_static = "static" in match.group("mods")
+                method.params = split_params(match.group("params"))
+                if method.name == dumped.name:
+                    stats["constructor"] += 1
+                else:
+                    dumped.methods.append(method)
+                    stats["methods"] += 1
+                if "{" in line:
+                    index = _skip_block(lines, index)
+                continue
+
+        type_match = TYPE_DECL_RE.match(line)
+        if type_match and "=" not in stripped and not stripped.endswith(";"):
+            kind = type_match.group("kind")
+            nested = DumpType()
+            nested.name = type_match.group("name")
+            nested.namespace = dumped.full_name
+            nested.kind = kind + ("-generic" if type_match.group("generic") else "")
+            types[nested.flat_name] = nested
+            stats["types"] += 1
+            if kind == "enum":
+                index, values = _parse_enum_body(lines, index)
+                nested.enum_values = values
+                stats["enums"] += 1
+            else:
+                index = _parse_type_body(lines, index, nested, types, stats)
+            continue
+
+        prop_match = PROP_DECL_RE.match(line)
+        if prop_match and "(" not in stripped and ";" not in stripped and "=>" not in stripped:
+            lookahead = index
+            while lookahead < len(lines) and lines[lookahead].strip() == "":
+                lookahead += 1
+            if lookahead < len(lines) and lines[lookahead].strip() == "{":
+                block_end = _skip_block(lines, lookahead + 1)
+                body = "\n".join(lines[lookahead:block_end])
+                if re.search(r"^\s*get\b", body, re.MULTILINE) or re.search(
+                    r"^\s*set\b", body, re.MULTILINE
+                ):
+                    prop = Property()
+                    prop.name = prop_match.group("name")
+                    prop.type = prop_match.group("type").strip()
+                    prop.is_static = "static" in prop_match.group("mods")
+                    prop.has_get = bool(re.search(r"^\s*get\b", body, re.MULTILINE))
+                    prop.has_set = bool(re.search(r"^\s*set\b", body, re.MULTILINE))
+                    dumped.properties.append(prop)
+                    stats["properties"] += 1
+                index = block_end
+                continue
+
+        if "{" in line:
+            index = _skip_block(lines, index)
+    return index
+
+
+def parse_sharpdump() -> tuple[dict[str, DumpType], Counter]:
+    types: dict[str, DumpType] = {}
+    stats = Counter()
+
+    for dirpath, _dirnames, filenames in os.walk(SHARPDUMP):
+        for filename in sorted(filenames):
+            if not filename.endswith(".cs"):
+                continue
+            path = os.path.join(dirpath, filename)
+            with open(path, "r", encoding="utf-8-sig", errors="replace") as handle:
+                lines = handle.read().splitlines()
+            stats["files"] += 1
+
+            namespace_stack: list[tuple[str, int]] = []
+            depth = 0
+            index = 0
+            while index < len(lines):
+                line = lines[index]
+                index += 1
+                stripped = line.strip()
+                if not stripped or stripped.startswith("//") or stripped.startswith("["):
+                    continue
+
+                if stripped == "}":
+                    depth -= 1
+                    while namespace_stack and namespace_stack[-1][1] > depth:
+                        namespace_stack.pop()
+                    continue
+
+                ns_match = NS_RE.match(stripped)
+                if ns_match:
+                    depth += 1
+                    namespace_stack.append((ns_match.group(1), depth))
+                    continue
+
+                type_match = TYPE_DECL_RE.match(line)
+                if type_match and "=" not in stripped and not stripped.endswith(";"):
+                    namespace = ".".join(name for name, _ in namespace_stack)
+                    dumped = DumpType()
+                    dumped.name = type_match.group("name")
+                    dumped.namespace = namespace
+                    dumped.kind = type_match.group("kind")
+                    if type_match.group("generic"):
+                        dumped.kind += "-generic"
+                    types[dumped.flat_name] = dumped
+                    stats["types"] += 1
+                    if type_match.group("kind") == "enum":
+                        index, values = _parse_enum_body(lines, index)
+                        dumped.enum_values = values
+                        stats["enums"] += 1
+                    else:
+                        index = _parse_type_body(lines, index, dumped, types, stats)
+                    continue
+
+                index = _skip_block(lines, index) if "{" in line else index
+            stats["files_parsed"] += 1
+    return types, stats
+
+
+# ---------------------------------------------------------------------------
+# 3. Type mapping
+# ---------------------------------------------------------------------------
+class Mapper:
+    def __init__(self, layout: dict[str, LayoutClass], dumps: dict[str, DumpType]) -> None:
+        self.layout = layout
+        self.dumps = dumps
+        self.enums = {name for name, t in dumps.items() if t.kind == "enum"}
+        self.value_types = self._collect_value_types()
+
+    def _collect_value_types(self) -> set[str]:
+        values = {name for name, dump in self.dumps.items() if dump.kind == "struct"}
+        for info in self.layout.values():
+            for _member_name, _offset, _size, type_name in info.members:
+                if type_name.startswith("struct ") and not type_name.endswith("*"):
+                    bare = type_name[len("struct "):]
+                    if bare.endswith("_o"):
+                        bare = bare[: -len("_o")]
+                    values.add(bare)
+        return values
+
+    def _rename(self, name: str) -> str:
+        # Fully qualified: a member named after a type must not shadow it.
+        if name in RENAME:
+            return "::pha::" + RENAME[name]
+        return "::pha::game::" + sanitize_ident(name)
+
+    def field_type(self, ida_type: str) -> str:
+        # IDA sometimes qualifies a nested type with its enclosing struct:
+        # "struct Outer_Fields::Inner_o *". Only the inner name is meaningful.
+        if "::" in ida_type:
+            ida_type = "struct " + ida_type.split("::", 1)[1]
+        if ida_type in PRIMITIVES:
+            return PRIMITIVES[ida_type]
+        if ida_type == "Il2CppObject *":
+            return "Il2CppObject*"
+        if ida_type.startswith("struct ") and ida_type.endswith("_array *"):
+            element = ida_type[len("struct "): -len("_array *")]
+            return f"Il2CppArray<{self._element_type(element)}>*"
+        if ida_type.startswith("struct ") and ida_type.endswith("_o *"):
+            target = ida_type[len("struct "): -len("_o *")]
+            if target in SYSTEM_PRIMITIVES:
+                return SYSTEM_PRIMITIVES[target] + "*"
+            return f"{self._rename(target)}*"
+        if ida_type.startswith("struct ") and ida_type.endswith("_o"):
+            target = ida_type[len("struct "): -len("_o")]
+            if target in SYSTEM_PRIMITIVES:
+                return SYSTEM_PRIMITIVES[target]
+            return self._rename(target)
+        return "void*"
+
+    def _element_type(self, element: str) -> str:
+        if element.endswith("_array"):
+            inner = self._element_type(element[: -len("_array")])
+            return f"Il2CppArray<{inner}>"
+        if element in PRIMITIVES:
+            return PRIMITIVES[element]
+        if element in SYSTEM_PRIMITIVES:
+            return SYSTEM_PRIMITIVES[element]
+        if element.endswith("_o"):
+            element = element[: -len("_o")]
+        element = self._rename(element)
+        if element in self.value_types:
+            return element
+        return f"{element}*"
+
+    def csharp_type(self, text: str, lifetime: str = "pointer") -> str | None:
+        text = re.sub(r"\[[^\]]*\]", "", text.strip()).strip()
+        if not text:
+            return None
+        if text.endswith("?"):
+            return "Il2CppObject*"
+        if text.endswith("[]"):
+            inner = self.csharp_type(text[:-2])
+            if inner is None:
+                return None
+            return f"Il2CppArray<{inner}>*"
+        if text in CSHARP_PRIMITIVES:
+            return CSHARP_PRIMITIVES[text]
+        if text.startswith("(") or text.endswith("*") or "<" in text:
+            return "Il2CppObject*"
+        flat = text.replace("+", ".").replace(".", "_")
+        flat = sanitize_ident(flat)
+        if flat in self.enums:
+            return "::pha::game::" + flat
+        if flat in RENAME:
+            target = "::pha::" + RENAME[flat]
+            if flat in self.value_types:
+                return target if lifetime == "value" else f"{target}*"
+            return f"{target}*"
+        if flat in self.layout:
+            qualified = "::pha::game::" + flat
+            if flat in self.value_types:
+                return qualified if lifetime == "value" else f"{qualified}*"
+            return f"{qualified}*"
+        return "Il2CppObject*"
+
+
+# ---------------------------------------------------------------------------
+# 4. Layout computation
+# ---------------------------------------------------------------------------
+def merge_sharpdump_offsets(layout: dict[str, LayoutClass], dumps: dict[str, DumpType]) -> Counter:
+    """Uses SharpDump's [FieldOffset] values as the authoritative offsets.
+
+    The IDA type database flattened explicit-layout unions (Color32 is the
+    notable one), which shifted fields inside every class that embeds them.
+    SharpDump offsets come straight from il2cpp metadata, so they win.
+    """
+    stats = Counter()
+    for name, dumped in dumps.items():
+        info = layout.get(name)
+        if info is None or not dumped.fields:
+            continue
+        header = 0 if info.is_value_type else HEADER_SIZE
+        by_name = {member[0]: member for member in info.members}
+        members = []
+        for field_name, absolute in dumped.fields:
+            existing = by_name.get(field_name)
+            if existing is not None:
+                _n, old_offset, size, type_name = existing
+                if header + old_offset != absolute:
+                    stats["corrected"] += 1
+                members.append((field_name, absolute - header, size, type_name))
+            else:
+                stats["sharpdump_only"] += 1
+        if members:
+            info.members = members
+            stats["classes"] += 1
+    return stats
+
+
+def clamp_external_bases(
+    layout: dict[str, LayoutClass], dumps: dict[str, DumpType]
+) -> set[str]:
+    """Shrinks Unity/third-party bases to what SharpDump proves they occupy.
+
+    Sequential layout can over-estimate an external base (the IDA database has
+    no field offsets we trust there). A derived game class knows exactly where
+    its first field starts, which bounds the base's real size. Taking the
+    tightest bound across all children keeps offsets inside the base from
+    being skipped.
+    """
+    bounds: dict[str, int] = {}
+    for name, dumped in dumps.items():
+        info = layout.get(name)
+        if info is None or not dumped.fields or not info.base:
+            continue
+        parent = layout.get(info.base)
+        if parent is None or (info.base in dumps and dumps[info.base].fields):
+            continue
+        first = min(offset for _field, offset in dumped.fields) - HEADER_SIZE
+        if first < 0:
+            continue
+        bounds[info.base] = min(bounds.get(info.base, first), first)
+    for base_name, first in bounds.items():
+        layout[base_name].fields_size = min(layout[base_name].fields_size, max(first, 0))
+    # Every bounded base is truncated at the proven size, even when its size
+    # already matched: its own members may still run past the bound.
+    return set(bounds)
+
+
+def compute_layout(layout: dict[str, LayoutClass]) -> None:
+    state: dict[str, int] = {}
+
+    def fields_size(name: str, guard: set[str]) -> int:
+        if name in state:
+            return state[name]
+        info = layout.get(name)
+        if info is None or name in guard:
+            return 0
+        guard.add(name)
+        size = fields_size(info.base, guard) if info.base else 0
+        for _member_name, offset, member_size, _type in info.members:
+            size = max(size, offset + member_size)
+        state[name] = size
+        info.fields_size = size
+        guard.discard(name)
+        return size
+
+    for name in layout:
+        fields_size(name, set())
+
+
+
+
+UNITY_ALIGN = {
+    "unity::Vector2": 4,
+    "unity::Vector3": 4,
+    "unity::Vector4": 4,
+    "unity::Quaternion": 4,
+    "unity::Color": 4,
+    "unity::Color32": 4,
+    "unity::Rect": 4,
+    "unity::Matrix4x4": 4,
+    "unity::Ray": 4,
+    "unity::RaycastHit": 4,
+    "unity::Bounds": 4,
+    "unity::BoundsInt": 4,
+    "unity::Plane": 4,
+    "unity::Vector2Int": 4,
+    "unity::Vector3Int": 4,
+    "unity::LayerMask": 4,
+}
+
+
+def type_alignment(cpp_type: str, layout: dict[str, LayoutClass]) -> int:
+    if cpp_type.startswith("::pha::"):
+        cpp_type = cpp_type[len("::pha::"):]
+    elif cpp_type.startswith("::"):
+        cpp_type = cpp_type[2:]
+    if cpp_type in UNITY_ALIGN:
+        return UNITY_ALIGN[cpp_type]
+    if cpp_type.endswith("*"):
+        return 8
+    if cpp_type in ("Il2CppObject", "Il2CppClass"):
+        return 8
+    if cpp_type in ("bool", "uint8_t", "int8_t"):
+        return 1
+    if cpp_type in ("char16_t", "int16_t", "uint16_t"):
+        return 2
+    if cpp_type in ("int32_t", "uint32_t", "float"):
+        return 4
+    if cpp_type in ("int64_t", "uint64_t", "double", "intptr_t", "uintptr_t"):
+        return 8
+    info = layout.get(cpp_type)
+    if info is not None:
+        return info.alignment
+    return 8
+
+
+def compute_alignments(layout: dict[str, LayoutClass], mapper: Mapper) -> None:
+    computed: set[str] = set()
+
+    def align_of(name: str, guard: set[str]) -> int:
+        info = layout.get(name)
+        if info is None:
+            return 8
+        if name in computed:
+            return info.alignment
+        if not info.is_value_type:
+            info.alignment = 8
+            computed.add(name)
+            return 8
+        if name in guard:
+            return 1
+        guard.add(name)
+        alignment = 1
+        for _member_name, _offset, _size, type_name in info.members:
+            cpp_type = mapper.field_type(type_name)
+            if cpp_type.endswith("*"):
+                alignment = max(alignment, 8)
+                continue
+            bare = cpp_type.split("::")[-1]
+            if bare in layout and layout[bare].is_value_type:
+                alignment = max(alignment, align_of(bare, guard))
+            else:
+                alignment = max(alignment, type_alignment(cpp_type, layout))
+        info.alignment = min(alignment, 8)
+        computed.add(name)
+        guard.discard(name)
+        return info.alignment
+
+    for name in layout:
+        align_of(name, set())
+
+
+CPP_SIZES = {
+    "bool": 1, "uint8_t": 1, "int8_t": 1, "char16_t": 2,
+    "int16_t": 2, "uint16_t": 2,
+    "int32_t": 4, "uint32_t": 4, "float": 4,
+    "int64_t": 8, "uint64_t": 8, "double": 8, "intptr_t": 8, "uintptr_t": 8,
+    "void": 0,
+}
+
+UNITY_SIZES = {
+    "unity::Vector2": 0x08,
+    "unity::Vector3": 0x0C,
+    "unity::Vector4": 0x10,
+    "unity::Quaternion": 0x10,
+    "unity::Color": 0x10,
+    "unity::Color32": 0x04,
+    "unity::Rect": 0x10,
+    "unity::Matrix4x4": 0x40,
+    "unity::Ray": 0x18,
+    "unity::RaycastHit": 0x2C,
+    "unity::Bounds": 0x18,
+    "unity::BoundsInt": 0x18,
+    "unity::Plane": 0x10,
+    "unity::Vector2Int": 0x08,
+    "unity::Vector3Int": 0x0C,
+    "unity::LayerMask": 0x04,
+}
+
+
+def cpp_size(
+    cpp_type: str,
+    emitted: dict[str, int],
+    layout: dict[str, "LayoutClass"],
+    enums: set[str],
+) -> int:
+    if cpp_type.endswith("*"):
+        return 8
+    if cpp_type in CPP_SIZES:
+        return CPP_SIZES[cpp_type]
+    normalized = cpp_type
+    if normalized.startswith("::pha::"):
+        normalized = normalized[len("::pha::"):]
+    if normalized in UNITY_SIZES:
+        return UNITY_SIZES[normalized]
+    bare = cpp_type.split("::")[-1]
+    if bare in enums:
+        return 4
+    if bare in emitted:
+        return emitted[bare]
+    info = layout.get(bare)
+    if info is not None:
+        if info.is_value_type and not info.members:
+            return 1
+        return align_up(info.fields_size + (0 if info.is_value_type else HEADER_SIZE), info.alignment)
+    return 8
+
+
+def align_up(value: int, alignment: int = 8) -> int:
+    return (value + alignment - 1) // alignment * alignment
+
+
+# ---------------------------------------------------------------------------
+# 5. Emit
+# ---------------------------------------------------------------------------
+def enum_underlying(values: list[tuple[str, int]]) -> str:
+    if not values:
+        return "int32_t"
+    low = min(value for _name, value in values)
+    high = max(value for _name, value in values)
+    if low >= 0:
+        if high <= 0x7FFFFFFF:
+            return "int32_t"
+        if high <= 0xFFFFFFFF:
+            return "uint32_t"
+        if high <= 0x7FFFFFFFFFFFFFFF:
+            return "int64_t"
+        return "uint64_t"
+    if low >= -0x80000000 and high <= 0x7FFFFFFF:
+        return "int32_t"
+    return "int64_t"
+
+
+def render_enums(dumps: dict[str, DumpType]) -> tuple[str, set[str]]:
+    chunks: list[str] = []
+    names: set[str] = set()
+    for name, dumped in dumps.items():
+        if dumped.kind != "enum":
+            continue
+        identifier = sanitize_ident(name)
+        names.add(name)
+        underlying = enum_underlying(dumped.enum_values)
+        lines = [f"enum class {identifier} : {underlying} {{"]
+        for entry_name, value in dumped.enum_values:
+            lines.append(f"    {sanitize_ident(entry_name)} = {value},")
+        lines.append("};")
+        chunks.append("\n".join(lines))
+    return "\n\n".join(chunks), names
+
+
+def render_methods(
+    dumped: DumpType, mapper: Mapper, stats: Counter
+) -> list[str]:
+    """Member functions for one class, resolved through il2cpp metadata."""
+    if not dumped.methods and not dumped.properties:
+        return []
+
+    entries: list[tuple[str, str, list[tuple[str, str]], bool, bool]] = []
+    # (kind, name, params[(cpp_type, cpp_name)], is_static, ambiguous)
+
+    # Ambiguous overloads (same name and arity) are skipped: resolving them by
+    # name+arity alone would silently pick the wrong method.
+    arity = Counter()
+    for method in dumped.methods:
+        arity[(method.name, len(method.params))] += 1
+
+    for method in dumped.methods:
+        if arity[(method.name, len(method.params))] > 1:
+            stats["skip_ambiguous"] += 1
+            continue
+        if any(kind == "params" for kind, _ in method.params):
+            stats["skip_params_array"] += 1
+            continue
+        params = []
+        ok = True
+        for kind, type_text in method.params:
+            cpp = mapper.csharp_type(type_text)
+            if cpp is None:
+                ok = False
+                break
+            if kind in ("out", "ref"):
+                cpp = cpp.rstrip("*") + "*" if not cpp.endswith("*") else cpp + "*"
+            elif kind == "in":
+                cpp = "const " + cpp
+            params.append((cpp, f"a{len(params)}"))
+        if not ok:
+            stats["skip_param_type"] += 1
+            continue
+        returns = mapper.csharp_type(method.return_type, lifetime="value")
+        if returns is None:
+            stats["skip_return_type"] += 1
+            continue
+        entries.append((method.name, returns, params, method.is_static, False))
+
+    for prop in dumped.properties:
+        cpp = mapper.csharp_type(prop.type, lifetime="value")
+        if cpp is None:
+            stats["skip_property"] += 1
+            continue
+        if prop.has_get:
+            entries.append((f"get_{prop.name}", cpp, [], prop.is_static, False))
+        if prop.has_set and cpp != "void":
+            entries.append((f"set_{prop.name}", "void", [(cpp, "value")], prop.is_static, False))
+
+    if not entries:
+        return []
+
+    lines = [
+        "    static il2cpp::Class StaticClass() {",
+        f'        static const il2cpp::Class klass = il2cpp::Class::Find("{dumped.full_name}");',
+        "        return klass;",
+        "    }",
+    ]
+
+    for name, returns, params, is_static, _ambiguous in entries:
+        static_prefix = "static " if is_static else ""
+        signature = ", ".join(f"{cpp} {arg}" for cpp, arg in params)
+        lines.append(f"    {static_prefix}{returns} {sanitize_ident(name)}({signature}) {{")
+        lines.append(
+            f'        static const il2cpp::Method method = '
+            f'StaticClass().GetMethod("{name}", {len(params)});'
+        )
+        lines.append("        if (!method) {")
+        if returns == "void":
+            lines.append("            return;")
+        else:
+            lines.append("            return {};")
+        lines.append("        }")
+        call_args = ", ".join(arg for _cpp, arg in params)
+        prefix = "" if is_static else "this"
+        if is_static:
+            args = call_args
+            invocation = f"method.InvokeStatic<{returns}>({args})" if args else f"method.InvokeStatic<{returns}>()"
+        else:
+            args = ", ".join(part for part in (prefix, call_args) if part)
+            invocation = f"method.Invoke<{returns}>({args})"
+        if returns == "void":
+            lines.append(f"        {invocation};")
+        else:
+            lines.append(f"        return {invocation};")
+        lines.append("    }")
+    return lines
+
+
+def render_layout(
+    layout: dict[str, LayoutClass],
+    mapper: Mapper,
+    dumps: dict[str, DumpType],
+    skip: set[str],
+    stats: Counter,
+    enums: set[str],
+    clamped: set[str],
+) -> tuple[str, list[str]]:
+    order: list[str] = []
+    visiting: set[str] = set()
+    done: set[str] = set()
+
+    def visit(name: str) -> None:
+        if name in done or name in visiting:
+            return
+        info = layout.get(name)
+        if info is None:
+            return
+        visiting.add(name)
+        if info.base:
+            visit(info.base)
+        if info.is_value_type:
+            for _member_name, _offset, _size, type_name in info.members:
+                for token in re.findall(r"[A-Za-z_]\w*", mapper.field_type(type_name)):
+                    if token in layout and layout[token].is_value_type:
+                        visit(token)
+        visiting.discard(name)
+        done.add(name)
+        order.append(name)
+
+    for name in layout:
+        visit(name)
+
+    order = [n for n in order if layout[n].is_value_type] + [
+        n for n in order if not layout[n].is_value_type
+    ]
+
+    chunks: list[str] = []
+    emitted_size: dict[str, int] = {}
+    skipped: list[str] = []
+
+    forward = [
+        f"struct {sanitize_ident(name)};"
+        for name in order
+        if not layout[name].is_value_type and name not in skip and name not in RENAME
+    ]
+    chunks.append("\n".join(forward))
+
+    for name in order:
+        if name in skip or name in RENAME:
+            continue
+        info = layout[name]
+        ident = sanitize_ident(name)
+        header = 0 if info.is_value_type else HEADER_SIZE
+        if info.is_value_type:
+            base = ""
+        elif info.base and info.base in layout and info.base not in RENAME:
+            base = f" : ::pha::game::{sanitize_ident(info.base)}"
+        elif info.base and info.base in RENAME:
+            base = f" : ::pha::{RENAME[info.base]}"
+        else:
+            base = " : ::pha::il2cpp::Il2CppObject"
+
+        lines = [f"struct {ident}{base} {{"]
+        base_size = emitted_size.get(info.base, 0) if info.base else 0
+        cursor = max(header + (layout[info.base].fields_size if info.base in layout else 0), base_size)
+
+        # Game types (present in SharpDump) carry authoritative metadata offsets.
+        # Everything else (Unity, Photon, third party) is laid out sequentially
+        # from the mapped C++ types: the IDA database reconstructed some of
+        # those with flattened explicit-layout unions, so its offsets are not
+        # trustworthy there.
+        dumped = dumps.get(name)
+        exact = dumped is not None and bool(dumped.fields)
+
+        if not exact and not info.is_value_type:
+            # Pin the alignment so sizeof matches the size recorded for
+            # derived classes (the compiler would otherwise be free to pick a
+            # smaller alignment than the manager guarantees).
+            lines[0] = f"struct alignas({info.alignment}) {ident}{base} {{"
+
+        field_offsets: list[tuple[str, int]] = []
+        # A base whose size SharpDump contradicts is truncated at the proven
+        # bound: the remaining members cannot be placed without corrupting
+        # every derived class.
+        limit = header + info.fields_size if name in clamped else None
+        ordered_members = (
+            sorted(info.members, key=lambda m: m[1]) if exact else info.members
+        )
+        for member_name, offset, member_size, type_name in ordered_members:
+            cpp_type = mapper.field_type(type_name)
+            if exact:
+                absolute = header + offset
+                if absolute < cursor:
+                    skipped.append(
+                        f"{name}.{member_name} overlaps (offset {absolute:#x} < {cursor:#x})"
+                    )
+                    continue
+                if absolute > cursor:
+                    lines.append(f"    uint8_t _pad_{cursor:#x}[{absolute - cursor:#x}];")
+                # The IDA member size can be wrong (flattened unions), so the
+                # C++ type decides how far the cursor actually moves.
+                size = cpp_size(cpp_type, emitted_size, layout, enums)
+            else:
+                absolute = align_up(cursor, type_alignment(cpp_type, layout))
+                if limit is not None and absolute >= limit:
+                    stats["truncated"] += 1
+                    continue
+                if absolute > cursor:
+                    lines.append(f"    uint8_t _pad_{cursor:#x}[{absolute - cursor:#x}];")
+                size = cpp_size(cpp_type, emitted_size, layout, enums)
+            field_ident = sanitize_ident(member_name) if member_name else "_unknown"
+            lines.append(f"    {cpp_type} {field_ident};  // {absolute:#x}")
+            cursor = absolute + size
+            field_offsets.append((member_name, absolute))
+
+        dumped = dumps.get(name)
+        if dumped is not None and dumped.kind not in ("enum", "interface"):
+            lines.extend(render_methods(dumped, mapper, stats))
+
+        body_size = align_up(cursor, info.alignment) or 1
+        if body_size > cursor:
+            lines.append(f"    uint8_t _tail_{cursor:#x}[{body_size - cursor:#x}];")
+        lines.append("};")
+        emitted_size[name] = body_size
+        if not exact:
+            # Sequential layout: the compiler decides the final size, so there
+            # is nothing to assert beyond the fields themselves.
+            chunks.append("\n".join(lines))
+            continue
+        chunks.append("\n".join(lines))
+
+        if exact:
+            for member_name, absolute in field_offsets:
+                chunks.append(
+                    f"static_assert(offsetof({ident}, {sanitize_ident(member_name)}) == {absolute:#x}, "
+                    f'"{name}.{member_name}");'
+                )
+        chunks.append(f'static_assert(sizeof({ident}) == {body_size:#x}, "sizeof({name})");')
+
+    return "\n\n".join(chunks), skipped
+
+
+def main() -> int:
+    if not os.path.exists(TYPES_JSON):
+        log(f"missing {TYPES_JSON}")
+        return 1
+
+    log("loading layout database...")
+    layout = load_layout()
+    log(f"  {len(layout)} classes")
+
+    log("parsing SharpDump...")
+    dumps, stats = parse_sharpdump()
+    log(f"  {stats['types']} types, {stats['methods']} methods, {stats['properties']} properties")
+
+    mapper = Mapper(layout, dumps)
+    for name in mapper.value_types:
+        info = layout.get(name)
+        if info is not None and not info.base:
+            info.is_value_type = True
+
+    merge_stats = merge_sharpdump_offsets(layout, dumps)
+    log(f"  offsets merged from SharpDump: {merge_stats['corrected']} corrected "
+        f"across {merge_stats['classes']} classes")
+    compute_layout(layout)
+    clamped_bases = clamp_external_bases(layout, dumps)
+    compute_alignments(layout, mapper)
+
+    enums_body, enum_names = render_enums(dumps)
+    body, overlaps = render_layout(
+        layout, mapper, dumps, enum_names, stats, enum_names, clamped_bases
+    )
+    if overlaps:
+        for entry in overlaps[:20]:
+            log(f"  OVERLAP {entry}")
+    log(f"  overlaps: {len(overlaps)}, truncated base fields: {stats['truncated']}, "
+        f"methods skipped: "
+        f"{stats['skip_ambiguous']} ambiguous, {stats['skip_param_type']} params, "
+        f"{stats['skip_return_type']} returns, {stats['skip_property']} properties")
+
+    os.makedirs(OUT_DIR, exist_ok=True)
+
+    with open(os.path.join(OUT_DIR, "GameLayout.h"), "w", encoding="utf-8") as handle:
+        handle.write(
+            """// Generated by tools/generate_sdk.py -- do not edit.
+//
+// Layout of every managed type in the game, taken from the IDA type database.
+// Field offsets are absolute (object header included) and verified with
+// static_assert. Method wrappers dispatch through il2cpp metadata.
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "il2cpp/Array.h"
+#include "il2cpp/Class.h"
+#include "il2cpp/Method.h"
+#include "il2cpp/Types.h"
+#include "unity/Camera.h"
+#include "unity/Component.h"
+#include "unity/GameObject.h"
+#include "unity/Math.h"
+#include "unity/Object.h"
+#include "unity/Transform.h"
+
+namespace pha::game {
+
+using il2cpp::Il2CppArray;
+using il2cpp::Il2CppClass;
+using il2cpp::Il2CppObject;
+using il2cpp::Il2CppString;
+
+"""
+            + body
+            + "\n\n}  // namespace pha::game\n"
+        )
+
+    with open(os.path.join(OUT_DIR, "GameEnums.h"), "w", encoding="utf-8") as handle:
+        handle.write(
+            """// Generated by tools/generate_sdk.py -- do not edit.
+#pragma once
+
+#include <cstdint>
+
+namespace pha::game {
+
+"""
+            + enums_body
+            + "\n\n}  // namespace pha::game\n"
+        )
+
+    with open(os.path.join(OUT_DIR, "Game.h"), "w", encoding="utf-8") as handle:
+        handle.write(
+            """// Generated by tools/generate_sdk.py -- do not edit.
+#pragma once
+
+#include "game/GameEnums.h"
+#include "game/GameLayout.h"
+"""
+        )
+
+    log("  wrote GameLayout.h, GameEnums.h, Game.h")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -11,7 +11,7 @@ namespace {
 // are preferred because they avoid any dependence on the platform's
 // struct-passing ABI.
 template <typename... Args>
-bool CallInjectedSet(const il2cpp::Class& klass, const char* name, Il2CppObject* self,
+bool CallInjectedSet(const il2cpp::Class& klass, const char* name, void* self,
                      const Args&... args) {
     static const il2cpp::Method method = klass.GetMethod(name, static_cast<int>(sizeof...(Args)));
     if (!method) {
@@ -34,12 +34,12 @@ Vector3 Transform::position() const {
         return {};
     }
     Vector3 result{};
-    method.Invoke<void>(raw(), &result);
+    method.Invoke<void>(const_cast<Transform*>(this), &result);
     return result;
 }
 
 bool Transform::SetPosition(const Vector3& value) {
-    return CallInjectedSet(StaticClass(), "set_position_Injected", raw(), value);
+    return CallInjectedSet(StaticClass(), "set_position_Injected", const_cast<Transform*>(this), value);
 }
 
 Quaternion Transform::rotation() const {
@@ -48,12 +48,12 @@ Quaternion Transform::rotation() const {
         return {};
     }
     Quaternion result{};
-    method.Invoke<void>(raw(), &result);
+    method.Invoke<void>(const_cast<Transform*>(this), &result);
     return result;
 }
 
 bool Transform::SetRotation(const Quaternion& value) {
-    return CallInjectedSet(StaticClass(), "set_rotation_Injected", raw(), value);
+    return CallInjectedSet(StaticClass(), "set_rotation_Injected", const_cast<Transform*>(this), value);
 }
 
 Vector3 Transform::localPosition() const {
@@ -62,12 +62,12 @@ Vector3 Transform::localPosition() const {
         return {};
     }
     Vector3 result{};
-    method.Invoke<void>(raw(), &result);
+    method.Invoke<void>(const_cast<Transform*>(this), &result);
     return result;
 }
 
 bool Transform::SetLocalPosition(const Vector3& value) {
-    return CallInjectedSet(StaticClass(), "set_localPosition_Injected", raw(), value);
+    return CallInjectedSet(StaticClass(), "set_localPosition_Injected", const_cast<Transform*>(this), value);
 }
 
 Quaternion Transform::localRotation() const {
@@ -76,12 +76,12 @@ Quaternion Transform::localRotation() const {
         return {};
     }
     Quaternion result{};
-    method.Invoke<void>(raw(), &result);
+    method.Invoke<void>(const_cast<Transform*>(this), &result);
     return result;
 }
 
 bool Transform::SetLocalRotation(const Quaternion& value) {
-    return CallInjectedSet(StaticClass(), "set_localRotation_Injected", raw(), value);
+    return CallInjectedSet(StaticClass(), "set_localRotation_Injected", const_cast<Transform*>(this), value);
 }
 
 Vector3 Transform::localScale() const {
@@ -90,12 +90,12 @@ Vector3 Transform::localScale() const {
         return {};
     }
     Vector3 result{};
-    method.Invoke<void>(raw(), &result);
+    method.Invoke<void>(const_cast<Transform*>(this), &result);
     return result;
 }
 
 bool Transform::SetLocalScale(const Vector3& value) {
-    return CallInjectedSet(StaticClass(), "set_localScale_Injected", raw(), value);
+    return CallInjectedSet(StaticClass(), "set_localScale_Injected", const_cast<Transform*>(this), value);
 }
 
 Vector3 Transform::lossyScale() const {
@@ -104,18 +104,18 @@ Vector3 Transform::lossyScale() const {
         return {};
     }
     Vector3 result{};
-    method.Invoke<void>(raw(), &result);
+    method.Invoke<void>(const_cast<Transform*>(this), &result);
     return result;
 }
 
 Vector3 Transform::eulerAngles() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_eulerAngles", 0);
-    return method ? method.Invoke<Vector3>(raw()) : Vector3{};
+    return method ? method.Invoke<Vector3>(const_cast<Transform*>(this)) : Vector3{};
 }
 
 Vector3 Transform::localEulerAngles() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_localEulerAngles", 0);
-    return method ? method.Invoke<Vector3>(raw()) : Vector3{};
+    return method ? method.Invoke<Vector3>(const_cast<Transform*>(this)) : Vector3{};
 }
 
 bool Transform::SetEulerAngles(const Vector3& value) {
@@ -123,7 +123,7 @@ bool Transform::SetEulerAngles(const Vector3& value) {
     if (!method) {
         return false;
     }
-    method.Invoke<void>(raw(), value);
+    method.Invoke<void>(const_cast<Transform*>(this), value);
     return true;
 }
 
@@ -132,23 +132,23 @@ bool Transform::SetLocalEulerAngles(const Vector3& value) {
     if (!method) {
         return false;
     }
-    method.Invoke<void>(raw(), value);
+    method.Invoke<void>(const_cast<Transform*>(this), value);
     return true;
 }
 
 Vector3 Transform::forward() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_forward", 0);
-    return method ? method.Invoke<Vector3>(raw()) : Vector3{};
+    return method ? method.Invoke<Vector3>(const_cast<Transform*>(this)) : Vector3{};
 }
 
 Vector3 Transform::right() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_right", 0);
-    return method ? method.Invoke<Vector3>(raw()) : Vector3{};
+    return method ? method.Invoke<Vector3>(const_cast<Transform*>(this)) : Vector3{};
 }
 
 Vector3 Transform::up() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_up", 0);
-    return method ? method.Invoke<Vector3>(raw()) : Vector3{};
+    return method ? method.Invoke<Vector3>(const_cast<Transform*>(this)) : Vector3{};
 }
 
 Matrix4x4 Transform::localToWorldMatrix() const {
@@ -157,7 +157,7 @@ Matrix4x4 Transform::localToWorldMatrix() const {
         return Matrix4x4::Identity();
     }
     Matrix4x4 result{};
-    method.Invoke<void>(raw(), &result);
+    method.Invoke<void>(const_cast<Transform*>(this), &result);
     return result;
 }
 
@@ -167,51 +167,51 @@ Matrix4x4 Transform::worldToLocalMatrix() const {
         return Matrix4x4::Identity();
     }
     Matrix4x4 result{};
-    method.Invoke<void>(raw(), &result);
+    method.Invoke<void>(const_cast<Transform*>(this), &result);
     return result;
 }
 
-Transform Transform::GetParent() const {
+Transform* Transform::GetParent() const {
     static const il2cpp::Method method = StaticClass().GetMethod("GetParent", 0);
-    return Transform(method ? method.Invoke<Il2CppObject*>(raw()) : nullptr);
+    return method ? reinterpret_cast<Transform*>(method.Invoke<Il2CppObject*>(const_cast<Transform*>(this))) : nullptr;
 }
 
-bool Transform::SetParent(Transform parent, bool world_position_stays) {
+bool Transform::SetParent(Transform* parent, bool world_position_stays) {
     static const il2cpp::Method method = StaticClass().GetMethod("SetParent", 2);
     if (!method) {
         return false;
     }
-    method.Invoke<void>(raw(), parent.raw(), world_position_stays);
+    method.Invoke<void>(const_cast<Transform*>(this), parent, world_position_stays);
     return true;
 }
 
 int32_t Transform::GetChildCount() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_childCount", 0);
-    return method ? method.Invoke<int32_t>(raw()) : 0;
+    return method ? method.Invoke<int32_t>(const_cast<Transform*>(this)) : 0;
 }
 
-Transform Transform::GetChild(int32_t index) const {
+Transform* Transform::GetChild(int32_t index) const {
     static const il2cpp::Method method = StaticClass().GetMethod("GetChild", 1);
-    return Transform(method ? method.Invoke<Il2CppObject*>(raw(), index) : nullptr);
+    return method ? reinterpret_cast<Transform*>(method.Invoke<Il2CppObject*>(const_cast<Transform*>(this), index)) : nullptr;
 }
 
-Transform Transform::Find(std::string_view path) const {
+Transform* Transform::Find(std::string_view path) const {
     static const il2cpp::Method method = StaticClass().GetMethod("Find", 1);
     if (!method) {
         return {};
     }
     il2cpp::String name = il2cpp::String::FromUtf8(path);
-    return Transform(method.Invoke<Il2CppObject*>(raw(), name.raw()));
+    return reinterpret_cast<Transform*>(method.Invoke<Il2CppObject*>(const_cast<Transform*>(this), name.raw()));
 }
 
-Transform Transform::GetRoot() const {
+Transform* Transform::GetRoot() const {
     static const il2cpp::Method method = StaticClass().GetMethod("GetRoot", 0);
-    return Transform(method ? method.Invoke<Il2CppObject*>(raw()) : nullptr);
+    return method ? reinterpret_cast<Transform*>(method.Invoke<Il2CppObject*>(const_cast<Transform*>(this))) : nullptr;
 }
 
 int32_t Transform::GetSiblingIndex() const {
     static const il2cpp::Method method = StaticClass().GetMethod("GetSiblingIndex", 0);
-    return method ? method.Invoke<int32_t>(raw()) : 0;
+    return method ? method.Invoke<int32_t>(const_cast<Transform*>(this)) : 0;
 }
 
 bool Transform::SetSiblingIndex(int32_t index) {
@@ -219,7 +219,7 @@ bool Transform::SetSiblingIndex(int32_t index) {
     if (!method) {
         return false;
     }
-    method.Invoke<void>(raw(), index);
+    method.Invoke<void>(const_cast<Transform*>(this), index);
     return true;
 }
 
@@ -228,13 +228,13 @@ bool Transform::SetAsFirstSibling() {
     if (!method) {
         return false;
     }
-    method.Invoke<void>(raw());
+    method.Invoke<void>(const_cast<Transform*>(this));
     return true;
 }
 
-bool Transform::IsChildOf(Transform parent) const {
+bool Transform::IsChildOf(Transform* parent) const {
     static const il2cpp::Method method = StaticClass().GetMethod("IsChildOf", 1);
-    return method ? method.Invoke<bool>(raw(), parent.raw()) : false;
+    return method ? method.Invoke<bool>(const_cast<Transform*>(this), parent) : false;
 }
 
 Vector3 Transform::TransformPoint(const Vector3& point) const {
@@ -243,7 +243,7 @@ Vector3 Transform::TransformPoint(const Vector3& point) const {
         return {};
     }
     Vector3 result{};
-    method.Invoke<void>(raw(), &point, &result);
+    method.Invoke<void>(const_cast<Transform*>(this), &point, &result);
     return result;
 }
 
@@ -253,7 +253,7 @@ Vector3 Transform::InverseTransformPoint(const Vector3& point) const {
         return {};
     }
     Vector3 result{};
-    method.Invoke<void>(raw(), &point, &result);
+    method.Invoke<void>(const_cast<Transform*>(this), &point, &result);
     return result;
 }
 
@@ -263,7 +263,7 @@ Vector3 Transform::TransformDirection(const Vector3& direction) const {
         return {};
     }
     Vector3 result{};
-    method.Invoke<void>(raw(), &direction, &result);
+    method.Invoke<void>(const_cast<Transform*>(this), &direction, &result);
     return result;
 }
 
@@ -274,7 +274,7 @@ Vector3 Transform::InverseTransformDirection(const Vector3& direction) const {
         return {};
     }
     Vector3 result{};
-    method.Invoke<void>(raw(), &direction, &result);
+    method.Invoke<void>(const_cast<Transform*>(this), &direction, &result);
     return result;
 }
 
@@ -284,7 +284,7 @@ Vector3 Transform::TransformVector(const Vector3& vector) const {
         return {};
     }
     Vector3 result{};
-    method.Invoke<void>(raw(), &vector, &result);
+    method.Invoke<void>(const_cast<Transform*>(this), &vector, &result);
     return result;
 }
 
@@ -294,7 +294,7 @@ Vector3 Transform::InverseTransformVector(const Vector3& vector) const {
         return {};
     }
     Vector3 result{};
-    method.Invoke<void>(raw(), &vector, &result);
+    method.Invoke<void>(const_cast<Transform*>(this), &vector, &result);
     return result;
 }
 

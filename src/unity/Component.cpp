@@ -18,19 +18,22 @@ il2cpp::Class Component::StaticClass() {
     return klass;
 }
 
-Transform Component::GetTransform() const {
+Transform* Component::GetTransform() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_transform", 0);
-    return Transform(method ? method.Invoke<Il2CppObject*>(raw()) : nullptr);
+    return method ? reinterpret_cast<Transform*>(method.Invoke<Il2CppObject*>(const_cast<Component*>(this)))
+                  : nullptr;
 }
 
-GameObject Component::GetGameObject() const {
+GameObject* Component::GetGameObject() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_gameObject", 0);
-    return GameObject(method ? method.Invoke<Il2CppObject*>(raw()) : nullptr);
+    return method ? reinterpret_cast<GameObject*>(method.Invoke<Il2CppObject*>(const_cast<Component*>(this)))
+                  : nullptr;
 }
 
 il2cpp::String Component::GetTag() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_tag", 0);
-    return method ? il2cpp::String(method.Invoke<Il2CppString*>(raw())) : il2cpp::String();
+    return method ? il2cpp::String(method.Invoke<Il2CppString*>(const_cast<Component*>(this)))
+                  : il2cpp::String();
 }
 
 bool Component::SetTag(std::string_view tag) {
@@ -39,7 +42,7 @@ bool Component::SetTag(std::string_view tag) {
         return false;
     }
     il2cpp::String value = il2cpp::String::FromUtf8(tag);
-    method.Invoke<void>(raw(), value.raw());
+    method.Invoke<void>(const_cast<Component*>(this), value.raw());
     return true;
 }
 
@@ -49,34 +52,34 @@ bool Component::CompareTag(std::string_view tag) const {
         return false;
     }
     il2cpp::String value = il2cpp::String::FromUtf8(tag);
-    return method.Invoke<bool>(raw(), value.raw());
+    return method.Invoke<bool>(const_cast<Component*>(this), value.raw());
 }
 
-Object Component::GetComponent(il2cpp::Class type) const {
+Object* Component::GetComponent(il2cpp::Class type) const {
     static const il2cpp::Method method = StaticClass().GetMethod("GetComponent", 1);
     Il2CppReflectionType* reflection = ReflectionType(type);
     if (!method || reflection == nullptr) {
-        return {};
+        return nullptr;
     }
-    return Object(method.Invoke<Il2CppObject*>(raw(), reflection));
+    return reinterpret_cast<Object*>(method.Invoke<Il2CppObject*>(const_cast<Component*>(this), reflection));
 }
 
-Object Component::GetComponentInChildren(il2cpp::Class type) const {
+Object* Component::GetComponentInChildren(il2cpp::Class type) const {
     static const il2cpp::Method method = StaticClass().GetMethod("GetComponentInChildren", 1);
     Il2CppReflectionType* reflection = ReflectionType(type);
     if (!method || reflection == nullptr) {
-        return {};
+        return nullptr;
     }
-    return Object(method.Invoke<Il2CppObject*>(raw(), reflection));
+    return reinterpret_cast<Object*>(method.Invoke<Il2CppObject*>(const_cast<Component*>(this), reflection));
 }
 
-Object Component::GetComponentInParent(il2cpp::Class type) const {
+Object* Component::GetComponentInParent(il2cpp::Class type) const {
     static const il2cpp::Method method = StaticClass().GetMethod("GetComponentInParent", 1);
     Il2CppReflectionType* reflection = ReflectionType(type);
     if (!method || reflection == nullptr) {
-        return {};
+        return nullptr;
     }
-    return Object(method.Invoke<Il2CppObject*>(raw(), reflection));
+    return reinterpret_cast<Object*>(method.Invoke<Il2CppObject*>(const_cast<Component*>(this), reflection));
 }
 
 il2cpp::ArrayView<Il2CppObject*> Component::GetComponents(il2cpp::Class type) const {
@@ -86,19 +89,19 @@ il2cpp::ArrayView<Il2CppObject*> Component::GetComponents(il2cpp::Class type) co
         return {};
     }
     return il2cpp::ArrayView<Il2CppObject*>(
-        method.Invoke<Il2CppArray<Il2CppObject*>*>(raw(), reflection));
+        method.Invoke<Il2CppArray<Il2CppObject*>*>(const_cast<Component*>(this), reflection));
 }
 
-bool Component::TryGetComponent(il2cpp::Class type, Object* out) const {
+bool Component::TryGetComponent(il2cpp::Class type, Object** out) const {
     static const il2cpp::Method method = StaticClass().GetMethod("TryGetComponent", 2);
     Il2CppReflectionType* reflection = ReflectionType(type);
     if (!method || reflection == nullptr) {
         return false;
     }
     Il2CppObject* result = nullptr;
-    const bool found = method.Invoke<bool>(raw(), reflection, &result);
+    const bool found = method.Invoke<bool>(const_cast<Component*>(this), reflection, &result);
     if (found && out != nullptr) {
-        *out = Object(result);
+        *out = reinterpret_cast<Object*>(result);
     }
     return found;
 }
@@ -110,7 +113,7 @@ il2cpp::Class Behaviour::StaticClass() {
 
 bool Behaviour::enabled() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_enabled", 0);
-    return method ? method.Invoke<bool>(raw()) : false;
+    return method ? method.Invoke<bool>(const_cast<Behaviour*>(this)) : false;
 }
 
 bool Behaviour::SetEnabled(bool value) {
@@ -118,13 +121,13 @@ bool Behaviour::SetEnabled(bool value) {
     if (!method) {
         return false;
     }
-    method.Invoke<void>(raw(), value);
+    method.Invoke<void>(const_cast<Behaviour*>(this), value);
     return true;
 }
 
 bool Behaviour::isActiveAndEnabled() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_isActiveAndEnabled", 0);
-    return method ? method.Invoke<bool>(raw()) : false;
+    return method ? method.Invoke<bool>(const_cast<Behaviour*>(this)) : false;
 }
 
 il2cpp::Class MonoBehaviour::StaticClass() {
@@ -138,7 +141,7 @@ void MonoBehaviour::Invoke(std::string_view method_name, float time) {
         return;
     }
     il2cpp::String name = il2cpp::String::FromUtf8(method_name);
-    method.Invoke<void>(raw(), name.raw(), time);
+    method.Invoke<void>(this, name.raw(), time);
 }
 
 void MonoBehaviour::InvokeRepeating(std::string_view method_name, float time, float repeat_rate) {
@@ -147,13 +150,13 @@ void MonoBehaviour::InvokeRepeating(std::string_view method_name, float time, fl
         return;
     }
     il2cpp::String name = il2cpp::String::FromUtf8(method_name);
-    method.Invoke<void>(raw(), name.raw(), time, repeat_rate);
+    method.Invoke<void>(this, name.raw(), time, repeat_rate);
 }
 
 void MonoBehaviour::CancelInvoke() {
     static const il2cpp::Method method = StaticClass().GetMethod("CancelInvoke", 0);
     if (method) {
-        method.Invoke<void>(raw());
+        method.Invoke<void>(this);
     }
 }
 
@@ -163,12 +166,12 @@ void MonoBehaviour::CancelInvoke(std::string_view method_name) {
         return;
     }
     il2cpp::String name = il2cpp::String::FromUtf8(method_name);
-    method.Invoke<void>(raw(), name.raw());
+    method.Invoke<void>(this, name.raw());
 }
 
 bool MonoBehaviour::IsInvoking() {
     static const il2cpp::Method method = StaticClass().GetMethod("IsInvoking", 0);
-    return method ? method.Invoke<bool>(raw()) : false;
+    return method ? method.Invoke<bool>(this) : false;
 }
 
 bool MonoBehaviour::IsInvoking(std::string_view method_name) {
@@ -177,19 +180,20 @@ bool MonoBehaviour::IsInvoking(std::string_view method_name) {
         return false;
     }
     il2cpp::String name = il2cpp::String::FromUtf8(method_name);
-    return method.Invoke<bool>(raw(), name.raw());
+    return method.Invoke<bool>(this, name.raw());
 }
 
 void MonoBehaviour::StopAllCoroutines() {
     static const il2cpp::Method method = StaticClass().GetMethod("StopAllCoroutines", 0);
     if (method) {
-        method.Invoke<void>(raw());
+        method.Invoke<void>(this);
     }
 }
 
 il2cpp::String MonoBehaviour::GetScriptClassName() const {
     static const il2cpp::Method method = StaticClass().GetMethod("GetScriptClassName", 0);
-    return method ? il2cpp::String(method.Invoke<Il2CppString*>(raw())) : il2cpp::String();
+    return method ? il2cpp::String(method.Invoke<Il2CppString*>(const_cast<MonoBehaviour*>(this)))
+                  : il2cpp::String();
 }
 
 }  // namespace pha::unity
