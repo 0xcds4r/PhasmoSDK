@@ -7,7 +7,7 @@ Everything under `src/game/` is generated from the game's own metadata, so the
 whole managed class tree is available, not just a hand-picked subset:
 
 * **22,900 layout structs** with absolute field offsets
-* **5,187 method/property wrappers** for game code (72 of them resolved by exact
+* **5,188 method/property wrappers** for game code (72 of them resolved by exact
   parameter types where name+arity is ambiguous)
 * **86 enums** with their values
 
@@ -126,9 +126,9 @@ Generic classes (`PriorityQueue<T>`, `SerializableDictionary<TKey,TValue>`,
 the type database, so they exist as layouts but expose no methods (a closed
 generic has no stable name to look up).
 
-Exactly three methods stay unwrapped: `ErrorSystem.SetErrorMessage` takes a
-`Notification` type that is not declared in Assembly-CSharp, so its runtime name
-cannot be resolved. Every other overload is wrapped (72 by exact type matching).
+Exactly one method stays unwrapped: `ErrorSystem.SetErrorMessage(Notification)`
+takes a type that is not declared in Assembly-CSharp, so its runtime name cannot
+be resolved. Every other overload is wrapped (72 by exact type matching).
 
 Regenerate after updating the static-analysis artifacts:
 

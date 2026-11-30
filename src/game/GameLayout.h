@@ -31905,6 +31905,13 @@ struct InputActions : ::pha::il2cpp::Il2CppObject {
         }
         return method.Invoke<bool>(this, a0);
     }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     void Enable() {
         static const il2cpp::Method method = StaticClass().GetMethod("Enable", 0);
         if (!method) {

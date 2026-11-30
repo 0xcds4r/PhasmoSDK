@@ -1046,10 +1046,13 @@ def render_methods(
                     signature_types = []
                     break
                 signature_types.append(runtime + ("&" if kind in ("out", "ref") else ""))
-            if not signature_types:
+            # A zero-argument overload cannot be ambiguous by type; it falls
+            # back to name+arity below and is deduplicated by signature.
+            if method.params and not signature_types:
                 stats["skip_ambiguous"] += 1
                 continue
-            stats["exact_overloads"] += 1
+            if signature_types:
+                stats["exact_overloads"] += 1
         if any(kind == "params" for kind, _ in method.params):
             stats["skip_params_array"] += 1
             continue
