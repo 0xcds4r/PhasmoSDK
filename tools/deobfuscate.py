@@ -18,6 +18,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import os
 from collections import Counter
@@ -311,6 +312,20 @@ class Matcher:
                 continue
             anchors.append((old_index, new_types.index(type_name)))
         anchors.sort()
+        # Keep anchors whose offset shift agrees with the majority: one shifted
+        # field must not pull a name onto a different field.
+        if len(anchors) > 2:
+            deltas: Counter = Counter(
+                new_fields[new_index].offset - old_fields[old_index][0]
+                for old_index, new_index in anchors
+            )
+            dominant, hits = deltas.most_common(1)[0]
+            if hits > 1:
+                anchors = [
+                    anchor
+                    for anchor in anchors
+                    if new_fields[anchor[1]].offset - old_fields[anchor[0]][0] == dominant
+                ]
         # Keep only anchors that preserve order (longest increasing subsequence
         # on the new index).
         ordered: list[tuple[int, int]] = []
@@ -321,10 +336,40 @@ class Matcher:
 
         result: dict[int, str] = {}
 
+        # `[FormerlySerializedAs]` names are ground truth from the game itself:
+        # when the reference class has a field with that name, it wins.
+        used_old: set[int] = set()
+        hinted: set[int] = set()
+        old_by_name: dict[str, list[int]] = {}
+        for index, (_offset, _type, name) in enumerate(old_fields):
+            if name:
+                old_by_name.setdefault(name, []).append(index)
+        for field in new_fields:
+            hint = field.formerly_serialized_as
+            if not hint:
+                continue
+            # The attribute is the game's own name for the field: trust it and
+            # never let a heuristic overwrite it.
+            result[field.offset] = hint
+            hinted.add(field.offset)
+            for index in old_by_name.get(hint, []):
+                used_old.add(index)
+
         def assign(old_index: int, new_index: int) -> None:
+            if old_index in used_old or new_fields[new_index].offset in hinted:
+                return
             old_field = old_fields[old_index]
-            if old_field[2]:
-                result[new_fields[new_index].offset] = old_field[2]
+            # A name is only attached when the field type is unchanged: this is
+            # what keeps a renamed neighbour from stealing a different field.
+            if not old_field[2]:
+                return
+            if (
+                old_types[old_index] == "?"
+                or new_types[new_index] == "?"
+                or old_types[old_index] != new_types[new_index]
+            ):
+                return
+            result[new_fields[new_index].offset] = old_field[2]
 
         for old_index, new_index in anchors:
             assign(old_index, new_index)
@@ -335,7 +380,10 @@ class Matcher:
             news = range(new_start + 1, new_end)
             if len(olds) == len(news):
                 for old_index, new_index in zip(olds, news):
-                    assign(old_index, new_index)
+                    old_type = old_types[old_index]
+                    new_type = new_types[new_index]
+                    if old_type == "?" or new_type == "?" or old_type == new_type:
+                        assign(old_index, new_index)
                 continue
             # Different sizes: pair only unambiguous types inside the segment.
             segment_old = Counter(old_types[i] for i in olds if old_types[i] != "?")
@@ -351,6 +399,16 @@ class Matcher:
     def align_methods(
         self, old: OldType, dumped: dumpcs.DumpType, canon: Canonicalizer
     ) -> list[str]:
+        """Anchor-first method matching.
+
+        1. exact signature keys unique on both sides are anchors;
+        2. anchors are made order-consistent (longest increasing subsequence);
+        3. between two anchors, methods are paired positionally when both sides
+           have the same count and at least half the positions look compatible.
+
+        Boundaries pin the alignment, which keeps positional pairing accurate
+        while still recovering methods whose signature changed in the update.
+        """
         names = [""] * len(dumped.methods)
         old_keys = [
             (static, canon.new(ret), tuple(canon.new(p) for p in params))
@@ -360,36 +418,63 @@ class Matcher:
             (m.is_static, canon.new(m.return_type), tuple(canon.new(p) for p in m.params))
             for m in dumped.methods
         ]
+
         old_by_key: dict[tuple, list[str]] = {}
         for key, (_static, _ret, _params, name) in zip(old_keys, old.methods):
             old_by_key.setdefault(key, []).append(name)
         new_by_key: dict[tuple, list[int]] = {}
         for index, key in enumerate(new_keys):
             new_by_key.setdefault(key, []).append(index)
+
+        anchors: list[tuple[int, int, str]] = []
         for key, indices in new_by_key.items():
             candidates = old_by_key.get(key, [])
-            if len(candidates) == len(indices):
-                for index, name in zip(indices, candidates):
-                    names[index] = name
+            if len(candidates) == 1 and len(indices) == 1:
+                anchors.append((indices[0], next(
+                    i for i, m in enumerate(old_keys) if m == key), candidates[0]))
+        anchors.sort()
 
-        # Second pass: same (static, arity, return type) and unique on both
-        # sides. Signatures that changed a parameter type still pair up.
-        def coarse(key: tuple) -> tuple:
-            static, ret, params = key
-            return (static, len(params), ret)
+        # Order-consistent anchors only.
+        chain: list[tuple[int, int, str]] = []
+        for anchor in anchors:
+            if not chain or (anchor[0] > chain[-1][0] and anchor[1] > chain[-1][1]):
+                chain.append(anchor)
+        for new_index, _old_index, name in chain:
+            names[new_index] = name
 
-        old_coarse: dict[tuple, list[str]] = {}
-        for key, (_static, _ret, _params, name) in zip(old_keys, old.methods):
-            old_coarse.setdefault(coarse(key), []).append(name)
-        new_coarse: dict[tuple, list[int]] = {}
-        for index, key in enumerate(new_keys):
-            if names[index]:
+        def compatible(old_key: tuple, new_key: tuple) -> bool:
+            return (
+                old_key[0] == new_key[0]
+                and len(old_key[2]) == len(new_key[2])
+                and _type_equal(old_key[1], new_key[1])
+                and all(_type_equal(a, b) for a, b in zip(old_key[2], new_key[2]))
+            )
+
+        def _type_equal(left: str, right: str) -> bool:
+            return left == right or left == "?" or right == "?"
+
+        boundaries = [(-1, -1)] + [(n, o) for n, o, _name in chain] + [
+            (len(new_keys), len(old_keys))
+        ]
+        for (new_start, old_start), (new_end, old_end) in zip(boundaries, boundaries[1:]):
+            new_slice = list(range(new_start + 1, new_end))
+            old_slice = list(range(old_start + 1, old_end))
+            if not new_slice or not old_slice:
                 continue
-            new_coarse.setdefault(coarse(key), []).append(index)
-        for key, indices in new_coarse.items():
-            candidates = old_coarse.get(key, [])
-            if len(indices) == 1 and len(candidates) == 1:
-                names[indices[0]] = candidates[0]
+            if len(new_slice) == len(old_slice):
+                look_alike = sum(
+                    1
+                    for n, o in zip(new_slice, old_slice)
+                    if compatible(old_keys[o], new_keys[n])
+                )
+                if look_alike * 2 >= len(new_slice):
+                    for n, o in zip(new_slice, old_slice):
+                        if not names[n]:
+                            names[n] = old.methods[o][3]
+                continue
+            # Different sizes: no positional pairing. Measured on the
+            # readable-name ground truth this dropped precision from 99.8% to
+            # 80%, which is worse than leaving the method nameless.
         return names
 
 def main() -> int:
@@ -438,8 +523,15 @@ def main() -> int:
     )
     methods_total = sum(1 for t in new.values() for m in t.methods if dumpcs.is_obfuscated(m.name))
     methods_named = sum(1 for names in matcher.method_names.values() for n in names if n)
+    hints_used = sum(
+        1
+        for dumped in new.values()
+        for field in dumped.fields
+        if field.formerly_serialized_as
+    )
     print(f"fields named:  {fields_named}/{fields_total} ({100 * fields_named / max(fields_total, 1):.1f}%)")
     print(f"methods named: {methods_named}/{methods_total} ({100 * methods_named / max(methods_total, 1):.1f}%)")
+    print(f"FormerlySerializedAs hints used: {hints_used}")
     print(f"written to {args.out}")
     return 0
 

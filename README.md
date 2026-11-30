@@ -293,38 +293,52 @@ Findings:
   survived.
 
 `tools/deobfuscate.py` recovers names by structural matching against the
-reference build (this repository): types by base/field/method fingerprint, enums
-by member names, fields by type sequence, methods by signature. Against the
-reference surface it recovers:
+reference build, precision first:
+
+| signal | used for |
+| --- | --- |
+| type/member names that survived | direct match, seeds the type map |
+| enum member names | identifies enums exactly (members usually survive) |
+| base + field/method fingerprints | obfuscated type names |
+| `[FormerlySerializedAs]` | ground-truth field names (282 hints), never overwritten |
+| unique field types + offset-delta consistency | field names |
+| unique method signatures (exact, then wildcard on obfuscated types) | method names |
+| anchored equal-count segments | methods whose signature changed |
+
+Measured on the build (reproduce with `tools/eval_deobfuscation.py`):
 
 ```
-types matched:               10096 / 23011   (43.9%, the rest are Unity 6 additions)
-reference methods recovered:  3657 / 3956    (92.4%)
-reference fields recovered:   2362 / 2959    (79.8%)
+types matched:                    10197 / 23011
+reference methods assigned:        528      precision 99.8% (455 verified against
+                                            method names that survived obfuscation)
+FormerlySerializedAs field hints:  282      precision 100% (4 verifiable cases)
+obfuscated fields named:          2420 / 5768
 ```
+
+The deobfuscator deliberately declines when unsure: a wrong name would make a
+wrapper call a different game method, which is worse than a missing wrapper.
+That is why method recall is still limited — the update changed signatures in
+the classes that matter, and no structural signal can tell two same-shaped
+methods apart once their names are gone.
 
 `tools/convert_latest.py` rewrites `dump.cs` into the generator's inputs with the
 recovered names, and `tools/report_changes.py` writes the structural diff to
 `.latest_dumps/deobfuscated/report.txt` (types added/removed, per-class field and
 method changes).
 
-A full regeneration was exercised end to end (`convert_latest.py` →
-`generate_sdk.py` with `PHA_ANALYSIS_ROOT=.latest_dumps/model`): it produces
-18,648 type headers that compile, but the result is **not shipped** because the
-recovered names are not trustworthy in changed classes:
+A full regeneration is exercised end to end (`convert_latest.py` →
+`generate_sdk.py` with `PHA_ANALYSIS_ROOT=.latest_dumps/model PHA_PACKED=1
+PHA_SKIP_SIZE_ASSERT=1`): 16,286 headers, 0 overlapping fields (explicit-layout
+fields become offset accessors), and it compiles. It is **not shipped** as
+`src/game/` because the remaining name coverage is too low: whole classes such
+as `Player` keep only a handful of recovered member names, so the regenerated
+API would be much smaller than the reference one while still looking identical
+in shape. `src/game/` therefore stays on the reference build, and
+`Sdk::Validate()` rejects the obfuscated build instead of silently reading
+wrong offsets.
 
-* 124 fields still overlap and are dropped, so their offsets are missing;
-* of 8,788 generated method wrappers, 2,887 carry an obviously wrong name
-  (e.g. `void_`, `bool_`) because the signature-only pairing misfires where the
-  update changed a method's parameters;
-* per class the recovery is uneven: `Player` gets 8 of 49 methods and almost no
-  field names, while unchanged classes recover fully.
-
-So `src/game/` still comes from the reference build, and `Sdk::Validate()`
-rejects the obfuscated build through missing field names instead of silently
-reading wrong offsets. Completing the switch needs better per-class alignment
-(anchors on unique signatures + manual overrides for the few dozen important
-game classes), after which the pipeline above can be re-run unchanged.
+The next step is a merge, not a replacement: keep the reference SDK and apply
+the recovered names/offsets only for types whose alignment is fully verified.
 
 ## Requirements
 

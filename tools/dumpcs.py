@@ -47,6 +47,7 @@ class Field:
     type: str
     offset: int | None
     is_static: bool
+    formerly_serialized_as: str | None = None
 
 
 @dataclass
@@ -123,6 +124,7 @@ def parse(path: str) -> dict[str, DumpType]:
     scope: list[tuple[str, int]] = []  # (flat type name, body depth)
     depth = 0
     pending_rva = False
+    pending_formerly = None
 
     with open(path, "r", encoding="utf-8", errors="replace") as handle:
         for raw in handle:
@@ -136,6 +138,10 @@ def parse(path: str) -> dict[str, DumpType]:
 
             if stripped.startswith("// RVA:"):
                 pending_rva = True
+                continue
+            formerly = re.match(r'^\[FormerlySerializedAs\("([^"]+)"\)\]', stripped)
+            if formerly:
+                pending_formerly = formerly.group(1)
                 continue
             if not stripped or stripped.startswith("//") or stripped.startswith("["):
                 continue
@@ -189,8 +195,10 @@ def parse(path: str) -> dict[str, DumpType]:
                                 type=field_match.group("type").strip(),
                                 offset=int(field_match.group("offset"), 16),
                                 is_static="static" in field_match.group("mods"),
+                                formerly_serialized_as=pending_formerly,
                             )
                         )
+                    pending_formerly = None
 
             depth += opens - closes
             if closes and scope and depth < scope[-1][1]:

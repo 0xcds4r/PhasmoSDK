@@ -131,6 +131,27 @@ class Naming:
         base = f"{dumped.namespace}.{parent}" if dumped.namespace else parent
         return base.replace(".", "_")
 
+    def field_type(self, text: str) -> str:
+        """Rewrites a field type, mapping unresolvable names to a 4-byte int.
+
+        Types missing from the dump are almost always enums from another
+        assembly; treating them as `int32_t` keeps the managed layout intact
+        instead of inserting an 8-byte pointer.
+        """
+        rewritten = self.rewrite(text)
+        stripped = rewritten.strip().rstrip("&")
+        if stripped.endswith("[]") or "<" in stripped:
+            return rewritten
+        short = stripped.split(".")[-1]
+        if short in ALIASES or short in PRIMITIVE_SIZES or short in ("String", "Object"):
+            return rewritten
+        flat = rewritten.replace(".", "_")
+        if flat in self.new:
+            return rewritten
+        if any(t.short_name == short for t in self.new.values()):
+            return rewritten
+        return "int32_t"
+
     def resolve_base(self, dumped: dumpcs.DumpType, base: str) -> str:
         """Resolves a base class name written relative to the declaring type."""
         candidates = [base]
@@ -225,11 +246,13 @@ def main() -> int:
         for field in dumped.fields:
             if field.is_static:
                 continue
-            field_name = (
-                sanitize(field.name)
-                if not dumpcs.is_obfuscated(field.name)
-                else f"field_{field.offset:x}"
-            )
+            recovered = matcher.field_names.get(flat, {}).get(field.offset)
+            if not dumpcs.is_obfuscated(field.name):
+                field_name = sanitize(field.name)
+            elif recovered:
+                field_name = sanitize(recovered)
+            else:
+                field_name = f"field_{field.offset:x}"
             if field_name in used_names:
                 used_names[field_name] += 1
                 field_name = f"{field_name}_{used_names[field_name]}"
@@ -240,7 +263,7 @@ def main() -> int:
                     "name": field_name,
                     "offset": max(field.offset - shift, 0),
                     "size": type_size(field.type, kinds, {}),
-                    "type": "cs:" + naming.rewrite(field.type),
+                    "type": "cs:" + naming.field_type(field.type),
                 }
             )
         base_member = []
@@ -270,16 +293,34 @@ def main() -> int:
             body.append(f"namespace {namespace} {{")
         body.append(f"public {kind} {shorten(short)}" + (f" : {entry_name}" if entry_name else ""))
         body.append("{")
+        if kind == "enum":
+            for value_name, value in dumped.enum_values:
+                body.append(f"\t{sanitize(value_name)} = {value},")
+            body.append("}") 
+            if namespace:
+                body.append("}")
+            directory = os.path.join(
+                args.out, "sharpdump", "Assembly-CSharp", *namespace.split(".") if namespace else []
+            )
+            if not namespace:
+                directory = os.path.join(args.out, "sharpdump", "Assembly-CSharp")
+            os.makedirs(directory, exist_ok=True)
+            with open(os.path.join(directory, shorten(sanitize(short)) + ".cs"), "w", encoding="utf-8") as handle:
+                handle.write("\n".join(body) + "\n")
+            written += 1
+            continue
         for field in dumped.fields:
             if field.is_static:
                 continue
-            field_name = (
-                sanitize(field.name)
-                if not dumpcs.is_obfuscated(field.name)
-                else f"field_{field.offset:x}"
-            )
+            recovered = matcher.field_names.get(flat, {}).get(field.offset)
+            if not dumpcs.is_obfuscated(field.name):
+                field_name = sanitize(field.name)
+            elif recovered:
+                field_name = sanitize(recovered)
+            else:
+                field_name = f"field_{field.offset:x}"
             body.append(f'\t[FieldOffset(Offset = "{field.offset:#x}")]')
-            body.append(f"\tpublic {naming.rewrite(field.type)} {field_name};")
+            body.append(f"\tpublic {naming.field_type(field.type)} {field_name};")
         index = 0
         names = matcher.method_names.get(flat, [])
         for position, method in enumerate(dumped.methods):
@@ -287,8 +328,11 @@ def main() -> int:
             if not name and not dumpcs.is_obfuscated(method.name):
                 # Names that survived obfuscation are usable as-is.
                 name = sanitize(method.name)
+            if not name:
+                # Unrecovered method: a wrapper would call a wrong name.
+                continue
             params = ", ".join(
-                f"{naming.rewrite(p)} a{pos}" for pos, p in enumerate(method.params)
+                f"{naming.field_type(p)} a{pos}" for pos, p in enumerate(method.params)
             )
             modifier = "public static" if method.is_static else "public"
             body.append('\t[Address(RVA = "0x0", Offset = "0x0", VA = "0x0")]')

@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Measures deobfuscation quality against ground truth encoded in the game.
+
+Unity keeps `[FormerlySerializedAs("oldName")]` on fields it renamed, so the
+attribute gives a semantic name that also exists in the reference SDK. For every
+hint whose name exists in the reference type we check whether the deobfuscator
+assigned exactly that name to the same field, which yields precision and recall
+numbers instead of a guess.
+
+Usage: python3 tools/eval_deobfuscation.py
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import dumpcs  # noqa: E402
+import deobfuscate as deob  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def main() -> int:
+    old = deob.load_old()
+    new = dumpcs.parse(os.path.join(ROOT, ".latest_dumps", "dump", "dump.cs"))
+
+    matcher = deob.Matcher(old, new)
+    matcher.seed_types()
+    matcher.match_enums()
+    matcher.match_types()
+    matcher.match_members()
+
+    candidates = 0
+    correct = 0
+    missing = 0
+    mismatched: list[str] = []
+
+    for flat, dumped in new.items():
+        old_flat = matcher.new_to_old.get(flat)
+        if old_flat is None:
+            continue
+        reference = old[old_flat]
+        reference_names = {name for _offset, _type, name in reference.fields if name}
+        assigned = matcher.field_names.get(flat, {})
+        for field in dumped.fields:
+            hint = field.formerly_serialized_as
+            if not hint or hint not in reference_names or field.is_static:
+                continue
+            candidates += 1
+            got = assigned.get(field.offset)
+            if got == hint:
+                correct += 1
+            elif got is None:
+                missing += 1
+                mismatched.append(f"{flat}.{field.offset:#x}: expected {hint}, unassigned")
+            else:
+                mismatched.append(f"{flat}.{field.offset:#x}: expected {hint}, got {got}")
+
+    precision = 100.0 * correct / max(correct + (len(mismatched) - missing), 1)
+    recall = 100.0 * correct / max(candidates, 1)
+    print(f"ground-truth field hints: {candidates}")
+    print(f"correct: {correct}  unassigned: {missing}  wrong: {len(mismatched) - missing}")
+    print(f"precision: {precision:.1f}%  recall: {recall:.1f}%")
+    for entry in mismatched[:15]:
+        print("  ", entry)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

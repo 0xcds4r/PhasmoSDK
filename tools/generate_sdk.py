@@ -463,7 +463,7 @@ DECL_MODIFIERS = (
     "public", "private", "internal", "protected", "static", "readonly", "virtual",
     "override", "sealed", "abstract", "extern", "unsafe", "new", "partial", "const",
 )
-NS_RE = re.compile(r"^namespace\s+([\w\.]+)\s*$")
+NS_RE = re.compile(r"^namespace\s+([\w\.]+)\s*\{?\s*$")
 
 TYPE_DECL_RE = re.compile(
     r"^\s*(?P<mods>(?:(?:" + "|".join(DECL_MODIFIERS) + r")\s+)*)"
@@ -758,6 +758,13 @@ def parse_sharpdump() -> tuple[dict[str, DumpType], Counter]:
                 if ns_match:
                     depth += 1
                     namespace_stack.append((ns_match.group(1), depth))
+                    if not stripped.endswith("{"):
+                        # The opening brace is on its own line; consume it so
+                        # the fallback block skipper does not swallow the body.
+                        while index < len(lines) and lines[index].strip() == "":
+                            index += 1
+                        if index < len(lines) and lines[index].strip() == "{":
+                            index += 1
                     continue
 
                 type_match = TYPE_DECL_RE.match(line)
@@ -1572,9 +1579,19 @@ def render_type_files(
             if exact:
                 absolute = header + offset
                 if absolute < cursor:
-                    skipped.append(
-                        f"{name}.{member_name} overlaps (offset {absolute:#x} < {cursor:#x})"
+                    # Explicit-layout structs have genuinely overlapping
+                    # fields. A C++ member cannot express that, so expose the
+                    # field as an accessor at its exact offset instead.
+                    accessor = sanitize_ident(member_name) if member_name else "_unknown"
+                    lines.append(
+                        f"    {cpp_type} {accessor}() const {{ return "
+                        f"*reinterpret_cast<const {cpp_type}*>("
+                        f"reinterpret_cast<const uint8_t*>(this) + {absolute:#x}); }}"
                     )
+                    lines.append(f"    {cpp_type}& {accessor}() {{ return "
+                                 f"*reinterpret_cast<{cpp_type}*>("
+                                 f"reinterpret_cast<uint8_t*>(this) + {absolute:#x}); }}")
+                    stats["overlapped_accessors"] += 1
                     continue
                 if absolute > cursor:
                     lines.append(f"    uint8_t _pad_{cursor:#x}[{absolute - cursor:#x}];")
