@@ -1283,10 +1283,118 @@ def render_methods(
     return lines
 
 
-def type_relative_path(name: str) -> str:
-    ident = sanitize_ident(name)
-    letter = ident[0].upper() if ident[0].isalpha() else "_"
-    return f"game/types/{letter}/{ident}.h"
+FUNCS_JSONL = os.path.join(ROOT, ".decompiled", "dump", "funcs.jsonl")
+
+
+def load_dotted_names() -> dict[str, str]:
+    """Maps flattened type names to their dotted full name.
+
+    The IDA function list carries `Namespace.Class$$Method`, which recovers the
+    real namespace for every type that has at least one compiled method.
+    """
+    result: dict[str, str] = {}
+    if not os.path.exists(FUNCS_JSONL):
+        return result
+    with open(FUNCS_JSONL, "r", encoding="utf-8") as handle:
+        for line in handle:
+            try:
+                entry = json.loads(line)
+            except ValueError:
+                continue
+            name = entry.get("name", "")
+            if "$$" not in name:
+                continue
+            dotted = name.split("$$", 1)[0]
+            result.setdefault(dotted.replace(".", "_"), dotted)
+    return result
+
+
+def build_type_paths(
+    layout: dict[str, LayoutClass],
+    dumps: dict[str, DumpType],
+    dotted: dict[str, str],
+) -> dict[str, str]:
+    """Assigns every type a header under its real namespace.
+
+    Namespace comes from, in order: the C# dump, the dotted name recovered from
+    the function list, the longest known namespace prefix, or `Game` for the
+    game's global-namespace classes.
+    """
+    namespaces: dict[str, str] = {}
+    counts: Counter = Counter()
+    for entry in dotted.values():
+        namespace, _, _ = entry.rpartition(".")
+        if namespace:
+            counts[namespace] += 1
+    for namespace, count in counts.items():
+        # A namespace used by a single type is usually a compiler-generated
+        # name that leaked into a type name (`__f__AnonymousType0_...`).
+        if count >= 2:
+            namespaces.setdefault(namespace.replace(".", "_"), namespace)
+    for dumped in dumps.values():
+        if dumped.namespace:
+            namespaces.setdefault(dumped.namespace.replace(".", "_"), dumped.namespace)
+    ordered_namespaces = sorted(namespaces.items(), key=lambda item: len(item[0]), reverse=True)
+
+    paths: dict[str, str] = {}
+
+    def parent_type(name: str) -> str | None:
+        """Longest layout type that prefixes `name` at an underscore boundary."""
+        index = name.rfind("_")
+        while index > 0:
+            candidate = name[:index]
+            if candidate in layout:
+                return candidate
+            index = name.rfind("_", 0, index)
+        return None
+
+    def nested_path(parent_flat: str, short: str, guard: set[str]) -> str:
+        parent_dir = resolve(parent_flat, guard)[: -len(".h")]
+        path = f"{parent_dir}/{sanitize_ident(short)}.h"
+        return path
+
+    def resolve(name: str, guard: set[str]) -> str:
+        if name in paths:
+            return paths[name]
+        if name in guard:
+            return f"game/types/Game/{sanitize_ident(name)}.h"
+        guard.add(name)
+
+        dumped = dumps.get(name)
+        if dumped is not None:
+            namespace, short = dumped.namespace, dumped.name
+            parent_flat = namespace.replace(".", "_")
+            if namespace and parent_flat in layout:
+                # Nested type: live inside its declaring type's folder.
+                paths[name] = nested_path(parent_flat, short, guard)
+                return paths[name]
+        elif name in dotted:
+            namespace, _, short = dotted[name].rpartition(".")
+            parent_flat = namespace.replace(".", "_")
+            if namespace and parent_flat in layout:
+                paths[name] = nested_path(parent_flat, short, guard)
+                return paths[name]
+        else:
+            namespace, short = "", name
+            parent = parent_type(name)
+            if parent is not None:
+                paths[name] = nested_path(parent, name[len(parent) + 1:], guard)
+                return paths[name]
+            for flat, full in ordered_namespaces:
+                if name.startswith(flat + "_"):
+                    namespace, short = full, name[len(flat) + 1:]
+                    break
+
+        if namespace and namespace.replace(".", "_") not in namespaces:
+            namespace, short = "", name
+        directory = namespace.replace(".", "/") if namespace else "Game"
+        path = f"game/types/{directory}/{sanitize_ident(short)}.h"
+        paths[name] = path
+        return path
+
+    for name in layout:
+        resolve(name, set())
+    return paths
 
 
 def type_file_dependencies(text: str) -> tuple[set[str], set[str]]:
@@ -1311,6 +1419,7 @@ def render_type_files(
     stats: Counter,
     enums: set[str],
     clamped: set[str],
+    paths: dict[str, str],
 ) -> tuple[dict[str, str], list[str]]:
     order: list[str] = []
     visiting: set[str] = set()
@@ -1469,13 +1578,15 @@ def render_type_files(
         forward -= by_value
 
         includes = "\n".join(
-            f'#include "{type_relative_path(dep)}"' for dep in sorted(by_value)
+            f'#include "{paths[dep]}"'
+            for dep in sorted(by_value)
+            if dep in paths
         )
         forwards = "\n".join(
             f"struct {sanitize_ident(dep)};" for dep in sorted(forward)
         )
 
-        files[type_relative_path(name)] = (
+        files[paths[name]] = (
             "// Generated by tools/generate_sdk.py -- do not edit.\n"
             f"// Managed type: {name}\n"
             "#pragma once\n\n"
@@ -1538,8 +1649,11 @@ def main() -> int:
     compute_alignments(layout, mapper)
 
     enums_body, enum_names = render_enums(dumps)
+    dotted = load_dotted_names()
+    paths = build_type_paths(layout, dumps, dotted)
+    log(f"  namespaces: {len({p.rsplit('/', 1)[0] for p in paths.values()})} folders")
     files, overlaps = render_type_files(
-        layout, mapper, dumps, enum_names, stats, enum_names, clamped_bases
+        layout, mapper, dumps, enum_names, stats, enum_names, clamped_bases, paths
     )
     if overlaps:
         for entry in overlaps[:20]:

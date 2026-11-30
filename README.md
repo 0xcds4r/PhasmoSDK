@@ -9,7 +9,7 @@ lives in its own header (with its own includes and forward declarations), so a
 file can be browsed or included on its own:
 
 ```cpp
-#include "game/types/P/Player.h"   // just Player and its dependencies
+#include "game/types/Game/Player.h"   // just Player and its dependencies
 ```
 
 Summary of the generated surface:
@@ -44,8 +44,13 @@ src/
     Components.*        Renderer / Collider / Rigidbody / AudioSource /
                         NavMeshAgent (native-backed, no managed fields)
   game/                 generated, committed
-    types/<L>/<Type>.h  one header per managed type (22,900 files, sharded by
-                        first letter): fields at exact offsets + method wrappers
+    types/<namespace>/<Type>.h
+                        one header per managed type (22,900 files), filed under
+                        its real namespace: types/Game/Player.h,
+                        types/UnityEngine/UI/Text.h,
+                        types/System/Collections/Generic/List.h; nested types
+                        live in a folder named after their declaring type
+                        (types/Game/GhostAI/States.h)
     GameEnums.h         every enum
     Game.h              umbrella header including every type
 examples/example.cpp    compile-checked usage example
