@@ -105,7 +105,12 @@ class Naming:
             if dumped.parent and flat not in guard:
                 guard.add(flat)
                 parent_flat = self._parent_flat(dumped)
-                parent_name = resolve(parent_flat, guard)
+                if parent_flat in self.new:
+                    parent_name = resolve(parent_flat, guard)
+                else:
+                    # The dump writes the full nesting chain in `name`; only the
+                    # last segment needs replacing.
+                    parent_name = dumped.name.rsplit(".", 1)[0]
                 name = f"{parent_name}.{short}"
                 self.names[flat] = name
                 self.dotted[flat] = name
@@ -181,6 +186,9 @@ def main() -> int:
 
     entries = []
     for flat, dumped in new.items():
+        # types.json offsets are relative to the field area (after the object
+        # header); dump.cs prints absolute offsets.
+        shift = 0 if dumped.kind.startswith(("struct", "enum")) else 0x10
         members = []
         for field in dumped.fields:
             if field.is_static:
@@ -189,7 +197,7 @@ def main() -> int:
                 {
                     "name": sanitize(field.name) if not dumpcs.is_obfuscated(field.name)
                     else f"field_{field.offset:x}",
-                    "offset": field.offset,
+                    "offset": max(field.offset - shift, 0),
                     "size": type_size(field.type, kinds, {}),
                     "type": "cs:" + naming.rewrite(field.type),
                 }

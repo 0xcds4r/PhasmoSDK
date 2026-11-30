@@ -109,6 +109,10 @@ src/
 examples/example.cpp       compiled usage example
 tools/generate_sdk.py      regenerates src/game/
 tools/verify_sdk.py        cross-checks offsets against a second source
+tools/dumpcs.py            parses Il2CppDumper's dump.cs into a type model
+tools/deobfuscate.py       recovers obfuscated names by structural matching
+tools/convert_latest.py    rewrites a fresh dump into the generator's inputs
+tools/report_changes.py    diffs a fresh dump against the reference build
 ```
 
 ## Usage
@@ -263,6 +267,53 @@ wrote 22900 type headers, GameEnums.h, Game.h
 * `examples/example.cpp` instantiates the generated classes and the whole Unity
   layer, so a compile failure surfaces immediately.
 * Regenerating twice produces no diff: the output is deterministic.
+
+## Latest build analysis
+
+The installed game is newer than the build `src/game/` was generated from:
+
+| | reference build | installed build |
+| --- | --- | --- |
+| Unity | 2022.3.40f1 | **6000.0.71f1** |
+| metadata version | 29 | **31** |
+| GameAssembly.dll | 95 MB | 111 MB |
+| identifiers | readable | **obfuscated** |
+
+`.latest_dumps/` (git-ignored) holds the extracted `GameAssembly.dll`,
+`global-metadata.dat`, `UnityPlayer.dll` and the Il2CppDumper output
+(`dump.cs`, `il2cpp.h`, `DummyDll/`).
+
+Findings:
+
+* the IL2CPP runtime structs (`Il2CppClass_1/_2`, `MethodInfo`, `FieldInfo`,
+  `Il2CppObject`, arrays) are **shape-identical** to the ones modelled in
+  `src/il2cpp/Types.h`, so the core does not change between the two builds;
+* the game assembly is obfuscated: field and method identifiers are Unicode
+  names, some type names too. Class names (`Player`, `GhostAI`, `LevelRoom`, ...)
+  survived.
+
+`tools/deobfuscate.py` recovers names by structural matching against the
+reference build (this repository): types by base/field/method fingerprint, enums
+by member names, fields by type sequence, methods by signature. Against the
+reference surface it recovers:
+
+```
+types matched:               10096 / 23011   (43.9%, the rest are Unity 6 additions)
+reference methods recovered:  3657 / 3956    (92.4%)
+reference fields recovered:   2362 / 2959    (79.8%)
+```
+
+`tools/convert_latest.py` rewrites `dump.cs` into the generator's inputs with the
+recovered names, and `tools/report_changes.py` writes the structural diff to
+`.latest_dumps/deobfuscated/report.txt` (types added/removed, per-class field and
+method changes).
+
+This is **analysis tooling only**: `src/game/` still comes from the reference
+build. A regenerated layout does not compile yet — field alignment in heavily
+changed classes (e.g. `Player`, where fields were both added and removed) is not
+reliable enough to trust, and the converter still produces ~100 overlapping
+fields. `Sdk::Validate()` therefore rejects the obfuscated build via missing
+field names instead of silently reading wrong offsets.
 
 ## Requirements
 

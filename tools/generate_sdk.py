@@ -352,10 +352,39 @@ def log(message: str) -> None:
     print(message, file=sys.stderr)
 
 
+MAX_IDENT = 90
+
+
+def shorten_ident(name: str) -> str:
+    """Keeps generated file names and identifiers inside filesystem limits."""
+    if len(name) <= MAX_IDENT:
+        return name
+    import hashlib
+
+    digest = hashlib.sha1(name.encode("utf-8", "replace")).hexdigest()[:8]
+    return f"{name[:MAX_IDENT - 9]}_{digest}"
+
+
 def sanitize_ident(name: str) -> str:
-    if name in CPP_KEYWORDS:
-        return name + "_"
-    return name
+    cleaned = "".join(
+        char if (char.isalnum() and ord(char) < 0x80) or char == "_" else "_"
+        for char in name
+    )
+    if not cleaned or cleaned[0].isdigit():
+        cleaned = "_" + cleaned
+    if cleaned in CPP_KEYWORDS:
+        cleaned += "_"
+    return cleaned
+
+
+def cpp_name(name: str) -> str:
+    """Identifier used for a generated type, shortened past FS/SDK limits."""
+    if len(name) <= MAX_IDENT:
+        return sanitize_ident(name)
+    import hashlib
+
+    digest = hashlib.sha1(name.encode("utf-8", "replace")).hexdigest()[:8]
+    return sanitize_ident(f"{name[:MAX_IDENT - 9]}_{digest}")
 
 
 # ---------------------------------------------------------------------------
@@ -775,7 +804,7 @@ class Mapper:
             return "::pha::il2cpp::Il2CppString"
         if name == "System_Object":
             return "::pha::il2cpp::Il2CppObject"
-        return "::pha::game::" + sanitize_ident(name)
+        return "::pha::game::" + cpp_name(name)
 
     def field_type(self, ida_type: str) -> str:
         # Layout entries may carry a C# type instead of an IDA one.
@@ -1398,7 +1427,7 @@ def build_type_paths(
         if namespace and namespace.replace(".", "_") not in namespaces:
             namespace, short = "", name
         directory = namespace.replace(".", "/") if namespace else "Game"
-        path = f"game/types/{directory}/{sanitize_ident(short)}.h"
+        path = f"game/types/{directory}/{cpp_name(short)}.h"
         paths[name] = path
         return path
 
@@ -1468,7 +1497,7 @@ def render_type_files(
         if name in skip or name in RENAME:
             continue
         info = layout[name]
-        ident = sanitize_ident(name)
+        ident = cpp_name(name)
         header = 0 if info.is_value_type else HEADER_SIZE
         if info.is_value_type:
             base = ""
