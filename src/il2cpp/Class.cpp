@@ -1,0 +1,245 @@
+#include "il2cpp/Class.h"
+
+#include <cstring>
+#include <mutex>
+#include <unordered_map>
+
+namespace pha::il2cpp {
+namespace {
+
+std::unordered_map<std::string, Il2CppClass*> g_class_cache;
+std::mutex g_cache_mutex;
+
+bool Matches(Il2CppClass* klass, std::string_view ns, std::string_view name) {
+    if (klass == nullptr) {
+        return false;
+    }
+    const char* klass_name = klass->_1.name;
+    const char* klass_ns = klass->_1.namespaze;
+    if (klass_name == nullptr) {
+        return false;
+    }
+    if (name.compare(klass_name) != 0) {
+        return false;
+    }
+    if (ns.empty()) {
+        return klass_ns == nullptr || klass_ns[0] == '\0';
+    }
+    return klass_ns != nullptr && ns.compare(klass_ns) == 0;
+}
+
+}  // namespace
+
+Class Class::Find(std::string_view full_name) {
+    if (full_name.empty()) {
+        return {};
+    }
+
+    {
+        std::lock_guard lock(g_cache_mutex);
+        auto it = g_class_cache.find(std::string(full_name));
+        if (it != g_class_cache.end()) {
+            return Class(it->second);
+        }
+    }
+
+    std::string_view ns;
+    std::string_view name = full_name;
+    if (auto dot = full_name.rfind('.'); dot != std::string_view::npos) {
+        ns = full_name.substr(0, dot);
+        name = full_name.substr(dot + 1);
+    }
+
+    Class result = Find(ns, name);
+    if (!result) {
+        // Cache misses too: a missing class is usually a wrong version and
+        // we do not want to walk every assembly on each call.
+        std::lock_guard lock(g_cache_mutex);
+        g_class_cache.emplace(std::string(full_name), nullptr);
+    }
+    return result;
+}
+
+Class Class::Find(std::string_view ns, std::string_view name) {
+    const auto& api = api::Get();
+    if (!api::IsReady() || api.domain_get_assemblies == nullptr) {
+        return {};
+    }
+
+    const std::string ns_str(ns);
+    const std::string name_str(name);
+
+    size_t count = 0;
+    Il2CppAssembly** assemblies = api.domain_get_assemblies(nullptr, &count);
+    if (assemblies == nullptr) {
+        return {};
+    }
+
+    for (size_t i = 0; i < count; ++i) {
+        Il2CppImage* image = api::AssemblyImage(assemblies[i]);
+        if (image == nullptr) {
+            continue;
+        }
+        Il2CppClass* klass = api.class_from_name(image, ns_str.c_str(), name_str.c_str());
+        if (Matches(klass, ns, name)) {
+            std::lock_guard lock(g_cache_mutex);
+            g_class_cache.emplace(ns_str + (ns_str.empty() ? "" : ".") + name_str, klass);
+            return Class(klass);
+        }
+    }
+    return {};
+}
+
+Class Class::Of(const Il2CppObject* object) {
+    return Class(object != nullptr ? object->klass : nullptr);
+}
+
+std::string Class::FullName() const {
+    if (m_klass == nullptr) {
+        return {};
+    }
+    const char* ns = m_klass->_1.namespaze;
+    const char* name = m_klass->_1.name;
+    std::string result;
+    if (ns != nullptr && ns[0] != '\0') {
+        result += ns;
+        result += '.';
+    }
+    if (name != nullptr) {
+        result += name;
+    }
+    return result;
+}
+
+bool Class::IsSubclassOf(const Class& base) const {
+    if (m_klass == nullptr || base.m_klass == nullptr) {
+        return false;
+    }
+    for (Il2CppClass* current = m_klass; current != nullptr; current = current->_1.parent) {
+        if (current == base.m_klass) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Class::IsValueType() const {
+    return m_klass != nullptr && m_klass->_1.byval_arg.type() == IL2CPP_TYPE_VALUETYPE;
+}
+
+bool Class::IsEnum() const {
+    if (!IsValueType()) {
+        return false;
+    }
+    Class parent = Parent();
+    const char* name = parent.Name();
+    const char* ns = parent.Namespace();
+    return name != nullptr && std::strcmp(name, "Enum") == 0 && ns != nullptr &&
+           std::strcmp(ns, "System") == 0;
+}
+
+size_t Class::MethodCount() const {
+    return m_klass != nullptr ? m_klass->_2.method_count : 0;
+}
+
+Method Class::MethodAt(size_t index) const {
+    if (m_klass == nullptr || index >= m_klass->_2.method_count || m_klass->_1.methods == nullptr) {
+        return {};
+    }
+    return Method(m_klass->_1.methods[index]);
+}
+
+Method Class::GetMethod(const char* name, int argc) const {
+    if (m_klass == nullptr || name == nullptr || m_klass->_1.methods == nullptr) {
+        return {};
+    }
+    for (uint16_t i = 0; i < m_klass->_2.method_count; ++i) {
+        const MethodInfo* info = m_klass->_1.methods[i];
+        if (info == nullptr || info->name == nullptr) {
+            continue;
+        }
+        if (std::strcmp(info->name, name) != 0) {
+            continue;
+        }
+        if (argc >= 0 && info->parameters_count != static_cast<uint8_t>(argc)) {
+            continue;
+        }
+        return Method(info);
+    }
+    return {};
+}
+
+Method Class::GetMethod(std::string_view name, int argc) const {
+    if (m_klass == nullptr || m_klass->_1.methods == nullptr) {
+        return {};
+    }
+    for (uint16_t i = 0; i < m_klass->_2.method_count; ++i) {
+        const MethodInfo* info = m_klass->_1.methods[i];
+        if (info == nullptr || info->name == nullptr) {
+            continue;
+        }
+        if (name.compare(info->name) != 0) {
+            continue;
+        }
+        if (argc >= 0 && info->parameters_count != static_cast<uint8_t>(argc)) {
+            continue;
+        }
+        return Method(info);
+    }
+    return {};
+}
+
+size_t Class::FieldCount() const {
+    return m_klass != nullptr ? m_klass->_2.field_count : 0;
+}
+
+FieldInfo* Class::FieldAt(size_t index) const {
+    if (m_klass == nullptr || index >= m_klass->_2.field_count || m_klass->_1.fields == nullptr) {
+        return nullptr;
+    }
+    return &m_klass->_1.fields[index];
+}
+
+FieldInfo* Class::GetField(const char* name) const {
+    if (m_klass == nullptr || name == nullptr) {
+        return nullptr;
+    }
+    const auto& api = api::Get();
+    if (api.class_get_field_from_name != nullptr) {
+        return api.class_get_field_from_name(m_klass, name);
+    }
+    for (uint16_t i = 0; i < m_klass->_2.field_count; ++i) {
+        FieldInfo* field = FieldAt(i);
+        if (field != nullptr && field->name != nullptr && std::strcmp(field->name, name) == 0) {
+            return field;
+        }
+    }
+    return nullptr;
+}
+
+void* Class::UnboxedData(const Il2CppObject* object) const {
+    if (object == nullptr) {
+        return nullptr;
+    }
+    return const_cast<uint8_t*>(reinterpret_cast<const uint8_t*>(object)) + sizeof(Il2CppObject);
+}
+
+Il2CppReflectionType* Class::TypeObject() const {
+    if (m_klass == nullptr) {
+        return nullptr;
+    }
+    const auto& api = api::Get();
+    if (api.type_get_object == nullptr) {
+        return nullptr;
+    }
+    return api.type_get_object(&m_klass->_1.byval_arg);
+}
+
+void* Class::StaticFieldAddress(FieldInfo* field) const {
+    if (m_klass == nullptr || field == nullptr || m_klass->static_fields == nullptr) {
+        return nullptr;
+    }
+    return static_cast<uint8_t*>(m_klass->static_fields) + field->offset;
+}
+
+}  // namespace pha::il2cpp
