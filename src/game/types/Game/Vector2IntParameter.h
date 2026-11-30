@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) Vector2IntParameter : ::pha::game::UnityEngine_Rendering_VolumeParameter_Vector2Int_ {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Vector2IntParameter");
+        return klass;
+    }
 };
 
 static_assert(sizeof(Vector2IntParameter) == 0x20, "sizeof(Vector2IntParameter)");

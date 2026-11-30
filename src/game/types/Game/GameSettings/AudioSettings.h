@@ -36,6 +36,10 @@ struct GameSettings_AudioSettings : ::pha::il2cpp::Il2CppObject {
     uint8_t _pad_0x24[0x4];
     ::pha::il2cpp::Il2CppString* microphoneDevice;  // 0x28
     ::pha::il2cpp::Il2CppString* outputDevice;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameSettings.AudioSettings");
+        return klass;
+    }
 };
 
 static_assert(offsetof(GameSettings_AudioSettings, AudioHasBeenSet) == 0x10, "GameSettings_AudioSettings.AudioHasBeenSet");

@@ -39,6 +39,10 @@ struct Achievement_t : ::pha::il2cpp::Il2CppObject {
     int32_t m_maxValue;  // 0x38
     int32_t m_trophyId;  // 0x3c
     ::pha::il2cpp::Il2CppString* m_xboxId;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Achievement_t");
+        return klass;
+    }
 };
 
 static_assert(offsetof(Achievement_t, m_eAchievementID) == 0x10, "Achievement_t.m_eAchievementID");

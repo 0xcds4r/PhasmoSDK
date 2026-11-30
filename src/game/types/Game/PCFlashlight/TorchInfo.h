@@ -35,6 +35,10 @@ struct PCFlashlight_TorchInfo : ::pha::il2cpp::Il2CppObject {
     float innerSpotAngle;  // 0x20
     float spotAngle;  // 0x24
     ::pha::unity::Color color;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("PCFlashlight.TorchInfo");
+        return klass;
+    }
 };
 
 static_assert(offsetof(PCFlashlight_TorchInfo, lightType) == 0x10, "PCFlashlight_TorchInfo.lightType");

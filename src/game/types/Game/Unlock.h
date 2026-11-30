@@ -34,6 +34,10 @@ struct Unlock : ::pha::il2cpp::Il2CppObject {
     uint8_t _pad_0x14[0x4];
     ::pha::game::UnityEngine_Sprite* unlockImage;  // 0x18
     ::pha::il2cpp::Il2CppString* unlockName;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unlock");
+        return klass;
+    }
 };
 
 static_assert(offsetof(Unlock, unlockType) == 0x10, "Unlock.unlockType");

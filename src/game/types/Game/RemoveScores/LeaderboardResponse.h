@@ -36,6 +36,10 @@ struct RemoveScores_LeaderboardResponse : ::pha::il2cpp::Il2CppObject {
     int32_t total;  // 0x20
     uint8_t _pad_0x24[0x4];
     ::pha::game::System_Collections_Generic_List_RemoveScores_LeaderboardEntry_* results;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RemoveScores.LeaderboardResponse");
+        return klass;
+    }
 };
 
 static_assert(offsetof(RemoveScores_LeaderboardResponse, tier) == 0x10, "RemoveScores_LeaderboardResponse.tier");

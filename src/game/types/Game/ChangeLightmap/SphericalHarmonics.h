@@ -29,6 +29,10 @@ using il2cpp::Il2CppString;
 
 struct ChangeLightmap_SphericalHarmonics : ::pha::il2cpp::Il2CppObject {
     Il2CppArray<float>* coefficients;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ChangeLightmap.SphericalHarmonics");
+        return klass;
+    }
 };
 
 static_assert(offsetof(ChangeLightmap_SphericalHarmonics, coefficients) == 0x10, "ChangeLightmap_SphericalHarmonics.coefficients");

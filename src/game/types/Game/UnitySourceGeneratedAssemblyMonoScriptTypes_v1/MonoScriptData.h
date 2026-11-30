@@ -33,6 +33,10 @@ struct UnitySourceGeneratedAssemblyMonoScriptTypes_v1_MonoScriptData {
     int32_t TotalTypes;  // 0x10
     int32_t TotalFiles;  // 0x14
     bool IsEditorOnly;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnitySourceGeneratedAssemblyMonoScriptTypes_v1.MonoScriptData");
+        return klass;
+    }
     uint8_t _tail_0x19[0x7];
 };
 

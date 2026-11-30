@@ -30,6 +30,10 @@ using il2cpp::Il2CppString;
 struct HalloweenCauldron_RecipeItem : ::pha::il2cpp::Il2CppObject {
     int32_t itemType;  // 0x10
     int32_t count;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("HalloweenCauldron.RecipeItem");
+        return klass;
+    }
 };
 
 static_assert(offsetof(HalloweenCauldron_RecipeItem, itemType) == 0x10, "HalloweenCauldron_RecipeItem.itemType");

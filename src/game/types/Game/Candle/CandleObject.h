@@ -37,6 +37,10 @@ struct Candle_CandleObject : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityEngine_ParticleSystem* blowOutParticles;  // 0x20
     ::pha::unity::Transform* top;  // 0x28
     ::pha::unity::Transform* bottom;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Candle.CandleObject");
+        return klass;
+    }
 };
 
 static_assert(offsetof(Candle_CandleObject, candleRend) == 0x10, "Candle_CandleObject.candleRend");

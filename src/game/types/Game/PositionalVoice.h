@@ -31,6 +31,10 @@ struct Player;
 
 struct PositionalVoice : ::pha::unity::MonoBehaviour {
     ::pha::game::Player* player;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("PositionalVoice");
+        return klass;
+    }
 };
 
 static_assert(offsetof(PositionalVoice, player) == 0x20, "PositionalVoice.player");

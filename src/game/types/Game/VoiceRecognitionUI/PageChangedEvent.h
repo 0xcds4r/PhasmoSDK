@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) VoiceRecognitionUI_PageChangedEvent : ::pha::game::UnityEngine_Events_UnityEvent_int_ {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VoiceRecognitionUI.PageChangedEvent");
+        return klass;
+    }
 };
 
 static_assert(sizeof(VoiceRecognitionUI_PageChangedEvent) == 0x30, "sizeof(VoiceRecognitionUI_PageChangedEvent)");

@@ -29,6 +29,10 @@ using il2cpp::Il2CppString;
 
 struct SettingsData : ::pha::il2cpp::Il2CppObject {
     bool connectWithAlternativePorts;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("SettingsData");
+        return klass;
+    }
     uint8_t _tail_0x11[0x7];
 };
 

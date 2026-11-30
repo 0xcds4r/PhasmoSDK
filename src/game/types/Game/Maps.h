@@ -30,6 +30,10 @@ using il2cpp::Il2CppString;
 struct Maps {
     ::pha::il2cpp::Il2CppString* Name;  // 0x0
     int32_t UniqueID;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Maps");
+        return klass;
+    }
     uint8_t _tail_0xc[0x4];
 };
 

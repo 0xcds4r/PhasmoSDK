@@ -18,9 +18,9 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import difflib
 import json
 import os
+from collections import Counter
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -140,10 +140,11 @@ class Canonicalizer:
 # Reference model (the shipped SDK build) and the new dump
 # ---------------------------------------------------------------------------
 class OldType:
-    __slots__ = ("name", "kind", "fields", "methods", "enum_values")
+    __slots__ = ("name", "dotted", "kind", "fields", "methods", "enum_values")
 
-    def __init__(self, name: str, kind: str) -> None:
+    def __init__(self, name: str, kind: str, dotted: str = "") -> None:
         self.name = name
+        self.dotted = dotted or name
         self.kind = kind
         self.fields: list[tuple[int, str, str]] = []   # offset, ida type, name
         self.methods: list[tuple[bool, str, tuple[str, ...], str]] = []
@@ -161,7 +162,7 @@ def load_old() -> dict[str, OldType]:
         names = {}
         if dumped is not None:
             names = {offset: field_name for field_name, offset in dumped.fields}
-        old = OldType(name, "class")
+        old = OldType(name, "class", dumped.full_name if dumped is not None else name)
         for offset in sorted(offsets):
             old.fields.append((offset, offsets[offset], names.get(offset, "")))
         if dumped is not None:
@@ -288,35 +289,69 @@ class Matcher:
     def align_fields(
         self, old: OldType, dumped: dumpcs.DumpType, canon: Canonicalizer
     ) -> dict[int, str]:
+        """Names fields by anchoring on type-unique fields, then by segments.
+
+        Offsets alone cannot be trusted: the update inserts and removes fields,
+        so everything after an insertion is shifted. Anchors are fields whose
+        type occurs exactly once in both layouts; between two anchors the
+        sequence can be paired in order when the counts agree.
+        """
         old_fields = sorted(old.fields, key=lambda f: f[0])
         new_fields = sorted(
             (f for f in dumped.fields if not f.is_static), key=lambda f: f.offset
         )
-        old_keys = [canon.old(f[1]) for f in old_fields]
-        new_keys = [canon.new(f.type) for f in new_fields]
+        old_types = [canon.old(f[1]) for f in old_fields]
+        new_types = [canon.new(f.type) for f in new_fields]
+        old_count = Counter(t for t in old_types if t != "?")
+        new_count = Counter(t for t in new_types if t != "?")
+
+        anchors: list[tuple[int, int]] = []
+        for old_index, type_name in enumerate(old_types):
+            if type_name == "?" or old_count[type_name] != 1 or new_count.get(type_name) != 1:
+                continue
+            anchors.append((old_index, new_types.index(type_name)))
+        anchors.sort()
+        # Keep only anchors that preserve order (longest increasing subsequence
+        # on the new index).
+        ordered: list[tuple[int, int]] = []
+        for anchor in anchors:
+            if not ordered or anchor[1] > ordered[-1][1]:
+                ordered.append(anchor)
+        anchors = ordered
+
         result: dict[int, str] = {}
-        matcher = difflib.SequenceMatcher(a=old_keys, b=new_keys, autojunk=False)
-        for block in matcher.get_matching_blocks():
-            if block.size == 0:
+
+        def assign(old_index: int, new_index: int) -> None:
+            old_field = old_fields[old_index]
+            if old_field[2]:
+                result[new_fields[new_index].offset] = old_field[2]
+
+        for old_index, new_index in anchors:
+            assign(old_index, new_index)
+
+        boundaries = [(-1, -1)] + anchors + [(len(old_fields), len(new_fields))]
+        for (old_start, new_start), (old_end, new_end) in zip(boundaries, boundaries[1:]):
+            olds = range(old_start + 1, old_end)
+            news = range(new_start + 1, new_end)
+            if len(olds) == len(news):
+                for old_index, new_index in zip(olds, news):
+                    assign(old_index, new_index)
                 continue
-            # Only trust a block when the offset shift is constant across it:
-            # then every field in it provably moved by the same amount.
-            deltas = {
-                new_fields[block.b + index].offset - old_fields[block.a + index][0]
-                for index in range(block.size)
-            }
-            if len(deltas) != 1:
-                continue
-            for index in range(block.size):
-                old_field = old_fields[block.a + index]
-                new_field = new_fields[block.b + index]
-                if old_field[2]:
-                    result[new_field.offset] = old_field[2]
+            # Different sizes: pair only unambiguous types inside the segment.
+            segment_old = Counter(old_types[i] for i in olds if old_types[i] != "?")
+            segment_new = Counter(new_types[j] for j in news if new_types[j] != "?")
+            for old_index in olds:
+                type_name = old_types[old_index]
+                if type_name == "?" or segment_old[type_name] != 1 or segment_new.get(type_name) != 1:
+                    continue
+                new_index = next(j for j in news if new_types[j] == type_name)
+                assign(old_index, new_index)
         return result
 
     def align_methods(
         self, old: OldType, dumped: dumpcs.DumpType, canon: Canonicalizer
     ) -> list[str]:
+        names = [""] * len(dumped.methods)
         old_keys = [
             (static, canon.new(ret), tuple(canon.new(p) for p in params))
             for static, ret, params, _name in old.methods
@@ -325,9 +360,6 @@ class Matcher:
             (m.is_static, canon.new(m.return_type), tuple(canon.new(p) for p in m.params))
             for m in dumped.methods
         ]
-        names = [""] * len(dumped.methods)
-        # A signature is a much better key than the position: the update adds
-        # and removes methods, which breaks sequence alignment.
         old_by_key: dict[tuple, list[str]] = {}
         for key, (_static, _ret, _params, name) in zip(old_keys, old.methods):
             old_by_key.setdefault(key, []).append(name)
@@ -336,13 +368,29 @@ class Matcher:
             new_by_key.setdefault(key, []).append(index)
         for key, indices in new_by_key.items():
             candidates = old_by_key.get(key, [])
-            # Ambiguous duplicates (identical signatures) are only trusted when
-            # the counts agree, so we never shift a name onto a wrong method.
             if len(candidates) == len(indices):
                 for index, name in zip(indices, candidates):
                     names[index] = name
-        return names
 
+        # Second pass: same (static, arity, return type) and unique on both
+        # sides. Signatures that changed a parameter type still pair up.
+        def coarse(key: tuple) -> tuple:
+            static, ret, params = key
+            return (static, len(params), ret)
+
+        old_coarse: dict[tuple, list[str]] = {}
+        for key, (_static, _ret, _params, name) in zip(old_keys, old.methods):
+            old_coarse.setdefault(coarse(key), []).append(name)
+        new_coarse: dict[tuple, list[int]] = {}
+        for index, key in enumerate(new_keys):
+            if names[index]:
+                continue
+            new_coarse.setdefault(coarse(key), []).append(index)
+        for key, indices in new_coarse.items():
+            candidates = old_coarse.get(key, [])
+            if len(indices) == 1 and len(candidates) == 1:
+                names[indices[0]] = candidates[0]
+        return names
 
 def main() -> int:
     parser = argparse.ArgumentParser()

@@ -47,6 +47,10 @@ struct Prestige : ::pha::game::UnityEngine_ScriptableObject {
     ::pha::unity::Color expFillColor;  // 0xa0
     ::pha::unity::Color expBackgroundColor;  // 0xb0
     ::pha::unity::Color expTextColor;  // 0xc0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Prestige");
+        return klass;
+    }
 };
 
 static_assert(offsetof(Prestige, RoleType) == 0x18, "Prestige.RoleType");

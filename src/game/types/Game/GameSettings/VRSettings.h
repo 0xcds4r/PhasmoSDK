@@ -43,6 +43,10 @@ struct GameSettings_VRSettings : ::pha::il2cpp::Il2CppObject {
     int32_t turningSpeedValue;  // 0x20
     int32_t beltOffsetValue;  // 0x24
     bool foveatedRenderingValue;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameSettings.VRSettings");
+        return klass;
+    }
     uint8_t _tail_0x29[0x7];
 };
 

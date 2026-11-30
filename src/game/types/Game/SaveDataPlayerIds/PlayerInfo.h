@@ -34,6 +34,10 @@ struct SaveDataPlayerIds_PlayerInfo {
     ::pha::game::PhotonPlayerId _PhotonId_k__BackingField;  // 0x0
     ::pha::game::PlatformPlayerId _PlatformId_k__BackingField;  // 0x10
     ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("SaveDataPlayerIds.PlayerInfo");
+        return klass;
+    }
 };
 
 static_assert(sizeof(SaveDataPlayerIds_PlayerInfo) == 0x28, "sizeof(SaveDataPlayerIds_PlayerInfo)");

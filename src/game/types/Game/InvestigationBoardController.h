@@ -28,6 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) InvestigationBoardController : ::pha::unity::MonoBehaviour {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("InvestigationBoardController");
+        return klass;
+    }
 };
 
 static_assert(sizeof(InvestigationBoardController) == 0x20, "sizeof(InvestigationBoardController)");

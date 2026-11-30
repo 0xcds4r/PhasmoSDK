@@ -37,6 +37,10 @@ struct ObjectiveValues : ::pha::game::UnityEngine_ScriptableObject {
     uint8_t _pad_0x29[0x3];
     int32_t requiredLevel;  // 0x2c
     int32_t moneyReward;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ObjectiveValues");
+        return klass;
+    }
     uint8_t _tail_0x34[0x4];
 };
 

@@ -41,6 +41,10 @@ struct LevelController_SmallMapVariation : ::pha::il2cpp::Il2CppObject {
     Il2CppArray<::pha::unity::GameObject*>* objectsToDisable;  // 0x38
     Il2CppArray<::pha::unity::Transform*>* fuseboxSpawns;  // 0x40
     Il2CppArray<::pha::game::BlockedZone*>* blockedZones;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LevelController.SmallMapVariation");
+        return klass;
+    }
 };
 
 static_assert(offsetof(LevelController_SmallMapVariation, name) == 0x10, "LevelController_SmallMapVariation.name");

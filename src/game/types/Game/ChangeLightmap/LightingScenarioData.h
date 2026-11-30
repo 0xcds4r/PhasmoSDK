@@ -39,6 +39,10 @@ struct ChangeLightmap_LightingScenarioData : ::pha::il2cpp::Il2CppObject {
     int32_t lightmapsMode;  // 0x30
     uint8_t _pad_0x34[0x4];
     Il2CppArray<::pha::game::ChangeLightmap_SphericalHarmonics*>* lightProbes;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ChangeLightmap.LightingScenarioData");
+        return klass;
+    }
 };
 
 static_assert(offsetof(ChangeLightmap_LightingScenarioData, rendererInfos) == 0x10, "ChangeLightmap_LightingScenarioData.rendererInfos");

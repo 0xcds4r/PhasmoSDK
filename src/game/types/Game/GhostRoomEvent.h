@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) GhostRoomEvent : ::pha::game::UnityEngine_Events_UnityEvent_LevelRoom__LevelRoom_ {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GhostRoomEvent");
+        return klass;
+    }
 };
 
 static_assert(sizeof(GhostRoomEvent) == 0x30, "sizeof(GhostRoomEvent)");

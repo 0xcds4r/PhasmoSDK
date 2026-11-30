@@ -32,6 +32,10 @@ struct PhotonObjectInteract;
 struct HalloweenItem : ::pha::unity::MonoBehaviour {
     ::pha::game::PhotonObjectInteract* PhotonObjectInteract;  // 0x20
     int32_t itemType;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("HalloweenItem");
+        return klass;
+    }
     uint8_t _tail_0x2c[0x4];
 };
 

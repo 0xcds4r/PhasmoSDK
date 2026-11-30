@@ -31,6 +31,10 @@ struct StateModel : ::pha::il2cpp::Il2CppObject {
     int32_t stateNumber;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::unity::GameObject* go;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("StateModel");
+        return klass;
+    }
 };
 
 static_assert(offsetof(StateModel, stateNumber) == 0x10, "StateModel.stateNumber");

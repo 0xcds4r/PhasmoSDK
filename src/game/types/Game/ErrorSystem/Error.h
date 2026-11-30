@@ -30,6 +30,10 @@ using il2cpp::Il2CppString;
 struct ErrorSystem_Error {
     ::pha::il2cpp::Il2CppString* Message;  // 0x0
     ::pha::il2cpp::Il2CppString* CreatedAt;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ErrorSystem.Error");
+        return klass;
+    }
 };
 
 static_assert(offsetof(ErrorSystem_Error, Message) == 0x0, "ErrorSystem_Error.Message");

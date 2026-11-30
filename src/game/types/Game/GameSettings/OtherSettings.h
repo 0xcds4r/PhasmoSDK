@@ -43,6 +43,10 @@ struct GameSettings_OtherSettings : ::pha::il2cpp::Il2CppObject {
     float highlightCursorOpacityValue;  // 0x34
     ::pha::il2cpp::Il2CppString* storedNotificationDate;  // 0x38
     int32_t EULA;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameSettings.OtherSettings");
+        return klass;
+    }
     uint8_t _tail_0x44[0x4];
 };
 

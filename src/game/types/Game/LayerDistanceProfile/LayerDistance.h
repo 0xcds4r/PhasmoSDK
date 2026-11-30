@@ -30,6 +30,10 @@ using il2cpp::Il2CppString;
 struct LayerDistanceProfile_LayerDistance : ::pha::il2cpp::Il2CppObject {
     ::pha::unity::LayerMask layerMask;  // 0x10
     float distance;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LayerDistanceProfile.LayerDistance");
+        return klass;
+    }
 };
 
 static_assert(offsetof(LayerDistanceProfile_LayerDistance, layerMask) == 0x10, "LayerDistanceProfile_LayerDistance.layerMask");

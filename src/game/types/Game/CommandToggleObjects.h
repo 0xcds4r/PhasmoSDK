@@ -31,6 +31,10 @@ struct System_Collections_Generic_List_GameObject_;
 
 struct CommandToggleObjects : ::pha::unity::MonoBehaviour {
     ::pha::game::System_Collections_Generic_List_GameObject_* objectsToToggle;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("CommandToggleObjects");
+        return klass;
+    }
 };
 
 static_assert(offsetof(CommandToggleObjects, objectsToToggle) == 0x20, "CommandToggleObjects.objectsToToggle");

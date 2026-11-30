@@ -33,6 +33,10 @@ struct GhostController_ThayeAge {
     float huntSpeed;  // 0x8
     float interactionRateModifier;  // 0xc
     float ghostEventRateModifier;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GhostController.ThayeAge");
+        return klass;
+    }
 };
 
 static_assert(offsetof(GhostController_ThayeAge, age) == 0x0, "GhostController_ThayeAge.age");

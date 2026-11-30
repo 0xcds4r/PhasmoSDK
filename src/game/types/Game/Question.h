@@ -33,6 +33,10 @@ struct Question {
     ::pha::game::System_Collections_Generic_List_string_* questions;  // 0x0
     int32_t questionType;  // 0x8
     int32_t sanityDrain;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Question");
+        return klass;
+    }
 };
 
 static_assert(offsetof(Question, questions) == 0x0, "Question.questions");

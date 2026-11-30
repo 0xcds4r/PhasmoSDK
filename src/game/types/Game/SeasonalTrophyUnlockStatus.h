@@ -30,6 +30,10 @@ using il2cpp::Il2CppString;
 struct SeasonalTrophyUnlockStatus {
     bool HasPersonalUnlock;  // 0x0
     bool HasCommunityUnlock;  // 0x1
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("SeasonalTrophyUnlockStatus");
+        return klass;
+    }
 };
 
 static_assert(offsetof(SeasonalTrophyUnlockStatus, HasPersonalUnlock) == 0x0, "SeasonalTrophyUnlockStatus.HasPersonalUnlock");

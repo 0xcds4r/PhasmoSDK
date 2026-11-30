@@ -41,6 +41,10 @@ struct GameSettings_GameplaySettings : ::pha::il2cpp::Il2CppObject {
     int32_t NL;  // 0x38
     int32_t L;  // 0x3c
     bool sprintMode;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameSettings.GameplaySettings");
+        return klass;
+    }
     uint8_t _tail_0x41[0x7];
 };
 

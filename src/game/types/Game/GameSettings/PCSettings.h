@@ -36,6 +36,10 @@ struct GameSettings_PCSettings : ::pha::il2cpp::Il2CppObject {
     bool invertedYLookValue;  // 0x1e
     uint8_t _pad_0x1f[0x1];
     ::pha::il2cpp::Il2CppString* ControlOverrides;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameSettings.PCSettings");
+        return klass;
+    }
 };
 
 static_assert(offsetof(GameSettings_PCSettings, cursorBrightnessValue) == 0x10, "GameSettings_PCSettings.cursorBrightnessValue");

@@ -32,6 +32,10 @@ struct CloudEvents_LegacyGetBadgeResponse : ::pha::il2cpp::Il2CppObject {
     int32_t legacyAccent;  // 0x14
     int32_t legacyBackground;  // 0x18
     int32_t legacyColor;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("CloudEvents.LegacyGetBadgeResponse");
+        return klass;
+    }
 };
 
 static_assert(offsetof(CloudEvents_LegacyGetBadgeResponse, legacyLevel) == 0x10, "CloudEvents_LegacyGetBadgeResponse.legacyLevel");

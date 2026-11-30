@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) RandomWeather_WeatherEvent : ::pha::game::UnityEngine_Events_UnityEvent_LevelValues_WeatherProfiles_ {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RandomWeather.WeatherEvent");
+        return klass;
+    }
 };
 
 static_assert(sizeof(RandomWeather_WeatherEvent) == 0x30, "sizeof(RandomWeather_WeatherEvent)");

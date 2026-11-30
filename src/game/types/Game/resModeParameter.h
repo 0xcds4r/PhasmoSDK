@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) resModeParameter : ::pha::game::UnityEngine_Rendering_VolumeParameter_ResolutionMode_ {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("resModeParameter");
+        return klass;
+    }
 };
 
 static_assert(sizeof(resModeParameter) == 0x20, "sizeof(resModeParameter)");

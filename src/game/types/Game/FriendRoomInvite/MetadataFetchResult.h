@@ -32,6 +32,10 @@ struct FriendRoomInvite_MetadataFetchResult {
     uint8_t _pad_0x1[0x7];
     ::pha::il2cpp::Il2CppString* Region;  // 0x8
     ::pha::il2cpp::Il2CppString* RoomCode;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("FriendRoomInvite.MetadataFetchResult");
+        return klass;
+    }
 };
 
 static_assert(offsetof(FriendRoomInvite_MetadataFetchResult, Success) == 0x0, "FriendRoomInvite_MetadataFetchResult.Success");

@@ -28,6 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct appAttributes {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("appAttributes");
+        return klass;
+    }
     uint8_t _tail_0x0[0x1];
 };
 

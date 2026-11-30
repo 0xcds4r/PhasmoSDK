@@ -34,6 +34,10 @@ struct EVPRecorder_CurveAudioClip : ::pha::il2cpp::Il2CppObject {
     ::pha::il2cpp::Il2CppString* name;  // 0x10
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* audioClips;  // 0x18
     ::pha::game::UnityEngine_AnimationCurve* animationCurve;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("EVPRecorder.CurveAudioClip");
+        return klass;
+    }
 };
 
 static_assert(offsetof(EVPRecorder_CurveAudioClip, name) == 0x10, "EVPRecorder_CurveAudioClip.name");

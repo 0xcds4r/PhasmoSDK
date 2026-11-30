@@ -33,6 +33,10 @@ struct Difficulty;
 
 struct WeeklyDifficultyChallenges : ::pha::game::UnityEngine_ScriptableObject {
     Il2CppArray<::pha::game::Difficulty*>* weeklyDifficultyList;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("WeeklyDifficultyChallenges");
+        return klass;
+    }
 };
 
 static_assert(offsetof(WeeklyDifficultyChallenges, weeklyDifficultyList) == 0x18, "WeeklyDifficultyChallenges.weeklyDifficultyList");

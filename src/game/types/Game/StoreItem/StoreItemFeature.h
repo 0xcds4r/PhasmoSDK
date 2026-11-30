@@ -37,6 +37,10 @@ struct StoreItem_StoreItemFeature : ::pha::il2cpp::Il2CppObject {
     int32_t feature;  // 0x28
     float floatValue;  // 0x2c
     float qualityLevel;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("StoreItem.StoreItemFeature");
+        return klass;
+    }
     uint8_t _tail_0x34[0x4];
 };
 

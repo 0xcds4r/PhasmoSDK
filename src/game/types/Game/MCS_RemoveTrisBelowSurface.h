@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) MCS_RemoveTrisBelowSurface : ::pha::game::MeshCombineStudio_MCS_RemoveTris {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MCS_RemoveTrisBelowSurface");
+        return klass;
+    }
 };
 
 static_assert(sizeof(MCS_RemoveTrisBelowSurface) == 0x30, "sizeof(MCS_RemoveTrisBelowSurface)");

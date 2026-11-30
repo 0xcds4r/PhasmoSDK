@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) MinMaxAttribute : ::pha::game::UnityEngine_PropertyAttribute {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MinMaxAttribute");
+        return klass;
+    }
 };
 
 static_assert(sizeof(MinMaxAttribute) == 0x10, "sizeof(MinMaxAttribute)");

@@ -48,6 +48,10 @@ struct Map : ::pha::game::UnityEngine_ScriptableObject {
     int32_t uniqueMapID;  // 0x70
     int32_t activityID;  // 0x74
     int32_t unlockAtLevel;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Map");
+        return klass;
+    }
     uint8_t _tail_0x7c[0x4];
 };
 

@@ -30,6 +30,10 @@ using il2cpp::Il2CppString;
 struct StoreSDKManager_PlatformInvite {
     ::pha::il2cpp::Il2CppString* region;  // 0x0
     ::pha::il2cpp::Il2CppString* roomCode;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("StoreSDKManager.PlatformInvite");
+        return klass;
+    }
 };
 
 static_assert(offsetof(StoreSDKManager_PlatformInvite, region) == 0x0, "StoreSDKManager_PlatformInvite.region");

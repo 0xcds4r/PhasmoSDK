@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) Network_MicrophoneEvent : ::pha::game::UnityEngine_Events_UnityEvent_string_ {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Network.MicrophoneEvent");
+        return klass;
+    }
 };
 
 static_assert(sizeof(Network_MicrophoneEvent) == 0x30, "sizeof(Network_MicrophoneEvent)");

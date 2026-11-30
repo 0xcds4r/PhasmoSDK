@@ -35,6 +35,10 @@ struct LightmapSwitcher_LightmapSet {
     Il2CppArray<::pha::game::UnityEngine_Texture2D*>* lightmaps;  // 0x0
     Il2CppArray<::pha::game::UnityEngine_LightmapData*>* lightmapData;  // 0x8
     Il2CppArray<::pha::game::UnityEngine_Cubemap*>* reflectionCubemaps;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LightmapSwitcher.LightmapSet");
+        return klass;
+    }
 };
 
 static_assert(offsetof(LightmapSwitcher_LightmapSet, lightmaps) == 0x0, "LightmapSwitcher_LightmapSet.lightmaps");

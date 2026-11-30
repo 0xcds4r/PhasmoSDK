@@ -32,6 +32,10 @@ using il2cpp::Il2CppString;
 struct StoreSDKManager_PlayerCommsRestrictionState {
     ::pha::game::PlatformPlayerId id;  // 0x0
     bool restricted;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("StoreSDKManager.PlayerCommsRestrictionState");
+        return klass;
+    }
     uint8_t _tail_0x11[0x7];
 };
 

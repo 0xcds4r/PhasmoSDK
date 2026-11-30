@@ -33,6 +33,10 @@ struct Voxelize_VoxelizedMesh : ::pha::il2cpp::Il2CppObject {
     Il2CppArray<uint8_t>* volume;  // 0x10
     ::pha::unity::Bounds bounds;  // 0x18
     ::pha::game::Voxelize_Int3 voxels;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Voxelize.VoxelizedMesh");
+        return klass;
+    }
     uint8_t _tail_0x3c[0x4];
 };
 

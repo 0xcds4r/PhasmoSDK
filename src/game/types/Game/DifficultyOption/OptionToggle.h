@@ -31,6 +31,10 @@ struct DifficultyOption_OptionToggle : ::pha::il2cpp::Il2CppObject {
     ::pha::unity::GameObject* option;  // 0x10
     int32_t compare;  // 0x18
     int32_t value;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DifficultyOption.OptionToggle");
+        return klass;
+    }
 };
 
 static_assert(offsetof(DifficultyOption_OptionToggle, option) == 0x10, "DifficultyOption_OptionToggle.option");

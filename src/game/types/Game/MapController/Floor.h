@@ -31,6 +31,10 @@ struct MapController_Floor : ::pha::il2cpp::Il2CppObject {
     int32_t floorType;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::unity::Transform* floor;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MapController.Floor");
+        return klass;
+    }
 };
 
 static_assert(offsetof(MapController_Floor, floorType) == 0x10, "MapController_Floor.floorType");

@@ -33,6 +33,10 @@ struct Wish {
     int32_t wishType;  // 0x0
     uint8_t _pad_0x4[0x4];
     ::pha::game::System_Collections_Generic_List_string_* wishes;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Wish");
+        return klass;
+    }
 };
 
 static_assert(offsetof(Wish, wishType) == 0x0, "Wish.wishType");

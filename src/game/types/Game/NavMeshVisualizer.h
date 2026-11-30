@@ -36,6 +36,10 @@ struct NavMeshVisualizer : ::pha::unity::MonoBehaviour {
     Il2CppArray<::pha::game::Unity_AI_Navigation_NavMeshSurface*>* navMeshSurfaces;  // 0x28
     ::pha::game::System_Collections_Generic_List_MeshFilter_* meshFilters;  // 0x30
     ::pha::game::System_Collections_Generic_List_MeshRenderer_* meshRenderers;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("NavMeshVisualizer");
+        return klass;
+    }
 };
 
 static_assert(offsetof(NavMeshVisualizer, meshColors) == 0x20, "NavMeshVisualizer.meshColors");

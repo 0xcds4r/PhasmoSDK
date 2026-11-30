@@ -36,6 +36,10 @@ struct RewardUI : ::pha::unity::MonoBehaviour {
     ::pha::game::TMPro_TextMeshProUGUI* nameText;  // 0x28
     ::pha::game::TMPro_TextMeshProUGUI* amountText;  // 0x30
     ::pha::game::UnityEngine_UI_Image* strikethrough;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RewardUI");
+        return klass;
+    }
 };
 
 static_assert(offsetof(RewardUI, objective) == 0x20, "RewardUI.objective");

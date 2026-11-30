@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) MainManager_DifficultyEvent : ::pha::game::UnityEngine_Events_UnityEvent_Difficulty_ {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MainManager.DifficultyEvent");
+        return klass;
+    }
 };
 
 static_assert(sizeof(MainManager_DifficultyEvent) == 0x30, "sizeof(MainManager_DifficultyEvent)");

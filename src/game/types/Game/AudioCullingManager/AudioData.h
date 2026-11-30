@@ -38,6 +38,10 @@ struct AudioCullingManager_AudioData {
     bool loop;  // 0x1c
     bool audible;  // 0x1d
     bool deregister;  // 0x1e
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("AudioCullingManager.AudioData");
+        return klass;
+    }
     uint8_t _tail_0x1f[0x1];
 };
 

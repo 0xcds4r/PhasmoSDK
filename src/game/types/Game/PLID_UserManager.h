@@ -28,6 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) PLID_UserManager : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("PLID_UserManager");
+        return klass;
+    }
 };
 
 static_assert(sizeof(PLID_UserManager) == 0x10, "sizeof(PLID_UserManager)");

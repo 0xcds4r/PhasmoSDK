@@ -34,6 +34,10 @@ struct GameSettings_NetworkSettings : ::pha::il2cpp::Il2CppObject {
     ::pha::il2cpp::Il2CppString* BanInfo;  // 0x28
     bool DisableCrossplay;  // 0x30
     bool altPortsValue;  // 0x31
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameSettings.NetworkSettings");
+        return klass;
+    }
     uint8_t _tail_0x32[0x6];
 };
 

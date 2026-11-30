@@ -30,6 +30,10 @@ using il2cpp::Il2CppString;
 struct RemoveScores_EntryMetadata : ::pha::il2cpp::Il2CppObject {
     ::pha::il2cpp::Il2CppString* platform;  // 0x10
     ::pha::il2cpp::Il2CppString* platformAccountId;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RemoveScores.EntryMetadata");
+        return klass;
+    }
 };
 
 static_assert(offsetof(RemoveScores_EntryMetadata, platform) == 0x10, "RemoveScores_EntryMetadata.platform");

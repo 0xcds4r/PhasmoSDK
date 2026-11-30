@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) BlendModeParameter : ::pha::game::UnityEngine_Rendering_VolumeParameter_BlendingMode_ {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("BlendModeParameter");
+        return klass;
+    }
 };
 
 static_assert(sizeof(BlendModeParameter) == 0x20, "sizeof(BlendModeParameter)");

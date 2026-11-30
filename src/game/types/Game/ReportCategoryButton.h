@@ -35,6 +35,10 @@ struct ReportCategoryButton : ::pha::unity::MonoBehaviour {
     uint8_t _pad_0x24[0x4];
     ::pha::game::UnityEngine_UI_Button* button;  // 0x28
     ::pha::game::UnityEngine_UI_Image* cross;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ReportCategoryButton");
+        return klass;
+    }
 };
 
 static_assert(offsetof(ReportCategoryButton, reportCategory) == 0x20, "ReportCategoryButton.reportCategory");

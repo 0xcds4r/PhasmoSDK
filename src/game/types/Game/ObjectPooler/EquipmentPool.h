@@ -32,6 +32,10 @@ struct StoreItem;
 struct ObjectPooler_EquipmentPool : ::pha::il2cpp::Il2CppObject {
     ::pha::game::StoreItem* item;  // 0x10
     Il2CppArray<::pha::unity::GameObject*>* objects;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ObjectPooler.EquipmentPool");
+        return klass;
+    }
 };
 
 static_assert(offsetof(ObjectPooler_EquipmentPool, item) == 0x10, "ObjectPooler_EquipmentPool.item");

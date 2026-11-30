@@ -33,6 +33,10 @@ struct LODSampleLODScene_SceneCamera : ::pha::il2cpp::Il2CppObject {
     float m_far;  // 0x1c
     ::pha::unity::Vector3 m_v3InitialCameraPosition;  // 0x20
     ::pha::unity::Vector3 m_v3ViewDir;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LODSampleLODScene.SceneCamera");
+        return klass;
+    }
 };
 
 static_assert(offsetof(LODSampleLODScene_SceneCamera, m_camera) == 0x10, "LODSampleLODScene_SceneCamera.m_camera");

@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) FisheyeTypeParameter : ::pha::game::UnityEngine_Rendering_VolumeParameter_FisheyeTypeEnum_ {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("FisheyeTypeParameter");
+        return klass;
+    }
 };
 
 static_assert(sizeof(FisheyeTypeParameter) == 0x20, "sizeof(FisheyeTypeParameter)");

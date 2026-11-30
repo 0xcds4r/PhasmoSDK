@@ -36,6 +36,10 @@ struct LevelUnlock : ::pha::il2cpp::Il2CppObject {
     int32_t money;  // 0x20
     uint8_t _pad_0x24[0x4];
     ::pha::il2cpp::Il2CppString* difficulty;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LevelUnlock");
+        return klass;
+    }
 };
 
 static_assert(offsetof(LevelUnlock, equipment) == 0x10, "LevelUnlock.equipment");

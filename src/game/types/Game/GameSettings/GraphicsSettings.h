@@ -57,6 +57,10 @@ struct GameSettings_GraphicsSettings : ::pha::il2cpp::Il2CppObject {
     int32_t fsr;  // 0x68
     int32_t fsrSharpness;  // 0x6c
     float fsrSharpnessAmount;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameSettings.GraphicsSettings");
+        return klass;
+    }
     uint8_t _tail_0x74[0x4];
 };
 

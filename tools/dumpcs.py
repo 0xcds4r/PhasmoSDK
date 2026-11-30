@@ -149,7 +149,9 @@ def parse(path: str) -> dict[str, DumpType]:
                 name = type_match.group("name")
                 dumped = DumpType(
                     namespace=namespace,
-                    name=name,
+                    # Keep generic arguments so `Expression` and
+                    # `Expression<TDelegate>` do not collapse onto one key.
+                    name=name + (type_match.group("generic") or ""),
                     kind=type_match.group("kind"),
                 )
                 bases = type_match.group("bases")

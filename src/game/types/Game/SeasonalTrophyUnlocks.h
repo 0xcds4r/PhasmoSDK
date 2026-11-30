@@ -32,6 +32,10 @@ struct SeasonalTrophyUnlocks : ::pha::il2cpp::Il2CppObject {
     uint8_t _pad_0x14[0x4];
     Il2CppArray<::pha::il2cpp::Il2CppString*>* communityUnlocks;  // 0x18
     ::pha::il2cpp::Il2CppString* personalUnlock;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("SeasonalTrophyUnlocks");
+        return klass;
+    }
 };
 
 static_assert(offsetof(SeasonalTrophyUnlocks, seasonalEvent) == 0x10, "SeasonalTrophyUnlocks.seasonalEvent");

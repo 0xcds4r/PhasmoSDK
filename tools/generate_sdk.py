@@ -353,6 +353,11 @@ def log(message: str) -> None:
 
 
 MAX_IDENT = 90
+# Packed layouts and skipped sizeof asserts are needed for the obfuscated build
+# whose metadata packs fields without natural alignment; the reference build
+# keeps the original emission so regeneration stays byte-identical.
+PACKED_LAYOUT = os.environ.get("PHA_PACKED") == "1"
+SKIP_SIZE_ASSERT = os.environ.get("PHA_SKIP_SIZE_ASSERT") == "1"
 
 
 def shorten_ident(name: str) -> str:
@@ -378,13 +383,19 @@ def sanitize_ident(name: str) -> str:
 
 
 def cpp_name(name: str) -> str:
-    """Identifier used for a generated type, shortened past FS/SDK limits."""
-    if len(name) <= MAX_IDENT:
-        return sanitize_ident(name)
+    """C++ identifier of a generated type (no length limit)."""
+    return sanitize_ident(name)
+
+
+def file_name(name: str) -> str:
+    """File stem of a generated header, kept inside filesystem limits."""
+    ident = sanitize_ident(name)
+    if len(ident) <= MAX_IDENT:
+        return ident
     import hashlib
 
     digest = hashlib.sha1(name.encode("utf-8", "replace")).hexdigest()[:8]
-    return sanitize_ident(f"{name[:MAX_IDENT - 9]}_{digest}")
+    return f"{ident[:MAX_IDENT - 9]}_{digest}"
 
 
 # ---------------------------------------------------------------------------
@@ -949,7 +960,7 @@ def clamp_external_bases(
         if info is None or not dumped.fields or not info.base:
             continue
         parent = layout.get(info.base)
-        if parent is None or (info.base in dumps and dumps[info.base].fields):
+        if parent is None:
             continue
         first = min(offset for _field, offset in dumped.fields) - HEADER_SIZE
         if first < 0:
@@ -1190,7 +1201,14 @@ def render_methods(
 ) -> list[str]:
     """Member functions for one class, resolved through il2cpp metadata."""
     if not dumped.methods and not dumped.properties and not extra:
-        return []
+        # Still expose the class handle: StaticClass() is what FindObjectOfType
+        # and the GetComponent<T> templates need.
+        return [
+            "    static il2cpp::Class StaticClass() {",
+            f'        static const il2cpp::Class klass = il2cpp::Class::Find("{dumped.full_name}");',
+            "        return klass;",
+            "    }",
+        ]
 
     entries: list[tuple[str, str, list[tuple[str, str]], bool, list[str]]] = []
     # (kind, name, params[(cpp_type, cpp_name)], is_static, ambiguous)
@@ -1396,7 +1414,7 @@ def build_type_paths(
         if name in paths:
             return paths[name]
         if name in guard:
-            return f"game/types/Game/{sanitize_ident(name)}.h"
+            return f"game/types/Game/{cpp_name(name)}.h"
         guard.add(name)
 
         dumped = dumps.get(name)
@@ -1427,7 +1445,7 @@ def build_type_paths(
         if namespace and namespace.replace(".", "_") not in namespaces:
             namespace, short = "", name
         directory = namespace.replace(".", "/") if namespace else "Game"
-        path = f"game/types/{directory}/{cpp_name(short)}.h"
+        path = f"game/types/{directory}/{file_name(short)}.h"
         paths[name] = path
         return path
 
@@ -1502,7 +1520,7 @@ def render_type_files(
         if info.is_value_type:
             base = ""
         elif info.base and info.base in layout and info.base not in RENAME:
-            base = f" : ::pha::game::{sanitize_ident(info.base)}"
+            base = f" : ::pha::game::{cpp_name(info.base)}"
         elif info.base and info.base in RENAME:
             base = f" : ::pha::{RENAME[info.base]}"
         else:
@@ -1537,12 +1555,15 @@ def render_type_files(
             exact = True
 
         if not exact and not info.is_value_type:
-            # Pin the alignment so sizeof matches the size recorded for
-            # derived classes (the compiler would otherwise be free to pick a
-            # smaller alignment than the manager guarantees).
             lines[0] = f"struct alignas({info.alignment}) {ident}{base} {{"
+        if PACKED_LAYOUT:
+            # Managed layouts pack references on 4-byte boundaries; explicit
+            # padding encodes every offset, so the compiler must not realign.
+            lines[0] = f"struct {ident}{base} {{"
 
         field_offsets: list[tuple[str, int]] = []
+        skipped_before = len(skipped)
+        truncated_before = stats["truncated"]
         ordered_members = (
             sorted(info.members, key=lambda m: m[1]) if exact else info.members
         )
@@ -1596,6 +1617,8 @@ def render_type_files(
         emitted_size[name] = body_size
 
         body = "\n".join(lines)
+        if PACKED_LAYOUT:
+            body = "#pragma pack(push, 1)\n" + body + "\n#pragma pack(pop)"
         asserts: list[str] = []
         if exact:
             for member_name, absolute in field_offsets:
@@ -1603,7 +1626,8 @@ def render_type_files(
                     f"static_assert(offsetof({ident}, {sanitize_ident(member_name)}) == {absolute:#x}, "
                     f'"{name}.{member_name}");'
                 )
-        asserts.append(f'static_assert(sizeof({ident}) == {body_size:#x}, "sizeof({name})");')
+        if not SKIP_SIZE_ASSERT:
+            asserts.append(f'static_assert(sizeof({ident}) == {body_size:#x}, "sizeof({name})");')
 
         by_value, forward = type_file_dependencies(body)
         if info.base and info.base in layout and info.base not in RENAME:
@@ -1622,7 +1646,7 @@ def render_type_files(
             if dep in paths
         )
         forwards = "\n".join(
-            f"struct {sanitize_ident(dep)};" for dep in sorted(forward)
+            f"struct {cpp_name(dep)};" for dep in sorted(forward)
         )
 
         files[paths[name]] = (

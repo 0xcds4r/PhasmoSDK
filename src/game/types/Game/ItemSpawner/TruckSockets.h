@@ -34,6 +34,10 @@ struct ItemSpawner_TruckSockets : ::pha::il2cpp::Il2CppObject {
     ::pha::il2cpp::Il2CppString* socketName;  // 0x10
     Il2CppArray<::pha::game::PCSocket*>* sockets;  // 0x18
     ::pha::game::StoreItem* storeItem;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ItemSpawner.TruckSockets");
+        return klass;
+    }
 };
 
 static_assert(offsetof(ItemSpawner_TruckSockets, socketName) == 0x10, "ItemSpawner_TruckSockets.socketName");

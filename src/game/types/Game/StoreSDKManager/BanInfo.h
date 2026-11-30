@@ -32,6 +32,10 @@ struct StoreSDKManager_BanInfo : ::pha::il2cpp::Il2CppObject {
     uint8_t _pad_0x14[0x4];
     ::pha::il2cpp::Il2CppString* reason;  // 0x18
     ::pha::il2cpp::Il2CppString* finishDateAsEpoch;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("StoreSDKManager.BanInfo");
+        return klass;
+    }
 };
 
 static_assert(offsetof(StoreSDKManager_BanInfo, banStatus) == 0x10, "StoreSDKManager_BanInfo.banStatus");

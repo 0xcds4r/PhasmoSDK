@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) TruckEvent : ::pha::game::UnityEngine_Events_UnityEvent_Player__bool_ {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TruckEvent");
+        return klass;
+    }
 };
 
 static_assert(sizeof(TruckEvent) == 0x30, "sizeof(TruckEvent)");

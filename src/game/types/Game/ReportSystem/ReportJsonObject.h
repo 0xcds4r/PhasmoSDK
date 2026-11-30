@@ -39,6 +39,10 @@ struct ReportSystem_ReportJsonObject : ::pha::il2cpp::Il2CppObject {
     ::pha::il2cpp::Il2CppString* reportDate;  // 0x50
     ::pha::il2cpp::Il2CppString* reportID;  // 0x58
     ::pha::il2cpp::Il2CppString* platform;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ReportSystem.ReportJsonObject");
+        return klass;
+    }
 };
 
 static_assert(offsetof(ReportSystem_ReportJsonObject, steamID) == 0x10, "ReportSystem_ReportJsonObject.steamID");

@@ -36,6 +36,10 @@ struct SimplifyMeshPreview_ShowcaseObject : ::pha::il2cpp::Il2CppObject {
     ::pha::unity::Vector3 m_rotationAxis;  // 0x30
     uint8_t _pad_0x3c[0x4];
     ::pha::il2cpp::Il2CppString* m_description;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("SimplifyMeshPreview.ShowcaseObject");
+        return klass;
+    }
 };
 
 static_assert(offsetof(SimplifyMeshPreview_ShowcaseObject, m_meshSimplify) == 0x10, "SimplifyMeshPreview_ShowcaseObject.m_meshSimplify");

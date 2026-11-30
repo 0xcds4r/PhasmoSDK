@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) RebindActionUI_UpdateBindingUIEvent : ::pha::game::UnityEngine_Events_UnityEvent_RebindActionUI__string__string__string_ {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RebindActionUI.UpdateBindingUIEvent");
+        return klass;
+    }
 };
 
 static_assert(sizeof(RebindActionUI_UpdateBindingUIEvent) == 0x30, "sizeof(RebindActionUI_UpdateBindingUIEvent)");

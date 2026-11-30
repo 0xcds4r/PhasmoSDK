@@ -32,6 +32,10 @@ struct TextLocaliserUI_PlatformOverride {
     uint8_t _pad_0x4[0x4];
     ::pha::il2cpp::Il2CppString* key;  // 0x8
     int32_t spriteIndex;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TextLocaliserUI.PlatformOverride");
+        return klass;
+    }
     uint8_t _tail_0x14[0x4];
 };
 

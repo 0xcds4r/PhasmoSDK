@@ -33,6 +33,10 @@ struct System_Collections_Generic_List_LevelUnlock_;
 
 struct LevelUnlocks : ::pha::game::UnityEngine_ScriptableObject {
     ::pha::game::System_Collections_Generic_List_LevelUnlock_* allUnlocks;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LevelUnlocks");
+        return klass;
+    }
 };
 
 static_assert(offsetof(LevelUnlocks, allUnlocks) == 0x18, "LevelUnlocks.allUnlocks");

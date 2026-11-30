@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) maskChannelModeParameter : ::pha::game::UnityEngine_Rendering_VolumeParameter_maskChannelMode_ {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("maskChannelModeParameter");
+        return klass;
+    }
 };
 
 static_assert(sizeof(maskChannelModeParameter) == 0x20, "sizeof(maskChannelModeParameter)");

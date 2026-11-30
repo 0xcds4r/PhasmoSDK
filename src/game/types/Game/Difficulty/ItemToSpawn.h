@@ -33,6 +33,10 @@ struct Difficulty_ItemToSpawn : ::pha::il2cpp::Il2CppObject {
     ::pha::il2cpp::Il2CppString* name;  // 0x10
     ::pha::game::StoreItem* equipment;  // 0x18
     int32_t amount;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Difficulty.ItemToSpawn");
+        return klass;
+    }
     uint8_t _tail_0x24[0x4];
 };
 

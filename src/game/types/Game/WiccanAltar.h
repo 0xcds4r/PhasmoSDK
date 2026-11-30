@@ -46,6 +46,10 @@ struct WiccanAltar : ::pha::unity::MonoBehaviour {
     ::pha::unity::Renderer* rend;  // 0x60
     ::pha::game::Photon_Pun_PhotonView* view;  // 0x68
     bool inUse;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("WiccanAltar");
+        return klass;
+    }
     uint8_t _tail_0x71[0x7];
 };
 

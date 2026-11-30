@@ -31,6 +31,10 @@ struct Recognissimo_SpeechSource;
 
 struct VoiceChatListener : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Recognissimo_SpeechSource* voiceRecognitionSpeechSource;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VoiceChatListener");
+        return klass;
+    }
 };
 
 static_assert(offsetof(VoiceChatListener, voiceRecognitionSpeechSource) == 0x10, "VoiceChatListener.voiceRecognitionSpeechSource");

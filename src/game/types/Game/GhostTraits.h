@@ -45,6 +45,10 @@ struct GhostTraits {
     int32_t deathLength;  // 0x34
     int32_t favouriteRoomID;  // 0x38
     bool isWhisper;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GhostTraits");
+        return klass;
+    }
     uint8_t _tail_0x3d[0x3];
 };
 

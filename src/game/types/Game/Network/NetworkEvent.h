@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) Network_NetworkEvent : ::pha::game::UnityEngine_Events_UnityEvent_Player_ {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Network.NetworkEvent");
+        return klass;
+    }
 };
 
 static_assert(sizeof(Network_NetworkEvent) == 0x30, "sizeof(Network_NetworkEvent)");

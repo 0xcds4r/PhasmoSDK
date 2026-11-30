@@ -36,6 +36,10 @@ struct SoundController_FloorMixer : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityEngine_Audio_AudioMixerGroup* audioMixerGroup;  // 0x18
     ::pha::game::UnityEngine_Audio_AudioMixerSnapshot* audioMixerSnapshot;  // 0x20
     float floorStartYPos;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("SoundController.FloorMixer");
+        return klass;
+    }
     uint8_t _tail_0x2c[0x4];
 };
 

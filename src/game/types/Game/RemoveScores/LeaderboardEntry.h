@@ -37,6 +37,10 @@ struct RemoveScores_LeaderboardEntry : ::pha::il2cpp::Il2CppObject {
     uint8_t _pad_0x2c[0x4];
     ::pha::il2cpp::Il2CppString* tier;  // 0x30
     ::pha::game::RemoveScores_EntryMetadata* metadata;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RemoveScores.LeaderboardEntry");
+        return klass;
+    }
 };
 
 static_assert(offsetof(RemoveScores_LeaderboardEntry, playerId) == 0x10, "RemoveScores_LeaderboardEntry.playerId");

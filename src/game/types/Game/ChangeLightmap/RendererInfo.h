@@ -31,6 +31,10 @@ struct ChangeLightmap_RendererInfo : ::pha::il2cpp::Il2CppObject {
     ::pha::unity::Renderer* renderer;  // 0x10
     int32_t lightmapIndex;  // 0x18
     ::pha::unity::Vector4 lightmapOffsetScale;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ChangeLightmap.RendererInfo");
+        return klass;
+    }
     uint8_t _tail_0x2c[0x4];
 };
 

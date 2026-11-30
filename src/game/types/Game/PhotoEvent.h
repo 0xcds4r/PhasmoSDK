@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) PhotoEvent : ::pha::game::UnityEngine_Events_UnityEvent_Photo_ {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("PhotoEvent");
+        return klass;
+    }
 };
 
 static_assert(sizeof(PhotoEvent) == 0x30, "sizeof(PhotoEvent)");

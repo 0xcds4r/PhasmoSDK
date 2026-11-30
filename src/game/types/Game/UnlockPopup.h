@@ -31,6 +31,10 @@ struct System_Collections_Generic_List_Unlock_;
 
 struct UnlockPopup : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_List_Unlock_* unlocks;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnlockPopup");
+        return klass;
+    }
 };
 
 static_assert(offsetof(UnlockPopup, unlocks) == 0x10, "UnlockPopup.unlocks");

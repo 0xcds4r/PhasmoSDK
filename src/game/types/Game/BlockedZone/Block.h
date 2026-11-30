@@ -30,6 +30,10 @@ using il2cpp::Il2CppString;
 struct BlockedZone_Block : ::pha::il2cpp::Il2CppObject {
     ::pha::unity::GameObject* clutterObject;  // 0x10
     Il2CppArray<::pha::unity::Renderer*>* allRenderers;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("BlockedZone.Block");
+        return klass;
+    }
 };
 
 static_assert(offsetof(BlockedZone_Block, clutterObject) == 0x10, "BlockedZone_Block.clutterObject");

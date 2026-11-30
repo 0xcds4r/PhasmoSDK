@@ -33,6 +33,10 @@ struct PlayerEquipment : ::pha::il2cpp::Il2CppObject {
     ::pha::game::StoreItem* storeItem;  // 0x10
     int32_t committedAmount;  // 0x18
     int32_t committedTier;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("PlayerEquipment");
+        return klass;
+    }
 };
 
 static_assert(offsetof(PlayerEquipment, storeItem) == 0x10, "PlayerEquipment.storeItem");

@@ -32,6 +32,10 @@ struct VoiceRecognitionUI_VRUIButton {
     int32_t questionType;  // 0x8
     int32_t wishType;  // 0xc
     int32_t page;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VoiceRecognitionUI.VRUIButton");
+        return klass;
+    }
     uint8_t _tail_0x14[0x4];
 };
 

@@ -34,6 +34,10 @@ struct JournalController_JournalTab : ::pha::il2cpp::Il2CppObject {
     ::pha::unity::GameObject* pauseMenuPage;  // 0x18
     float min;  // 0x20
     float max;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("JournalController.JournalTab");
+        return klass;
+    }
 };
 
 static_assert(offsetof(JournalController_JournalTab, button) == 0x10, "JournalController_JournalTab.button");

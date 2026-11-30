@@ -21,7 +21,7 @@
 #include "unity/Types.h"
 
 #include "game/types/Game/StoreSDKManager/PlatformInvite.h"
-#include "game/types/Game/System_Runtime_CompilerServices_AsyncTaskMethodBuilder_FriendRoomInvite_MetadataFetchResult_.h"
+#include "game/types/Game/System_Runtime_CompilerServices_AsyncTaskMethodBuilder_FriendRoomInvite_MetadataF_924ff98b.h"
 
 namespace pha::game {
 

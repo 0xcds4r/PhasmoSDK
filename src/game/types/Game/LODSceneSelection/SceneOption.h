@@ -30,6 +30,10 @@ using il2cpp::Il2CppString;
 struct LODSceneSelection_SceneOption : ::pha::il2cpp::Il2CppObject {
     ::pha::il2cpp::Il2CppString* m_sceneName;  // 0x10
     ::pha::il2cpp::Il2CppString* m_sceneDisplayName;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LODSceneSelection.SceneOption");
+        return klass;
+    }
 };
 
 static_assert(offsetof(LODSceneSelection_SceneOption, m_sceneName) == 0x10, "LODSceneSelection_SceneOption.m_sceneName");

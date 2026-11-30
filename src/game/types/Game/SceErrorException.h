@@ -31,6 +31,10 @@ using il2cpp::Il2CppString;
 
 struct SceErrorException : ::pha::game::System_Exception {
     int32_t SceErrorCode;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("SceErrorException");
+        return klass;
+    }
     uint8_t _tail_0x94[0x4];
 };
 

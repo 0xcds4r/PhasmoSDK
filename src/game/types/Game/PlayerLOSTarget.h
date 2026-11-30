@@ -31,6 +31,10 @@ struct Player;
 
 struct PlayerLOSTarget : ::pha::unity::MonoBehaviour {
     ::pha::game::Player* player;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("PlayerLOSTarget");
+        return klass;
+    }
 };
 
 static_assert(offsetof(PlayerLOSTarget, player) == 0x20, "PlayerLOSTarget.player");

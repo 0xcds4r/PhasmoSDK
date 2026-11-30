@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) AuthenticationEvent : ::pha::game::UnityEngine_Events_UnityEvent_Authenticate_AuthenticationType_ {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("AuthenticationEvent");
+        return klass;
+    }
 };
 
 static_assert(sizeof(AuthenticationEvent) == 0x30, "sizeof(AuthenticationEvent)");

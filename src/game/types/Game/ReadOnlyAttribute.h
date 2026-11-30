@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) ReadOnlyAttribute : ::pha::game::UnityEngine_PropertyAttribute {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ReadOnlyAttribute");
+        return klass;
+    }
 };
 
 static_assert(sizeof(ReadOnlyAttribute) == 0x10, "sizeof(ReadOnlyAttribute)");

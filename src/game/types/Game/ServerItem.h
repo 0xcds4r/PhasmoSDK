@@ -41,6 +41,10 @@ struct ServerItem : ::pha::unity::MonoBehaviour {
     ::pha::game::UnityEngine_UI_Slider* playerVolumeSlider;  // 0x48
     ::pha::game::UnityEngine_UI_Text* playerVolumeValue;  // 0x50
     ::pha::game::Photon_Realtime_Player* photonPlayer;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ServerItem");
+        return klass;
+    }
 };
 
 static_assert(offsetof(ServerItem, playerName) == 0x20, "ServerItem.playerName");

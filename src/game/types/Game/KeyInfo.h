@@ -36,6 +36,10 @@ struct KeyInfo : ::pha::game::UnityEngine_ScriptableObject {
     uint8_t _pad_0x1c[0x4];
     ::pha::il2cpp::Il2CppString* localeID;  // 0x20
     ::pha::game::UnityEngine_Sprite* journalSprite;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("KeyInfo");
+        return klass;
+    }
 };
 
 static_assert(offsetof(KeyInfo, keyType) == 0x18, "KeyInfo.keyType");

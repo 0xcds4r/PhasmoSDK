@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) MCS_RemoveOverlappingTris : ::pha::game::MeshCombineStudio_MCS_RemoveTris {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MCS_RemoveOverlappingTris");
+        return klass;
+    }
 };
 
 static_assert(sizeof(MCS_RemoveOverlappingTris) == 0x30, "sizeof(MCS_RemoveOverlappingTris)");

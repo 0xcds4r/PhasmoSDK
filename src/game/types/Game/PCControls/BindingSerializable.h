@@ -30,6 +30,10 @@ using il2cpp::Il2CppString;
 struct PCControls_BindingSerializable {
     ::pha::il2cpp::Il2CppString* id;  // 0x0
     ::pha::il2cpp::Il2CppString* path;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("PCControls.BindingSerializable");
+        return klass;
+    }
 };
 
 static_assert(offsetof(PCControls_BindingSerializable, id) == 0x0, "PCControls_BindingSerializable.id");

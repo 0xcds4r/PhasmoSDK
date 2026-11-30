@@ -30,6 +30,10 @@ using il2cpp::Il2CppString;
 struct ErrorManager_BanJsonObject : ::pha::il2cpp::Il2CppObject {
     ::pha::il2cpp::Il2CppString* steamID;  // 0x10
     ::pha::il2cpp::Il2CppString* reportID;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ErrorManager.BanJsonObject");
+        return klass;
+    }
 };
 
 static_assert(offsetof(ErrorManager_BanJsonObject, steamID) == 0x10, "ErrorManager_BanJsonObject.steamID");

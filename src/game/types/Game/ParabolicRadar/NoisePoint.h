@@ -37,6 +37,10 @@ struct ParabolicRadar_NoisePoint : ::pha::il2cpp::Il2CppObject {
     ::pha::game::TMPro_TMP_Text* text;  // 0x20
     ::pha::unity::GameObject* upArrow;  // 0x28
     ::pha::unity::GameObject* downArrow;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ParabolicRadar.NoisePoint");
+        return klass;
+    }
 };
 
 static_assert(offsetof(ParabolicRadar_NoisePoint, noise) == 0x10, "ParabolicRadar_NoisePoint.noise");

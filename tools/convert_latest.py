@@ -76,9 +76,10 @@ class Naming:
         self.renames: list[tuple[str, str]] = []
         for flat, dumped in new.items():
             emitted = self.dotted[flat]
-            for source in {dumped.full_name, dumped.name}:
-                if source and source != emitted:
-                    self.renames.append((source, emitted))
+            # Only replace fully qualified mentions: replacing a bare short name
+            # would mangle unrelated types (Vector3 inside System.Numerics).
+            if dumped.full_name and dumped.full_name != emitted:
+                self.renames.append((dumped.full_name, emitted))
         self.renames.sort(key=lambda item: len(item[0]), reverse=True)
 
     def _resolve_all(self) -> None:
@@ -90,16 +91,18 @@ class Naming:
                 return flat
             old_flat = self.matcher.new_to_old.get(flat)
             if old_flat is not None:
-                short = old_flat
+                old_type = self.matcher.old[old_flat]
+                # Layout-only reference types have no dotted name; fall back to
+                # the name as written in the new dump.
+                if "." in old_type.dotted:
+                    short = old_type.dotted.rsplit(".", 1)[-1]
+                else:
+                    short = sanitize(dumped.short_name)
                 if dumped.parent:
                     parent_flat = self._parent_flat(dumped)
                     parent_old = self.matcher.new_to_old.get(parent_flat)
                     if parent_old and old_flat.startswith(parent_old + "_"):
                         short = old_flat[len(parent_old) + 1:]
-                else:
-                    prefix = (dumped.namespace + "_") if dumped.namespace else ""
-                    if prefix and old_flat.startswith(prefix):
-                        short = old_flat[len(prefix):]
             else:
                 short = sanitize(dumped.short_name)
             if dumped.parent and flat not in guard:
@@ -127,6 +130,34 @@ class Naming:
         parent = dumped.parent or ""
         base = f"{dumped.namespace}.{parent}" if dumped.namespace else parent
         return base.replace(".", "_")
+
+    def resolve_base(self, dumped: dumpcs.DumpType, base: str) -> str:
+        """Resolves a base class name written relative to the declaring type."""
+        candidates = [base]
+        if dumped.namespace:
+            candidates.append(f"{dumped.namespace}.{base}")
+        candidates.append(self.rewrite(base))
+        own_flat = dumped.flat_name
+        for candidate in candidates:
+            flat = candidate.replace(".", "_")
+            target = self.new.get(flat)
+            if (
+                target is not None
+                and flat != own_flat
+                and target.kind.startswith(("class", "struct"))
+                and self.dotted.get(flat) != self.dotted.get(own_flat)
+            ):
+                return self.dotted[flat]
+        # Unique short-name match across the whole dump.
+        short = base.split(".")[-1]
+        matches = [
+            flat for flat, t in self.new.items()
+            if t.short_name == short and flat != own_flat
+            and t.kind.startswith(("class", "struct"))
+        ]
+        if len(matches) == 1:
+            return self.dotted[matches[0]]
+        return self.rewrite(base)
 
     def rewrite(self, text: str) -> str:
         for old, new in self.renames:
@@ -190,13 +221,23 @@ def main() -> int:
         # header); dump.cs prints absolute offsets.
         shift = 0 if dumped.kind.startswith(("struct", "enum")) else 0x10
         members = []
+        used_names: dict[str, int] = {}
         for field in dumped.fields:
             if field.is_static:
                 continue
+            field_name = (
+                sanitize(field.name)
+                if not dumpcs.is_obfuscated(field.name)
+                else f"field_{field.offset:x}"
+            )
+            if field_name in used_names:
+                used_names[field_name] += 1
+                field_name = f"{field_name}_{used_names[field_name]}"
+            else:
+                used_names[field_name] = 1
             members.append(
                 {
-                    "name": sanitize(field.name) if not dumpcs.is_obfuscated(field.name)
-                    else f"field_{field.offset:x}",
+                    "name": field_name,
                     "offset": max(field.offset - shift, 0),
                     "size": type_size(field.type, kinds, {}),
                     "type": "cs:" + naming.rewrite(field.type),
@@ -204,7 +245,7 @@ def main() -> int:
             )
         base_member = []
         if dumped.bases:
-            base_flat = naming.rewrite(dumped.bases[0]).replace(".", "_")
+            base_flat = naming.resolve_base(dumped, dumped.bases[0]).replace(".", "_")
             base_member = [{"name": "", "offset": 0, "size": 0, "type": base_flat + "_Fields"}]
         entries.append(
             {"name": naming.dotted[flat].replace(".", "_") + "_Fields",
@@ -212,12 +253,15 @@ def main() -> int:
         )
 
     by_namespace: dict[str, list[str]] = defaultdict(list)
+    import shutil as _shutil
+    _shutil.rmtree(os.path.join(args.out, "sharpdump"), ignore_errors=True)
+    _shutil.rmtree(os.path.join(args.out, "dump"), ignore_errors=True)
     os.makedirs(os.path.join(args.out, "sharpdump", "Assembly-CSharp"), exist_ok=True)
     written = 0
     for flat, dumped in new.items():
         emitted = naming.dotted[flat]
         namespace, _, short = emitted.rpartition(".")
-        entry_name = naming.rewrite(dumped.bases[0]) if dumped.bases else ""
+        entry_name = naming.resolve_base(dumped, dumped.bases[0]) if dumped.bases else ""
         kind = dumped.kind.split("-")[0]
         if "-generic" in dumped.kind:
             continue
@@ -240,16 +284,17 @@ def main() -> int:
         names = matcher.method_names.get(flat, [])
         for position, method in enumerate(dumped.methods):
             name = names[position] if position < len(names) else ""
-            if not name:
-                continue
+            if not name and not dumpcs.is_obfuscated(method.name):
+                # Names that survived obfuscation are usable as-is.
+                name = sanitize(method.name)
             params = ", ".join(
                 f"{naming.rewrite(p)} a{pos}" for pos, p in enumerate(method.params)
             )
             modifier = "public static" if method.is_static else "public"
             body.append('\t[Address(RVA = "0x0", Offset = "0x0", VA = "0x0")]')
-            body.append(
-                f"\t{modifier} {naming.rewrite(method.return_type)} {name}({params}) {{ }}"
-            )
+            body.append(f"\t{modifier} {naming.rewrite(method.return_type)} {name}({params})")
+            body.append("\t{")
+            body.append("\t}")
             index += 1
         body.append("}")
         if namespace:
@@ -265,7 +310,8 @@ def main() -> int:
             handle.write("\n".join(body) + "\n")
         written += 1
 
-    with open(os.path.join(args.out, "types.json"), "w", encoding="utf-8") as handle:
+    os.makedirs(os.path.join(args.out, "dump"), exist_ok=True)
+    with open(os.path.join(args.out, "dump", "types.json"), "w", encoding="utf-8") as handle:
         json.dump(entries, handle)
 
     print(f"  types.json entries: {len(entries)}")

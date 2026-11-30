@@ -30,6 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct alignas(8) preLParameter : ::pha::game::UnityEngine_Rendering_VolumeParameter_effectPresets_ {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("preLParameter");
+        return klass;
+    }
 };
 
 static_assert(sizeof(preLParameter) == 0x20, "sizeof(preLParameter)");
