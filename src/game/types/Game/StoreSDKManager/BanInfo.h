@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct StoreSDKManager_BanInfo : ::pha::il2cpp::Il2CppObject {
     int32_t banStatus;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* reason;  // 0x18
-    ::pha::game::System_String* finishDateAsEpoch;  // 0x20
+    ::pha::il2cpp::Il2CppString* reason;  // 0x18
+    ::pha::il2cpp::Il2CppString* finishDateAsEpoch;  // 0x20
 };
 
 static_assert(offsetof(StoreSDKManager_BanInfo, banStatus) == 0x10, "StoreSDKManager_BanInfo.banStatus");

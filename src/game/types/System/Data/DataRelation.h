@@ -34,22 +34,21 @@ struct System_Data_DataSet;
 struct System_Data_ForeignKeyConstraint;
 struct System_Data_PropertyCollection;
 struct System_Data_UniqueConstraint;
-struct System_String;
 
 struct alignas(8) System_Data_DataRelation : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Data_DataSet* _dataSet;  // 0x10
     ::pha::game::System_Data_PropertyCollection* _extendedProperties;  // 0x18
-    ::pha::game::System_String* _relationName;  // 0x20
+    ::pha::il2cpp::Il2CppString* _relationName;  // 0x20
     ::pha::game::System_Data_DataKey _childKey;  // 0x28
     ::pha::game::System_Data_DataKey _parentKey;  // 0x30
     ::pha::game::System_Data_UniqueConstraint* _parentKeyConstraint;  // 0x38
     ::pha::game::System_Data_ForeignKeyConstraint* _childKeyConstraint;  // 0x40
-    Il2CppArray<::pha::game::System_String*>* _parentColumnNames;  // 0x48
-    Il2CppArray<::pha::game::System_String*>* _childColumnNames;  // 0x50
-    ::pha::game::System_String* _parentTableName;  // 0x58
-    ::pha::game::System_String* _childTableName;  // 0x60
-    ::pha::game::System_String* _parentTableNamespace;  // 0x68
-    ::pha::game::System_String* _childTableNamespace;  // 0x70
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _parentColumnNames;  // 0x48
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _childColumnNames;  // 0x50
+    ::pha::il2cpp::Il2CppString* _parentTableName;  // 0x58
+    ::pha::il2cpp::Il2CppString* _childTableName;  // 0x60
+    ::pha::il2cpp::Il2CppString* _parentTableNamespace;  // 0x68
+    ::pha::il2cpp::Il2CppString* _childTableNamespace;  // 0x70
     bool _nested;  // 0x78
     bool _createConstraints;  // 0x79
     bool _checkMultipleNested;  // 0x7a

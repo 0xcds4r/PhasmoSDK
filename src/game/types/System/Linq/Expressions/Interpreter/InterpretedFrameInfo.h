@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Linq_Expressions_Interpreter_DebugInfo;
-struct System_String;
 
 struct System_Linq_Expressions_Interpreter_InterpretedFrameInfo {
-    ::pha::game::System_String* _methodName;  // 0x0
+    ::pha::il2cpp::Il2CppString* _methodName;  // 0x0
     ::pha::game::System_Linq_Expressions_Interpreter_DebugInfo* _debugInfo;  // 0x8
 };
 

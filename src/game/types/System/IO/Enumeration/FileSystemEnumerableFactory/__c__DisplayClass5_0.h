@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_IO_EnumerationOptions;
-struct System_String;
 
 struct alignas(8) System_IO_Enumeration_FileSystemEnumerableFactory___c__DisplayClass5_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* expression;  // 0x10
+    ::pha::il2cpp::Il2CppString* expression;  // 0x10
     ::pha::game::System_IO_EnumerationOptions* options;  // 0x18
 };
 

@@ -50,12 +50,11 @@ struct System_Action_OperationResponse_;
 struct System_Collections_Generic_HashSet_object_;
 struct System_Collections_Generic_List_TypedLobbyInfo_;
 struct System_Collections_Generic_Queue_LoadBalancingClient_CallbackTargetChange_;
-struct System_String;
 
 struct alignas(8) Photon_Realtime_LoadBalancingClient : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Photon_Realtime_LoadBalancingPeer* _LoadBalancingPeer_k__BackingField;  // 0x10
-    ::pha::game::System_String* _AppVersion_k__BackingField;  // 0x18
-    ::pha::game::System_String* _AppId_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _AppVersion_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _AppId_k__BackingField;  // 0x20
     int32_t _ClientType_k__BackingField;  // 0x28
     uint8_t _pad_0x2c[0x4];
     ::pha::game::Photon_Realtime_AuthenticationValues* _AuthValues_k__BackingField;  // 0x30
@@ -66,17 +65,17 @@ struct alignas(8) Photon_Realtime_LoadBalancingClient : ::pha::il2cpp::Il2CppObj
     Il2CppObject* tokenCache;  // 0x48
     bool _IsUsingNameServer_k__BackingField;  // 0x50
     uint8_t _pad_0x51[0x7];
-    ::pha::game::System_String* NameServerHost;  // 0x58
+    ::pha::il2cpp::Il2CppString* NameServerHost;  // 0x58
     bool _UseAlternativeUdpPorts_k__BackingField;  // 0x60
     uint8_t _pad_0x61[0x7];
     ::pha::game::Photon_Realtime_PhotonPortDefinition ServerPortOverrides;  // 0x68
     bool _EnableProtocolFallback_k__BackingField;  // 0x6e
     uint8_t _pad_0x6f[0x1];
-    ::pha::game::System_String* _MasterServerAddress_k__BackingField;  // 0x70
-    ::pha::game::System_String* _GameServerAddress_k__BackingField;  // 0x78
+    ::pha::il2cpp::Il2CppString* _MasterServerAddress_k__BackingField;  // 0x70
+    ::pha::il2cpp::Il2CppString* _GameServerAddress_k__BackingField;  // 0x78
     int32_t _Server_k__BackingField;  // 0x80
     uint8_t _pad_0x84[0x4];
-    ::pha::game::System_String* ProxyServerAddress;  // 0x88
+    ::pha::il2cpp::Il2CppString* ProxyServerAddress;  // 0x88
     int32_t state;  // 0x90
     uint8_t _pad_0x94[0x4];
     ::pha::game::System_Action_ClientState__ClientState_* StateChanged;  // 0x98
@@ -102,12 +101,12 @@ struct alignas(8) Photon_Realtime_LoadBalancingClient : ::pha::il2cpp::Il2CppObj
     int32_t lastJoinType;  // 0x11c
     ::pha::game::Photon_Realtime_EnterRoomParams* enterRoomParamsCache;  // 0x120
     ::pha::game::ExitGames_Client_Photon_OperationResponse* failedRoomEntryOperation;  // 0x128
-    Il2CppArray<::pha::game::System_String*>* friendListRequested;  // 0x130
-    ::pha::game::System_String* _CloudRegion_k__BackingField;  // 0x138
-    ::pha::game::System_String* _CurrentCluster_k__BackingField;  // 0x140
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* friendListRequested;  // 0x130
+    ::pha::il2cpp::Il2CppString* _CloudRegion_k__BackingField;  // 0x138
+    ::pha::il2cpp::Il2CppString* _CurrentCluster_k__BackingField;  // 0x140
     ::pha::game::Photon_Realtime_RegionHandler* RegionHandler;  // 0x148
-    ::pha::game::System_String* bestRegionSummaryFromStorage;  // 0x150
-    ::pha::game::System_String* SummaryToCache;  // 0x158
+    ::pha::il2cpp::Il2CppString* bestRegionSummaryFromStorage;  // 0x150
+    ::pha::il2cpp::Il2CppString* SummaryToCache;  // 0x158
     bool connectToBestRegion;  // 0x160
     uint8_t _pad_0x161[0x7];
     ::pha::game::System_Collections_Generic_Queue_LoadBalancingClient_CallbackTargetChange_* callbackTargetChanges;  // 0x168

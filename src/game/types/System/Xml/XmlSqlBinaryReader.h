@@ -34,7 +34,6 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__XmlSqlBinaryReader_NamespaceDecl_;
 struct System_IO_Stream;
-struct System_String;
 struct System_Text_Encoding;
 struct System_Type;
 struct System_Xml_SecureStringHasher;
@@ -60,10 +59,10 @@ struct alignas(8) System_Xml_XmlSqlBinaryReader : ::pha::game::System_Xml_XmlRea
     ::pha::game::System_Xml_XmlNameTable* xnt;  // 0x60
     bool xntFromSettings;  // 0x68
     uint8_t _pad_0x69[0x7];
-    ::pha::game::System_String* xml;  // 0x70
-    ::pha::game::System_String* xmlns;  // 0x78
-    ::pha::game::System_String* nsxmlns;  // 0x80
-    ::pha::game::System_String* baseUri;  // 0x88
+    ::pha::il2cpp::Il2CppString* xml;  // 0x70
+    ::pha::il2cpp::Il2CppString* xmlns;  // 0x78
+    ::pha::il2cpp::Il2CppString* nsxmlns;  // 0x80
+    ::pha::il2cpp::Il2CppString* baseUri;  // 0x88
     int32_t state;  // 0x90
     int32_t nodetype;  // 0x94
     int32_t token;  // 0x98
@@ -86,7 +85,7 @@ struct alignas(8) System_Xml_XmlSqlBinaryReader : ::pha::game::System_Xml_XmlRea
     bool hasTypedValue;  // 0x10c
     uint8_t _pad_0x10d[0x3];
     ::pha::game::System_Type* valueType;  // 0x110
-    ::pha::game::System_String* stringValue;  // 0x118
+    ::pha::il2cpp::Il2CppString* stringValue;  // 0x118
     ::pha::game::System_Collections_Generic_Dictionary_string__XmlSqlBinaryReader_NamespaceDecl_* namespaces;  // 0x120
     ::pha::game::System_Xml_XmlSqlBinaryReader_NestedBinXml* prevNameInfo;  // 0x128
     ::pha::game::System_Xml_XmlReader* textXmlReader;  // 0x130

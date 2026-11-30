@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Events_UnityEvent;
 
 struct alignas(8) Kinetic_Debugging_BenchmarkTask : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
     ::pha::game::UnityEngine_Events_UnityEvent* benchmarkTask;  // 0x18
     int32_t endCondition;  // 0x20
     float delay;  // 0x24

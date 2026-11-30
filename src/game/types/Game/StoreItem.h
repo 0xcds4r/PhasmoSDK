@@ -31,15 +31,14 @@ using il2cpp::Il2CppString;
 
 struct EquipmentInfo;
 struct StoreItem_StoreItemFeature;
-struct System_String;
 struct UnityEngine_Sprite;
 
 struct StoreItem : ::pha::game::UnityEngine_ScriptableObject {
     int32_t equipmentType;  // 0x18
     int32_t tier;  // 0x1c
-    ::pha::game::System_String* itemName;  // 0x20
-    ::pha::game::System_String* descriptionID;  // 0x28
-    ::pha::game::System_String* loreID;  // 0x30
+    ::pha::il2cpp::Il2CppString* itemName;  // 0x20
+    ::pha::il2cpp::Il2CppString* descriptionID;  // 0x28
+    ::pha::il2cpp::Il2CppString* loreID;  // 0x30
     int32_t cost;  // 0x38
     int32_t upgradeCost;  // 0x3c
     int32_t requiredLevel;  // 0x40

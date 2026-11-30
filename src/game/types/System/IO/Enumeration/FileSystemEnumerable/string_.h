@@ -31,13 +31,12 @@ struct System_IO_EnumerationOptions;
 struct System_IO_Enumeration_FileSystemEnumerable_DelegateEnumerator_TResult_;
 struct System_IO_Enumeration_FileSystemEnumerable_FindPredicate_TResult_;
 struct System_IO_Enumeration_FileSystemEnumerable_FindTransform_TResult_;
-struct System_String;
 
 struct alignas(8) System_IO_Enumeration_FileSystemEnumerable_string_ : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_IO_Enumeration_FileSystemEnumerable_DelegateEnumerator_TResult_* _enumerator;  // 0x10
     ::pha::game::System_IO_Enumeration_FileSystemEnumerable_FindTransform_TResult_* _transform;  // 0x18
     ::pha::game::System_IO_EnumerationOptions* _options;  // 0x20
-    ::pha::game::System_String* _directory;  // 0x28
+    ::pha::il2cpp::Il2CppString* _directory;  // 0x28
     ::pha::game::System_IO_Enumeration_FileSystemEnumerable_FindPredicate_TResult_* _ShouldIncludePredicate_k__BackingField;  // 0x30
     ::pha::game::System_IO_Enumeration_FileSystemEnumerable_FindPredicate_TResult_* _ShouldRecursePredicate_k__BackingField;  // 0x38
 };

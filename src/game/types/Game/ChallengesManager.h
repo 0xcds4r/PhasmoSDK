@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ChallengeUI;
-struct System_String;
 struct TMPro_TextMeshProUGUI;
 
 struct ChallengesManager : ::pha::unity::MonoBehaviour {
@@ -37,8 +36,8 @@ struct ChallengesManager : ::pha::unity::MonoBehaviour {
     int32_t challengePeriod;  // 0x30
     uint8_t _pad_0x34[0x4];
     Il2CppArray<::pha::game::ChallengeType*>* challengeOverrides;  // 0x38
-    ::pha::game::System_String* resetLocalisedValue;  // 0x40
-    ::pha::game::System_String* daysLocalisedValue;  // 0x48
+    ::pha::il2cpp::Il2CppString* resetLocalisedValue;  // 0x40
+    ::pha::il2cpp::Il2CppString* daysLocalisedValue;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ChallengesManager");
         return klass;

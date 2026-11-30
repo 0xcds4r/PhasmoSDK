@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) System_RuntimeType_ListBuilder_T_ : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Object*>* _items;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _items;  // 0x10
     Il2CppObject* _item;  // 0x18
     int32_t _count;  // 0x20
     int32_t _capacity;  // 0x24

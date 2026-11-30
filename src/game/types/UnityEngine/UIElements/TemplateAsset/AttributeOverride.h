@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_UIElements_TemplateAsset_AttributeOverride : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_ElementName;  // 0x10
-    ::pha::game::System_String* m_AttributeName;  // 0x18
-    ::pha::game::System_String* m_Value;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_ElementName;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_AttributeName;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_Value;  // 0x20
 };
 
 static_assert(sizeof(UnityEngine_UIElements_TemplateAsset_AttributeOverride) == 0x28, "sizeof(UnityEngine_UIElements_TemplateAsset_AttributeOverride)");

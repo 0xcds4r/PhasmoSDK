@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Queue_IAsyncResult_;
-struct System_String;
 struct System_Uri;
 struct Unity_Services_Vivox_AudioInputDevices;
 struct Unity_Services_Vivox_AudioOutputDevices;
@@ -39,7 +38,7 @@ struct alignas(8) Unity_Services_Vivox_Client : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Unity_Services_Vivox_AudioInputDevices* _inputDevices;  // 0x18
     ::pha::game::Unity_Services_Vivox_AudioOutputDevices* _outputDevices;  // 0x20
     ::pha::game::System_Uri* _serverUri;  // 0x28
-    ::pha::game::System_String* _connectorHandle;  // 0x30
+    ::pha::il2cpp::Il2CppString* _connectorHandle;  // 0x30
     ::pha::game::System_Collections_Generic_Queue_IAsyncResult_* _pendingConnectorCreateRequests;  // 0x38
     bool _ttsIsInitialized;  // 0x40
     uint8_t _tail_0x41[0x7];

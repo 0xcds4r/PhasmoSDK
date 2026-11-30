@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Mono_Security_ASN1_1;
-struct System_String;
 
 struct alignas(8) Mono_Security_PKCS7_ContentInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* contentType;  // 0x10
+    ::pha::il2cpp::Il2CppString* contentType;  // 0x10
     ::pha::game::Mono_Security_ASN1_1* content;  // 0x18
 };
 

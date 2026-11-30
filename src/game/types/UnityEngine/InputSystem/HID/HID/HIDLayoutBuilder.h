@@ -29,13 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) UnityEngine_InputSystem_HID_HID_HIDLayoutBuilder : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* displayName;  // 0x10
+    ::pha::il2cpp::Il2CppString* displayName;  // 0x10
     ::pha::game::UnityEngine_InputSystem_HID_HID_HIDDeviceDescriptor hidDescriptor;  // 0x18
-    ::pha::game::System_String* parentLayout;  // 0x48
+    ::pha::il2cpp::Il2CppString* parentLayout;  // 0x48
     ::pha::game::System_Type* deviceType;  // 0x50
 };
 

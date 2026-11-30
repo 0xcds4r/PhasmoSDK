@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Drawing_Color : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
     int64_t value;  // 0x18
     int16_t knownColor;  // 0x20
     int16_t state;  // 0x22

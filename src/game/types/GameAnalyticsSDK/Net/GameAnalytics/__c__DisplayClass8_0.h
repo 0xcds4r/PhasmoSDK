@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) GameAnalyticsSDK_Net_GameAnalytics___c__DisplayClass8_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* sdkGameEngineVersion;  // 0x10
+    ::pha::il2cpp::Il2CppString* sdkGameEngineVersion;  // 0x10
 };
 
 static_assert(sizeof(GameAnalyticsSDK_Net_GameAnalytics___c__DisplayClass8_0) == 0x18, "sizeof(GameAnalyticsSDK_Net_GameAnalytics___c__DisplayClass8_0)");

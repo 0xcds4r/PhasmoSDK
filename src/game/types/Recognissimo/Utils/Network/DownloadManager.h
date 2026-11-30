@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Recognissimo_Utils_Network_DownloadManager : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _cacheFilePath;  // 0x10
-    ::pha::game::System_String* _downloadsDirectoryPath;  // 0x18
+    ::pha::il2cpp::Il2CppString* _cacheFilePath;  // 0x10
+    ::pha::il2cpp::Il2CppString* _downloadsDirectoryPath;  // 0x18
     ::pha::game::Recognissimo_Utils_Network_DownloadManager_DownloadsCache _downloadsCache;  // 0x20
 };
 

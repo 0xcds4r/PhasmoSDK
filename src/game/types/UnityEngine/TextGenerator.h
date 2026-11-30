@@ -32,11 +32,10 @@ using il2cpp::Il2CppString;
 struct System_Collections_Generic_List_UICharInfo_;
 struct System_Collections_Generic_List_UILineInfo_;
 struct System_Collections_Generic_List_UIVertex_;
-struct System_String;
 
 struct alignas(8) UnityEngine_TextGenerator : ::pha::il2cpp::Il2CppObject {
     intptr_t m_Ptr;  // 0x10
-    ::pha::game::System_String* m_LastString;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_LastString;  // 0x18
     ::pha::game::UnityEngine_TextGenerationSettings m_LastSettings;  // 0x20
     bool m_HasGenerated;  // 0x80
     uint8_t _pad_0x81[0x3];

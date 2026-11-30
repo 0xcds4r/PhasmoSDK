@@ -31,18 +31,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionScoresByTierRequest : ::pha::game::Unity_Services_Leaderboards_Internal_Leaderboards_LeaderboardsApiBaseRequest {
-    ::pha::game::System_String* _ProjectId_k__BackingField;  // 0x10
-    ::pha::game::System_String* _LeaderboardId_k__BackingField;  // 0x18
-    ::pha::game::System_String* _VersionId_k__BackingField;  // 0x20
-    ::pha::game::System_String* _TierId_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _ProjectId_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _LeaderboardId_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _VersionId_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _TierId_k__BackingField;  // 0x28
     ::pha::game::System_Nullable_int_ _Offset_k__BackingField;  // 0x30
     ::pha::game::System_Nullable_int_ _Limit_k__BackingField;  // 0x38
     ::pha::game::System_Nullable_bool_ _IncludeMetadata_k__BackingField;  // 0x40
     uint8_t _pad_0x42[0x6];
-    ::pha::game::System_String* PathAndQueryParams;  // 0x48
+    ::pha::il2cpp::Il2CppString* PathAndQueryParams;  // 0x48
 };
 
 static_assert(sizeof(Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionScoresByTierRequest) == 0x50, "sizeof(Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionScoresByTierRequest)");

@@ -31,7 +31,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__DtdParser_UndeclaredNotation_;
-struct System_String;
 struct System_Text_StringBuilder;
 struct System_Xml_IDtdParserAdapter;
 struct System_Xml_IDtdParserAdapterWithValidation;
@@ -44,8 +43,8 @@ struct alignas(8) System_Xml_DtdParser : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Xml_XmlNameTable* nameTable;  // 0x20
     ::pha::game::System_Xml_Schema_SchemaInfo* schemaInfo;  // 0x28
     ::pha::game::System_Xml_XmlCharType xmlCharType;  // 0x30
-    ::pha::game::System_String* systemId;  // 0x38
-    ::pha::game::System_String* publicId;  // 0x40
+    ::pha::il2cpp::Il2CppString* systemId;  // 0x38
+    ::pha::il2cpp::Il2CppString* publicId;  // 0x40
     bool normalize;  // 0x48
     bool validate;  // 0x49
     bool supportNamespaces;  // 0x4a
@@ -73,8 +72,8 @@ struct alignas(8) System_Xml_DtdParser : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Xml_LineInfo literalLineInfo;  // 0xa0
     uint16_t literalQuoteChar;  // 0xa8
     uint8_t _pad_0xaa[0x6];
-    ::pha::game::System_String* documentBaseUri;  // 0xb0
-    ::pha::game::System_String* externalDtdBaseUri;  // 0xb8
+    ::pha::il2cpp::Il2CppString* documentBaseUri;  // 0xb0
+    ::pha::il2cpp::Il2CppString* externalDtdBaseUri;  // 0xb8
     ::pha::game::System_Collections_Generic_Dictionary_string__DtdParser_UndeclaredNotation_* undeclaredNotations;  // 0xc0
     Il2CppArray<int32_t>* condSectionEntityIds;  // 0xc8
 };

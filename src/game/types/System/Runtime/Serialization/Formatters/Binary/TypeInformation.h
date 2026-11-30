@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Runtime_Serialization_Formatters_Binary_TypeInformation : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* fullTypeName;  // 0x10
-    ::pha::game::System_String* assemblyString;  // 0x18
+    ::pha::il2cpp::Il2CppString* fullTypeName;  // 0x10
+    ::pha::il2cpp::Il2CppString* assemblyString;  // 0x18
     bool hasTypeForwardedFrom;  // 0x20
     uint8_t _tail_0x21[0x7];
 };

@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Func_InputDevice_;
-struct System_String;
 
 struct UnityEngine_InputSystem_Layouts_InputControlLayout_Collection_PrecompiledLayout {
     ::pha::game::System_Func_InputDevice_* factoryMethod;  // 0x0
-    ::pha::game::System_String* metadata;  // 0x8
+    ::pha::il2cpp::Il2CppString* metadata;  // 0x8
 };
 
 static_assert(sizeof(UnityEngine_InputSystem_Layouts_InputControlLayout_Collection_PrecompiledLayout) == 0x10, "sizeof(UnityEngine_InputSystem_Layouts_InputControlLayout_Collection_PrecompiledLayout)");

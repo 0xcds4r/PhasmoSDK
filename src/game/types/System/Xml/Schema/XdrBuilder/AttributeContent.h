@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Schema_SchemaAttDef;
 struct System_Xml_XmlQualifiedName;
 
 struct alignas(8) System_Xml_Schema_XdrBuilder_AttributeContent : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Xml_Schema_SchemaAttDef* _AttDef;  // 0x10
     ::pha::game::System_Xml_XmlQualifiedName* _Name;  // 0x18
-    ::pha::game::System_String* _Prefix;  // 0x20
+    ::pha::il2cpp::Il2CppString* _Prefix;  // 0x20
     bool _Required;  // 0x28
     uint8_t _pad_0x29[0x3];
     uint32_t _MinVal;  // 0x2c

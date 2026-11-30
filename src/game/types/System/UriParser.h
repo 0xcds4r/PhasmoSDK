@@ -27,15 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_UriParser : ::pha::il2cpp::Il2CppObject {
     int32_t m_Flags;  // 0x10
     int32_t m_UpdatableFlags;  // 0x14
     bool m_UpdatableFlagsUsed;  // 0x18
     uint8_t _pad_0x19[0x3];
     int32_t m_Port;  // 0x1c
-    ::pha::game::System_String* m_Scheme;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_Scheme;  // 0x20
 };
 
 static_assert(sizeof(System_UriParser) == 0x28, "sizeof(System_UriParser)");

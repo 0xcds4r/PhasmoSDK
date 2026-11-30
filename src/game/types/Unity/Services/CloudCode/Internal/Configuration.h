@@ -30,12 +30,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_IDictionary_string__string_;
-struct System_String;
 struct Unity_Services_CloudCode_Internal_ErrorMitigation_RetryPolicyConfig;
 struct Unity_Services_CloudCode_Internal_ErrorMitigation_StatusCodePolicyConfig;
 
 struct alignas(8) Unity_Services_CloudCode_Internal_Configuration : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* BasePath;  // 0x10
+    ::pha::il2cpp::Il2CppString* BasePath;  // 0x10
     ::pha::game::System_Nullable_int_ RequestTimeout;  // 0x18
     ::pha::game::System_Nullable_int_ NumberOfRetries;  // 0x20
     ::pha::game::System_Collections_Generic_IDictionary_string__string_* Headers;  // 0x28

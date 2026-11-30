@@ -31,11 +31,10 @@ struct Photon_Realtime_PhotonPing;
 struct Photon_Realtime_Region;
 struct System_Action_Region_;
 struct System_Collections_Generic_List_int_;
-struct System_String;
 
 struct alignas(8) Photon_Realtime_RegionPinger : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Photon_Realtime_Region* region;  // 0x10
-    ::pha::game::System_String* regionAddress;  // 0x18
+    ::pha::il2cpp::Il2CppString* regionAddress;  // 0x18
     int32_t CurrentAttempt;  // 0x20
     bool _Done_k__BackingField;  // 0x24
     uint8_t _pad_0x25[0x3];

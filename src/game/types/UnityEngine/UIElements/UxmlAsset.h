@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_string_;
-struct System_String;
 
 struct alignas(8) UnityEngine_UIElements_UxmlAsset : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_FullTypeName;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_FullTypeName;  // 0x10
     int32_t m_Id;  // 0x18
     int32_t m_OrderInDocument;  // 0x1c
     int32_t m_ParentId;  // 0x20

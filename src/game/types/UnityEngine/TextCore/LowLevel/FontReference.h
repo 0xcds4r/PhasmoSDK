@@ -27,14 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_TextCore_LowLevel_FontReference : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* familyName;  // 0x10
-    ::pha::game::System_String* styleName;  // 0x18
+    ::pha::il2cpp::Il2CppString* familyName;  // 0x10
+    ::pha::il2cpp::Il2CppString* styleName;  // 0x18
     int32_t faceIndex;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_String* filePath;  // 0x28
+    ::pha::il2cpp::Il2CppString* filePath;  // 0x28
 };
 
 static_assert(sizeof(UnityEngine_TextCore_LowLevel_FontReference) == 0x30, "sizeof(UnityEngine_TextCore_LowLevel_FontReference)");

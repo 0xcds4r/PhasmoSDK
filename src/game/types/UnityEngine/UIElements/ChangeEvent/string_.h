@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_UIElements_ChangeEvent_string_ : ::pha::game::UnityEngine_UIElements_EventBase_ChangeEvent_T__ {
-    ::pha::game::System_String* _previousValue_k__BackingField;  // 0x88
-    ::pha::game::System_String* _newValue_k__BackingField;  // 0x90
+    ::pha::il2cpp::Il2CppString* _previousValue_k__BackingField;  // 0x88
+    ::pha::il2cpp::Il2CppString* _newValue_k__BackingField;  // 0x90
 };
 
 static_assert(sizeof(UnityEngine_UIElements_ChangeEvent_string_) == 0x98, "sizeof(UnityEngine_UIElements_ChangeEvent_string_)");

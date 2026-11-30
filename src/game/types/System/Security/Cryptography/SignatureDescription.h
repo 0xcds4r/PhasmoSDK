@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Security_Cryptography_SignatureDescription : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _strKey;  // 0x10
-    ::pha::game::System_String* _strDigest;  // 0x18
-    ::pha::game::System_String* _strFormatter;  // 0x20
-    ::pha::game::System_String* _strDeformatter;  // 0x28
+    ::pha::il2cpp::Il2CppString* _strKey;  // 0x10
+    ::pha::il2cpp::Il2CppString* _strDigest;  // 0x18
+    ::pha::il2cpp::Il2CppString* _strFormatter;  // 0x20
+    ::pha::il2cpp::Il2CppString* _strDeformatter;  // 0x28
 };
 
 static_assert(sizeof(System_Security_Cryptography_SignatureDescription) == 0x30, "sizeof(System_Security_Cryptography_SignatureDescription)");

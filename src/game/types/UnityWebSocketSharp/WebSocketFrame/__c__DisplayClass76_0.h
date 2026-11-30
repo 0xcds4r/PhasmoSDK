@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Text_StringBuilder;
 
 struct alignas(8) UnityWebSocketSharp_WebSocketFrame___c__DisplayClass76_0 : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Text_StringBuilder* buff;  // 0x10
-    ::pha::game::System_String* lineFmt;  // 0x18
+    ::pha::il2cpp::Il2CppString* lineFmt;  // 0x18
 };
 
 static_assert(sizeof(UnityWebSocketSharp_WebSocketFrame___c__DisplayClass76_0) == 0x20, "sizeof(UnityWebSocketSharp_WebSocketFrame___c__DisplayClass76_0)");

@@ -29,12 +29,11 @@ using il2cpp::Il2CppString;
 
 struct System_Globalization_CultureInfo;
 struct System_Reflection_StrongNameKeyPair;
-struct System_String;
 struct System_Version;
 
 struct alignas(8) System_Reflection_AssemblyName : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
-    ::pha::game::System_String* codebase;  // 0x18
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* codebase;  // 0x18
     int32_t major;  // 0x20
     int32_t minor;  // 0x24
     int32_t build;  // 0x28

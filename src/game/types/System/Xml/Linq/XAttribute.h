@@ -29,13 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Linq_XName;
 
 struct alignas(8) System_Xml_Linq_XAttribute : ::pha::game::System_Xml_Linq_XObject {
     ::pha::game::System_Xml_Linq_XAttribute* next;  // 0x20
     ::pha::game::System_Xml_Linq_XName* name;  // 0x28
-    ::pha::game::System_String* value;  // 0x30
+    ::pha::il2cpp::Il2CppString* value;  // 0x30
 };
 
 static_assert(sizeof(System_Xml_Linq_XAttribute) == 0x38, "sizeof(System_Xml_Linq_XAttribute)");

@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_HumanBone : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_BoneName;  // 0x10
-    ::pha::game::System_String* m_HumanName;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_BoneName;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_HumanName;  // 0x18
     ::pha::game::UnityEngine_HumanLimit limit;  // 0x20
     uint8_t _tail_0x4c[0x4];
 };

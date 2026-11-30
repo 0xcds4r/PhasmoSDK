@@ -30,13 +30,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Hashtable;
-struct System_String;
 struct System_Xml_Schema_XmlSchema;
 struct System_Xml_XmlResolver;
 
 struct alignas(8) System_Xml_Schema_SchemaCollectionPreprocessor : ::pha::game::System_Xml_Schema_BaseProcessor {
     ::pha::game::System_Xml_Schema_XmlSchema* schema;  // 0x40
-    ::pha::game::System_String* targetNamespace;  // 0x48
+    ::pha::il2cpp::Il2CppString* targetNamespace;  // 0x48
     bool buildinIncluded;  // 0x50
     uint8_t _pad_0x51[0x3];
     int32_t elementFormDefault;  // 0x54
@@ -46,7 +45,7 @@ struct alignas(8) System_Xml_Schema_SchemaCollectionPreprocessor : ::pha::game::
     uint8_t _pad_0x64[0x4];
     ::pha::game::System_Collections_Hashtable* schemaLocations;  // 0x68
     ::pha::game::System_Collections_Hashtable* referenceNamespaces;  // 0x70
-    ::pha::game::System_String* Xmlns;  // 0x78
+    ::pha::il2cpp::Il2CppString* Xmlns;  // 0x78
     ::pha::game::System_Xml_XmlResolver* xmlResolver;  // 0x80
 };
 

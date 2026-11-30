@@ -27,8 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct GameSettings_OtherSettings : ::pha::il2cpp::Il2CppObject {
     bool languageSelected;  // 0x10
     uint8_t _pad_0x11[0x3];
@@ -43,7 +41,7 @@ struct GameSettings_OtherSettings : ::pha::il2cpp::Il2CppObject {
     float defaultCursorSizeValue;  // 0x2c
     int32_t highlightCursorValue;  // 0x30
     float highlightCursorOpacityValue;  // 0x34
-    ::pha::game::System_String* storedNotificationDate;  // 0x38
+    ::pha::il2cpp::Il2CppString* storedNotificationDate;  // 0x38
     int32_t EULA;  // 0x40
     uint8_t _tail_0x44[0x4];
 };

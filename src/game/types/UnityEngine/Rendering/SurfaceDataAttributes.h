@@ -29,17 +29,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_Rendering_SurfaceDataAttributes : ::pha::game::System_Attribute {
-    Il2CppArray<::pha::game::System_String*>* displayNames;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* displayNames;  // 0x10
     bool isDirection;  // 0x18
     bool sRGBDisplay;  // 0x19
     uint8_t _pad_0x1a[0x2];
     int32_t precision;  // 0x1c
     bool checkIsNormalized;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_String* preprocessor;  // 0x28
+    ::pha::il2cpp::Il2CppString* preprocessor;  // 0x28
 };
 
 static_assert(sizeof(UnityEngine_Rendering_SurfaceDataAttributes) == 0x30, "sizeof(UnityEngine_Rendering_SurfaceDataAttributes)");

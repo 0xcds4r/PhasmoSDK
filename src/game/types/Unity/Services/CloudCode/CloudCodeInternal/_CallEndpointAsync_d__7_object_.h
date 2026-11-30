@@ -31,7 +31,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__object_;
-struct System_String;
 struct Unity_Services_CloudCode_CloudCodeInternal;
 
 struct alignas(8) Unity_Services_CloudCode_CloudCodeInternal__CallEndpointAsync_d__7_object_ : ::pha::il2cpp::Il2CppObject {
@@ -39,7 +38,7 @@ struct alignas(8) Unity_Services_CloudCode_CloudCodeInternal__CallEndpointAsync_
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder_TResult_ __t__builder;  // 0x18
     ::pha::game::Unity_Services_CloudCode_CloudCodeInternal* __4__this;  // 0x30
-    ::pha::game::System_String* function;  // 0x38
+    ::pha::il2cpp::Il2CppString* function;  // 0x38
     ::pha::game::System_Collections_Generic_Dictionary_string__object_* args;  // 0x40
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter_Response_RunScriptResponse__ __u__1;  // 0x48
 };

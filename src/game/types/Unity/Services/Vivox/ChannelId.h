@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Vivox_Channel3DProperties;
 
 struct alignas(8) Unity_Services_Vivox_ChannelId : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _domain;  // 0x10
-    ::pha::game::System_String* _Issuer_k__BackingField;  // 0x18
-    ::pha::game::System_String* _Name_k__BackingField;  // 0x20
-    ::pha::game::System_String* _EnvironmentId_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _domain;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Issuer_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _EnvironmentId_k__BackingField;  // 0x28
     int32_t _Type_k__BackingField;  // 0x30
     uint8_t _pad_0x34[0x4];
     ::pha::game::Unity_Services_Vivox_Channel3DProperties* _Properties_k__BackingField;  // 0x38

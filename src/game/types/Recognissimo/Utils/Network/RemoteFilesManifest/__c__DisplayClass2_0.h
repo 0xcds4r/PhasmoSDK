@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Recognissimo_Utils_Network_RemoteFilesManifest___c__DisplayClass2_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* url;  // 0x10
+    ::pha::il2cpp::Il2CppString* url;  // 0x10
 };
 
 static_assert(sizeof(Recognissimo_Utils_Network_RemoteFilesManifest___c__DisplayClass2_0) == 0x18, "sizeof(Recognissimo_Utils_Network_RemoteFilesManifest___c__DisplayClass2_0)");

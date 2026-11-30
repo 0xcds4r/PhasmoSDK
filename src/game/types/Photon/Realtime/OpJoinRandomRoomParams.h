@@ -29,7 +29,6 @@ using il2cpp::Il2CppString;
 
 struct ExitGames_Client_Photon_Hashtable;
 struct Photon_Realtime_TypedLobby;
-struct System_String;
 
 struct alignas(8) Photon_Realtime_OpJoinRandomRoomParams : ::pha::il2cpp::Il2CppObject {
     ::pha::game::ExitGames_Client_Photon_Hashtable* ExpectedCustomRoomProperties;  // 0x10
@@ -37,8 +36,8 @@ struct alignas(8) Photon_Realtime_OpJoinRandomRoomParams : ::pha::il2cpp::Il2Cpp
     uint8_t MatchingType;  // 0x19
     uint8_t _pad_0x1a[0x6];
     ::pha::game::Photon_Realtime_TypedLobby* TypedLobby;  // 0x20
-    ::pha::game::System_String* SqlLobbyFilter;  // 0x28
-    Il2CppArray<::pha::game::System_String*>* ExpectedUsers;  // 0x30
+    ::pha::il2cpp::Il2CppString* SqlLobbyFilter;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* ExpectedUsers;  // 0x30
 };
 
 static_assert(sizeof(Photon_Realtime_OpJoinRandomRoomParams) == 0x38, "sizeof(Photon_Realtime_OpJoinRandomRoomParams)");

@@ -30,7 +30,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Hashtable;
-struct System_String;
 struct System_Xml_HWStack;
 struct System_Xml_PositionInfo;
 struct System_Xml_Schema_ParticleContentValidator;
@@ -49,7 +48,7 @@ struct System_Xml_XmlResolver;
 
 struct alignas(8) System_Xml_Schema_XdrBuilder : ::pha::game::System_Xml_Schema_SchemaBuilder {
     ::pha::game::System_Xml_Schema_SchemaInfo* _SchemaInfo;  // 0x10
-    ::pha::game::System_String* _TargetNamespace;  // 0x18
+    ::pha::il2cpp::Il2CppString* _TargetNamespace;  // 0x18
     ::pha::game::System_Xml_XmlReader* _reader;  // 0x20
     ::pha::game::System_Xml_PositionInfo* positionInfo;  // 0x28
     ::pha::game::System_Xml_Schema_ParticleContentValidator* _contentValidator;  // 0x30
@@ -57,8 +56,8 @@ struct alignas(8) System_Xml_Schema_XdrBuilder : ::pha::game::System_Xml_Schema_
     ::pha::game::System_Xml_Schema_XdrBuilder_XdrEntry* _NextState;  // 0x40
     ::pha::game::System_Xml_HWStack* _StateHistory;  // 0x48
     ::pha::game::System_Xml_HWStack* _GroupStack;  // 0x50
-    ::pha::game::System_String* _XdrName;  // 0x58
-    ::pha::game::System_String* _XdrPrefix;  // 0x60
+    ::pha::il2cpp::Il2CppString* _XdrName;  // 0x58
+    ::pha::il2cpp::Il2CppString* _XdrPrefix;  // 0x60
     ::pha::game::System_Xml_Schema_XdrBuilder_ElementContent* _ElementDef;  // 0x68
     ::pha::game::System_Xml_Schema_XdrBuilder_GroupContent* _GroupDef;  // 0x70
     ::pha::game::System_Xml_Schema_XdrBuilder_AttributeContent* _AttributeDef;  // 0x78
@@ -67,7 +66,7 @@ struct alignas(8) System_Xml_Schema_XdrBuilder : ::pha::game::System_Xml_Schema_
     ::pha::game::System_Xml_XmlNameTable* _NameTable;  // 0x90
     ::pha::game::System_Xml_Schema_SchemaNames* _SchemaNames;  // 0x98
     ::pha::game::System_Xml_XmlNamespaceManager* _CurNsMgr;  // 0xa0
-    ::pha::game::System_String* _Text;  // 0xa8
+    ::pha::il2cpp::Il2CppString* _Text;  // 0xa8
     ::pha::game::System_Xml_Schema_ValidationEventHandler* validationEventHandler;  // 0xb0
     ::pha::game::System_Collections_Hashtable* _UndeclaredElements;  // 0xb8
     ::pha::game::System_Xml_XmlResolver* xmlResolver;  // 0xc0

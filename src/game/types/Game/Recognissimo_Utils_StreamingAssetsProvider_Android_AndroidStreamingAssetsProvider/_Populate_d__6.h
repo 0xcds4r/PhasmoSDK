@@ -29,14 +29,13 @@ using il2cpp::Il2CppString;
 
 struct Recognissimo_Utils_StreamingAssetsProvider_Android_AndroidStreamingAssetsProvider;
 struct Recognissimo_Utils_StreamingAssetsProvider_StreamingAssetsProvisionFailedCallback;
-struct System_String;
 
 struct alignas(8) Recognissimo_Utils_StreamingAssetsProvider_Android_AndroidStreamingAssetsProvider__Populate_d__6 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppObject* __2__current;  // 0x18
     ::pha::game::Recognissimo_Utils_StreamingAssetsProvider_Android_AndroidStreamingAssetsProvider* __4__this;  // 0x20
-    ::pha::game::System_String* streamingAssetsRelativePath;  // 0x28
+    ::pha::il2cpp::Il2CppString* streamingAssetsRelativePath;  // 0x28
     ::pha::game::Recognissimo_Utils_StreamingAssetsProvider_StreamingAssetsProvisionFailedCallback* callback;  // 0x30
 };
 

@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_Schema_IdRefNode : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Id;  // 0x10
+    ::pha::il2cpp::Il2CppString* Id;  // 0x10
     int32_t LineNo;  // 0x18
     int32_t LinePos;  // 0x1c
     ::pha::game::System_Xml_Schema_IdRefNode* Next;  // 0x20

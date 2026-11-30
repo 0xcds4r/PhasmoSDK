@@ -30,7 +30,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Authentication_AuthenticationServiceInternal;
 struct Unity_Services_Authentication_AuthenticationServiceInternal___c__DisplayClass175_0;
 struct Unity_Services_Authentication_LinkWithExternalTokenRequest;
@@ -41,7 +40,7 @@ struct alignas(8) Unity_Services_Authentication_AuthenticationServiceInternal__L
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder __t__builder;  // 0x18
     ::pha::game::Unity_Services_Authentication_LinkWithExternalTokenRequest* request;  // 0x30
     ::pha::game::Unity_Services_Authentication_AuthenticationServiceInternal* __4__this;  // 0x38
-    ::pha::game::System_String* idProvider;  // 0x40
+    ::pha::il2cpp::Il2CppString* idProvider;  // 0x40
     ::pha::game::Unity_Services_Authentication_AuthenticationServiceInternal___c__DisplayClass175_0* __8__1;  // 0x48
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter_LinkResponse_ __u__1;  // 0x50
 };

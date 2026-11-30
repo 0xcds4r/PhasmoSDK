@@ -39,7 +39,6 @@ struct System_Collections_Generic_Dictionary_int__ProbeReferenceVolume_CellInfo_
 struct System_Collections_Generic_Dictionary_string__ProbeVolumeAsset_;
 struct System_Collections_Generic_List_ProbeBrickPool_BrickChunkAlloc_;
 struct System_Collections_Generic_List_ProbeVolumePerSceneData_;
-struct System_String;
 struct UnityEngine_GUIContent;
 struct UnityEngine_Material;
 struct UnityEngine_Mesh;
@@ -115,8 +114,8 @@ struct alignas(8) UnityEngine_Rendering_ProbeReferenceVolume : ::pha::il2cpp::Il
     Il2CppArray<::pha::unity::Plane*>* m_DebugFrustumPlanes;  // 0x1d0
     Il2CppArray<::pha::game::UnityEngine_GUIContent*>* m_DebugScenarioNames;  // 0x1d8
     Il2CppArray<int32_t>* m_DebugScenarioValues;  // 0x1e0
-    ::pha::game::System_String* m_DebugActiveSceneGUID;  // 0x1e8
-    ::pha::game::System_String* m_DebugActiveScenario;  // 0x1f0
+    ::pha::il2cpp::Il2CppString* m_DebugActiveSceneGUID;  // 0x1e8
+    ::pha::il2cpp::Il2CppString* m_DebugActiveScenario;  // 0x1f0
     ::pha::game::UnityEngine_Rendering_DebugUI_EnumField* m_DebugScenarioField;  // 0x1f8
     ::pha::game::UnityEngine_Rendering_ProbeVolumeBakingProcessSettings bakingProcessSettings;  // 0x200
     ::pha::game::System_Collections_Generic_Dictionary_Bounds__ProbeBrickIndex_Brick___* realtimeSubdivisionInfo;  // 0x238

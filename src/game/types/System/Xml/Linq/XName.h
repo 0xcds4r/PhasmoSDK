@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Linq_XNamespace;
 
 struct alignas(8) System_Xml_Linq_XName : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Xml_Linq_XNamespace* _ns;  // 0x10
-    ::pha::game::System_String* _localName;  // 0x18
+    ::pha::il2cpp::Il2CppString* _localName;  // 0x18
     int32_t _hashCode;  // 0x20
     uint8_t _tail_0x24[0x4];
 };

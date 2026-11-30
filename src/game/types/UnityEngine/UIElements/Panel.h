@@ -31,7 +31,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_ScriptableObject;
 struct UnityEngine_Shader;
 struct UnityEngine_UIElements_AtlasBase;
@@ -49,7 +48,7 @@ struct alignas(8) UnityEngine_UIElements_Panel : ::pha::game::UnityEngine_UIElem
     ::pha::game::UnityEngine_UIElements_VisualElement* m_RootContainer;  // 0xa8
     ::pha::game::UnityEngine_UIElements_VisualTreeUpdater* m_VisualTreeUpdater;  // 0xb0
     ::pha::game::UnityEngine_UIElements_IStylePropertyAnimationSystem* m_StylePropertyAnimationSystem;  // 0xb8
-    ::pha::game::System_String* m_PanelName;  // 0xc0
+    ::pha::il2cpp::Il2CppString* m_PanelName;  // 0xc0
     uint32_t m_Version;  // 0xc8
     uint32_t m_RepaintVersion;  // 0xcc
     uint32_t m_HierarchyVersion;  // 0xd0

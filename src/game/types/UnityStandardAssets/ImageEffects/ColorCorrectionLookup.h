@@ -29,7 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Material;
 struct UnityEngine_Shader;
 struct UnityEngine_Texture3D;
@@ -38,7 +37,7 @@ struct alignas(8) UnityStandardAssets_ImageEffects_ColorCorrectionLookup : ::pha
     ::pha::game::UnityEngine_Shader* shader;  // 0x28
     ::pha::game::UnityEngine_Material* material;  // 0x30
     ::pha::game::UnityEngine_Texture3D* converted3DLut;  // 0x38
-    ::pha::game::System_String* basedOnTempTex;  // 0x40
+    ::pha::il2cpp::Il2CppString* basedOnTempTex;  // 0x40
 };
 
 static_assert(sizeof(UnityStandardAssets_ImageEffects_ColorCorrectionLookup) == 0x48, "sizeof(UnityStandardAssets_ImageEffects_ColorCorrectionLookup)");

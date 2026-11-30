@@ -35,13 +35,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ProfilerStats_Serialization_AsyncBinaryWriter;
-struct System_String;
 
 struct alignas(8) ProfilerStats_Serialization_AsyncBinaryWriter__WriteAsync_d__38 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder __t__builder;  // 0x18
-    ::pha::game::System_String* value;  // 0x30
+    ::pha::il2cpp::Il2CppString* value;  // 0x30
     ::pha::game::ProfilerStats_Serialization_AsyncBinaryWriter* __4__this;  // 0x38
     ::pha::game::System_Threading_CancellationToken cancellationToken;  // 0x40
     ::pha::game::ProfilerStats_Serialization_AsyncBinaryWriter___c__DisplayClass38_0 __8__1;  // 0x48

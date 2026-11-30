@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct SeasonalTrophyUnlocks : ::pha::il2cpp::Il2CppObject {
     int32_t seasonalEvent;  // 0x10
     uint8_t _pad_0x14[0x4];
-    Il2CppArray<::pha::game::System_String*>* communityUnlocks;  // 0x18
-    ::pha::game::System_String* personalUnlock;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* communityUnlocks;  // 0x18
+    ::pha::il2cpp::Il2CppString* personalUnlock;  // 0x20
 };
 
 static_assert(offsetof(SeasonalTrophyUnlocks, seasonalEvent) == 0x10, "SeasonalTrophyUnlocks.seasonalEvent");

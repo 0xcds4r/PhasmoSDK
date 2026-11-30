@@ -30,7 +30,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_AzureCelestialBody_;
-struct System_String;
 struct UnityEngine_AnimationCurve;
 struct UnityEngine_Events_UnityEvent;
 
@@ -74,9 +73,9 @@ struct alignas(8) UnityEngine_AzureSky_AzureTimeController : ::pha::unity::MonoB
     ::pha::game::System_DateTime m_dateTime;  // 0xe8
     int32_t m_daysInMonth;  // 0xf0
     int32_t m_dayOfWeek;  // 0xf4
-    Il2CppArray<::pha::game::System_String*>* m_weekNameList;  // 0xf8
-    Il2CppArray<::pha::game::System_String*>* m_monthNameList;  // 0x100
-    Il2CppArray<::pha::game::System_String*>* m_dayNumberList;  // 0x108
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_weekNameList;  // 0xf8
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_monthNameList;  // 0x100
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_dayNumberList;  // 0x108
 };
 
 static_assert(sizeof(UnityEngine_AzureSky_AzureTimeController) == 0x110, "sizeof(UnityEngine_AzureSky_AzureTimeController)");

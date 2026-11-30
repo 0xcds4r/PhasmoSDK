@@ -28,19 +28,18 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_byte_;
-struct System_String;
 struct System_Text_StringBuilder;
 struct System_Uri;
 
 struct alignas(8) System_Net_HttpListenerRequestUriBuilder : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* rawUri;  // 0x10
-    ::pha::game::System_String* cookedUriScheme;  // 0x18
-    ::pha::game::System_String* cookedUriHost;  // 0x20
-    ::pha::game::System_String* cookedUriPath;  // 0x28
-    ::pha::game::System_String* cookedUriQuery;  // 0x30
+    ::pha::il2cpp::Il2CppString* rawUri;  // 0x10
+    ::pha::il2cpp::Il2CppString* cookedUriScheme;  // 0x18
+    ::pha::il2cpp::Il2CppString* cookedUriHost;  // 0x20
+    ::pha::il2cpp::Il2CppString* cookedUriPath;  // 0x28
+    ::pha::il2cpp::Il2CppString* cookedUriQuery;  // 0x30
     ::pha::game::System_Text_StringBuilder* requestUriString;  // 0x38
     ::pha::game::System_Collections_Generic_List_byte_* rawOctets;  // 0x40
-    ::pha::game::System_String* rawPath;  // 0x48
+    ::pha::il2cpp::Il2CppString* rawPath;  // 0x48
     ::pha::game::System_Uri* requestUri;  // 0x50
 };
 

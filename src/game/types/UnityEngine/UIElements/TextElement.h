@@ -32,7 +32,6 @@ using il2cpp::Il2CppString;
 struct System_Action;
 struct System_Action_bool_;
 struct System_Func_char__bool_;
-struct System_String;
 struct UnityEngine_TouchScreenKeyboard;
 struct UnityEngine_UIElements_TextEditingManipulator;
 struct UnityEngine_UIElements_TextSelectingManipulator;
@@ -40,13 +39,13 @@ struct UnityEngine_UIElements_UITKTextHandle;
 
 struct alignas(8) UnityEngine_UIElements_TextElement : ::pha::game::UnityEngine_UIElements_BindableElement {
     ::pha::game::UnityEngine_UIElements_UITKTextHandle* _uitkTextHandle_k__BackingField;  // 0x3d8
-    ::pha::game::System_String* m_Text;  // 0x3e0
+    ::pha::il2cpp::Il2CppString* m_Text;  // 0x3e0
     bool m_EnableRichText;  // 0x3e8
     bool m_ParseEscapeSequences;  // 0x3e9
     bool m_DisplayTooltipWhenElided;  // 0x3ea
     bool _isElided_k__BackingField;  // 0x3eb
     uint8_t _pad_0x3ec[0x4];
-    ::pha::game::System_String* elidedText;  // 0x3f0
+    ::pha::il2cpp::Il2CppString* elidedText;  // 0x3f0
     bool m_WasElided;  // 0x3f8
     uint8_t _pad_0x3f9[0x7];
     ::pha::game::UnityEngine_UIElements_TextEditingManipulator* editingManipulator;  // 0x400
@@ -65,8 +64,8 @@ struct alignas(8) UnityEngine_UIElements_TextElement : ::pha::game::UnityEngine_
     ::pha::game::System_Action* _UnityEngine_UIElements_ITextEdition_UpdateValueFromText_k__BackingField;  // 0x438
     ::pha::game::System_Action* _UnityEngine_UIElements_ITextEdition_UpdateTextFromValue_k__BackingField;  // 0x440
     ::pha::game::System_Action* _UnityEngine_UIElements_ITextEdition_MoveFocusToCompositeRoot_k__BackingField;  // 0x448
-    ::pha::game::System_String* m_RenderedText;  // 0x450
-    ::pha::game::System_String* m_OriginalText;  // 0x458
+    ::pha::il2cpp::Il2CppString* m_RenderedText;  // 0x450
+    ::pha::il2cpp::Il2CppString* m_OriginalText;  // 0x458
     uint16_t m_MaskChar;  // 0x460
     bool m_IsPassword;  // 0x462
     bool m_AutoCorrection;  // 0x463

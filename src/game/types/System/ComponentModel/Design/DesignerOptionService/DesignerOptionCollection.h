@@ -30,11 +30,10 @@ using il2cpp::Il2CppString;
 struct System_Collections_ArrayList;
 struct System_ComponentModel_Design_DesignerOptionService;
 struct System_ComponentModel_PropertyDescriptorCollection;
-struct System_String;
 
 struct alignas(8) System_ComponentModel_Design_DesignerOptionService_DesignerOptionCollection : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_ComponentModel_Design_DesignerOptionService* _service;  // 0x10
-    ::pha::game::System_String* _name;  // 0x18
+    ::pha::il2cpp::Il2CppString* _name;  // 0x18
     Il2CppObject* _value;  // 0x20
     ::pha::game::System_Collections_ArrayList* _children;  // 0x28
     ::pha::game::System_ComponentModel_PropertyDescriptorCollection* _properties;  // 0x30

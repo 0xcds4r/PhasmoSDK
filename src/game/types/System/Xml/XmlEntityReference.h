@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_XmlEntityReference : ::pha::game::System_Xml_XmlLinkedNode {
-    ::pha::game::System_String* name;  // 0x20
+    ::pha::il2cpp::Il2CppString* name;  // 0x20
     ::pha::game::System_Xml_XmlLinkedNode* lastChild;  // 0x28
 };
 

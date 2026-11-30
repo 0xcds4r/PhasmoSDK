@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureDefiner___c__DisplayClass6_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _GestureName;  // 0x10
+    ::pha::il2cpp::Il2CppString* _GestureName;  // 0x10
 };
 
 static_assert(sizeof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureDefiner___c__DisplayClass6_0) == 0x18, "sizeof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureDefiner___c__DisplayClass6_0)");

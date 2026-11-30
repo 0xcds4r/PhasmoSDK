@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_RectTransform;
 
 struct alignas(8) UnityEngine_Rendering_UI_DebugUIPrefabBundle : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* type;  // 0x10
+    ::pha::il2cpp::Il2CppString* type;  // 0x10
     ::pha::game::UnityEngine_RectTransform* prefab;  // 0x18
 };
 

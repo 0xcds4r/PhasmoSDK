@@ -29,12 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
 struct System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache;
 struct System_Runtime_Serialization_Formatters_Binary_SerObjectInfoInit;
 struct System_Runtime_Serialization_ISerializationSurrogate;
 struct System_Runtime_Serialization_SerializationInfo;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo : ::pha::il2cpp::Il2CppObject {
@@ -49,14 +47,14 @@ struct alignas(8) System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo
     uint8_t _pad_0x2c[0x4];
     ::pha::game::System_Runtime_Serialization_SerializationInfo* si;  // 0x30
     ::pha::game::System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache* cache;  // 0x38
-    Il2CppArray<::pha::game::System_Object*>* memberData;  // 0x40
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* memberData;  // 0x40
     ::pha::game::System_Runtime_Serialization_ISerializationSurrogate* serializationSurrogate;  // 0x48
     ::pha::game::System_Runtime_Serialization_StreamingContext context;  // 0x50
     ::pha::game::System_Runtime_Serialization_Formatters_Binary_SerObjectInfoInit* serObjectInfoInit;  // 0x60
     int64_t objectId;  // 0x68
     int64_t assemId;  // 0x70
-    ::pha::game::System_String* binderTypeName;  // 0x78
-    ::pha::game::System_String* binderAssemblyString;  // 0x80
+    ::pha::il2cpp::Il2CppString* binderTypeName;  // 0x78
+    ::pha::il2cpp::Il2CppString* binderAssemblyString;  // 0x80
 };
 
 static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo) == 0x88, "sizeof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo)");

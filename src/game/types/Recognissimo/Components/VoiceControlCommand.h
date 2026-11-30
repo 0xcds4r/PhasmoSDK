@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Events_UnityEvent;
 
 struct alignas(8) Recognissimo_Components_VoiceControlCommand : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* phrase;  // 0x10
+    ::pha::il2cpp::Il2CppString* phrase;  // 0x10
     ::pha::game::UnityEngine_Events_UnityEvent* onSpoken;  // 0x18
 };
 

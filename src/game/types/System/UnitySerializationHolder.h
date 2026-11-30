@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Reflection_MethodBase;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_UnitySerializationHolder : ::pha::il2cpp::Il2CppObject {
@@ -38,8 +37,8 @@ struct alignas(8) System_UnitySerializationHolder : ::pha::il2cpp::Il2CppObject 
     uint8_t _pad_0x24[0x4];
     ::pha::game::System_Type* m_declaringType;  // 0x28
     ::pha::game::System_Reflection_MethodBase* m_declaringMethod;  // 0x30
-    ::pha::game::System_String* m_data;  // 0x38
-    ::pha::game::System_String* m_assemblyName;  // 0x40
+    ::pha::il2cpp::Il2CppString* m_data;  // 0x38
+    ::pha::il2cpp::Il2CppString* m_assemblyName;  // 0x40
     int32_t m_unityType;  // 0x48
     uint8_t _tail_0x4c[0x4];
 };

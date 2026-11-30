@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_IDictionary_string__string_;
-struct System_String;
 struct Unity_Services_CloudCode_Internal_Http_HttpClient;
 
 struct alignas(8) Unity_Services_CloudCode_Internal_Http_HttpClient___c__DisplayClass5_0 : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Unity_Services_CloudCode_Internal_Http_HttpClient* __4__this;  // 0x10
-    ::pha::game::System_String* method;  // 0x18
-    ::pha::game::System_String* url;  // 0x20
+    ::pha::il2cpp::Il2CppString* method;  // 0x18
+    ::pha::il2cpp::Il2CppString* url;  // 0x20
     Il2CppArray<uint8_t>* body;  // 0x28
     ::pha::game::System_Collections_Generic_IDictionary_string__string_* headers;  // 0x30
     int32_t requestTimeout;  // 0x38

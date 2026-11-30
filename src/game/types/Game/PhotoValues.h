@@ -29,13 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct PhotoValues : ::pha::game::UnityEngine_ScriptableObject {
     int32_t evidenceType;  // 0x18
     int32_t emfInteractionType;  // 0x1c
-    ::pha::game::System_String* localisedNameKey;  // 0x20
-    ::pha::game::System_String* localisedDescKey;  // 0x28
+    ::pha::il2cpp::Il2CppString* localisedNameKey;  // 0x20
+    ::pha::il2cpp::Il2CppString* localisedDescKey;  // 0x28
     int32_t oneStarValue;  // 0x30
     int32_t twoStarValue;  // 0x34
     int32_t threeStarValue;  // 0x38

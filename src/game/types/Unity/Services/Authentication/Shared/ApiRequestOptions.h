@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__string_;
-struct System_String;
 struct Unity_Services_Authentication_Shared_Multimap_string__Stream_;
 struct Unity_Services_Authentication_Shared_Multimap_string__string_;
 
@@ -38,7 +37,7 @@ struct alignas(8) Unity_Services_Authentication_Shared_ApiRequestOptions : ::pha
     ::pha::game::Unity_Services_Authentication_Shared_Multimap_string__string_* _HeaderParameters_k__BackingField;  // 0x20
     ::pha::game::System_Collections_Generic_Dictionary_string__string_* _FormParameters_k__BackingField;  // 0x28
     ::pha::game::Unity_Services_Authentication_Shared_Multimap_string__Stream_* _FileParameters_k__BackingField;  // 0x30
-    ::pha::game::System_String* _Operation_k__BackingField;  // 0x38
+    ::pha::il2cpp::Il2CppString* _Operation_k__BackingField;  // 0x38
     Il2CppObject* _Data_k__BackingField;  // 0x40
 };
 

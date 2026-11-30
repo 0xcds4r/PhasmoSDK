@@ -33,11 +33,10 @@ struct Mono_Data_Sqlite_SqliteConnection;
 struct Mono_Data_Sqlite_SqliteParameterCollection;
 struct Mono_Data_Sqlite_SqliteTransaction;
 struct System_Collections_Generic_List_SqliteStatement_;
-struct System_String;
 struct System_WeakReference;
 
 struct alignas(8) Mono_Data_Sqlite_SqliteCommand : ::pha::game::System_Data_Common_DbCommand {
-    ::pha::game::System_String* _commandText;  // 0x28
+    ::pha::il2cpp::Il2CppString* _commandText;  // 0x28
     ::pha::game::Mono_Data_Sqlite_SqliteConnection* _cnn;  // 0x30
     int64_t _version;  // 0x38
     ::pha::game::System_WeakReference* _activeReader;  // 0x40
@@ -48,7 +47,7 @@ struct alignas(8) Mono_Data_Sqlite_SqliteCommand : ::pha::game::System_Data_Comm
     uint8_t _pad_0x54[0x4];
     ::pha::game::Mono_Data_Sqlite_SqliteParameterCollection* _parameterCollection;  // 0x58
     ::pha::game::System_Collections_Generic_List_SqliteStatement_* _statementList;  // 0x60
-    ::pha::game::System_String* _remainingText;  // 0x68
+    ::pha::il2cpp::Il2CppString* _remainingText;  // 0x68
     ::pha::game::Mono_Data_Sqlite_SqliteTransaction* _transaction;  // 0x70
 };
 

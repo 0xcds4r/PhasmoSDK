@@ -30,17 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Leaderboards_Internal_Models_LeaderboardPlayerIds;
 
 struct alignas(8) Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionScoresByPlayerIdsRequest : ::pha::game::Unity_Services_Leaderboards_Internal_Leaderboards_LeaderboardsApiBaseRequest {
-    ::pha::game::System_String* _ProjectId_k__BackingField;  // 0x10
-    ::pha::game::System_String* _LeaderboardId_k__BackingField;  // 0x18
-    ::pha::game::System_String* _VersionId_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _ProjectId_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _LeaderboardId_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _VersionId_k__BackingField;  // 0x20
     ::pha::game::Unity_Services_Leaderboards_Internal_Models_LeaderboardPlayerIds* _LeaderboardPlayerIds_k__BackingField;  // 0x28
     ::pha::game::System_Nullable_bool_ _IncludeMetadata_k__BackingField;  // 0x30
     uint8_t _pad_0x32[0x6];
-    ::pha::game::System_String* PathAndQueryParams;  // 0x38
+    ::pha::il2cpp::Il2CppString* PathAndQueryParams;  // 0x38
 };
 
 static_assert(sizeof(Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionScoresByPlayerIdsRequest) == 0x40, "sizeof(Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionScoresByPlayerIdsRequest)");

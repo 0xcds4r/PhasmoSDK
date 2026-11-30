@@ -31,13 +31,12 @@ using il2cpp::Il2CppString;
 
 struct ES3Internal_EncryptionAlgorithm;
 struct System_IO_Stream;
-struct System_String;
 
 struct alignas(8) ES3Internal_UnbufferedCryptoStream : ::pha::game::System_IO_MemoryStream {
     ::pha::game::System_IO_Stream* stream;  // 0x50
     bool isReadStream;  // 0x58
     uint8_t _pad_0x59[0x7];
-    ::pha::game::System_String* password;  // 0x60
+    ::pha::il2cpp::Il2CppString* password;  // 0x60
     int32_t bufferSize;  // 0x68
     uint8_t _pad_0x6c[0x4];
     ::pha::game::ES3Internal_EncryptionAlgorithm* alg;  // 0x70

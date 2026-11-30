@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) System_Collections_Generic_ValueListBuilder_T_ : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Span_T_ _span;  // 0x10
-    Il2CppArray<::pha::game::System_Object*>* _arrayFromPool;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _arrayFromPool;  // 0x20
     int32_t _pos;  // 0x28
     uint8_t _tail_0x2c[0x4];
 };

@@ -29,13 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_HelpURLAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* m_Url;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_Url;  // 0x10
     bool m_Dispatcher;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::System_String* m_DispatchingFieldName;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_DispatchingFieldName;  // 0x20
 };
 
 static_assert(sizeof(UnityEngine_HelpURLAttribute) == 0x28, "sizeof(UnityEngine_HelpURLAttribute)");

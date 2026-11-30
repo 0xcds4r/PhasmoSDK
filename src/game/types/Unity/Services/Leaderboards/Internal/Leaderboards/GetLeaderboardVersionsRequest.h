@@ -30,13 +30,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionsRequest : ::pha::game::Unity_Services_Leaderboards_Internal_Leaderboards_LeaderboardsApiBaseRequest {
-    ::pha::game::System_String* _ProjectId_k__BackingField;  // 0x10
-    ::pha::game::System_String* _LeaderboardId_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _ProjectId_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _LeaderboardId_k__BackingField;  // 0x18
     ::pha::game::System_Nullable_int_ _Limit_k__BackingField;  // 0x20
-    ::pha::game::System_String* PathAndQueryParams;  // 0x28
+    ::pha::il2cpp::Il2CppString* PathAndQueryParams;  // 0x28
 };
 
 static_assert(sizeof(Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionsRequest) == 0x30, "sizeof(Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionsRequest)");

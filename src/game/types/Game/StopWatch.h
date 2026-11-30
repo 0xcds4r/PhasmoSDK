@@ -29,11 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct TMPro_TextMeshProUGUI;
 
 struct StopWatch : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_String* prefix;  // 0x20
+    ::pha::il2cpp::Il2CppString* prefix;  // 0x20
     ::pha::game::TMPro_TextMeshProUGUI* clockText;  // 0x28
     ::pha::game::System_TimeSpan timeSpan;  // 0x30
     static il2cpp::Class StaticClass() {

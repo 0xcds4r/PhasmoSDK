@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Coroutine;
 
 struct alignas(8) Doozy_Runtime_Reactor_Animators_Internal_ReactorAnimator : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_String* AnimatorName;  // 0x20
+    ::pha::il2cpp::Il2CppString* AnimatorName;  // 0x20
     int32_t OnStartBehaviour;  // 0x28
     int32_t OnEnableBehaviour;  // 0x2c
     ::pha::game::UnityEngine_Coroutine* _initializeLater_k__BackingField;  // 0x30

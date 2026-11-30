@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct Unity_Services_Wire_Internal_ChannelToken {
-    ::pha::game::System_String* ChannelName;  // 0x0
-    ::pha::game::System_String* Token;  // 0x8
+    ::pha::il2cpp::Il2CppString* ChannelName;  // 0x0
+    ::pha::il2cpp::Il2CppString* Token;  // 0x8
 };
 
 static_assert(sizeof(Unity_Services_Wire_Internal_ChannelToken) == 0x10, "sizeof(Unity_Services_Wire_Internal_ChannelToken)");

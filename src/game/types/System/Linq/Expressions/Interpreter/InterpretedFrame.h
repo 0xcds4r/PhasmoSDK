@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Linq_Expressions_Interpreter_Interpreter;
-struct System_Object;
 struct System_Runtime_CompilerServices_IStrongBox;
 
 struct alignas(8) System_Linq_Expressions_Interpreter_InterpretedFrame : ::pha::il2cpp::Il2CppObject {
@@ -38,7 +37,7 @@ struct alignas(8) System_Linq_Expressions_Interpreter_InterpretedFrame : ::pha::
     int32_t _continuationIndex;  // 0x28
     int32_t _pendingContinuation;  // 0x2c
     Il2CppObject* _pendingValue;  // 0x30
-    Il2CppArray<::pha::game::System_Object*>* Data;  // 0x38
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* Data;  // 0x38
     Il2CppArray<::pha::game::System_Runtime_CompilerServices_IStrongBox*>* Closure;  // 0x40
     int32_t StackIndex;  // 0x48
     int32_t InstructionIndex;  // 0x4c

@@ -27,14 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) RedScarf_EasyCSV_Demo_TestRowData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* id;  // 0x10
-    ::pha::game::System_String* columnName1;  // 0x18
-    ::pha::game::System_String* columnName2;  // 0x20
-    ::pha::game::System_String* columnName3;  // 0x28
-    ::pha::game::System_String* columnName4;  // 0x30
+    ::pha::il2cpp::Il2CppString* id;  // 0x10
+    ::pha::il2cpp::Il2CppString* columnName1;  // 0x18
+    ::pha::il2cpp::Il2CppString* columnName2;  // 0x20
+    ::pha::il2cpp::Il2CppString* columnName3;  // 0x28
+    ::pha::il2cpp::Il2CppString* columnName4;  // 0x30
     int32_t columnName5;  // 0x38
     uint8_t _tail_0x3c[0x4];
 };

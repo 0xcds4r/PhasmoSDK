@@ -29,16 +29,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_XmlLinkedNode;
 
 struct alignas(8) System_Xml_XmlEntity : ::pha::game::System_Xml_XmlNode {
-    ::pha::game::System_String* publicId;  // 0x18
-    ::pha::game::System_String* systemId;  // 0x20
-    ::pha::game::System_String* notationName;  // 0x28
-    ::pha::game::System_String* name;  // 0x30
-    ::pha::game::System_String* unparsedReplacementStr;  // 0x38
-    ::pha::game::System_String* baseURI;  // 0x40
+    ::pha::il2cpp::Il2CppString* publicId;  // 0x18
+    ::pha::il2cpp::Il2CppString* systemId;  // 0x20
+    ::pha::il2cpp::Il2CppString* notationName;  // 0x28
+    ::pha::il2cpp::Il2CppString* name;  // 0x30
+    ::pha::il2cpp::Il2CppString* unparsedReplacementStr;  // 0x38
+    ::pha::il2cpp::Il2CppString* baseURI;  // 0x40
     ::pha::game::System_Xml_XmlLinkedNode* lastChild;  // 0x48
     bool childrenFoliating;  // 0x50
     uint8_t _tail_0x51[0x7];

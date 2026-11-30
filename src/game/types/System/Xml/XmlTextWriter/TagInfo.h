@@ -27,15 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_XmlTextWriter_TagInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
-    ::pha::game::System_String* prefix;  // 0x18
-    ::pha::game::System_String* defaultNs;  // 0x20
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* prefix;  // 0x18
+    ::pha::il2cpp::Il2CppString* defaultNs;  // 0x20
     int32_t defaultNsState;  // 0x28
     int32_t xmlSpace;  // 0x2c
-    ::pha::game::System_String* xmlLang;  // 0x30
+    ::pha::il2cpp::Il2CppString* xmlLang;  // 0x30
     int32_t prevNsTop;  // 0x38
     int32_t prefixCount;  // 0x3c
     bool mixed;  // 0x40

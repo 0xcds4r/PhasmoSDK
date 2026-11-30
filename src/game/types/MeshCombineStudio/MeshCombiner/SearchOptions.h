@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_string_;
-struct System_String;
 
 struct alignas(8) MeshCombineStudio_MeshCombiner_SearchOptions : ::pha::il2cpp::Il2CppObject {
     bool foldoutSearchParents;  // 0x10
@@ -56,7 +55,7 @@ struct alignas(8) MeshCombineStudio_MeshCombiner_SearchOptions : ::pha::il2cpp::
     ::pha::unity::LayerMask layerMask;  // 0x7c
     bool useTag;  // 0x80
     uint8_t _pad_0x81[0x7];
-    ::pha::game::System_String* tag;  // 0x88
+    ::pha::il2cpp::Il2CppString* tag;  // 0x88
     bool useNameContains;  // 0x90
     uint8_t _pad_0x91[0x7];
     ::pha::game::System_Collections_Generic_List_string_* nameContainList;  // 0x98

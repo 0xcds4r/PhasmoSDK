@@ -29,14 +29,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_XR_CoreUtils_Bindings_Variables_BindableVariableAlloc_T_;
 
 struct alignas(8) Unity_XR_CoreUtils_Datums_Datum_string_ : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::System_String* m_Comments;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_Comments;  // 0x18
     bool m_ReadOnly;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_String* m_Value;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_Value;  // 0x28
     ::pha::game::Unity_XR_CoreUtils_Bindings_Variables_BindableVariableAlloc_T_* m_BindableVariableReference;  // 0x30
 };
 

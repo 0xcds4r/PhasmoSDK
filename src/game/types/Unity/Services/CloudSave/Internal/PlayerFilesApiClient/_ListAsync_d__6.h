@@ -30,7 +30,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_CloudSave_Internal_PlayerFilesApiClient;
 
 struct alignas(8) Unity_Services_CloudSave_Internal_PlayerFilesApiClient__ListAsync_d__6 : ::pha::il2cpp::Il2CppObject {
@@ -38,7 +37,7 @@ struct alignas(8) Unity_Services_CloudSave_Internal_PlayerFilesApiClient__ListAs
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder_Response_FileList__ __t__builder;  // 0x18
     ::pha::game::Unity_Services_CloudSave_Internal_PlayerFilesApiClient* __4__this;  // 0x30
-    ::pha::game::System_String* afterKey;  // 0x38
+    ::pha::il2cpp::Il2CppString* afterKey;  // 0x38
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter_Response_FileList__ __u__1;  // 0x40
 };
 

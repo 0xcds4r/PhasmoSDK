@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_XmlQualifiedName;
 
 struct alignas(8) System_Xml_Schema_SchemaEntity : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Xml_XmlQualifiedName* qname;  // 0x10
-    ::pha::game::System_String* url;  // 0x18
-    ::pha::game::System_String* pubid;  // 0x20
-    ::pha::game::System_String* text;  // 0x28
+    ::pha::il2cpp::Il2CppString* url;  // 0x18
+    ::pha::il2cpp::Il2CppString* pubid;  // 0x20
+    ::pha::il2cpp::Il2CppString* text;  // 0x28
     ::pha::game::System_Xml_XmlQualifiedName* ndata;  // 0x30
     int32_t lineNumber;  // 0x38
     int32_t linePosition;  // 0x3c
@@ -43,8 +42,8 @@ struct alignas(8) System_Xml_Schema_SchemaEntity : ::pha::il2cpp::Il2CppObject {
     bool parsingInProgress;  // 0x42
     bool isDeclaredInExternal;  // 0x43
     uint8_t _pad_0x44[0x4];
-    ::pha::game::System_String* baseURI;  // 0x48
-    ::pha::game::System_String* declaredURI;  // 0x50
+    ::pha::il2cpp::Il2CppString* baseURI;  // 0x48
+    ::pha::il2cpp::Il2CppString* declaredURI;  // 0x50
 };
 
 static_assert(sizeof(System_Xml_Schema_SchemaEntity) == 0x58, "sizeof(System_Xml_Schema_SchemaEntity)");

@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Mono_Security_Uri_UriScheme : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* scheme;  // 0x10
-    ::pha::game::System_String* delimiter;  // 0x18
+    ::pha::il2cpp::Il2CppString* scheme;  // 0x10
+    ::pha::il2cpp::Il2CppString* delimiter;  // 0x18
     int32_t defaultPort;  // 0x20
     uint8_t _tail_0x24[0x4];
 };

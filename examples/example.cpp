@@ -61,6 +61,9 @@ int main() {
         // Game-specific fields and enums.
         if (player->currentRoom != nullptr) {
             std::printf("room: %s\n", player->currentRoom->GetName().ToUtf8().c_str());
+            // Managed string fields are Il2CppString*, same type as il2cpp::String.
+            std::printf("room name: %s\n",
+                        il2cpp::String(player->currentRoom->roomName).ToUtf8().c_str());
             std::printf("room type: %d\n", static_cast<int>(player->currentRoom->roomType));
         }
         if (player->ghostRaycastMask.m_Mask != 0) {

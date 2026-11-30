@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Net_FtpMethodInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Method;  // 0x10
+    ::pha::il2cpp::Il2CppString* Method;  // 0x10
     int32_t Operation;  // 0x18
     int32_t Flags;  // 0x1c
-    ::pha::game::System_String* HttpCommand;  // 0x20
+    ::pha::il2cpp::Il2CppString* HttpCommand;  // 0x20
 };
 
 static_assert(sizeof(System_Net_FtpMethodInfo) == 0x28, "sizeof(System_Net_FtpMethodInfo)");

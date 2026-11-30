@@ -27,8 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct AnalogClockScript : ::pha::unity::MonoBehaviour {
     ::pha::unity::GameObject* secondHand;  // 0x20
     ::pha::unity::GameObject* minuteHand;  // 0x28
@@ -37,7 +35,7 @@ struct AnalogClockScript : ::pha::unity::MonoBehaviour {
     int32_t currentMinutes;  // 0x3c
     int32_t currentSeconds;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::game::System_String* currentTime;  // 0x48
+    ::pha::il2cpp::Il2CppString* currentTime;  // 0x48
     float currentTimeRate;  // 0x50
     bool use24HourFormat;  // 0x54
     uint8_t _pad_0x55[0x3];

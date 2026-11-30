@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityStandardAssets_CrossPlatformInput_CrossPlatformInputManager_VirtualAxis;
 
 struct alignas(8) UnityStandardAssets_CrossPlatformInput_Joystick : ::pha::unity::MonoBehaviour {
     int32_t MovementRange;  // 0x20
     int32_t axesToUse;  // 0x24
-    ::pha::game::System_String* horizontalAxisName;  // 0x28
-    ::pha::game::System_String* verticalAxisName;  // 0x30
+    ::pha::il2cpp::Il2CppString* horizontalAxisName;  // 0x28
+    ::pha::il2cpp::Il2CppString* verticalAxisName;  // 0x30
     ::pha::unity::Vector3 m_StartPos;  // 0x38
     bool m_UseX;  // 0x44
     bool m_UseY;  // 0x45

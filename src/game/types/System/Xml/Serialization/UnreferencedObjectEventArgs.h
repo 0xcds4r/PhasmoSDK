@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_Serialization_UnreferencedObjectEventArgs : ::pha::game::System_EventArgs {
     Il2CppObject* o;  // 0x10
-    ::pha::game::System_String* id;  // 0x18
+    ::pha::il2cpp::Il2CppString* id;  // 0x18
 };
 
 static_assert(sizeof(System_Xml_Serialization_UnreferencedObjectEventArgs) == 0x20, "sizeof(System_Xml_Serialization_UnreferencedObjectEventArgs)");

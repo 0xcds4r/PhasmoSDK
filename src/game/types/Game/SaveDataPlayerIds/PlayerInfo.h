@@ -30,12 +30,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct SaveDataPlayerIds_PlayerInfo {
     ::pha::game::PhotonPlayerId _PhotonId_k__BackingField;  // 0x0
     ::pha::game::PlatformPlayerId _PlatformId_k__BackingField;  // 0x10
-    ::pha::game::System_String* _Name_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x20
 };
 
 static_assert(sizeof(SaveDataPlayerIds_PlayerInfo) == 0x28, "sizeof(SaveDataPlayerIds_PlayerInfo)");

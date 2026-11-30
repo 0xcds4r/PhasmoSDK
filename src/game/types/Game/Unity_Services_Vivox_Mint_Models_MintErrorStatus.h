@@ -29,15 +29,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Vivox_Mint_Models_MintErrorStatus : ::pha::il2cpp::Il2CppObject {
     int32_t _Code_k__BackingField;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* _Status_k__BackingField;  // 0x18
-    ::pha::game::System_String* _Type_k__BackingField;  // 0x20
-    ::pha::game::System_String* _RequestId_k__BackingField;  // 0x28
-    ::pha::game::System_String* _Detail_k__BackingField;  // 0x30
+    ::pha::il2cpp::Il2CppString* _Status_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Type_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _RequestId_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _Detail_k__BackingField;  // 0x30
     ::pha::game::System_DateTime _ExpiresAt_k__BackingField;  // 0x38
 };
 

@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_Rendering_Universal_DebugDisplaySettingsMaterial_AlbedoDebugValidationPresetData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
     ::pha::unity::Color color;  // 0x18
     float minLuminance;  // 0x28
     float maxLuminance;  // 0x2c

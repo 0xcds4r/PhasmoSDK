@@ -32,25 +32,24 @@ struct System_IO_Stream;
 struct System_Net_CookieCollection;
 struct System_Net_HttpListenerContext;
 struct System_Net_WebHeaderCollection;
-struct System_String;
 struct System_Uri;
 struct System_Version;
 
 struct alignas(8) System_Net_HttpListenerRequest : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_String*>* accept_types;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* accept_types;  // 0x10
     int64_t content_length;  // 0x18
     bool cl_set;  // 0x20
     uint8_t _pad_0x21[0x7];
     ::pha::game::System_Net_CookieCollection* cookies;  // 0x28
     ::pha::game::System_Net_WebHeaderCollection* headers;  // 0x30
-    ::pha::game::System_String* method;  // 0x38
+    ::pha::il2cpp::Il2CppString* method;  // 0x38
     ::pha::game::System_IO_Stream* input_stream;  // 0x40
     ::pha::game::System_Version* version;  // 0x48
     ::pha::game::System_Collections_Specialized_NameValueCollection* query_string;  // 0x50
-    ::pha::game::System_String* raw_url;  // 0x58
+    ::pha::il2cpp::Il2CppString* raw_url;  // 0x58
     ::pha::game::System_Uri* url;  // 0x60
     ::pha::game::System_Uri* referrer;  // 0x68
-    Il2CppArray<::pha::game::System_String*>* user_languages;  // 0x70
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* user_languages;  // 0x70
     ::pha::game::System_Net_HttpListenerContext* context;  // 0x78
     bool is_chunked;  // 0x80
     bool ka_set;  // 0x81

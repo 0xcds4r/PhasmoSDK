@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct StoreItem;
-struct System_String;
 
 struct LevelValues_GameEquipmentLoadout : ::pha::il2cpp::Il2CppObject {
     ::pha::game::StoreItem* item;  // 0x10
     int32_t amount;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_String* ownerUnityID;  // 0x20
+    ::pha::il2cpp::Il2CppString* ownerUnityID;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LevelValues.GameEquipmentLoadout");
         return klass;

@@ -30,7 +30,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_TMP_FontAsset_;
-struct System_String;
 struct TMPro_TMP_FontAsset;
 struct TMPro_TMP_Settings_LineBreakingTable;
 struct TMPro_TMP_SpriteAsset;
@@ -50,7 +49,7 @@ struct alignas(8) TMPro_TMP_Settings : ::pha::game::UnityEngine_ScriptableObject
     bool m_warningsDisabled;  // 0x24
     uint8_t _pad_0x25[0x3];
     ::pha::game::TMPro_TMP_FontAsset* m_defaultFontAsset;  // 0x28
-    ::pha::game::System_String* m_defaultFontAssetPath;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_defaultFontAssetPath;  // 0x30
     float m_defaultFontSize;  // 0x38
     float m_defaultAutoSizeMinRatio;  // 0x3c
     float m_defaultAutoSizeMaxRatio;  // 0x40
@@ -63,13 +62,13 @@ struct alignas(8) TMPro_TMP_Settings : ::pha::game::UnityEngine_ScriptableObject
     bool m_matchMaterialPreset;  // 0x60
     uint8_t _pad_0x61[0x7];
     ::pha::game::TMPro_TMP_SpriteAsset* m_defaultSpriteAsset;  // 0x68
-    ::pha::game::System_String* m_defaultSpriteAssetPath;  // 0x70
+    ::pha::il2cpp::Il2CppString* m_defaultSpriteAssetPath;  // 0x70
     bool m_enableEmojiSupport;  // 0x78
     uint8_t _pad_0x79[0x3];
     uint32_t m_MissingCharacterSpriteUnicode;  // 0x7c
-    ::pha::game::System_String* m_defaultColorGradientPresetsPath;  // 0x80
+    ::pha::il2cpp::Il2CppString* m_defaultColorGradientPresetsPath;  // 0x80
     ::pha::game::TMPro_TMP_StyleSheet* m_defaultStyleSheet;  // 0x88
-    ::pha::game::System_String* m_StyleSheetsResourcePath;  // 0x90
+    ::pha::il2cpp::Il2CppString* m_StyleSheetsResourcePath;  // 0x90
     ::pha::game::UnityEngine_TextAsset* m_leadingCharacters;  // 0x98
     ::pha::game::UnityEngine_TextAsset* m_followingCharacters;  // 0xa0
     ::pha::game::TMPro_TMP_Settings_LineBreakingTable* m_linebreakingRules;  // 0xa8

@@ -29,7 +29,6 @@ using il2cpp::Il2CppString;
 
 struct MeshCombineStudio_MeshCombiner;
 struct MeshCombineStudio_MeshObjectsHolder;
-struct System_String;
 
 struct alignas(8) MeshCombineStudio_MeshCombineJobManager_MeshCombineJob : ::pha::il2cpp::Il2CppObject {
     ::pha::game::MeshCombineStudio_MeshCombiner* meshCombiner;  // 0x10
@@ -45,7 +44,7 @@ struct alignas(8) MeshCombineStudio_MeshCombineJobManager_MeshCombineJob : ::pha
     int32_t trianglesRemoved;  // 0x44
     bool abort;  // 0x48
     uint8_t _pad_0x49[0x7];
-    ::pha::game::System_String* name;  // 0x50
+    ::pha::il2cpp::Il2CppString* name;  // 0x50
 };
 
 static_assert(sizeof(MeshCombineStudio_MeshCombineJobManager_MeshCombineJob) == 0x58, "sizeof(MeshCombineStudio_MeshCombineJobManager_MeshCombineJob)");

@@ -27,13 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_CloudSave_Internal_PlayerFilesService;
 struct Unity_Services_CloudSave_SaveOptions;
 
 struct alignas(8) Unity_Services_CloudSave_Internal_PlayerFilesService___c__DisplayClass6_0 : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Unity_Services_CloudSave_Internal_PlayerFilesService* __4__this;  // 0x10
-    ::pha::game::System_String* key;  // 0x18
+    ::pha::il2cpp::Il2CppString* key;  // 0x18
     Il2CppArray<uint8_t>* bytes;  // 0x20
     ::pha::game::Unity_Services_CloudSave_SaveOptions* options;  // 0x28
 };

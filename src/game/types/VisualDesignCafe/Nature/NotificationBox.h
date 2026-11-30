@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_GUIContent;
 struct UnityEngine_GUIStyle;
 
@@ -38,7 +37,7 @@ struct alignas(8) VisualDesignCafe_Nature_NotificationBox : ::pha::il2cpp::Il2Cp
     ::pha::game::UnityEngine_GUIContent* _title;  // 0x18
     ::pha::game::UnityEngine_GUIContent* _text;  // 0x20
     ::pha::game::UnityEngine_GUIContent* _buttonContent;  // 0x28
-    ::pha::game::System_String* _buttonUrl;  // 0x30
+    ::pha::il2cpp::Il2CppString* _buttonUrl;  // 0x30
     bool _stylesLoaded;  // 0x38
     uint8_t _pad_0x39[0x7];
     ::pha::game::UnityEngine_GUIStyle* _backgroundStyle;  // 0x40

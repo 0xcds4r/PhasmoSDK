@@ -30,7 +30,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Leaderboards_GetPlayerScoreOptions;
 struct Unity_Services_Leaderboards_Internal_LeaderboardsServiceInternal;
 struct Unity_Services_Leaderboards_Internal_LeaderboardsServiceInternal___c__DisplayClass5_0;
@@ -40,7 +39,7 @@ struct alignas(8) Unity_Services_Leaderboards_Internal_LeaderboardsServiceIntern
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder_LeaderboardEntry_ __t__builder;  // 0x18
     ::pha::game::Unity_Services_Leaderboards_Internal_LeaderboardsServiceInternal* __4__this;  // 0x30
-    ::pha::game::System_String* leaderboardId;  // 0x38
+    ::pha::il2cpp::Il2CppString* leaderboardId;  // 0x38
     ::pha::game::Unity_Services_Leaderboards_GetPlayerScoreOptions* options;  // 0x40
     ::pha::game::Unity_Services_Leaderboards_Internal_LeaderboardsServiceInternal___c__DisplayClass5_0* __8__1;  // 0x48
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter __u__1;  // 0x50

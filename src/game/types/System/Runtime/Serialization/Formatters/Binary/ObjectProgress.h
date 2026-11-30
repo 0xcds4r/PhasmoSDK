@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
 struct System_Runtime_Serialization_Formatters_Binary_BinaryTypeEnum;
 struct System_Runtime_Serialization_Formatters_Binary_ParseRecord;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ObjectProgress : ::pha::il2cpp::Il2CppObject {
@@ -40,7 +38,7 @@ struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ObjectProgress 
     int32_t expectedType;  // 0x18
     uint8_t _pad_0x1c[0x4];
     Il2CppObject* expectedTypeInformation;  // 0x20
-    ::pha::game::System_String* name;  // 0x28
+    ::pha::il2cpp::Il2CppString* name;  // 0x28
     int32_t objectTypeEnum;  // 0x30
     int32_t memberTypeEnum;  // 0x34
     int32_t memberValueEnum;  // 0x38
@@ -52,8 +50,8 @@ struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ObjectProgress 
     int32_t nullCount;  // 0x58
     int32_t memberLength;  // 0x5c
     Il2CppArray<::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryTypeEnum*>* binaryTypeEnumA;  // 0x60
-    Il2CppArray<::pha::game::System_Object*>* typeInformationA;  // 0x68
-    Il2CppArray<::pha::game::System_String*>* memberNames;  // 0x70
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* typeInformationA;  // 0x68
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* memberNames;  // 0x70
     Il2CppArray<::pha::game::System_Type*>* memberTypes;  // 0x78
     ::pha::game::System_Runtime_Serialization_Formatters_Binary_ParseRecord* pr;  // 0x80
 };

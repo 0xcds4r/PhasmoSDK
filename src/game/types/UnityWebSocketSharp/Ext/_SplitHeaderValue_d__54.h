@@ -27,17 +27,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Text_StringBuilder;
 
 struct alignas(8) UnityWebSocketSharp_Ext__SplitHeaderValue_d__54 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* __2__current;  // 0x18
+    ::pha::il2cpp::Il2CppString* __2__current;  // 0x18
     int32_t __l__initialThreadId;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_String* value;  // 0x28
-    ::pha::game::System_String* __3__value;  // 0x30
+    ::pha::il2cpp::Il2CppString* value;  // 0x28
+    ::pha::il2cpp::Il2CppString* __3__value;  // 0x30
     Il2CppArray<char16_t>* separators;  // 0x38
     Il2CppArray<char16_t>* __3__separators;  // 0x40
     int32_t _end_5__2;  // 0x48

@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) RootMotion_FinalIK_InteractionObject_Message : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* function;  // 0x10
+    ::pha::il2cpp::Il2CppString* function;  // 0x10
     ::pha::unity::GameObject* recipient;  // 0x18
 };
 

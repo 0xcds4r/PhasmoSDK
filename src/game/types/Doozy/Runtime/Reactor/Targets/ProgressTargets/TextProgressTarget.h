@@ -29,7 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Text_StringBuilder;
 
 struct alignas(8) Doozy_Runtime_Reactor_Targets_ProgressTargets_TextProgressTarget : ::pha::game::Doozy_Runtime_Reactor_MetaProgressTarget_Text_ {
@@ -37,8 +36,8 @@ struct alignas(8) Doozy_Runtime_Reactor_Targets_ProgressTargets_TextProgressTarg
     bool UseMultiplier;  // 0x31
     uint8_t _pad_0x32[0x2];
     float Multiplier;  // 0x34
-    ::pha::game::System_String* Prefix;  // 0x38
-    ::pha::game::System_String* Suffix;  // 0x40
+    ::pha::il2cpp::Il2CppString* Prefix;  // 0x38
+    ::pha::il2cpp::Il2CppString* Suffix;  // 0x40
     bool m_Initialized;  // 0x48
     uint8_t _pad_0x49[0x3];
     float m_TargetValue;  // 0x4c

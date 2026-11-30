@@ -27,18 +27,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) LIV_SDK_Unity_SDKApplicationOutput : ::pha::il2cpp::Il2CppObject {
     uint64_t supportedFeatures;  // 0x10
-    ::pha::game::System_String* engineName;  // 0x18
-    ::pha::game::System_String* engineVersion;  // 0x20
-    ::pha::game::System_String* applicationName;  // 0x28
-    ::pha::game::System_String* applicationVersion;  // 0x30
-    ::pha::game::System_String* xrDeviceName;  // 0x38
-    ::pha::game::System_String* graphicsAPI;  // 0x40
-    ::pha::game::System_String* sdkID;  // 0x48
-    ::pha::game::System_String* sdkVersion;  // 0x50
+    ::pha::il2cpp::Il2CppString* engineName;  // 0x18
+    ::pha::il2cpp::Il2CppString* engineVersion;  // 0x20
+    ::pha::il2cpp::Il2CppString* applicationName;  // 0x28
+    ::pha::il2cpp::Il2CppString* applicationVersion;  // 0x30
+    ::pha::il2cpp::Il2CppString* xrDeviceName;  // 0x38
+    ::pha::il2cpp::Il2CppString* graphicsAPI;  // 0x40
+    ::pha::il2cpp::Il2CppString* sdkID;  // 0x48
+    ::pha::il2cpp::Il2CppString* sdkVersion;  // 0x50
 };
 
 static_assert(sizeof(LIV_SDK_Unity_SDKApplicationOutput) == 0x58, "sizeof(LIV_SDK_Unity_SDKApplicationOutput)");

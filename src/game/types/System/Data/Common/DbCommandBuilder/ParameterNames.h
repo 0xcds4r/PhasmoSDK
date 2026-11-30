@@ -28,17 +28,16 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Data_Common_DbCommandBuilder;
-struct System_String;
 struct System_Text_RegularExpressions_Regex;
 
 struct alignas(8) System_Data_Common_DbCommandBuilder_ParameterNames : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _originalPrefix;  // 0x10
-    ::pha::game::System_String* _isNullPrefix;  // 0x18
+    ::pha::il2cpp::Il2CppString* _originalPrefix;  // 0x10
+    ::pha::il2cpp::Il2CppString* _isNullPrefix;  // 0x18
     ::pha::game::System_Text_RegularExpressions_Regex* _parameterNameParser;  // 0x20
     ::pha::game::System_Data_Common_DbCommandBuilder* _dbCommandBuilder;  // 0x28
-    Il2CppArray<::pha::game::System_String*>* _baseParameterNames;  // 0x30
-    Il2CppArray<::pha::game::System_String*>* _originalParameterNames;  // 0x38
-    Il2CppArray<::pha::game::System_String*>* _nullParameterNames;  // 0x40
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _baseParameterNames;  // 0x30
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _originalParameterNames;  // 0x38
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _nullParameterNames;  // 0x40
     Il2CppArray<bool>* _isMutatedName;  // 0x48
     int32_t _count;  // 0x50
     int32_t _genericParameterCount;  // 0x54

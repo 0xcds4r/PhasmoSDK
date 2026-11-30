@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Viveport_IAPurchase_StatusDetailTransaction : ::pha::il2cpp::Il2CppObject {
     int64_t _create_time_k__BackingField;  // 0x10
-    ::pha::game::System_String* _payment_method_k__BackingField;  // 0x18
-    ::pha::game::System_String* _status_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _payment_method_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _status_k__BackingField;  // 0x20
 };
 
 static_assert(sizeof(Viveport_IAPurchase_StatusDetailTransaction) == 0x28, "sizeof(Viveport_IAPurchase_StatusDetailTransaction)");

@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Photon_Realtime_ErrorInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Info;  // 0x10
+    ::pha::il2cpp::Il2CppString* Info;  // 0x10
 };
 
 static_assert(sizeof(Photon_Realtime_ErrorInfo) == 0x18, "sizeof(Photon_Realtime_ErrorInfo)");

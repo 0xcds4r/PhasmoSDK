@@ -30,18 +30,17 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Difficulty;
-struct System_String;
 
 struct ChallengeValues : ::pha::game::UnityEngine_ScriptableObject {
     int32_t type;  // 0x18
     int32_t timePeriod;  // 0x1c
     int32_t badgeToUnlock;  // 0x20
     int32_t reward;  // 0x24
-    ::pha::game::System_String* localisedKey;  // 0x28
-    ::pha::game::System_String* localisedKeyOverride;  // 0x30
+    ::pha::il2cpp::Il2CppString* localisedKey;  // 0x28
+    ::pha::il2cpp::Il2CppString* localisedKeyOverride;  // 0x30
     int32_t progressMaxValue;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_String* specificMap;  // 0x40
+    ::pha::il2cpp::Il2CppString* specificMap;  // 0x40
     ::pha::game::Difficulty* difficulty;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ChallengeValues");

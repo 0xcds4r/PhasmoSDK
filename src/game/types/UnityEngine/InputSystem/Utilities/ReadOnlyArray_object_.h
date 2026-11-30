@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct UnityEngine_InputSystem_Utilities_ReadOnlyArray_object_ {
-    Il2CppArray<::pha::game::System_Object*>* m_Array;  // 0x0
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* m_Array;  // 0x0
     int32_t m_StartIndex;  // 0x8
     int32_t m_Length;  // 0xc
 };

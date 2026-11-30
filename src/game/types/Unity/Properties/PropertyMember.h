@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Reflection_PropertyInfo;
-struct System_String;
 
 struct alignas(8) Unity_Properties_PropertyMember : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Reflection_PropertyInfo* m_PropertyInfo;  // 0x10
-    ::pha::game::System_String* _Name_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x18
 };
 
 static_assert(sizeof(Unity_Properties_PropertyMember) == 0x20, "sizeof(Unity_Properties_PropertyMember)");

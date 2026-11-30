@@ -30,11 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Recognissimo_SpeechProcessorDependency;
-struct System_String;
 
 struct alignas(8) Recognissimo_DependencyInitializationException : ::pha::game::Recognissimo_InitializationException {
     ::pha::game::Recognissimo_SpeechProcessorDependency* _Dependency_k__BackingField;  // 0x90
-    ::pha::game::System_String* _InitializationTaskName_k__BackingField;  // 0x98
+    ::pha::il2cpp::Il2CppString* _InitializationTaskName_k__BackingField;  // 0x98
 };
 
 static_assert(sizeof(Recognissimo_DependencyInitializationException) == 0xa0, "sizeof(Recognissimo_DependencyInitializationException)");

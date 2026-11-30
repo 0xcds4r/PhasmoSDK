@@ -27,22 +27,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Photon_Realtime_AppSettings : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* AppIdRealtime;  // 0x10
-    ::pha::game::System_String* AppIdFusion;  // 0x18
-    ::pha::game::System_String* AppIdChat;  // 0x20
-    ::pha::game::System_String* AppIdVoice;  // 0x28
-    ::pha::game::System_String* AppVersion;  // 0x30
+    ::pha::il2cpp::Il2CppString* AppIdRealtime;  // 0x10
+    ::pha::il2cpp::Il2CppString* AppIdFusion;  // 0x18
+    ::pha::il2cpp::Il2CppString* AppIdChat;  // 0x20
+    ::pha::il2cpp::Il2CppString* AppIdVoice;  // 0x28
+    ::pha::il2cpp::Il2CppString* AppVersion;  // 0x30
     bool UseNameServer;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::game::System_String* FixedRegion;  // 0x40
-    ::pha::game::System_String* BestRegionSummaryFromStorage;  // 0x48
-    ::pha::game::System_String* Server;  // 0x50
+    ::pha::il2cpp::Il2CppString* FixedRegion;  // 0x40
+    ::pha::il2cpp::Il2CppString* BestRegionSummaryFromStorage;  // 0x48
+    ::pha::il2cpp::Il2CppString* Server;  // 0x50
     int32_t Port;  // 0x58
     uint8_t _pad_0x5c[0x4];
-    ::pha::game::System_String* ProxyServer;  // 0x60
+    ::pha::il2cpp::Il2CppString* ProxyServer;  // 0x60
     uint8_t Protocol;  // 0x68
     bool EnableProtocolFallback;  // 0x69
     uint8_t _pad_0x6a[0x2];

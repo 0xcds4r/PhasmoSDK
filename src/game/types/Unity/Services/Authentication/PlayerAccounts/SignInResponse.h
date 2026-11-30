@@ -27,17 +27,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Authentication_PlayerAccounts_SignInResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* PassportId;  // 0x10
-    ::pha::game::System_String* UserId;  // 0x18
-    ::pha::game::System_String* AccessToken;  // 0x20
-    ::pha::game::System_String* IdToken;  // 0x28
-    ::pha::game::System_String* tokenType;  // 0x30
+    ::pha::il2cpp::Il2CppString* PassportId;  // 0x10
+    ::pha::il2cpp::Il2CppString* UserId;  // 0x18
+    ::pha::il2cpp::Il2CppString* AccessToken;  // 0x20
+    ::pha::il2cpp::Il2CppString* IdToken;  // 0x28
+    ::pha::il2cpp::Il2CppString* tokenType;  // 0x30
     int32_t ExpiresIn;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_String* RefreshToken;  // 0x40
+    ::pha::il2cpp::Il2CppString* RefreshToken;  // 0x40
 };
 
 static_assert(sizeof(Unity_Services_Authentication_PlayerAccounts_SignInResponse) == 0x48, "sizeof(Unity_Services_Authentication_PlayerAccounts_SignInResponse)");

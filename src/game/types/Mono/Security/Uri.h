@@ -27,26 +27,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Mono_Security_Uri : ::pha::il2cpp::Il2CppObject {
     bool isUnixFilePath;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_String* source;  // 0x18
-    ::pha::game::System_String* scheme;  // 0x20
-    ::pha::game::System_String* host;  // 0x28
+    ::pha::il2cpp::Il2CppString* source;  // 0x18
+    ::pha::il2cpp::Il2CppString* scheme;  // 0x20
+    ::pha::il2cpp::Il2CppString* host;  // 0x28
     int32_t port;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_String* path;  // 0x38
-    ::pha::game::System_String* query;  // 0x40
-    ::pha::game::System_String* fragment;  // 0x48
-    ::pha::game::System_String* userinfo;  // 0x50
+    ::pha::il2cpp::Il2CppString* path;  // 0x38
+    ::pha::il2cpp::Il2CppString* query;  // 0x40
+    ::pha::il2cpp::Il2CppString* fragment;  // 0x48
+    ::pha::il2cpp::Il2CppString* userinfo;  // 0x50
     bool isUnc;  // 0x58
     bool isOpaquePart;  // 0x59
     bool userEscaped;  // 0x5a
     uint8_t _pad_0x5b[0x5];
-    ::pha::game::System_String* cachedToString;  // 0x60
-    ::pha::game::System_String* cachedLocalPath;  // 0x68
+    ::pha::il2cpp::Il2CppString* cachedToString;  // 0x60
+    ::pha::il2cpp::Il2CppString* cachedLocalPath;  // 0x68
     int32_t cachedHashCode;  // 0x70
     bool reduce;  // 0x74
     uint8_t _tail_0x75[0x3];

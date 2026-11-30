@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) TrophyUpgrades___c__DisplayClass8_1 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* x;  // 0x10
+    ::pha::il2cpp::Il2CppString* x;  // 0x10
 };
 
 static_assert(sizeof(TrophyUpgrades___c__DisplayClass8_1) == 0x18, "sizeof(TrophyUpgrades___c__DisplayClass8_1)");

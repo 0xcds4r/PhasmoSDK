@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Reflection_RuntimeConstructorInfo;
-struct System_String;
 
 struct alignas(8) System_MonoTypeInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* full_name;  // 0x10
+    ::pha::il2cpp::Il2CppString* full_name;  // 0x10
     ::pha::game::System_Reflection_RuntimeConstructorInfo* default_ctor;  // 0x18
 };
 

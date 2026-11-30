@@ -27,16 +27,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Text_StringBuilder;
 
 struct alignas(8) System_Net_ResponseDescription : ::pha::il2cpp::Il2CppObject {
     bool Multiline;  // 0x10
     uint8_t _pad_0x11[0x3];
     int32_t Status;  // 0x14
-    ::pha::game::System_String* StatusDescription;  // 0x18
+    ::pha::il2cpp::Il2CppString* StatusDescription;  // 0x18
     ::pha::game::System_Text_StringBuilder* StatusBuffer;  // 0x20
-    ::pha::game::System_String* StatusCodeString;  // 0x28
+    ::pha::il2cpp::Il2CppString* StatusCodeString;  // 0x28
 };
 
 static_assert(sizeof(System_Net_ResponseDescription) == 0x30, "sizeof(System_Net_ResponseDescription)");

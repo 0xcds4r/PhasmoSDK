@@ -30,15 +30,14 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Runtime_Serialization_SerializationInfo;
-struct System_String;
 
 struct alignas(8) System_Security_Principal_WindowsIdentity : ::pha::game::System_Security_Claims_ClaimsIdentity {
     intptr_t _token;  // 0x78
-    ::pha::game::System_String* _type;  // 0x80
+    ::pha::il2cpp::Il2CppString* _type;  // 0x80
     int32_t _account;  // 0x88
     bool _authenticated;  // 0x8c
     uint8_t _pad_0x8d[0x3];
-    ::pha::game::System_String* _name;  // 0x90
+    ::pha::il2cpp::Il2CppString* _name;  // 0x90
     ::pha::game::System_Runtime_Serialization_SerializationInfo* _info;  // 0x98
 };
 

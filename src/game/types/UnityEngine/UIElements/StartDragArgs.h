@@ -29,10 +29,9 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_IEnumerable_Object_;
 struct System_Collections_Hashtable;
-struct System_String;
 
 struct UnityEngine_UIElements_StartDragArgs {
-    ::pha::game::System_String* _title_k__BackingField;  // 0x0
+    ::pha::il2cpp::Il2CppString* _title_k__BackingField;  // 0x0
     int32_t _visualMode_k__BackingField;  // 0x8
     uint8_t _pad_0xc[0x4];
     ::pha::game::System_Collections_Hashtable* _genericData_k__BackingField;  // 0x10

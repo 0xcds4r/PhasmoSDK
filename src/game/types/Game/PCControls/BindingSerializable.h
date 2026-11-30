@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct PCControls_BindingSerializable {
-    ::pha::game::System_String* id;  // 0x0
-    ::pha::game::System_String* path;  // 0x8
+    ::pha::il2cpp::Il2CppString* id;  // 0x0
+    ::pha::il2cpp::Il2CppString* path;  // 0x8
 };
 
 static_assert(offsetof(PCControls_BindingSerializable, id) == 0x0, "PCControls_BindingSerializable.id");

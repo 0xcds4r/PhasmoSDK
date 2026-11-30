@@ -27,15 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Vivox_AccountId : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _domain;  // 0x10
-    ::pha::game::System_String* _displayname;  // 0x18
-    Il2CppArray<::pha::game::System_String*>* _spokenLanguages;  // 0x20
-    ::pha::game::System_String* _Issuer_k__BackingField;  // 0x28
-    ::pha::game::System_String* _Name_k__BackingField;  // 0x30
-    ::pha::game::System_String* _EnvironmentId_k__BackingField;  // 0x38
+    ::pha::il2cpp::Il2CppString* _domain;  // 0x10
+    ::pha::il2cpp::Il2CppString* _displayname;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _spokenLanguages;  // 0x20
+    ::pha::il2cpp::Il2CppString* _Issuer_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x30
+    ::pha::il2cpp::Il2CppString* _EnvironmentId_k__BackingField;  // 0x38
 };
 
 static_assert(sizeof(Unity_Services_Vivox_AccountId) == 0x40, "sizeof(Unity_Services_Vivox_AccountId)");

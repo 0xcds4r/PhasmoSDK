@@ -29,15 +29,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Serialization_EnumMap_EnumMapMember;
 
 struct alignas(8) System_Xml_Serialization_EnumMap : ::pha::game::System_Xml_Serialization_ObjectMap {
     Il2CppArray<::pha::game::System_Xml_Serialization_EnumMap_EnumMapMember*>* _members;  // 0x10
     bool _isFlags;  // 0x18
     uint8_t _pad_0x19[0x7];
-    Il2CppArray<::pha::game::System_String*>* _enumNames;  // 0x20
-    Il2CppArray<::pha::game::System_String*>* _xmlNames;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _enumNames;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _xmlNames;  // 0x28
     Il2CppArray<int64_t>* _values;  // 0x30
 };
 

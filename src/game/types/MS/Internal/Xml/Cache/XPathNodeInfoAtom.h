@@ -29,13 +29,12 @@ using il2cpp::Il2CppString;
 
 struct MS_Internal_Xml_Cache_XPathNode;
 struct MS_Internal_Xml_Cache_XPathNodePageInfo;
-struct System_String;
 struct System_Xml_XPath_XPathDocument;
 
 struct alignas(8) MS_Internal_Xml_Cache_XPathNodeInfoAtom : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _localName;  // 0x10
-    ::pha::game::System_String* _namespaceUri;  // 0x18
-    ::pha::game::System_String* _prefix;  // 0x20
+    ::pha::il2cpp::Il2CppString* _localName;  // 0x10
+    ::pha::il2cpp::Il2CppString* _namespaceUri;  // 0x18
+    ::pha::il2cpp::Il2CppString* _prefix;  // 0x20
     Il2CppArray<::pha::game::MS_Internal_Xml_Cache_XPathNode*>* _pageParent;  // 0x28
     Il2CppArray<::pha::game::MS_Internal_Xml_Cache_XPathNode*>* _pageSibling;  // 0x30
     ::pha::game::System_Xml_XPath_XPathDocument* _doc;  // 0x38

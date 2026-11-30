@@ -29,12 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_VFX_Utility_ExposedProperty;
 
 struct alignas(8) UnityEngine_VFX_Utility_VFXInputAxisBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
     ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_AxisProperty;  // 0x28
-    ::pha::game::System_String* AxisName;  // 0x30
+    ::pha::il2cpp::Il2CppString* AxisName;  // 0x30
     float AccumulateSpeed;  // 0x38
     bool Accumulate;  // 0x3c
     uint8_t _tail_0x3d[0x3];

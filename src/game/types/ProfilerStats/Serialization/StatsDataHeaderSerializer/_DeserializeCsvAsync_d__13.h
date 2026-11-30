@@ -36,7 +36,6 @@ struct ProfilerStats_Serialization_StatsDataHeader;
 struct ProfilerStats_Serialization_TransformDataHeader;
 struct ProfilerStats_StatInfo;
 struct System_IO_StreamReader;
-struct System_String;
 
 struct alignas(8) ProfilerStats_Serialization_StatsDataHeaderSerializer__DeserializeCsvAsync_d__13 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
@@ -49,7 +48,7 @@ struct alignas(8) ProfilerStats_Serialization_StatsDataHeaderSerializer__Deseria
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter_string_ __u__1;  // 0x48
     int32_t _i_5__3;  // 0x50
     int32_t _count_5__4;  // 0x54
-    Il2CppArray<::pha::game::System_String*>* __7__wrap4;  // 0x58
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* __7__wrap4;  // 0x58
     int32_t __7__wrap5;  // 0x60
     uint8_t _pad_0x64[0x4];
     ::pha::game::ProfilerStats_Serialization_StatsDataHeader* __7__wrap6;  // 0x68

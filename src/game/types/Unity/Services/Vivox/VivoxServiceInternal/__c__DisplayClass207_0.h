@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Vivox_VivoxServiceInternal___c__DisplayClass207_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* channelName;  // 0x10
+    ::pha::il2cpp::Il2CppString* channelName;  // 0x10
 };
 
 static_assert(sizeof(Unity_Services_Vivox_VivoxServiceInternal___c__DisplayClass207_0) == 0x18, "sizeof(Unity_Services_Vivox_VivoxServiceInternal___c__DisplayClass207_0)");

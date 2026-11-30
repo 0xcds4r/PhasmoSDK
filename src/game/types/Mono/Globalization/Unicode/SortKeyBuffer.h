@@ -27,8 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Mono_Globalization_Unicode_SortKeyBuffer : ::pha::il2cpp::Il2CppObject {
     Il2CppArray<uint8_t>* l1b;  // 0x10
     Il2CppArray<uint8_t>* l2b;  // 0x18
@@ -38,7 +36,7 @@ struct alignas(8) Mono_Globalization_Unicode_SortKeyBuffer : ::pha::il2cpp::Il2C
     Il2CppArray<uint8_t>* l4kb;  // 0x38
     Il2CppArray<uint8_t>* l4wb;  // 0x40
     Il2CppArray<uint8_t>* l5b;  // 0x48
-    ::pha::game::System_String* source;  // 0x50
+    ::pha::il2cpp::Il2CppString* source;  // 0x50
     int32_t l1;  // 0x58
     int32_t l2;  // 0x5c
     int32_t l3;  // 0x60

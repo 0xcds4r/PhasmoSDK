@@ -31,7 +31,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__object_;
-struct System_String;
 struct Unity_Services_CloudCode_CloudCodeInternal;
 
 struct alignas(8) Unity_Services_CloudCode_CloudCodeInternal__GetModuleResponseAsync_d__21 : ::pha::il2cpp::Il2CppObject {
@@ -40,8 +39,8 @@ struct alignas(8) Unity_Services_CloudCode_CloudCodeInternal__GetModuleResponseA
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder_Response_RunModuleResponse__ __t__builder;  // 0x18
     ::pha::game::System_Collections_Generic_Dictionary_string__object_* args;  // 0x30
     ::pha::game::Unity_Services_CloudCode_CloudCodeInternal* __4__this;  // 0x38
-    ::pha::game::System_String* module;  // 0x40
-    ::pha::game::System_String* function;  // 0x48
+    ::pha::il2cpp::Il2CppString* module;  // 0x40
+    ::pha::il2cpp::Il2CppString* function;  // 0x48
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter_Response_RunModuleResponse__ __u__1;  // 0x50
 };
 

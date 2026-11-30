@@ -33,53 +33,52 @@ struct System_Globalization_CompareInfo;
 struct System_Globalization_CultureData;
 struct System_Globalization_CultureInfo;
 struct System_Globalization_DateTimeFormatInfo_TokenHashValue;
-struct System_String;
 
 struct alignas(8) System_Globalization_DateTimeFormatInfo : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Globalization_CultureData* _cultureData;  // 0x10
-    ::pha::game::System_String* _name;  // 0x18
-    ::pha::game::System_String* _langName;  // 0x20
+    ::pha::il2cpp::Il2CppString* _name;  // 0x18
+    ::pha::il2cpp::Il2CppString* _langName;  // 0x20
     ::pha::game::System_Globalization_CompareInfo* _compareInfo;  // 0x28
     ::pha::game::System_Globalization_CultureInfo* _cultureInfo;  // 0x30
-    ::pha::game::System_String* amDesignator;  // 0x38
-    ::pha::game::System_String* pmDesignator;  // 0x40
-    ::pha::game::System_String* dateSeparator;  // 0x48
-    ::pha::game::System_String* generalShortTimePattern;  // 0x50
-    ::pha::game::System_String* generalLongTimePattern;  // 0x58
-    ::pha::game::System_String* timeSeparator;  // 0x60
-    ::pha::game::System_String* monthDayPattern;  // 0x68
-    ::pha::game::System_String* dateTimeOffsetPattern;  // 0x70
+    ::pha::il2cpp::Il2CppString* amDesignator;  // 0x38
+    ::pha::il2cpp::Il2CppString* pmDesignator;  // 0x40
+    ::pha::il2cpp::Il2CppString* dateSeparator;  // 0x48
+    ::pha::il2cpp::Il2CppString* generalShortTimePattern;  // 0x50
+    ::pha::il2cpp::Il2CppString* generalLongTimePattern;  // 0x58
+    ::pha::il2cpp::Il2CppString* timeSeparator;  // 0x60
+    ::pha::il2cpp::Il2CppString* monthDayPattern;  // 0x68
+    ::pha::il2cpp::Il2CppString* dateTimeOffsetPattern;  // 0x70
     ::pha::game::System_Globalization_Calendar* calendar;  // 0x78
     int32_t firstDayOfWeek;  // 0x80
     int32_t calendarWeekRule;  // 0x84
-    ::pha::game::System_String* fullDateTimePattern;  // 0x88
-    Il2CppArray<::pha::game::System_String*>* abbreviatedDayNames;  // 0x90
-    Il2CppArray<::pha::game::System_String*>* m_superShortDayNames;  // 0x98
-    Il2CppArray<::pha::game::System_String*>* dayNames;  // 0xa0
-    Il2CppArray<::pha::game::System_String*>* abbreviatedMonthNames;  // 0xa8
-    Il2CppArray<::pha::game::System_String*>* monthNames;  // 0xb0
-    Il2CppArray<::pha::game::System_String*>* genitiveMonthNames;  // 0xb8
-    Il2CppArray<::pha::game::System_String*>* m_genitiveAbbreviatedMonthNames;  // 0xc0
-    Il2CppArray<::pha::game::System_String*>* leapYearMonthNames;  // 0xc8
-    ::pha::game::System_String* longDatePattern;  // 0xd0
-    ::pha::game::System_String* shortDatePattern;  // 0xd8
-    ::pha::game::System_String* yearMonthPattern;  // 0xe0
-    ::pha::game::System_String* longTimePattern;  // 0xe8
-    ::pha::game::System_String* shortTimePattern;  // 0xf0
-    Il2CppArray<::pha::game::System_String*>* allYearMonthPatterns;  // 0xf8
-    Il2CppArray<::pha::game::System_String*>* allShortDatePatterns;  // 0x100
-    Il2CppArray<::pha::game::System_String*>* allLongDatePatterns;  // 0x108
-    Il2CppArray<::pha::game::System_String*>* allShortTimePatterns;  // 0x110
-    Il2CppArray<::pha::game::System_String*>* allLongTimePatterns;  // 0x118
-    Il2CppArray<::pha::game::System_String*>* m_eraNames;  // 0x120
-    Il2CppArray<::pha::game::System_String*>* m_abbrevEraNames;  // 0x128
-    Il2CppArray<::pha::game::System_String*>* m_abbrevEnglishEraNames;  // 0x130
+    ::pha::il2cpp::Il2CppString* fullDateTimePattern;  // 0x88
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* abbreviatedDayNames;  // 0x90
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_superShortDayNames;  // 0x98
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* dayNames;  // 0xa0
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* abbreviatedMonthNames;  // 0xa8
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* monthNames;  // 0xb0
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* genitiveMonthNames;  // 0xb8
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_genitiveAbbreviatedMonthNames;  // 0xc0
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* leapYearMonthNames;  // 0xc8
+    ::pha::il2cpp::Il2CppString* longDatePattern;  // 0xd0
+    ::pha::il2cpp::Il2CppString* shortDatePattern;  // 0xd8
+    ::pha::il2cpp::Il2CppString* yearMonthPattern;  // 0xe0
+    ::pha::il2cpp::Il2CppString* longTimePattern;  // 0xe8
+    ::pha::il2cpp::Il2CppString* shortTimePattern;  // 0xf0
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* allYearMonthPatterns;  // 0xf8
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* allShortDatePatterns;  // 0x100
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* allLongDatePatterns;  // 0x108
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* allShortTimePatterns;  // 0x110
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* allLongTimePatterns;  // 0x118
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_eraNames;  // 0x120
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_abbrevEraNames;  // 0x128
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_abbrevEnglishEraNames;  // 0x130
     Il2CppArray<::pha::game::System_Globalization_CalendarId*>* optionalCalendars;  // 0x138
     bool _isReadOnly;  // 0x140
     uint8_t _pad_0x141[0x3];
     int32_t formatFlags;  // 0x144
-    ::pha::game::System_String* _fullTimeSpanPositivePattern;  // 0x148
-    ::pha::game::System_String* _fullTimeSpanNegativePattern;  // 0x150
+    ::pha::il2cpp::Il2CppString* _fullTimeSpanPositivePattern;  // 0x148
+    ::pha::il2cpp::Il2CppString* _fullTimeSpanNegativePattern;  // 0x150
     Il2CppArray<::pha::game::System_Globalization_DateTimeFormatInfo_TokenHashValue*>* _dtfiTokenHash;  // 0x158
 };
 

@@ -29,12 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_TypeLoadException : ::pha::game::System_SystemException {
-    ::pha::game::System_String* ClassName;  // 0x90
-    ::pha::game::System_String* AssemblyName;  // 0x98
-    ::pha::game::System_String* MessageArg;  // 0xa0
+    ::pha::il2cpp::Il2CppString* ClassName;  // 0x90
+    ::pha::il2cpp::Il2CppString* AssemblyName;  // 0x98
+    ::pha::il2cpp::Il2CppString* MessageArg;  // 0xa0
     int32_t ResourceId;  // 0xa8
     uint8_t _tail_0xac[0x4];
 };

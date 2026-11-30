@@ -27,13 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Rendering_RTHandle;
 
 struct UnityEngine_Rendering_Universal_Internal_RenderTargetBufferSystem_SwapBuffer {
     ::pha::game::UnityEngine_Rendering_RTHandle* rtMSAA;  // 0x0
     ::pha::game::UnityEngine_Rendering_RTHandle* rtResolve;  // 0x8
-    ::pha::game::System_String* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
     int32_t msaa;  // 0x18
     uint8_t _tail_0x1c[0x4];
 };

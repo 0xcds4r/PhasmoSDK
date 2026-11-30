@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) RootMotion_Comments : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_String* text;  // 0x20
+    ::pha::il2cpp::Il2CppString* text;  // 0x20
 };
 
 static_assert(sizeof(RootMotion_Comments) == 0x28, "sizeof(RootMotion_Comments)");

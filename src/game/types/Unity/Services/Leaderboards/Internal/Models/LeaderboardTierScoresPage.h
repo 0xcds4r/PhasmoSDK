@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_LeaderboardEntry_;
-struct System_String;
 
 struct alignas(8) Unity_Services_Leaderboards_Internal_Models_LeaderboardTierScoresPage : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Tier_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Tier_k__BackingField;  // 0x10
     int32_t _Offset_k__BackingField;  // 0x18
     int32_t _Limit_k__BackingField;  // 0x1c
     int32_t _Total_k__BackingField;  // 0x20

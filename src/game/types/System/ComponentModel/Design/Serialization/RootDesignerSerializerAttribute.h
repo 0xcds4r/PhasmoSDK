@@ -29,14 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_ComponentModel_Design_Serialization_RootDesignerSerializerAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* _typeId;  // 0x10
+    ::pha::il2cpp::Il2CppString* _typeId;  // 0x10
     bool _Reloadable_k__BackingField;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::System_String* _SerializerTypeName_k__BackingField;  // 0x20
-    ::pha::game::System_String* _SerializerBaseTypeName_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _SerializerTypeName_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _SerializerBaseTypeName_k__BackingField;  // 0x28
 };
 
 static_assert(sizeof(System_ComponentModel_Design_Serialization_RootDesignerSerializerAttribute) == 0x30, "sizeof(System_ComponentModel_Design_Serialization_RootDesignerSerializerAttribute)");

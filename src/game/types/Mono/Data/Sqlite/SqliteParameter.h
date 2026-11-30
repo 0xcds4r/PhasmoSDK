@@ -29,14 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Mono_Data_Sqlite_SqliteParameter : ::pha::game::System_Data_Common_DbParameter {
     int32_t _dbType;  // 0x18
     int32_t _rowVersion;  // 0x1c
     Il2CppObject* _objValue;  // 0x20
-    ::pha::game::System_String* _sourceColumn;  // 0x28
-    ::pha::game::System_String* _parameterName;  // 0x30
+    ::pha::il2cpp::Il2CppString* _sourceColumn;  // 0x28
+    ::pha::il2cpp::Il2CppString* _parameterName;  // 0x30
     int32_t _dataSize;  // 0x38
     bool _nullable;  // 0x3c
     bool _nullMapping;  // 0x3d

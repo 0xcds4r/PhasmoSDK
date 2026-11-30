@@ -35,12 +35,11 @@ struct System_Action_Column__ColumnDataType_;
 struct System_Action_VisualElement_;
 struct System_Action_VisualElement__int_;
 struct System_Func_VisualElement_;
-struct System_String;
 struct UnityEngine_UIElements_Columns;
 
 struct alignas(8) UnityEngine_UIElements_Column : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_Name;  // 0x10
-    ::pha::game::System_String* m_Title;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_Name;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_Title;  // 0x18
     ::pha::game::UnityEngine_UIElements_Background m_Icon;  // 0x20
     bool m_Visible;  // 0x40
     uint8_t _pad_0x41[0x7];

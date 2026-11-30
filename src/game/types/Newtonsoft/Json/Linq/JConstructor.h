@@ -30,10 +30,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_JToken_;
-struct System_String;
 
 struct alignas(8) Newtonsoft_Json_Linq_JConstructor : ::pha::game::Newtonsoft_Json_Linq_JContainer {
-    ::pha::game::System_String* _name;  // 0x58
+    ::pha::il2cpp::Il2CppString* _name;  // 0x58
     ::pha::game::System_Collections_Generic_List_JToken_* _values;  // 0x60
 };
 

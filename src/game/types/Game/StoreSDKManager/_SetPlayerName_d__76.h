@@ -33,14 +33,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct StoreSDKManager;
-struct System_String;
 
 struct alignas(8) StoreSDKManager__SetPlayerName_d__76 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder __t__builder;  // 0x18
     ::pha::game::StoreSDKManager* __4__this;  // 0x30
-    ::pha::game::System_String* _nickname_5__2;  // 0x38
+    ::pha::il2cpp::Il2CppString* _nickname_5__2;  // 0x38
     ::pha::game::UserIds_RemoteUserId _accountID_5__3;  // 0x40
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter_bool_ __u__1;  // 0x50
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter_string_ __u__2;  // 0x58

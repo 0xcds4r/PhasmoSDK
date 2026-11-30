@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Data_XmlToDatasetMap_XmlNodeIdentety : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* LocalName;  // 0x10
-    ::pha::game::System_String* NamespaceURI;  // 0x18
+    ::pha::il2cpp::Il2CppString* LocalName;  // 0x10
+    ::pha::il2cpp::Il2CppString* NamespaceURI;  // 0x18
 };
 
 static_assert(sizeof(System_Data_XmlToDatasetMap_XmlNodeIdentety) == 0x20, "sizeof(System_Data_XmlToDatasetMap_XmlNodeIdentety)");

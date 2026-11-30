@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_AnimationCurve;
 
 struct alignas(8) RootMotion_BakerMuscle : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityEngine_AnimationCurve* curve;  // 0x10
     int32_t muscleIndex;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_String* propertyName;  // 0x20
+    ::pha::il2cpp::Il2CppString* propertyName;  // 0x20
 };
 
 static_assert(sizeof(RootMotion_BakerMuscle) == 0x28, "sizeof(RootMotion_BakerMuscle)");

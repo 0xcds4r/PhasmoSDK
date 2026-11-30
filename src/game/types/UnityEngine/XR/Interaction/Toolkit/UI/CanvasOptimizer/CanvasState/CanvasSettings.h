@@ -27,8 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_UI_CanvasOptimizer_CanvasState_CanvasSettings : ::pha::il2cpp::Il2CppObject {
     bool _present_k__BackingField;  // 0x10
     uint8_t _pad_0x11[0x3];
@@ -43,7 +41,7 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_UI_CanvasOptimizer_CanvasSt
     float m_ScaleFactor;  // 0x2c
     int32_t m_SortingLayerID;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_String* m_SortingLayerName;  // 0x38
+    ::pha::il2cpp::Il2CppString* m_SortingLayerName;  // 0x38
     int32_t m_SortingOrder;  // 0x40
     int32_t m_TargetDisplay;  // 0x44
 };

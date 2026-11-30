@@ -29,12 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_UIElements_Internal_MultiColumnCollectionHeader_ViewState_ColumnState : ::pha::il2cpp::Il2CppObject {
     int32_t index;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* name;  // 0x18
+    ::pha::il2cpp::Il2CppString* name;  // 0x18
     float actualWidth;  // 0x20
     uint8_t _pad_0x24[0x4];
     ::pha::game::UnityEngine_UIElements_Length width;  // 0x28

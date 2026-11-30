@@ -30,13 +30,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_ComponentModel_PropertyChangedEventHandler;
-struct System_String;
 struct Unity_Services_Vivox_IPresenceSubscription;
 
 struct alignas(8) Unity_Services_Vivox_PresenceLocation : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Unity_Services_Vivox_Presence _currentPresence;  // 0x10
     ::pha::game::System_ComponentModel_PropertyChangedEventHandler* PropertyChanged;  // 0x20
-    ::pha::game::System_String* _Key_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0x28
     ::pha::game::Unity_Services_Vivox_IPresenceSubscription* _Subscription_k__BackingField;  // 0x30
 };
 

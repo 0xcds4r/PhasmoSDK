@@ -34,10 +34,9 @@ struct Mono_Security_ASN1_1;
 struct Mono_Security_X509_X509Certificate;
 struct Mono_Security_X509_X509CertificateCollection;
 struct Mono_Security_X509_X509Chain;
-struct System_String;
 
 struct alignas(8) Mono_Security_Authenticode_AuthenticodeDeformatter : ::pha::game::Mono_Security_Authenticode_AuthenticodeBase {
-    ::pha::game::System_String* filename;  // 0x40
+    ::pha::il2cpp::Il2CppString* filename;  // 0x40
     Il2CppArray<uint8_t>* rawdata;  // 0x48
     Il2CppArray<uint8_t>* hash;  // 0x50
     ::pha::game::Mono_Security_X509_X509CertificateCollection* coll;  // 0x58

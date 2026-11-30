@@ -30,7 +30,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Security_Cryptography_HashAlgorithm;
-struct System_String;
 
 struct alignas(8) System_Security_Cryptography_PasswordDeriveBytes : ::pha::game::System_Security_Cryptography_DeriveBytes {
     int32_t _extraCount;  // 0x10
@@ -40,7 +39,7 @@ struct alignas(8) System_Security_Cryptography_PasswordDeriveBytes : ::pha::game
     Il2CppArray<uint8_t>* _baseValue;  // 0x20
     Il2CppArray<uint8_t>* _extra;  // 0x28
     Il2CppArray<uint8_t>* _salt;  // 0x30
-    ::pha::game::System_String* _hashName;  // 0x38
+    ::pha::il2cpp::Il2CppString* _hashName;  // 0x38
     Il2CppArray<uint8_t>* _password;  // 0x40
     ::pha::game::System_Security_Cryptography_HashAlgorithm* _hash;  // 0x48
 };

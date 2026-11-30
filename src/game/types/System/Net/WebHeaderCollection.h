@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Net_WebHeaderCollection : ::pha::game::System_Collections_Specialized_NameValueCollection {
-    Il2CppArray<::pha::game::System_String*>* m_CommonHeaders;  // 0x60
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_CommonHeaders;  // 0x60
     int32_t m_NumCommonHeaders;  // 0x68
     uint8_t _pad_0x6c[0x4];
     ::pha::game::System_Collections_Specialized_NameValueCollection* m_InnerCollection;  // 0x70

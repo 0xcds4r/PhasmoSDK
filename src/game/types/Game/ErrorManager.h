@@ -30,7 +30,6 @@ using il2cpp::Il2CppString;
 struct Doozy_Runtime_UIManager_Components_UIButton;
 struct ErrorManager_BanJsonObject;
 struct StoreSDKManager_BanInfo;
-struct System_String;
 struct TMPro_TMP_Text;
 struct TMPro_TextMeshProUGUI;
 
@@ -39,7 +38,7 @@ struct ErrorManager : ::pha::unity::MonoBehaviour {
     ::pha::game::TMPro_TextMeshProUGUI* errorText;  // 0x28
     ::pha::game::Doozy_Runtime_UIManager_Components_UIButton* acceptButton;  // 0x30
     ::pha::game::TMPro_TMP_Text* nextButtonText;  // 0x38
-    ::pha::game::System_String* reportID;  // 0x40
+    ::pha::il2cpp::Il2CppString* reportID;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ErrorManager");
         return klass;

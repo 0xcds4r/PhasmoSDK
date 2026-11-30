@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) RootMotion_FinalIK_AimPoser_Pose : ::pha::il2cpp::Il2CppObject {
     bool visualize;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_String* name;  // 0x18
+    ::pha::il2cpp::Il2CppString* name;  // 0x18
     ::pha::unity::Vector3 direction;  // 0x20
     float yaw;  // 0x2c
     float pitch;  // 0x30

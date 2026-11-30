@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Serialization_SerializationInfoEnumerator : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_String*>* _members;  // 0x10
-    Il2CppArray<::pha::game::System_Object*>* _data;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _members;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _data;  // 0x18
     Il2CppArray<::pha::game::System_Type*>* _types;  // 0x20
     int32_t _numItems;  // 0x28
     int32_t _currItem;  // 0x2c

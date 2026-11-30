@@ -29,10 +29,9 @@ using il2cpp::Il2CppString;
 
 struct Difficulty_ItemToSpawn;
 struct StoreItem;
-struct System_String;
 
 struct Difficulty_ItemTiers : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* tierName;  // 0x10
+    ::pha::il2cpp::Il2CppString* tierName;  // 0x10
     Il2CppArray<::pha::game::Difficulty_ItemToSpawn*>* forcedEquipment;  // 0x18
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Difficulty.ItemTiers");

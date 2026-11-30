@@ -30,18 +30,17 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Globalization_CultureData;
-struct System_String;
 
 struct alignas(8) System_Globalization_TextInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_listSeparator;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_listSeparator;  // 0x10
     bool m_isReadOnly;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::System_String* m_cultureName;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_cultureName;  // 0x20
     ::pha::game::System_Globalization_CultureData* m_cultureData;  // 0x28
-    ::pha::game::System_String* m_textInfoName;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_textInfoName;  // 0x30
     ::pha::game::System_Nullable_bool_ m_IsAsciiCasingSameAsInvariant;  // 0x38
     uint8_t _pad_0x3a[0x6];
-    ::pha::game::System_String* customCultureName;  // 0x40
+    ::pha::il2cpp::Il2CppString* customCultureName;  // 0x40
     int32_t m_nDataItem;  // 0x48
     bool m_useUserOverride;  // 0x4c
     uint8_t _pad_0x4d[0x3];

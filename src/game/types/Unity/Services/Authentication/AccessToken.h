@@ -29,12 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Authentication_AccessToken : ::pha::game::Unity_Services_Authentication_BaseJwt {
-    Il2CppArray<::pha::game::System_String*>* Audience;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* Audience;  // 0x10
     int64_t IssuedAt;  // 0x18
-    ::pha::game::System_String* Subject;  // 0x20
+    ::pha::il2cpp::Il2CppString* Subject;  // 0x20
     int64_t Expiration;  // 0x28
 };
 

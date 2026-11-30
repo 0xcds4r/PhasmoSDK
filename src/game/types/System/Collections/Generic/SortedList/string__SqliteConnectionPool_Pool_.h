@@ -31,10 +31,9 @@ struct Mono_Data_Sqlite_SqliteConnectionPool_Pool;
 struct System_Collections_Generic_IComparer_TKey_;
 struct System_Collections_Generic_SortedList_KeyList_TKey__TValue_;
 struct System_Collections_Generic_SortedList_ValueList_TKey__TValue_;
-struct System_String;
 
 struct alignas(8) System_Collections_Generic_SortedList_string__SqliteConnectionPool_Pool_ : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_String*>* keys;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* keys;  // 0x10
     Il2CppArray<::pha::game::Mono_Data_Sqlite_SqliteConnectionPool_Pool*>* values;  // 0x18
     int32_t _size;  // 0x20
     int32_t version;  // 0x24

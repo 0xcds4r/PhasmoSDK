@@ -39,17 +39,16 @@ struct System_Collections_Generic_List_FontAsset_;
 struct System_Collections_Generic_List_GlyphRect_;
 struct System_Collections_Generic_List_Glyph_;
 struct System_Collections_Generic_List_uint_;
-struct System_String;
 struct UnityEngine_Font;
 struct UnityEngine_TextCore_Text_FontFeatureTable;
 struct UnityEngine_TextCore_Text_FontWeightPair;
 struct UnityEngine_Texture2D;
 
 struct alignas(8) UnityEngine_TextCore_Text_FontAsset : ::pha::game::UnityEngine_TextCore_Text_TextAsset {
-    ::pha::game::System_String* m_SourceFontFileGUID;  // 0x38
+    ::pha::il2cpp::Il2CppString* m_SourceFontFileGUID;  // 0x38
     ::pha::game::UnityEngine_TextCore_Text_FontAssetCreationEditorSettings m_fontAssetCreationEditorSettings;  // 0x40
     ::pha::game::UnityEngine_Font* m_SourceFontFile;  // 0x98
-    ::pha::game::System_String* m_SourceFontFilePath;  // 0xa0
+    ::pha::il2cpp::Il2CppString* m_SourceFontFilePath;  // 0xa0
     int32_t m_AtlasPopulationMode;  // 0xa8
     bool InternalDynamicOS;  // 0xac
     uint8_t _pad_0xad[0x3];

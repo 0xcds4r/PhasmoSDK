@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Core_InitializationOptions;
 struct Unity_Services_Core_Internal_IComponentRegistry;
 struct Unity_Services_Core_Internal_IPackageRegistry;
 struct Unity_Services_Core_Internal_IServiceRegistry;
 
 struct alignas(8) Unity_Services_Core_Internal_CoreRegistry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _InstanceId_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _InstanceId_k__BackingField;  // 0x10
     int32_t _Type_k__BackingField;  // 0x18
     uint8_t _pad_0x1c[0x4];
     ::pha::game::Unity_Services_Core_InitializationOptions* _Options_k__BackingField;  // 0x20

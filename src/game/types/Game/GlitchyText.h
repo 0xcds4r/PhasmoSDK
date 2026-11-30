@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct TMPro_TextMeshProUGUI;
 
 struct GlitchyText : ::pha::unity::MonoBehaviour {
     ::pha::game::TMPro_TextMeshProUGUI* glitchText;  // 0x20
-    ::pha::game::System_String* textToGlitch;  // 0x28
+    ::pha::il2cpp::Il2CppString* textToGlitch;  // 0x28
     float updateTime;  // 0x30
     bool isNumber;  // 0x34
     bool addSymbolSuffix;  // 0x35

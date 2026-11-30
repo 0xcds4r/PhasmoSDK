@@ -30,17 +30,16 @@ using il2cpp::Il2CppString;
 struct ExitGames_Client_Photon_Hashtable;
 struct Photon_Realtime_RoomOptions;
 struct Photon_Realtime_TypedLobby;
-struct System_String;
 
 struct alignas(8) Photon_Realtime_EnterRoomParams : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* RoomName;  // 0x10
+    ::pha::il2cpp::Il2CppString* RoomName;  // 0x10
     ::pha::game::Photon_Realtime_RoomOptions* RoomOptions;  // 0x18
     ::pha::game::Photon_Realtime_TypedLobby* Lobby;  // 0x20
     ::pha::game::ExitGames_Client_Photon_Hashtable* PlayerProperties;  // 0x28
     bool OnGameServer;  // 0x30
     uint8_t JoinMode;  // 0x31
     uint8_t _pad_0x32[0x6];
-    Il2CppArray<::pha::game::System_String*>* ExpectedUsers;  // 0x38
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* ExpectedUsers;  // 0x38
 };
 
 static_assert(sizeof(Photon_Realtime_EnterRoomParams) == 0x40, "sizeof(Photon_Realtime_EnterRoomParams)");

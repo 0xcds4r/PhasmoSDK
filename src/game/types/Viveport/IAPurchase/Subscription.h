@@ -27,24 +27,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Viveport_IAPurchase_StatusDetail;
 struct Viveport_IAPurchase_TimePeriod;
 
 struct alignas(8) Viveport_IAPurchase_Subscription : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _app_id_k__BackingField;  // 0x10
-    ::pha::game::System_String* _order_id_k__BackingField;  // 0x18
-    ::pha::game::System_String* _subscription_id_k__BackingField;  // 0x20
-    ::pha::game::System_String* _price_k__BackingField;  // 0x28
-    ::pha::game::System_String* _currency_k__BackingField;  // 0x30
+    ::pha::il2cpp::Il2CppString* _app_id_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _order_id_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _subscription_id_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _price_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _currency_k__BackingField;  // 0x30
     int64_t _subscribed_timestamp_k__BackingField;  // 0x38
     ::pha::game::Viveport_IAPurchase_TimePeriod* _free_trial_period_k__BackingField;  // 0x40
     ::pha::game::Viveport_IAPurchase_TimePeriod* _charge_period_k__BackingField;  // 0x48
     int32_t _number_of_charge_period_k__BackingField;  // 0x50
     uint8_t _pad_0x54[0x4];
-    ::pha::game::System_String* _plan_id_k__BackingField;  // 0x58
-    ::pha::game::System_String* _plan_name_k__BackingField;  // 0x60
-    ::pha::game::System_String* _status_k__BackingField;  // 0x68
+    ::pha::il2cpp::Il2CppString* _plan_id_k__BackingField;  // 0x58
+    ::pha::il2cpp::Il2CppString* _plan_name_k__BackingField;  // 0x60
+    ::pha::il2cpp::Il2CppString* _status_k__BackingField;  // 0x68
     ::pha::game::Viveport_IAPurchase_StatusDetail* _status_detail_k__BackingField;  // 0x70
 };
 

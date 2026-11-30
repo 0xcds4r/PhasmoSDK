@@ -31,7 +31,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_IO_Stream;
-struct System_String;
 struct System_Text_Encoding;
 
 struct alignas(8) System_Xml_XmlUtf8RawTextWriter : ::pha::game::System_Xml_XmlRawWriter {
@@ -55,7 +54,7 @@ struct alignas(8) System_Xml_XmlUtf8RawTextWriter : ::pha::game::System_Xml_XmlR
     bool closeOutput;  // 0x70
     bool omitXmlDeclaration;  // 0x71
     uint8_t _pad_0x72[0x6];
-    ::pha::game::System_String* newLineChars;  // 0x78
+    ::pha::il2cpp::Il2CppString* newLineChars;  // 0x78
     bool checkCharacters;  // 0x80
     uint8_t _pad_0x81[0x3];
     int32_t standalone;  // 0x84

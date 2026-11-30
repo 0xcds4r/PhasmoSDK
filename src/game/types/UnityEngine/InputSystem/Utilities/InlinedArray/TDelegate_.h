@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct UnityEngine_InputSystem_Utilities_InlinedArray_TDelegate_ {
     int32_t length;  // 0x0
     uint8_t _pad_0x4[0x4];
     Il2CppObject* firstValue;  // 0x8
-    Il2CppArray<::pha::game::System_Object*>* additionalValues;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* additionalValues;  // 0x10
 };
 
 static_assert(sizeof(UnityEngine_InputSystem_Utilities_InlinedArray_TDelegate_) == 0x18, "sizeof(UnityEngine_InputSystem_Utilities_InlinedArray_TDelegate_)");

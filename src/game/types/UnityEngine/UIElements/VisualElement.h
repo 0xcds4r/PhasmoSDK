@@ -38,7 +38,6 @@ struct System_Collections_Generic_List_KeyValuePair_PropertyName__object__;
 struct System_Collections_Generic_List_StyleSheet_;
 struct System_Collections_Generic_List_VisualElement_;
 struct System_Collections_Generic_List_string_;
-struct System_String;
 struct UnityEngine_Material;
 struct UnityEngine_UIElements_BaseVisualElementPanel;
 struct UnityEngine_UIElements_InlineStyleAccess;
@@ -50,12 +49,12 @@ struct UnityEngine_Yoga_YogaNode;
 struct alignas(8) UnityEngine_UIElements_VisualElement : ::pha::game::UnityEngine_UIElements_Focusable {
     int32_t _UnityEngine_UIElements_IStylePropertyAnimations_runningAnimationCount_k__BackingField;  // 0x30
     int32_t _UnityEngine_UIElements_IStylePropertyAnimations_completedAnimationCount_k__BackingField;  // 0x34
-    ::pha::game::System_String* m_Name;  // 0x38
+    ::pha::il2cpp::Il2CppString* m_Name;  // 0x38
     ::pha::game::System_Collections_Generic_List_string_* m_ClassList;  // 0x40
     ::pha::game::System_Collections_Generic_List_KeyValuePair_PropertyName__object__* m_PropertyBag;  // 0x48
     int32_t m_Flags;  // 0x50
     uint8_t _pad_0x54[0x4];
-    ::pha::game::System_String* m_ViewDataKey;  // 0x58
+    ::pha::il2cpp::Il2CppString* m_ViewDataKey;  // 0x58
     int32_t m_RenderHints;  // 0x60
     ::pha::unity::Rect lastLayout;  // 0x64
     ::pha::unity::Rect lastPseudoPadding;  // 0x74

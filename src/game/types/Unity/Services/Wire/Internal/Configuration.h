@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Authentication_Internal_IAccessToken;
 
 struct alignas(8) Unity_Services_Wire_Internal_Configuration : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Unity_Services_Authentication_Internal_IAccessToken* token;  // 0x10
-    ::pha::game::System_String* address;  // 0x18
+    ::pha::il2cpp::Il2CppString* address;  // 0x18
     double CommandTimeoutInSeconds;  // 0x20
     double RetrieveTokenTimeoutInSeconds;  // 0x28
     double MaxServerPingDelay;  // 0x30

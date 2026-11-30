@@ -31,11 +31,10 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_RendererListHandle_;
 struct System_Collections_Generic_List_ResourceHandle_;
-struct System_String;
 struct UnityEngine_Rendering_ProfilingSampler;
 
 struct alignas(8) UnityEngine_Experimental_Rendering_RenderGraphModule_RenderGraphPass : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _name_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _name_k__BackingField;  // 0x10
     int32_t _index_k__BackingField;  // 0x18
     uint8_t _pad_0x1c[0x4];
     ::pha::game::UnityEngine_Rendering_ProfilingSampler* _customSampler_k__BackingField;  // 0x20

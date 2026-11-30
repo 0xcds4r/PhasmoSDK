@@ -30,14 +30,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Diagnostics_StackFrame;
-struct System_String;
 
 struct alignas(8) UnityWebSocketSharp_LogData : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Diagnostics_StackFrame* _caller;  // 0x10
     ::pha::game::System_DateTime _date;  // 0x18
     int32_t _level;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_String* _message;  // 0x28
+    ::pha::il2cpp::Il2CppString* _message;  // 0x28
 };
 
 static_assert(sizeof(UnityWebSocketSharp_LogData) == 0x30, "sizeof(UnityWebSocketSharp_LogData)");

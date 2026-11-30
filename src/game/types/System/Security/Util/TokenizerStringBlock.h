@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Security_Util_TokenizerStringBlock : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_String*>* m_block;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_block;  // 0x10
     ::pha::game::System_Security_Util_TokenizerStringBlock* m_next;  // 0x18
 };
 

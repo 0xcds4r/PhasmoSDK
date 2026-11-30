@@ -28,12 +28,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_string_;
-struct System_String;
 
 struct alignas(8) Unity_Services_CloudSave_Internal_Models_BatchValidationErrorBody : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Field_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Field_k__BackingField;  // 0x10
     ::pha::game::System_Collections_Generic_List_string_* _Messages_k__BackingField;  // 0x18
-    ::pha::game::System_String* _Key_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0x20
 };
 
 static_assert(sizeof(Unity_Services_CloudSave_Internal_Models_BatchValidationErrorBody) == 0x28, "sizeof(Unity_Services_CloudSave_Internal_Models_BatchValidationErrorBody)");

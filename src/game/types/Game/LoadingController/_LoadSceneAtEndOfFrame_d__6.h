@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct LoadingController;
-struct System_String;
 
 struct alignas(8) LoadingController__LoadSceneAtEndOfFrame_d__6 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
@@ -38,7 +37,7 @@ struct alignas(8) LoadingController__LoadSceneAtEndOfFrame_d__6 : ::pha::il2cpp:
     bool allowMessageQueue;  // 0x28
     bool loadSceneAfterFade;  // 0x29
     uint8_t _pad_0x2a[0x6];
-    ::pha::game::System_String* sceneName;  // 0x30
+    ::pha::il2cpp::Il2CppString* sceneName;  // 0x30
     int32_t sceneID;  // 0x38
     uint8_t _tail_0x3c[0x4];
 };

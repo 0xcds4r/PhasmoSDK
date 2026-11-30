@@ -30,10 +30,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__object_;
-struct System_String;
 
 struct alignas(8) UnityEngine_CloudBuild_BuildManifestObject : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::System_String* m_manifestJson;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_manifestJson;  // 0x18
     ::pha::game::System_Collections_Generic_Dictionary_string__object_* m_manifestDict;  // 0x20
 };
 

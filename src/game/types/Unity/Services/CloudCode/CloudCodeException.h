@@ -29,13 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_CloudCode_CloudCodeException : ::pha::game::Unity_Services_Core_RequestFailedException {
-    ::pha::game::System_String* m_GivenMessage;  // 0x98
+    ::pha::il2cpp::Il2CppString* m_GivenMessage;  // 0x98
     int32_t _Reason_k__BackingField;  // 0xa0
     uint8_t _pad_0xa4[0x4];
-    ::pha::game::System_String* m_Message;  // 0xa8
+    ::pha::il2cpp::Il2CppString* m_Message;  // 0xa8
 };
 
 static_assert(sizeof(Unity_Services_CloudCode_CloudCodeException) == 0xb0, "sizeof(Unity_Services_CloudCode_CloudCodeException)");

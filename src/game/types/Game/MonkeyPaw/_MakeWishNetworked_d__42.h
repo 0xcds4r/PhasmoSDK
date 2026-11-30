@@ -30,7 +30,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct MonkeyPaw;
-struct System_String;
 
 struct alignas(8) MonkeyPaw__MakeWishNetworked_d__42 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
@@ -40,7 +39,7 @@ struct alignas(8) MonkeyPaw__MakeWishNetworked_d__42 : ::pha::il2cpp::Il2CppObje
     ::pha::game::MonkeyPaw* __4__this;  // 0x38
     int32_t wishTypeInt;  // 0x40
     int32_t crunchClip;  // 0x44
-    ::pha::game::System_String* lastRoomName;  // 0x48
+    ::pha::il2cpp::Il2CppString* lastRoomName;  // 0x48
     int32_t _wishType_5__2;  // 0x50
     uint8_t _tail_0x54[0x4];
 };

@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Vivox_AsyncNoResult;
 struct Unity_Services_Vivox_LoginSession;
 
@@ -36,7 +35,7 @@ struct alignas(8) Unity_Services_Vivox_LoginSession___c__DisplayClass110_0 : ::p
     ::pha::game::Unity_Services_Vivox_AsyncNoResult* result;  // 0x18
     bool presenceDesired;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_String* accessToken;  // 0x28
+    ::pha::il2cpp::Il2CppString* accessToken;  // 0x28
     int32_t subscriptionMode;  // 0x30
     uint8_t _tail_0x34[0x4];
 };

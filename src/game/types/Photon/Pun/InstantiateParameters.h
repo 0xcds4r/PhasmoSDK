@@ -28,19 +28,17 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Photon_Realtime_Player;
-struct System_Object;
-struct System_String;
 
 struct alignas(8) Photon_Pun_InstantiateParameters : ::pha::il2cpp::Il2CppObject {
     Il2CppArray<int32_t>* viewIDs;  // 0x10
     uint8_t objLevelPrefix;  // 0x18
     uint8_t _pad_0x19[0x7];
-    Il2CppArray<::pha::game::System_Object*>* data;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* data;  // 0x20
     uint8_t group;  // 0x28
     uint8_t _pad_0x29[0x3];
     ::pha::unity::Quaternion rotation;  // 0x2c
     ::pha::unity::Vector3 position;  // 0x3c
-    ::pha::game::System_String* prefabName;  // 0x48
+    ::pha::il2cpp::Il2CppString* prefabName;  // 0x48
     ::pha::game::Photon_Realtime_Player* creator;  // 0x50
     int32_t timestamp;  // 0x58
     uint8_t _tail_0x5c[0x4];

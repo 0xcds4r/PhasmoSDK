@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_ArgumentException : ::pha::game::System_SystemException {
-    ::pha::game::System_String* _paramName;  // 0x90
+    ::pha::il2cpp::Il2CppString* _paramName;  // 0x90
 };
 
 static_assert(sizeof(System_ArgumentException) == 0x98, "sizeof(System_ArgumentException)");

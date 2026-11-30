@@ -29,10 +29,9 @@ using il2cpp::Il2CppString;
 
 struct ES3SerializableSettings;
 struct System_Collections_Generic_HashSet_ES3AutoSave_;
-struct System_String;
 
 struct alignas(8) ES3AutoSaveMgr : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_String* key;  // 0x20
+    ::pha::il2cpp::Il2CppString* key;  // 0x20
     int32_t saveEvent;  // 0x28
     int32_t loadEvent;  // 0x2c
     ::pha::game::ES3SerializableSettings* settings;  // 0x30

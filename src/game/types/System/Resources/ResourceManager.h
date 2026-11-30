@@ -34,15 +34,14 @@ struct System_Reflection_Assembly;
 struct System_Reflection_RuntimeAssembly;
 struct System_Resources_IResourceGroveler;
 struct System_Resources_ResourceManager_CultureNameResourceSetPair;
-struct System_String;
 struct System_Type;
 struct System_Version;
 
 struct alignas(8) System_Resources_ResourceManager : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* BaseNameField;  // 0x10
+    ::pha::il2cpp::Il2CppString* BaseNameField;  // 0x10
     ::pha::game::System_Collections_Hashtable* ResourceSets;  // 0x18
     ::pha::game::System_Collections_Generic_Dictionary_string__ResourceSet_* _resourceSets;  // 0x20
-    ::pha::game::System_String* moduleDir;  // 0x28
+    ::pha::il2cpp::Il2CppString* moduleDir;  // 0x28
     ::pha::game::System_Reflection_Assembly* MainAssembly;  // 0x30
     ::pha::game::System_Type* _locationInfo;  // 0x38
     ::pha::game::System_Type* _userResourceSet;  // 0x40

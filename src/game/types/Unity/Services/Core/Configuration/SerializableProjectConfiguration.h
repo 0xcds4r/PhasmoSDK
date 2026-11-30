@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Core_Configuration_ConfigurationEntry;
 
 struct Unity_Services_Core_Configuration_SerializableProjectConfiguration {
-    Il2CppArray<::pha::game::System_String*>* Keys;  // 0x0
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* Keys;  // 0x0
     Il2CppArray<::pha::game::Unity_Services_Core_Configuration_ConfigurationEntry*>* Values;  // 0x8
 };
 

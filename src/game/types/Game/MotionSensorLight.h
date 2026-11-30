@@ -28,15 +28,14 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Micosmo_SensorToolkit_Sensor;
-struct System_String;
 struct UnityEngine_Light;
 
 struct MotionSensorLight : ::pha::unity::MonoBehaviour {
     ::pha::game::Micosmo_SensorToolkit_Sensor* sensor;  // 0x20
     ::pha::game::UnityEngine_Light* sensorLight;  // 0x28
     ::pha::unity::Renderer* meshRend;  // 0x30
-    ::pha::game::System_String* emissionString;  // 0x38
-    ::pha::game::System_String* emission2String;  // 0x40
+    ::pha::il2cpp::Il2CppString* emissionString;  // 0x38
+    ::pha::il2cpp::Il2CppString* emission2String;  // 0x40
     float lightIntensity;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MotionSensorLight");

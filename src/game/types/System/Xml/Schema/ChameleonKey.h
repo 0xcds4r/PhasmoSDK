@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Uri;
 struct System_Xml_Schema_XmlSchema;
 
 struct alignas(8) System_Xml_Schema_ChameleonKey : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* targetNS;  // 0x10
+    ::pha::il2cpp::Il2CppString* targetNS;  // 0x10
     ::pha::game::System_Uri* chameleonLocation;  // 0x18
     ::pha::game::System_Xml_Schema_XmlSchema* originalSchema;  // 0x20
     int32_t hashCode;  // 0x28

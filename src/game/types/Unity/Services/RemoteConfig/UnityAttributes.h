@@ -27,31 +27,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_RemoteConfig_UnityAttributes : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* osVersion;  // 0x10
-    ::pha::game::System_String* appVersion;  // 0x18
+    ::pha::il2cpp::Il2CppString* osVersion;  // 0x10
+    ::pha::il2cpp::Il2CppString* appVersion;  // 0x18
     bool rootedJailbroken;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_String* model;  // 0x28
-    ::pha::game::System_String* cpu;  // 0x30
+    ::pha::il2cpp::Il2CppString* model;  // 0x28
+    ::pha::il2cpp::Il2CppString* cpu;  // 0x30
     int32_t cpuCount;  // 0x38
     int32_t cpuFrequency;  // 0x3c
     int32_t ram;  // 0x40
     int32_t vram;  // 0x44
-    ::pha::game::System_String* screen;  // 0x48
+    ::pha::il2cpp::Il2CppString* screen;  // 0x48
     int32_t dpi;  // 0x50
     uint8_t _pad_0x54[0x4];
-    ::pha::game::System_String* language;  // 0x58
-    ::pha::game::System_String* appName;  // 0x60
-    ::pha::game::System_String* appInstallMode;  // 0x68
-    ::pha::game::System_String* appInstallStore;  // 0x70
+    ::pha::il2cpp::Il2CppString* language;  // 0x58
+    ::pha::il2cpp::Il2CppString* appName;  // 0x60
+    ::pha::il2cpp::Il2CppString* appInstallMode;  // 0x68
+    ::pha::il2cpp::Il2CppString* appInstallStore;  // 0x70
     int32_t graphicsDeviceId;  // 0x78
     int32_t graphicsDeviceVendorId;  // 0x7c
-    ::pha::game::System_String* graphicsName;  // 0x80
-    ::pha::game::System_String* graphicsDeviceVendor;  // 0x88
-    ::pha::game::System_String* graphicsVersion;  // 0x90
+    ::pha::il2cpp::Il2CppString* graphicsName;  // 0x80
+    ::pha::il2cpp::Il2CppString* graphicsDeviceVendor;  // 0x88
+    ::pha::il2cpp::Il2CppString* graphicsVersion;  // 0x90
     int32_t graphicsShader;  // 0x98
     int32_t maxTextureSize;  // 0x9c
 };

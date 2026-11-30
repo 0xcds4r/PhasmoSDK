@@ -29,14 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) System_Collections_Generic_LargeArrayBuilder_T_ : ::pha::il2cpp::Il2CppObject {
     int32_t _maxCapacity;  // 0x10
     uint8_t _pad_0x14[0x4];
-    Il2CppArray<::pha::game::System_Object*>* _first;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _first;  // 0x18
     ::pha::game::System_Collections_Generic_ArrayBuilder_T___ _buffers;  // 0x20
-    Il2CppArray<::pha::game::System_Object*>* _current;  // 0x30
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _current;  // 0x30
     int32_t _index;  // 0x38
     int32_t _count;  // 0x3c
 };

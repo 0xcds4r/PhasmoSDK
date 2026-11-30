@@ -30,11 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_IFormatProvider;
-struct System_String;
 
 struct alignas(8) System_IO_TextWriter : ::pha::game::System_MarshalByRefObject {
     Il2CppArray<char16_t>* CoreNewLine;  // 0x18
-    ::pha::game::System_String* CoreNewLineStr;  // 0x20
+    ::pha::il2cpp::Il2CppString* CoreNewLineStr;  // 0x20
     ::pha::game::System_IFormatProvider* _internalFormatProvider;  // 0x28
 };
 

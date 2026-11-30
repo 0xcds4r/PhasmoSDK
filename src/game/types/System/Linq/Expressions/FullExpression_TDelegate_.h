@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Linq_Expressions_FullExpression_TDelegate_ : ::pha::game::System_Linq_Expressions_ExpressionN_TDelegate_ {
-    ::pha::game::System_String* _NameCore_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _NameCore_k__BackingField;  // 0x20
     bool _TailCallCore_k__BackingField;  // 0x28
     uint8_t _tail_0x29[0x7];
 };

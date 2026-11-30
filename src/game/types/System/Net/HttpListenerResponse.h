@@ -31,7 +31,6 @@ struct System_Net_CookieCollection;
 struct System_Net_HttpListenerContext;
 struct System_Net_ResponseStream;
 struct System_Net_WebHeaderCollection;
-struct System_String;
 struct System_Text_Encoding;
 struct System_Version;
 
@@ -42,17 +41,17 @@ struct alignas(8) System_Net_HttpListenerResponse : ::pha::il2cpp::Il2CppObject 
     int64_t content_length;  // 0x20
     bool cl_set;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::System_String* content_type;  // 0x30
+    ::pha::il2cpp::Il2CppString* content_type;  // 0x30
     ::pha::game::System_Net_CookieCollection* cookies;  // 0x38
     ::pha::game::System_Net_WebHeaderCollection* headers;  // 0x40
     bool keep_alive;  // 0x48
     uint8_t _pad_0x49[0x7];
     ::pha::game::System_Net_ResponseStream* output_stream;  // 0x50
     ::pha::game::System_Version* version;  // 0x58
-    ::pha::game::System_String* location;  // 0x60
+    ::pha::il2cpp::Il2CppString* location;  // 0x60
     int32_t status_code;  // 0x68
     uint8_t _pad_0x6c[0x4];
-    ::pha::game::System_String* status_description;  // 0x70
+    ::pha::il2cpp::Il2CppString* status_description;  // 0x70
     bool chunked;  // 0x78
     uint8_t _pad_0x79[0x7];
     ::pha::game::System_Net_HttpListenerContext* context;  // 0x80

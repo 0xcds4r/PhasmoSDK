@@ -30,11 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Data_DataTable;
-struct System_String;
 
 struct alignas(8) System_Data_MergeFailedEventArgs : ::pha::game::System_EventArgs {
     ::pha::game::System_Data_DataTable* _Table_k__BackingField;  // 0x10
-    ::pha::game::System_String* _Conflict_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Conflict_k__BackingField;  // 0x18
 };
 
 static_assert(sizeof(System_Data_MergeFailedEventArgs) == 0x20, "sizeof(System_Data_MergeFailedEventArgs)");

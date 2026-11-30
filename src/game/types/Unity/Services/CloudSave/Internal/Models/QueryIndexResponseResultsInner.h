@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_Item_;
-struct System_String;
 
 struct alignas(8) Unity_Services_CloudSave_Internal_Models_QueryIndexResponseResultsInner : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Id_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Id_k__BackingField;  // 0x10
     ::pha::game::System_Collections_Generic_List_Item_* _Data_k__BackingField;  // 0x18
 };
 

@@ -29,21 +29,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Vivox_VivoxMessage : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* SenderURI;  // 0x10
-    ::pha::game::System_String* ChannelURI;  // 0x18
-    ::pha::game::System_String* _SenderPlayerId_k__BackingField;  // 0x20
-    ::pha::game::System_String* _SenderDisplayName_k__BackingField;  // 0x28
-    ::pha::game::System_String* _RecipientPlayerId_k__BackingField;  // 0x30
-    ::pha::game::System_String* _ChannelName_k__BackingField;  // 0x38
-    ::pha::game::System_String* _MessageText_k__BackingField;  // 0x40
+    ::pha::il2cpp::Il2CppString* SenderURI;  // 0x10
+    ::pha::il2cpp::Il2CppString* ChannelURI;  // 0x18
+    ::pha::il2cpp::Il2CppString* _SenderPlayerId_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _SenderDisplayName_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _RecipientPlayerId_k__BackingField;  // 0x30
+    ::pha::il2cpp::Il2CppString* _ChannelName_k__BackingField;  // 0x38
+    ::pha::il2cpp::Il2CppString* _MessageText_k__BackingField;  // 0x40
     bool _FromSelf_k__BackingField;  // 0x48
     uint8_t _pad_0x49[0x7];
     ::pha::game::System_DateTime _ReceivedTime_k__BackingField;  // 0x50
-    ::pha::game::System_String* _Language_k__BackingField;  // 0x58
-    ::pha::game::System_String* _MessageId_k__BackingField;  // 0x60
+    ::pha::il2cpp::Il2CppString* _Language_k__BackingField;  // 0x58
+    ::pha::il2cpp::Il2CppString* _MessageId_k__BackingField;  // 0x60
     bool _IsTranscribedMessage_k__BackingField;  // 0x68
     uint8_t _tail_0x69[0x7];
 };

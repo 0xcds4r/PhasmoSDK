@@ -38,14 +38,13 @@ struct System_Data_DataTable;
 struct System_Data_Index;
 struct System_Data_PropertyCollection;
 struct System_Data_SimpleType;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Data_DataColumn : ::pha::game::System_ComponentModel_MarshalByValueComponent {
     bool _allowNull;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_String* _caption;  // 0x28
-    ::pha::game::System_String* _columnName;  // 0x30
+    ::pha::il2cpp::Il2CppString* _caption;  // 0x28
+    ::pha::il2cpp::Il2CppString* _columnName;  // 0x30
     ::pha::game::System_Type* _dataType;  // 0x38
     int32_t _storageType;  // 0x40
     uint8_t _pad_0x44[0x4];
@@ -75,13 +74,13 @@ struct alignas(8) System_Data_DataColumn : ::pha::game::System_ComponentModel_Ma
     ::pha::game::System_Data_PropertyCollection* _extendedProperties;  // 0xa0
     ::pha::game::System_Data_Common_DataStorage* _storage;  // 0xa8
     ::pha::game::System_Data_AutoIncrementValue* _autoInc;  // 0xb0
-    ::pha::game::System_String* _columnUri;  // 0xb8
-    ::pha::game::System_String* _columnPrefix;  // 0xc0
-    ::pha::game::System_String* _encodedColumnName;  // 0xc8
+    ::pha::il2cpp::Il2CppString* _columnUri;  // 0xb8
+    ::pha::il2cpp::Il2CppString* _columnPrefix;  // 0xc0
+    ::pha::il2cpp::Il2CppString* _encodedColumnName;  // 0xc8
     ::pha::game::System_Data_SimpleType* _simpleType;  // 0xd0
     int32_t _objectID;  // 0xd8
     uint8_t _pad_0xdc[0x4];
-    ::pha::game::System_String* _XmlDataType_k__BackingField;  // 0xe0
+    ::pha::il2cpp::Il2CppString* _XmlDataType_k__BackingField;  // 0xe0
     ::pha::game::System_ComponentModel_PropertyChangedEventHandler* PropertyChanging;  // 0xe8
 };
 

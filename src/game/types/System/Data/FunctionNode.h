@@ -30,10 +30,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Data_TypeLimiter;
-struct System_String;
 
 struct alignas(8) System_Data_FunctionNode : ::pha::game::System_Data_ExpressionNode {
-    ::pha::game::System_String* _name;  // 0x18
+    ::pha::il2cpp::Il2CppString* _name;  // 0x18
     int32_t _info;  // 0x20
     int32_t _argumentCount;  // 0x24
     Il2CppArray<::pha::game::System_Data_ExpressionNode*>* _arguments;  // 0x28

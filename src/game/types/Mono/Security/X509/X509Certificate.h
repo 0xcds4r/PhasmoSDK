@@ -33,7 +33,6 @@ struct Mono_Security_ASN1_1;
 struct Mono_Security_X509_X509ExtensionCollection;
 struct System_Security_Cryptography_DSA;
 struct System_Security_Cryptography_RSA;
-struct System_String;
 
 struct alignas(8) Mono_Security_X509_X509Certificate : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Mono_Security_ASN1_1* decoder;  // 0x10
@@ -41,14 +40,14 @@ struct alignas(8) Mono_Security_X509_X509Certificate : ::pha::il2cpp::Il2CppObje
     ::pha::game::System_DateTime m_from;  // 0x20
     ::pha::game::System_DateTime m_until;  // 0x28
     ::pha::game::Mono_Security_ASN1_1* issuer;  // 0x30
-    ::pha::game::System_String* m_issuername;  // 0x38
-    ::pha::game::System_String* m_keyalgo;  // 0x40
+    ::pha::il2cpp::Il2CppString* m_issuername;  // 0x38
+    ::pha::il2cpp::Il2CppString* m_keyalgo;  // 0x40
     Il2CppArray<uint8_t>* m_keyalgoparams;  // 0x48
     ::pha::game::Mono_Security_ASN1_1* subject;  // 0x50
-    ::pha::game::System_String* m_subject;  // 0x58
+    ::pha::il2cpp::Il2CppString* m_subject;  // 0x58
     Il2CppArray<uint8_t>* m_publickey;  // 0x60
     Il2CppArray<uint8_t>* signature;  // 0x68
-    ::pha::game::System_String* m_signaturealgo;  // 0x70
+    ::pha::il2cpp::Il2CppString* m_signaturealgo;  // 0x70
     Il2CppArray<uint8_t>* m_signaturealgoparams;  // 0x78
     Il2CppArray<uint8_t>* certhash;  // 0x80
     ::pha::game::System_Security_Cryptography_RSA* _rsa;  // 0x88

@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Schema_TypedObject_DecimalStruct;
 struct System_Xml_Schema_XmlSchemaDatatype;
 
 struct alignas(8) System_Xml_Schema_TypedObject : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Xml_Schema_TypedObject_DecimalStruct* dstruct;  // 0x10
     Il2CppObject* ovalue;  // 0x18
-    ::pha::game::System_String* svalue;  // 0x20
+    ::pha::il2cpp::Il2CppString* svalue;  // 0x20
     ::pha::game::System_Xml_Schema_XmlSchemaDatatype* xsdtype;  // 0x28
     int32_t dim;  // 0x30
     bool isList;  // 0x34

@@ -29,13 +29,12 @@ using il2cpp::Il2CppString;
 
 struct System_Data_DataTable;
 struct System_Data_DataViewManager;
-struct System_String;
 
 struct alignas(8) System_Data_DataViewSetting : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Data_DataViewManager* _dataViewManager;  // 0x10
     ::pha::game::System_Data_DataTable* _table;  // 0x18
-    ::pha::game::System_String* _sort;  // 0x20
-    ::pha::game::System_String* _rowFilter;  // 0x28
+    ::pha::il2cpp::Il2CppString* _sort;  // 0x20
+    ::pha::il2cpp::Il2CppString* _rowFilter;  // 0x28
     int32_t _rowStateFilter;  // 0x30
     bool _applyDefaultSort;  // 0x34
     uint8_t _tail_0x35[0x3];

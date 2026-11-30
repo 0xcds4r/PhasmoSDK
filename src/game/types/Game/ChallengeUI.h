@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Challenge;
-struct System_String;
 struct TMPro_TextMeshProUGUI;
 struct UnityEngine_Sprite;
 struct UnityEngine_UI_Image;
@@ -39,7 +38,7 @@ struct ChallengeUI : ::pha::unity::MonoBehaviour {
     ::pha::game::TMPro_TextMeshProUGUI* challengeProgressText;  // 0x30
     ::pha::game::UnityEngine_UI_Image* progressBar;  // 0x38
     ::pha::game::UnityEngine_UI_Image* eventSticker;  // 0x40
-    ::pha::game::System_String* suffixLocalisationKey;  // 0x48
+    ::pha::il2cpp::Il2CppString* suffixLocalisationKey;  // 0x48
     bool useOverrideKey;  // 0x50
     uint8_t _pad_0x51[0x7];
     ::pha::game::UnityEngine_Sprite* halloweenSticker;  // 0x58

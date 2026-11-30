@@ -30,12 +30,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Globalization_CultureInfo;
-struct System_String;
 
 struct alignas(8) Newtonsoft_Json_Converters_IsoDateTimeConverter : ::pha::game::Newtonsoft_Json_Converters_DateTimeConverterBase {
     int32_t _dateTimeStyles;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* _dateTimeFormat;  // 0x18
+    ::pha::il2cpp::Il2CppString* _dateTimeFormat;  // 0x18
     ::pha::game::System_Globalization_CultureInfo* _culture;  // 0x20
 };
 

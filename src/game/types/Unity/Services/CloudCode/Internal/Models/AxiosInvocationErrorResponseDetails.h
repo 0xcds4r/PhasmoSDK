@@ -27,13 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_CloudCode_Internal_Models_AxiosInvocationErrorResponseRequest;
 struct Unity_Services_CloudCode_Internal_Models_AxiosInvocationErrorResponseResponse;
 
 struct alignas(8) Unity_Services_CloudCode_Internal_Models_AxiosInvocationErrorResponseDetails : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Name_k__BackingField;  // 0x10
-    ::pha::game::System_String* _Message_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Message_k__BackingField;  // 0x18
     ::pha::game::Unity_Services_CloudCode_Internal_Models_AxiosInvocationErrorResponseRequest* _Request_k__BackingField;  // 0x20
     ::pha::game::Unity_Services_CloudCode_Internal_Models_AxiosInvocationErrorResponseResponse* _Response_k__BackingField;  // 0x28
 };

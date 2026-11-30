@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_InputSystem_InputControlScheme_DeviceRequirement;
 
 struct UnityEngine_InputSystem_InputControlScheme {
-    ::pha::game::System_String* m_Name;  // 0x0
-    ::pha::game::System_String* m_BindingGroup;  // 0x8
+    ::pha::il2cpp::Il2CppString* m_Name;  // 0x0
+    ::pha::il2cpp::Il2CppString* m_BindingGroup;  // 0x8
     Il2CppArray<::pha::game::UnityEngine_InputSystem_InputControlScheme_DeviceRequirement*>* m_DeviceRequirements;  // 0x10
 };
 

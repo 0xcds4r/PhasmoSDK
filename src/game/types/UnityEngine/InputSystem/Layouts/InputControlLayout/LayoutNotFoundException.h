@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_InputSystem_Layouts_InputControlLayout_LayoutNotFoundException : ::pha::game::System_Exception {
-    ::pha::game::System_String* _layout_k__BackingField;  // 0x90
+    ::pha::il2cpp::Il2CppString* _layout_k__BackingField;  // 0x90
 };
 
 static_assert(sizeof(UnityEngine_InputSystem_Layouts_InputControlLayout_LayoutNotFoundException) == 0x98, "sizeof(UnityEngine_InputSystem_Layouts_InputControlLayout_LayoutNotFoundException)");

@@ -29,8 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_UIElements_PointerEventBase_PointerMoveEvent_ : ::pha::game::UnityEngine_UIElements_EventBase_T_ {
     bool m_AltitudeNeedsConversion;  // 0x88
     bool m_AzimuthNeedsConversion;  // 0x89
@@ -42,7 +40,7 @@ struct alignas(8) UnityEngine_UIElements_PointerEventBase_PointerMoveEvent_ : ::
     ::pha::unity::Vector2 m_Tilt;  // 0x98
     int32_t _pointerId_k__BackingField;  // 0xa0
     uint8_t _pad_0xa4[0x4];
-    ::pha::game::System_String* _pointerType_k__BackingField;  // 0xa8
+    ::pha::il2cpp::Il2CppString* _pointerType_k__BackingField;  // 0xa8
     bool _isPrimary_k__BackingField;  // 0xb0
     uint8_t _pad_0xb1[0x3];
     int32_t _button_k__BackingField;  // 0xb4

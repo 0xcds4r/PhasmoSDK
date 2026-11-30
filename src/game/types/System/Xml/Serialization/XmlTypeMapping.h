@@ -30,12 +30,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_ArrayList;
-struct System_String;
 struct System_Xml_Serialization_TypeData;
 
 struct alignas(8) System_Xml_Serialization_XmlTypeMapping : ::pha::game::System_Xml_Serialization_XmlMapping {
-    ::pha::game::System_String* xmlType;  // 0x48
-    ::pha::game::System_String* xmlTypeNamespace;  // 0x50
+    ::pha::il2cpp::Il2CppString* xmlType;  // 0x48
+    ::pha::il2cpp::Il2CppString* xmlTypeNamespace;  // 0x50
     ::pha::game::System_Xml_Serialization_TypeData* type;  // 0x58
     ::pha::game::System_Xml_Serialization_XmlTypeMapping* baseMap;  // 0x60
     bool multiReferenceType;  // 0x68

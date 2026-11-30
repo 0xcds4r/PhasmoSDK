@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_InputSystem_Utilities_NameAndParameters : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _name_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _name_k__BackingField;  // 0x10
     ::pha::game::UnityEngine_InputSystem_Utilities_ReadOnlyArray_NamedValue_ _parameters_k__BackingField;  // 0x18
 };
 

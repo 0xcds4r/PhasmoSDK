@@ -31,7 +31,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_ISet_string_;
-struct System_String;
 struct Unity_Services_CloudSave_Internal_CustomDataService;
 
 struct alignas(8) Unity_Services_CloudSave_Internal_CustomDataService__LoadAsync_d__4 : ::pha::il2cpp::Il2CppObject {
@@ -40,7 +39,7 @@ struct alignas(8) Unity_Services_CloudSave_Internal_CustomDataService__LoadAsync
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder_Dictionary_string__Item__ __t__builder;  // 0x18
     ::pha::game::System_Collections_Generic_ISet_string_* keys;  // 0x30
     ::pha::game::Unity_Services_CloudSave_Internal_CustomDataService* __4__this;  // 0x38
-    ::pha::game::System_String* customID;  // 0x40
+    ::pha::il2cpp::Il2CppString* customID;  // 0x40
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter_Dictionary_string__Item__ __u__1;  // 0x48
 };
 

@@ -27,14 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Linq_Expressions_Interpreter_DebugInfo : ::pha::il2cpp::Il2CppObject {
     int32_t StartLine;  // 0x10
     int32_t EndLine;  // 0x14
     int32_t Index;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_String* FileName;  // 0x20
+    ::pha::il2cpp::Il2CppString* FileName;  // 0x20
     bool IsClear;  // 0x28
     uint8_t _tail_0x29[0x7];
 };

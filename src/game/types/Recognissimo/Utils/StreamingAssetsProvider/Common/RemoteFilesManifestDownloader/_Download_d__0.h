@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Action_RemoteFilesManifest_;
-struct System_String;
 struct UnityEngine_Networking_DownloadHandlerBuffer;
 struct UnityEngine_Networking_UnityWebRequest;
 
@@ -36,7 +35,7 @@ struct alignas(8) Recognissimo_Utils_StreamingAssetsProvider_Common_RemoteFilesM
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppObject* __2__current;  // 0x18
-    ::pha::game::System_String* url;  // 0x20
+    ::pha::il2cpp::Il2CppString* url;  // 0x20
     ::pha::game::System_Action_RemoteFilesManifest_* downloaded;  // 0x28
     ::pha::game::UnityEngine_Networking_DownloadHandlerBuffer* _downloadHandler_5__2;  // 0x30
     ::pha::game::UnityEngine_Networking_UnityWebRequest* _request_5__3;  // 0x38

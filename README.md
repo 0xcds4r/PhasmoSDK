@@ -1,105 +1,176 @@
 # PhasmoSDK
 
-SDK for Phasmophobia (Unity IL2CPP, build `CURSEDHOLLOW`): typed access to the
-game's managed classes, fields and methods from native code.
+Native C++ SDK for **Phasmophobia** (Unity IL2CPP, build `CURSEDHOLLOW`): typed
+access to the game's managed classes, fields and methods from a DLL or an
+injected module.
 
-Everything under `src/game/` is generated from the game's own metadata, so the
-whole managed class tree is available, not just a hand-picked subset. Each type
-lives in its own header (with its own includes and forward declarations), so a
-file can be browsed or included on its own:
+`src/game/` is generated from the game's own metadata, so the whole managed
+class tree is available, not a hand-picked subset. Each type lives in its own
+header under its real namespace, so any single type can be browsed or included
+on its own.
 
-```cpp
-#include "game/types/Game/Player.h"   // just Player and its dependencies
+## Surface
+
+| | |
+| --- | --- |
+| layout structs | **22,900** (one header per type) |
+| method / property wrappers | **5,266** (115 resolved by exact parameter types) |
+| static field accessors | **408** |
+| enums | **86** |
+| `static_assert(offsetof(...))` | **6,014** |
+| `static_assert(sizeof(...))` | **22,900** |
+| top-level namespaces | **46** |
+
+## Quick start
+
+```cmake
+add_subdirectory(PhasmoSDK)
+target_link_libraries(YourModule PRIVATE PhasmoSDK)
 ```
 
-Summary of the generated surface:
+```cpp
+#include "Sdk.h"
+#include "game/Game.h"          // everything; or a single type header
+#include "unity/Time.h"
 
-* **22,900 layout structs** with absolute field offsets
-* **5,266 method/property wrappers** for game code (115 of them resolved by exact
-  parameter types where name+arity is ambiguous)
-* **86 enums** with their values
+if (!pha::Sdk::Initialize() || !pha::Sdk::Validate()) {
+    return;  // not attached to GameAssembly.dll, or an unexpected build
+}
 
-## Layout
+auto* player = pha::unity::FindObjectOfType<pha::game::Player>();
+if (player != nullptr && !player->isDead) {
+    player->GetTransform()->SetPosition({0.0f, 1.0f, 0.0f});  // inherited Unity API
+    player->movementSpeed = 5.0f;                              // direct field access
+    player->Update();                                          // generated wrapper
+    std::printf("%s in %s\n", player->GetName().ToUtf8().c_str(),
+                pha::il2cpp::String(player->currentRoom->roomName).ToUtf8().c_str());
+}
+```
+
+Build:
+
+```
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+```
+
+`examples/example.cpp` is built by CMake as a compile-time check of the whole
+surface: game classes, inherited Unity API, enums, static fields, engine
+wrappers (`Renderer`, `Rigidbody`, `Animator`, `Light`, `TMP_Text`,
+`ParticleSystem`, `LineRenderer`), `Physics` queries and `Time`.
+
+## Repository layout
 
 ```
 src/
-  Sdk.h                 entry point: Initialize() / Validate()
+  Sdk.h / Sdk.cpp          Initialize(), Validate() and required classes
   il2cpp/
-    Types.h             Il2CppObject/Class/Type/MethodInfo/FieldInfo/Array/String
-    Api.h/.cpp          GameAssembly.dll module + il2cpp_* bindings
-    Class.h/.cpp        class lookup by "Namespace.Type", hierarchy/metadata
-    Method.h/.cpp       MethodInfo handle + typed Invoke/InvokeStatic
-    String.h/.cpp       System.String <-> UTF-8/UTF-16
-    Array.h             ArrayView over managed arrays
-  unity/
-    Math.h              Vector2/3/4, Quaternion, Color(32), Rect, Matrix4x4,
-                        Ray, RaycastHit, Bounds, Plane, LayerMask
-    Object.h/.cpp       UnityEngine.Object
-    Component.*         Component / Behaviour / MonoBehaviour
-    GameObject.*        GameObject
-    Transform.*         Transform
-    Time.*              Time
-    Camera.*            Camera
-    Physics.*           Physics raycasts / overlap queries (exact overloads)
-    Components.*        Renderer / Collider / Rigidbody / AudioSource /
-                        NavMeshAgent (native-backed, no managed fields)
-  game/                 generated, committed
+    Types.h                Il2CppObject/Class/Type/MethodInfo/FieldInfo/
+                           Array/String/Assembly, pinned with static_asserts
+    Api.h / Api.cpp        GameAssembly.dll module + il2cpp_* bindings
+    Class.h / Class.cpp    class lookup by "Namespace.Type", hierarchy, metadata
+    Method.h / Method.cpp  MethodInfo handle + typed Invoke/InvokeStatic
+    String.h / String.cpp  System.String <-> UTF-8/UTF-16
+    Array.h                ArrayView over managed arrays
+  unity/                   hand-written Unity layer
+    Math.h                 Vector2/3/4, Quaternion, Color(32), Rect, Matrix4x4,
+                           Ray, RaycastHit, Bounds, BoundsInt, Plane, LayerMask
+    Object.h/.cpp          UnityEngine.Object
+    Component.*            Component / Behaviour / MonoBehaviour
+    GameObject.*           GameObject
+    Transform.*            Transform
+    Camera.*               Camera
+    Time.*                 Time
+    Physics.*              raycasts / overlap queries (exact overloads)
+    Components.*           Renderer / Collider / Rigidbody / AudioSource /
+                           NavMeshAgent (native-backed, no managed fields)
+    Detail.h               overload resolution helper
+  game/                    generated, committed
     types/<namespace>/<Type>.h
-                        one header per managed type (22,900 files), filed under
-                        its real namespace: types/Game/Player.h,
-                        types/UnityEngine/UI/Text.h,
-                        types/System/Collections/Generic/List.h; nested types
-                        live in a folder named after their declaring type
-                        (types/Game/GhostAI/States.h)
-    GameEnums.h         every enum
-    Game.h              umbrella header including every type
-examples/example.cpp    compile-checked usage example
-tools/generate_sdk.py   regenerates src/game/
-tools/verify_sdk.py     cross-checks offsets against a second source
+                           one header per managed type, filed under its real
+                           namespace:
+                             types/Game/Player.h
+                             types/UnityEngine/UI/Text.h
+                             types/System/Collections/Generic/List_T_.h
+                           nested types live inside their declaring type:
+                             types/Game/GhostAI/States.h
+    GameEnums.h            every enum
+    Game.h                 umbrella header including every type
+examples/example.cpp       compiled usage example
+tools/generate_sdk.py      regenerates src/game/
+tools/verify_sdk.py        cross-checks offsets against a second source
 ```
 
 ## Usage
 
+### One type at a time
+
 ```cpp
-#include "Sdk.h"
-#include "game/Game.h"
-#include "unity/Time.h"
-
-if (!pha::Sdk::Initialize() || !pha::Sdk::Validate()) {
-    return;  // not attached, or a different game build
-}
-
-auto* player = static_cast<pha::game::Player*>(
-    pha::unity::Object::FindObjectOfType(pha::game::Player::StaticClass()));
-
-if (player != nullptr && !player->isDead) {
-    player->GetTransform()->SetPosition({0.0f, 1.0f, 0.0f});
-    player->movementSpeed = 5.0f;          // direct field access
-    std::printf("%s in %s\n", player->GetName().ToUtf8().c_str(),
-                player->currentRoom->roomName ? "" : "");
-}
+#include "game/types/Game/GhostAI.h"   // ~30 lines of includes, pulls deps only
 ```
 
-Game classes are real layout types: they inherit the Unity hierarchy, so
-`GetComponent<T>()`, `GetTransform()`, `SetName()` and the rest are inherited
-from `unity::Object`/`Component`/`Behaviour`/`MonoBehaviour`.
+### Fields
 
-Static fields are exposed as typed accessors (`Player::GetStatic_instance()`),
-resolved through `il2cpp_field_static_get_value`.
+Fields are plain members at absolute offsets, verified by
+`static_assert(offsetof(...))`. Value types come from `unity/Math.h`, references
+are pointers to the generated layout type:
 
-Unity types outside Assembly-CSharp have no generated wrappers (there is no C#
-dump for them). Either hand-write them like `unity::Physics`, which resolves
-overloads by parameter types (`Class::GetMethodExact`), or call them directly:
+```cpp
+player->currentRoom->temperature        // float
+player->ghostRaycastMask.m_Mask         // unity::LayerMask
+player->playerSanity->insanity          // float, via a generated pointer
+player->currentRoom->roomName           // Il2CppString* (see below)
+```
+
+Managed `System.String` fields map to `Il2CppString*`, the same type
+`il2cpp::String` wraps, so no casts are needed:
+
+```cpp
+std::string name = pha::il2cpp::String(player->currentRoom->roomName).ToUtf8();
+```
+
+### Methods
+
+Every game method that exists in the build has a wrapper that resolves
+`MethodInfo` once and calls `methodPointer`:
+
+```cpp
+player->Update();
+ghost->Init(ghostTraits);
+levelRoom->get_roomName();              // property wrappers keep get_/set_ names
+```
+
+### Static fields
+
+```cpp
+auto instance = pha::game::GameController::GetStatic_instance();
+```
+
+### Engine types
+
+Unity types that ship in `GameAssembly.dll` but have no C# dump are covered by
+the hand-written layer (`unity::Transform`, `unity::Renderer`, …) or by wrappers
+injected from the generator's `EXTRA_METHODS` table
+(`game::UnityEngine_Animator`, `game::UnityEngine_Light`,
+`game::TMPro_TMP_Text`, …). Anything else can be called directly:
 
 ```cpp
 auto klass = pha::il2cpp::Class::Find("UnityEngine.Physics");
-auto raycast = klass.GetMethodExact("Raycast", {"UnityEngine.Ray", "UnityEngine.RaycastHit&",
-                                                "System.Single", "System.Int32"});
-bool hit = raycast.InvokeStatic<bool>(ray, &hitInfo, distance, mask);
+auto raycast = klass.GetMethodExact("Raycast",
+    {"UnityEngine.Ray", "UnityEngine.RaycastHit&", "System.Single", "System.Int32"});
+pha::unity::RaycastHit hit{};
+bool blocked = raycast.InvokeStatic<bool>(ray, &hit, distance, mask);
 ```
 
-`Sdk::Initialize()` must run before any wrapper call: wrappers cache the
-resolved `MethodInfo` on first use.
+`Class::GetMethodExact` matches parameter type names (a leading `*` matches a
+suffix, `&` marks a by-ref parameter). For same-arity overloads this is the only
+reliable way to pick the right one — `Physics.Raycast` has several.
+
+### Lifetime
+
+`Sdk::Initialize()` must run before any wrapper call: wrappers cache the resolved
+`MethodInfo` on first use. `Sdk::Validate()` resolves a set of Unity and game
+classes and fails when the loaded build does not match the generated layout.
 
 ## How it works
 
@@ -112,8 +183,7 @@ function addresses.
 
 * it does **not** export `il2cpp_domain_get` / `il2cpp_thread_attach`; both are
   avoidable because `il2cpp_domain_assembly_open` / `il2cpp_domain_get_assemblies`
-  ignore their `domain` argument (verified in the decompiled exports under
-  `.decompiled/dump/decomp/`);
+  ignore their `domain` argument (verified by decompiling both exports);
 * the `Il2CppImage*` offset inside `Il2CppAssembly` is probed at startup
   (SEH-guarded, validated by resolving `System.Object`) instead of hardcoded,
   because Unity has moved that field between versions.
@@ -124,57 +194,66 @@ function addresses.
 
 | Source | Used for |
 | --- | --- |
-| `.decompiled/sharpdump/` (C# decompilation, direct il2cpp metadata) | class kinds, method signatures, properties, enums, **exact field offsets** for game types |
-| `.decompiled/dump/types.json` (IDA type database) | every type not in Assembly-CSharp (Unity, Photon, third party) and its field list |
+| C# decompilation of the game assembly (direct il2cpp metadata) | class kinds, method signatures, properties, enums, **exact field offsets** for game types |
+| IDA type database | every type not in the game assembly (Unity, Photon, third party) and its field list |
+| function symbol list | namespaces recovered from `Namespace.Class$$Method` symbols |
 
-Every game-class field offset ends up as a `static_assert(offsetof(...))`, so a
-mismatch fails the build instead of corrupting memory at runtime.
+Every game-class field offset ends up as a `static_assert(offsetof(...))` and
+every class as a `static_assert(sizeof(...))`, so a layout mismatch fails the
+build instead of corrupting memory at runtime.
 
-Known caveat, handled explicitly: the IDA database flattened the explicit-layout
-union behind `Color32` into eight sequential bytes, which shifted its
-reconstruction of Unity structs. Game-type offsets come from SharpDump and win;
-Unity/third-party types are laid out sequentially from their C++ types.
+Two caveats are handled explicitly:
 
-Generic classes (`PriorityQueue<T>`, `SerializableDictionary<TKey,TValue>`,
-`MonoBehaviourSingleton<T>`) are aliased to their single IL2CPP instantiation in
-the type database, so they exist as layouts but expose no methods (a closed
-generic has no stable name to look up).
-
-Engine types without a C# dump get their wrappers from a curated table in the
-generator (`EXTRA_METHODS`) instead of hand-written classes: Animator, Light,
-LineRenderer, ParticleSystem and TMPro.TMP_Text/TextMeshProUGUI (which inherit
-each other's wrappers through the generated hierarchy). Their layout still comes
-from the type database, so embedded fields such as `Light.m_BakedIndex` stay
-intact.
+* the IDA type database flattened the explicit-layout union behind `Color32`
+  into eight sequential bytes, which shifted its reconstruction of Unity
+  structs. Game-type offsets come from the C# decompilation and win; Unity and
+  third-party types are laid out sequentially from their C++ types.
+* generic classes (`PriorityQueue<T>`, `SerializableDictionary<TKey,TValue>`,
+  `MonoBehaviourSingleton<T>`) are aliased to their single IL2CPP instantiation,
+  so they exist as layouts but expose no methods (a closed generic has no stable
+  runtime name).
 
 `ErrorSystem.SetErrorMessage(Notification)` is wrapped too: the parameter type
 lives in an assembly we have no dump for, so its type name is matched by suffix
-(`*Notification` in `Class::GetMethodExact`). Nothing is skipped any more.
-
-Regenerate after updating the static-analysis artifacts:
-
-```
-python3 tools/generate_sdk.py
-python3 tools/verify_sdk.py     # 5723 fields cross-checked, expects 0 mismatches
-```
+(`*Notification`). No method is skipped.
 
 ## Verification
 
-* `tools/verify_sdk.py` compares the generated offsets with the SharpDump
-  `[FieldOffset]` attributes: 5723 instance fields, 0 mismatches, 0 missing
-  classes/fields.
-* The generator reports `overlaps: 0, truncated base fields: 0`.
-* `examples/example.cpp` instantiates the generated classes, inherited Unity API,
-  enums and properties, and is built by CMake as a compile-time check.
-* The generated headers carry `static_assert` for every field offset and every
-  game class size.
-
-## Building
-
 ```
-cmake -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build
+$ python3 tools/verify_sdk.py
+fields compared: 5723
+missing classes: 0
+missing fields:  0
+offset mismatches: 0
+
+$ python3 tools/generate_sdk.py
+overlaps: 0, truncated base fields: 0, methods skipped: 0
+wrote 22900 type headers, GameEnums.h, Game.h
 ```
 
-The library itself is platform-neutral; the runtime bindings are Windows-only
-(the game ships on Windows), and compiles as a no-op elsewhere.
+* `tools/verify_sdk.py` compares the generated offsets with the
+  `[FieldOffset]` attributes of the C# decompilation (a second, independent
+  source).
+* The generator itself fails loudly on overlapping fields and reports truncated
+  base fields, missing classes and skipped methods.
+* `examples/example.cpp` instantiates the generated classes and the whole Unity
+  layer, so a compile failure surfaces immediately.
+* Regenerating twice produces no diff: the output is deterministic.
+
+## Requirements
+
+* C++20 toolchain; the SDK builds on any platform, but the runtime bindings are
+  Windows-only (the game ships on Windows) and compile to no-ops elsewhere.
+* Regeneration needs the static-analysis inputs (game decompilation, IDA
+  database export, function symbol list). They are large and proprietary and
+  are not part of the repository; the generated headers are committed, so
+  building does not need them.
+
+## Limitations
+
+* Engine types without a C# dump only have the wrappers that were written or
+  injected by hand; their fields are modelled from the IDA database.
+* Custom attributes, generics and delegates are not surfaced — only instance
+  and static fields, methods and properties of concrete types.
+* The layout matches the `CURSEDHOLLOW` build. `Sdk::Validate()` catches a
+  mismatched build at startup rather than letting calls corrupt memory.

@@ -29,7 +29,6 @@ using il2cpp::Il2CppString;
 
 struct MeshSimplify;
 struct System_Collections_Generic_Dictionary_GameObject__Material___;
-struct System_String;
 struct UnityEngine_Mesh;
 
 struct RuntimeMeshSimplifier : ::pha::unity::MonoBehaviour {
@@ -40,8 +39,8 @@ struct RuntimeMeshSimplifier : ::pha::unity::MonoBehaviour {
     ::pha::game::UnityEngine_Mesh* m_newMesh;  // 0x38
     int32_t m_nLastProgress;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::game::System_String* m_strLastTitle;  // 0x48
-    ::pha::game::System_String* m_strLastMessage;  // 0x50
+    ::pha::il2cpp::Il2CppString* m_strLastTitle;  // 0x48
+    ::pha::il2cpp::Il2CppString* m_strLastMessage;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RuntimeMeshSimplifier");
         return klass;

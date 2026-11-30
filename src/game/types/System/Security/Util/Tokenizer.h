@@ -29,25 +29,24 @@ using il2cpp::Il2CppString;
 
 struct System_Security_Util_Tokenizer_ITokenReader;
 struct System_Security_Util_Tokenizer_StringMaker;
-struct System_String;
 
 struct alignas(8) System_Security_Util_Tokenizer : ::pha::il2cpp::Il2CppObject {
     int32_t LineNo;  // 0x10
     int32_t _inProcessingTag;  // 0x14
     Il2CppArray<uint8_t>* _inBytes;  // 0x18
     Il2CppArray<char16_t>* _inChars;  // 0x20
-    ::pha::game::System_String* _inString;  // 0x28
+    ::pha::il2cpp::Il2CppString* _inString;  // 0x28
     int32_t _inIndex;  // 0x30
     int32_t _inSize;  // 0x34
     int32_t _inSavedCharacter;  // 0x38
     int32_t _inTokenSource;  // 0x3c
     ::pha::game::System_Security_Util_Tokenizer_ITokenReader* _inTokenReader;  // 0x40
     ::pha::game::System_Security_Util_Tokenizer_StringMaker* _maker;  // 0x48
-    Il2CppArray<::pha::game::System_String*>* _searchStrings;  // 0x50
-    Il2CppArray<::pha::game::System_String*>* _replaceStrings;  // 0x58
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _searchStrings;  // 0x50
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _replaceStrings;  // 0x58
     int32_t _inNestedIndex;  // 0x60
     int32_t _inNestedSize;  // 0x64
-    ::pha::game::System_String* _inNestedString;  // 0x68
+    ::pha::il2cpp::Il2CppString* _inNestedString;  // 0x68
 };
 
 static_assert(sizeof(System_Security_Util_Tokenizer) == 0x70, "sizeof(System_Security_Util_Tokenizer)");

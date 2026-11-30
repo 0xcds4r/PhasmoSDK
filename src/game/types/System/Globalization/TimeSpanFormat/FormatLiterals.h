@@ -27,17 +27,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct System_Globalization_TimeSpanFormat_FormatLiterals {
-    ::pha::game::System_String* AppCompatLiteral;  // 0x0
+    ::pha::il2cpp::Il2CppString* AppCompatLiteral;  // 0x0
     int32_t dd;  // 0x8
     int32_t hh;  // 0xc
     int32_t mm;  // 0x10
     int32_t ss;  // 0x14
     int32_t ff;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    Il2CppArray<::pha::game::System_String*>* _literals;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _literals;  // 0x20
 };
 
 static_assert(sizeof(System_Globalization_TimeSpanFormat_FormatLiterals) == 0x28, "sizeof(System_Globalization_TimeSpanFormat_FormatLiterals)");

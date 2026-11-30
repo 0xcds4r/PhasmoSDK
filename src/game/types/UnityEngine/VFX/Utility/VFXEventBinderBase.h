@@ -27,13 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_VFX_VFXEventAttribute;
 struct UnityEngine_VFX_VisualEffect;
 
 struct alignas(8) UnityEngine_VFX_Utility_VFXEventBinderBase : ::pha::unity::MonoBehaviour {
     ::pha::game::UnityEngine_VFX_VisualEffect* target;  // 0x20
-    ::pha::game::System_String* EventName;  // 0x28
+    ::pha::il2cpp::Il2CppString* EventName;  // 0x28
     ::pha::game::UnityEngine_VFX_VFXEventAttribute* eventAttribute;  // 0x30
 };
 

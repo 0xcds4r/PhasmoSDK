@@ -31,7 +31,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_IDictionary_string__string_;
-struct System_String;
 struct Unity_Services_CloudCode_Internal_ErrorMitigation_RetryPolicyConfig;
 struct Unity_Services_CloudCode_Internal_ErrorMitigation_StatusCodePolicyConfig;
 struct Unity_Services_CloudCode_Internal_Http_HttpClient;
@@ -41,8 +40,8 @@ struct alignas(8) Unity_Services_CloudCode_Internal_Http_HttpClient__CreateWebRe
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder_HttpClientResponse_ __t__builder;  // 0x18
     ::pha::game::Unity_Services_CloudCode_Internal_Http_HttpClient* __4__this;  // 0x30
-    ::pha::game::System_String* method;  // 0x38
-    ::pha::game::System_String* url;  // 0x40
+    ::pha::il2cpp::Il2CppString* method;  // 0x38
+    ::pha::il2cpp::Il2CppString* url;  // 0x40
     Il2CppArray<uint8_t>* body;  // 0x48
     ::pha::game::System_Collections_Generic_IDictionary_string__string_* headers;  // 0x50
     int32_t requestTimeout;  // 0x58

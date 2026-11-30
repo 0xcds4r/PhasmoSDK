@@ -31,11 +31,10 @@ using il2cpp::Il2CppString;
 
 struct Mono_Data_Sqlite_SqliteConnectionHandle;
 struct Mono_Data_Sqlite_SqliteFunction;
-struct System_String;
 
 struct alignas(8) Mono_Data_Sqlite_SQLite3 : ::pha::game::Mono_Data_Sqlite_SQLiteBase {
     ::pha::game::Mono_Data_Sqlite_SqliteConnectionHandle* _sql;  // 0x18
-    ::pha::game::System_String* _fileName;  // 0x20
+    ::pha::il2cpp::Il2CppString* _fileName;  // 0x20
     bool _usePool;  // 0x28
     uint8_t _pad_0x29[0x3];
     int32_t _poolVersion;  // 0x2c

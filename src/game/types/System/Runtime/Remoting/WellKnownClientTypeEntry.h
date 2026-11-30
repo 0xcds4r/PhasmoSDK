@@ -29,13 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Remoting_WellKnownClientTypeEntry : ::pha::game::System_Runtime_Remoting_TypeEntry {
     ::pha::game::System_Type* obj_type;  // 0x20
-    ::pha::game::System_String* obj_url;  // 0x28
-    ::pha::game::System_String* app_url;  // 0x30
+    ::pha::il2cpp::Il2CppString* obj_url;  // 0x28
+    ::pha::il2cpp::Il2CppString* app_url;  // 0x30
 };
 
 static_assert(sizeof(System_Runtime_Remoting_WellKnownClientTypeEntry) == 0x38, "sizeof(System_Runtime_Remoting_WellKnownClientTypeEntry)");

@@ -27,14 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_UI_AnimationTriggers : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_NormalTrigger;  // 0x10
-    ::pha::game::System_String* m_HighlightedTrigger;  // 0x18
-    ::pha::game::System_String* m_PressedTrigger;  // 0x20
-    ::pha::game::System_String* m_SelectedTrigger;  // 0x28
-    ::pha::game::System_String* m_DisabledTrigger;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_NormalTrigger;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_HighlightedTrigger;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_PressedTrigger;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_SelectedTrigger;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_DisabledTrigger;  // 0x30
 };
 
 static_assert(sizeof(UnityEngine_UI_AnimationTriggers) == 0x38, "sizeof(UnityEngine_UI_AnimationTriggers)");

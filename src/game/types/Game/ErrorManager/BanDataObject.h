@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct ErrorManager_BanDataObject : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* banCategory;  // 0x10
-    ::pha::game::System_String* banFinishTime;  // 0x18
+    ::pha::il2cpp::Il2CppString* banCategory;  // 0x10
+    ::pha::il2cpp::Il2CppString* banFinishTime;  // 0x18
 };
 
 static_assert(offsetof(ErrorManager_BanDataObject, banCategory) == 0x10, "ErrorManager_BanDataObject.banCategory");

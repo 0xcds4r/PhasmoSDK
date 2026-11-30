@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_ContextMenu : ::pha::game::System_Attribute {
-    ::pha::game::System_String* menuItem;  // 0x10
+    ::pha::il2cpp::Il2CppString* menuItem;  // 0x10
     bool validate;  // 0x18
     uint8_t _pad_0x19[0x3];
     int32_t priority;  // 0x1c

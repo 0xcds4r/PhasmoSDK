@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Hashtable;
-struct System_String;
 
 struct alignas(8) System_Xml_Schema_NamespaceList : ::pha::il2cpp::Il2CppObject {
     int32_t type;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Collections_Hashtable* set;  // 0x18
-    ::pha::game::System_String* targetNamespace;  // 0x20
+    ::pha::il2cpp::Il2CppString* targetNamespace;  // 0x20
 };
 
 static_assert(sizeof(System_Xml_Schema_NamespaceList) == 0x28, "sizeof(System_Xml_Schema_NamespaceList)");

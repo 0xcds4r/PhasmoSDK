@@ -30,11 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Newtonsoft_Json_Linq_JProperty_JPropertyList;
-struct System_String;
 
 struct alignas(8) Newtonsoft_Json_Linq_JProperty : ::pha::game::Newtonsoft_Json_Linq_JContainer {
     ::pha::game::Newtonsoft_Json_Linq_JProperty_JPropertyList* _content;  // 0x58
-    ::pha::game::System_String* _name;  // 0x60
+    ::pha::il2cpp::Il2CppString* _name;  // 0x60
 };
 
 static_assert(sizeof(Newtonsoft_Json_Linq_JProperty) == 0x68, "sizeof(Newtonsoft_Json_Linq_JProperty)");

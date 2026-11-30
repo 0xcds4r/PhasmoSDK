@@ -29,12 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_ComponentModel_DesignerAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* designerTypeName;  // 0x10
-    ::pha::game::System_String* designerBaseTypeName;  // 0x18
-    ::pha::game::System_String* typeId;  // 0x20
+    ::pha::il2cpp::Il2CppString* designerTypeName;  // 0x10
+    ::pha::il2cpp::Il2CppString* designerBaseTypeName;  // 0x18
+    ::pha::il2cpp::Il2CppString* typeId;  // 0x20
 };
 
 static_assert(sizeof(System_ComponentModel_DesignerAttribute) == 0x28, "sizeof(System_ComponentModel_DesignerAttribute)");

@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Doozy_Runtime_Reactor_Reflection_Internal_ReflectedValue_SearchItem___c__DisplayClass15_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* f;  // 0x10
+    ::pha::il2cpp::Il2CppString* f;  // 0x10
     ::pha::game::Doozy_Runtime_Reactor_Reflection_Internal_ReflectedValue_SearchItem tmpThis;  // 0x18
 };
 

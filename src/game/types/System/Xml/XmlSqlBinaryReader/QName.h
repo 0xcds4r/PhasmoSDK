@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct System_Xml_XmlSqlBinaryReader_QName {
-    ::pha::game::System_String* prefix;  // 0x0
-    ::pha::game::System_String* localname;  // 0x8
-    ::pha::game::System_String* namespaceUri;  // 0x10
+    ::pha::il2cpp::Il2CppString* prefix;  // 0x0
+    ::pha::il2cpp::Il2CppString* localname;  // 0x8
+    ::pha::il2cpp::Il2CppString* namespaceUri;  // 0x10
 };
 
 static_assert(sizeof(System_Xml_XmlSqlBinaryReader_QName) == 0x18, "sizeof(System_Xml_XmlSqlBinaryReader_QName)");

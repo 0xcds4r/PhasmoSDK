@@ -31,7 +31,6 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_IComparer_TKey_;
 struct System_Func_TElement__TKey_;
-struct System_Object;
 
 struct alignas(8) System_Linq_EnumerableSorter_TElement__TKey_ : ::pha::game::System_Linq_EnumerableSorter_TElement_ {
     ::pha::game::System_Func_TElement__TKey_* keySelector;  // 0x10
@@ -39,7 +38,7 @@ struct alignas(8) System_Linq_EnumerableSorter_TElement__TKey_ : ::pha::game::Sy
     bool descending;  // 0x20
     uint8_t _pad_0x21[0x7];
     ::pha::game::System_Linq_EnumerableSorter_TElement_* next;  // 0x28
-    Il2CppArray<::pha::game::System_Object*>* keys;  // 0x30
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* keys;  // 0x30
 };
 
 static_assert(sizeof(System_Linq_EnumerableSorter_TElement__TKey_) == 0x38, "sizeof(System_Linq_EnumerableSorter_TElement__TKey_)");

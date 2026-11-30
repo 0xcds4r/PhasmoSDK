@@ -32,7 +32,6 @@ struct Mono_Net_Security_MobileAuthenticatedStream;
 struct Mono_Net_Security_MonoSslAuthenticationOptions;
 struct System_Security_Cryptography_X509Certificates_X509Certificate;
 struct System_Security_Cryptography_X509Certificates_X509CertificateCollection;
-struct System_String;
 
 struct alignas(8) Mono_Net_Security_MobileTlsContext : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Mono_Net_Security_ChainValidationHelper* certificateValidator;  // 0x10
@@ -40,8 +39,8 @@ struct alignas(8) Mono_Net_Security_MobileTlsContext : ::pha::il2cpp::Il2CppObje
     ::pha::game::Mono_Net_Security_MobileAuthenticatedStream* _Parent_k__BackingField;  // 0x20
     bool _IsServer_k__BackingField;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::System_String* _TargetHost_k__BackingField;  // 0x30
-    ::pha::game::System_String* _ServerName_k__BackingField;  // 0x38
+    ::pha::il2cpp::Il2CppString* _TargetHost_k__BackingField;  // 0x30
+    ::pha::il2cpp::Il2CppString* _ServerName_k__BackingField;  // 0x38
     bool _AskForClientCertificate_k__BackingField;  // 0x40
     uint8_t _pad_0x41[0x3];
     int32_t _EnabledProtocols_k__BackingField;  // 0x44

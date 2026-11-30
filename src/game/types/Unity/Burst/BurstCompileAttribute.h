@@ -30,8 +30,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Burst_BurstCompileAttribute : ::pha::game::System_Attribute {
     int32_t _FloatMode_k__BackingField;  // 0x10
     int32_t _FloatPrecision_k__BackingField;  // 0x14
@@ -40,7 +38,7 @@ struct alignas(8) Unity_Burst_BurstCompileAttribute : ::pha::game::System_Attrib
     ::pha::game::System_Nullable_bool_ _disableSafetyChecks;  // 0x20
     uint8_t _pad_0x22[0x2];
     int32_t _OptimizeFor_k__BackingField;  // 0x24
-    Il2CppArray<::pha::game::System_String*>* _Options_k__BackingField;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _Options_k__BackingField;  // 0x28
 };
 
 static_assert(sizeof(Unity_Burst_BurstCompileAttribute) == 0x30, "sizeof(Unity_Burst_BurstCompileAttribute)");

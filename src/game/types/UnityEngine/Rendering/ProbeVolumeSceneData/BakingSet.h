@@ -30,11 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_string_;
-struct System_String;
 struct UnityEngine_Rendering_ProbeReferenceVolumeProfile;
 
 struct alignas(8) UnityEngine_Rendering_ProbeVolumeSceneData_BakingSet : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
     ::pha::game::System_Collections_Generic_List_string_* sceneGUIDs;  // 0x18
     ::pha::game::UnityEngine_Rendering_ProbeVolumeBakingProcessSettings settings;  // 0x20
     ::pha::game::UnityEngine_Rendering_ProbeReferenceVolumeProfile* profile;  // 0x58

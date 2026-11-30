@@ -29,7 +29,6 @@ using il2cpp::Il2CppString;
 
 struct LitJson_FsmContext;
 struct System_IO_TextReader;
-struct System_String;
 struct System_Text_StringBuilder;
 
 struct alignas(8) LitJson_Lexer : ::pha::il2cpp::Il2CppObject {
@@ -44,7 +43,7 @@ struct alignas(8) LitJson_Lexer : ::pha::il2cpp::Il2CppObject {
     int32_t state;  // 0x30
     uint8_t _pad_0x34[0x4];
     ::pha::game::System_Text_StringBuilder* string_buffer;  // 0x38
-    ::pha::game::System_String* string_value;  // 0x40
+    ::pha::il2cpp::Il2CppString* string_value;  // 0x40
     int32_t token;  // 0x48
     int32_t unichar;  // 0x4c
 };

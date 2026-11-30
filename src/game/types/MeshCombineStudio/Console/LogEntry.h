@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct MeshCombineStudio_MeshCombiner;
-struct System_String;
 
 struct alignas(8) MeshCombineStudio_Console_LogEntry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* logString;  // 0x10
-    ::pha::game::System_String* stackTrace;  // 0x18
+    ::pha::il2cpp::Il2CppString* logString;  // 0x10
+    ::pha::il2cpp::Il2CppString* stackTrace;  // 0x18
     int32_t logType;  // 0x20
     int32_t commandType;  // 0x24
     bool unityLog;  // 0x28

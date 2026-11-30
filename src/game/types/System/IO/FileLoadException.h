@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_IO_FileLoadException : ::pha::game::System_IO_IOException {
-    ::pha::game::System_String* _FileName_k__BackingField;  // 0x90
-    ::pha::game::System_String* _FusionLog_k__BackingField;  // 0x98
+    ::pha::il2cpp::Il2CppString* _FileName_k__BackingField;  // 0x90
+    ::pha::il2cpp::Il2CppString* _FusionLog_k__BackingField;  // 0x98
 };
 
 static_assert(sizeof(System_IO_FileLoadException) == 0xa0, "sizeof(System_IO_FileLoadException)");

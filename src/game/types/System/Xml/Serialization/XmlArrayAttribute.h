@@ -29,14 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_Serialization_XmlArrayAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* elementName;  // 0x10
+    ::pha::il2cpp::Il2CppString* elementName;  // 0x10
     int32_t form;  // 0x18
     bool isNullable;  // 0x1c
     uint8_t _pad_0x1d[0x3];
-    ::pha::game::System_String* ns;  // 0x20
+    ::pha::il2cpp::Il2CppString* ns;  // 0x20
     int32_t order;  // 0x28
     uint8_t _tail_0x2c[0x4];
 };

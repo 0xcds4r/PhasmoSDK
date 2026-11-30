@@ -27,13 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_XmlQualifiedName;
 
 struct alignas(8) System_Xml_Schema_SchemaNotation : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Xml_XmlQualifiedName* name;  // 0x10
-    ::pha::game::System_String* systemLiteral;  // 0x18
-    ::pha::game::System_String* pubid;  // 0x20
+    ::pha::il2cpp::Il2CppString* systemLiteral;  // 0x18
+    ::pha::il2cpp::Il2CppString* pubid;  // 0x20
 };
 
 static_assert(sizeof(System_Xml_Schema_SchemaNotation) == 0x28, "sizeof(System_Xml_Schema_SchemaNotation)");

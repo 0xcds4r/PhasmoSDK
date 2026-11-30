@@ -31,10 +31,9 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_TemplateAsset_AttributeOverride_;
 struct System_Collections_Generic_List_VisualTreeAsset_SlotUsageEntry_;
-struct System_String;
 
 struct alignas(8) UnityEngine_UIElements_TemplateAsset : ::pha::game::UnityEngine_UIElements_VisualElementAsset {
-    ::pha::game::System_String* m_TemplateAlias;  // 0x70
+    ::pha::il2cpp::Il2CppString* m_TemplateAlias;  // 0x70
     ::pha::game::System_Collections_Generic_List_TemplateAsset_AttributeOverride_* m_AttributeOverrides;  // 0x78
     ::pha::game::System_Collections_Generic_List_VisualTreeAsset_SlotUsageEntry_* m_SlotUsages;  // 0x80
 };

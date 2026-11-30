@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Schema_SchemaNames;
 struct System_Xml_Schema_ValidationEventHandler;
 struct System_Xml_Schema_XmlSchemaCompilationSettings;
@@ -40,7 +39,7 @@ struct alignas(8) System_Xml_Schema_BaseProcessor : ::pha::il2cpp::Il2CppObject 
     ::pha::game::System_Xml_Schema_XmlSchemaCompilationSettings* compilationSettings;  // 0x28
     int32_t errorCount;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_String* NsXml;  // 0x38
+    ::pha::il2cpp::Il2CppString* NsXml;  // 0x38
 };
 
 static_assert(sizeof(System_Xml_Schema_BaseProcessor) == 0x40, "sizeof(System_Xml_Schema_BaseProcessor)");

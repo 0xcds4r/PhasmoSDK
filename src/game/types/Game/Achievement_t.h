@@ -27,20 +27,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct Achievement_t : ::pha::il2cpp::Il2CppObject {
     int32_t m_eAchievementID;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* m_strName;  // 0x18
-    ::pha::game::System_String* m_strDescription;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_strName;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_strDescription;  // 0x20
     bool m_hidden;  // 0x28
     bool m_bAchieved;  // 0x29
     uint8_t _pad_0x2a[0x6];
-    ::pha::game::System_String* m_es3Name;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_es3Name;  // 0x30
     int32_t m_maxValue;  // 0x38
     int32_t m_trophyId;  // 0x3c
-    ::pha::game::System_String* m_xboxId;  // 0x40
+    ::pha::il2cpp::Il2CppString* m_xboxId;  // 0x40
 };
 
 static_assert(offsetof(Achievement_t, m_eAchievementID) == 0x10, "Achievement_t.m_eAchievementID");

@@ -29,12 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_UIElements_VisualElement;
 struct UnityEngine_UIElements_VisualTreeAsset;
 
 struct alignas(8) UnityEngine_UIElements_TemplateContainer : ::pha::game::UnityEngine_UIElements_BindableElement {
-    ::pha::game::System_String* _templateId_k__BackingField;  // 0x3d8
+    ::pha::il2cpp::Il2CppString* _templateId_k__BackingField;  // 0x3d8
     ::pha::game::UnityEngine_UIElements_VisualElement* m_ContentContainer;  // 0x3e0
     ::pha::game::UnityEngine_UIElements_VisualTreeAsset* m_TemplateSource;  // 0x3e8
 };

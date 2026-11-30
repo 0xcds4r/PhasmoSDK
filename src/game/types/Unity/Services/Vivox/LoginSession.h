@@ -32,7 +32,6 @@ struct System_Collections_Concurrent_ConcurrentDictionary_string__TaskCompletion
 struct System_Collections_Generic_List_ChannelId_;
 struct System_ComponentModel_PropertyChangedEventHandler;
 struct System_EventHandler_VivoxMessage_;
-struct System_String;
 struct System_Threading_Tasks_TaskCompletionSource_bool_;
 struct Unity_Services_Vivox_AccountId;
 struct Unity_Services_Vivox_ArchiveQueryResult;
@@ -49,8 +48,8 @@ struct Unity_Services_Vivox_ReadWriteQueue_IDirectedTextMessage_;
 struct Unity_Services_Vivox_ReadWriteQueue_IFailedDirectedTextMessage_;
 
 struct alignas(8) Unity_Services_Vivox_LoginSession : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _accountHandle;  // 0x10
-    ::pha::game::System_String* _groupHandle;  // 0x18
+    ::pha::il2cpp::Il2CppString* _accountHandle;  // 0x10
+    ::pha::il2cpp::Il2CppString* _groupHandle;  // 0x18
     ::pha::game::Unity_Services_Vivox_Client* _client;  // 0x20
     int32_t _state;  // 0x28
     int32_t _transmissionType;  // 0x2c

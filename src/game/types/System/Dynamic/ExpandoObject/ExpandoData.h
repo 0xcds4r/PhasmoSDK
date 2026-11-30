@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Dynamic_ExpandoClass;
-struct System_Object;
 
 struct alignas(8) System_Dynamic_ExpandoObject_ExpandoData : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Dynamic_ExpandoClass* Class;  // 0x10
-    Il2CppArray<::pha::game::System_Object*>* _dataArray;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _dataArray;  // 0x18
     int32_t _version;  // 0x20
     uint8_t _tail_0x24[0x4];
 };

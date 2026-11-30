@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) MS_Internal_Xml_XPath_Variable : ::pha::game::MS_Internal_Xml_XPath_AstNode {
-    ::pha::game::System_String* _localname;  // 0x10
-    ::pha::game::System_String* _prefix;  // 0x18
+    ::pha::il2cpp::Il2CppString* _localname;  // 0x10
+    ::pha::il2cpp::Il2CppString* _prefix;  // 0x18
 };
 
 static_assert(sizeof(MS_Internal_Xml_XPath_Variable) == 0x20, "sizeof(MS_Internal_Xml_XPath_Variable)");

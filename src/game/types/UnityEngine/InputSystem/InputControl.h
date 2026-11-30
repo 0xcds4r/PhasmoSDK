@@ -32,17 +32,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_InputSystem_InputDevice;
 
 struct alignas(8) UnityEngine_InputSystem_InputControl : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityEngine_InputSystem_LowLevel_InputStateBlock m_StateBlock;  // 0x10
     ::pha::game::UnityEngine_InputSystem_Utilities_InternedString m_Name;  // 0x20
-    ::pha::game::System_String* m_Path;  // 0x30
-    ::pha::game::System_String* m_DisplayName;  // 0x38
-    ::pha::game::System_String* m_DisplayNameFromLayout;  // 0x40
-    ::pha::game::System_String* m_ShortDisplayName;  // 0x48
-    ::pha::game::System_String* m_ShortDisplayNameFromLayout;  // 0x50
+    ::pha::il2cpp::Il2CppString* m_Path;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_DisplayName;  // 0x38
+    ::pha::il2cpp::Il2CppString* m_DisplayNameFromLayout;  // 0x40
+    ::pha::il2cpp::Il2CppString* m_ShortDisplayName;  // 0x48
+    ::pha::il2cpp::Il2CppString* m_ShortDisplayNameFromLayout;  // 0x50
     ::pha::game::UnityEngine_InputSystem_Utilities_InternedString m_Layout;  // 0x58
     ::pha::game::UnityEngine_InputSystem_Utilities_InternedString m_Variants;  // 0x68
     ::pha::game::UnityEngine_InputSystem_InputDevice* m_Device;  // 0x78

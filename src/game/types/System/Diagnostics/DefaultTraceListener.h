@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Diagnostics_DefaultTraceListener : ::pha::game::System_Diagnostics_TraceListener {
-    ::pha::game::System_String* logFileName;  // 0x30
+    ::pha::il2cpp::Il2CppString* logFileName;  // 0x30
 };
 
 static_assert(sizeof(System_Diagnostics_DefaultTraceListener) == 0x38, "sizeof(System_Diagnostics_DefaultTraceListener)");

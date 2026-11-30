@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_Schema_XmlSchemaFacet : ::pha::game::System_Xml_Schema_XmlSchemaAnnotated {
-    ::pha::game::System_String* value;  // 0x50
+    ::pha::il2cpp::Il2CppString* value;  // 0x50
     bool isFixed;  // 0x58
     uint8_t _pad_0x59[0x3];
     int32_t facetType;  // 0x5c

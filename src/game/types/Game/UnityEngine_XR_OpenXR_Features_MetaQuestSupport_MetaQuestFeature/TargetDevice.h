@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_XR_OpenXR_Features_MetaQuestSupport_MetaQuestFeature_TargetDevice : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* visibleName;  // 0x10
-    ::pha::game::System_String* manifestName;  // 0x18
+    ::pha::il2cpp::Il2CppString* visibleName;  // 0x10
+    ::pha::il2cpp::Il2CppString* manifestName;  // 0x18
     bool enabled;  // 0x20
     bool active;  // 0x21
     uint8_t _tail_0x22[0x6];

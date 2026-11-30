@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) AmplifyShaderPack_ASPReadme_ASPSection : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Heading;  // 0x10
-    ::pha::game::System_String* Text;  // 0x18
-    ::pha::game::System_String* LinkText;  // 0x20
-    ::pha::game::System_String* Url;  // 0x28
+    ::pha::il2cpp::Il2CppString* Heading;  // 0x10
+    ::pha::il2cpp::Il2CppString* Text;  // 0x18
+    ::pha::il2cpp::Il2CppString* LinkText;  // 0x20
+    ::pha::il2cpp::Il2CppString* Url;  // 0x28
 };
 
 static_assert(sizeof(AmplifyShaderPack_ASPReadme_ASPSection) == 0x30, "sizeof(AmplifyShaderPack_ASPReadme_ASPSection)");

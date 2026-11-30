@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct StateModel;
-struct System_String;
 struct UnityEngine_Animator;
 
 struct HandAnimatorManagerVR : ::pha::unity::MonoBehaviour {
@@ -39,9 +38,9 @@ struct HandAnimatorManagerVR : ::pha::unity::MonoBehaviour {
     bool action;  // 0x38
     bool hold;  // 0x39
     uint8_t _pad_0x3a[0x6];
-    ::pha::game::System_String* changeKey;  // 0x40
-    ::pha::game::System_String* actionKey;  // 0x48
-    ::pha::game::System_String* holdKey;  // 0x50
+    ::pha::il2cpp::Il2CppString* changeKey;  // 0x40
+    ::pha::il2cpp::Il2CppString* actionKey;  // 0x48
+    ::pha::il2cpp::Il2CppString* holdKey;  // 0x50
     int32_t numberOfAnimations;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("HandAnimatorManagerVR");

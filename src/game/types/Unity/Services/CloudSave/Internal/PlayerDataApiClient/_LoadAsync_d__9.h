@@ -31,7 +31,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_ISet_string_;
-struct System_String;
 struct Unity_Services_CloudSave_Internal_PlayerDataApiClient;
 
 struct alignas(8) Unity_Services_CloudSave_Internal_PlayerDataApiClient__LoadAsync_d__9 : ::pha::il2cpp::Il2CppObject {
@@ -42,8 +41,8 @@ struct alignas(8) Unity_Services_CloudSave_Internal_PlayerDataApiClient__LoadAsy
     ::pha::game::System_Collections_Generic_ISet_string_* keys;  // 0x38
     int32_t accessClass;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::game::System_String* afterKey;  // 0x48
-    ::pha::game::System_String* playerId;  // 0x50
+    ::pha::il2cpp::Il2CppString* afterKey;  // 0x48
+    ::pha::il2cpp::Il2CppString* playerId;  // 0x50
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter_Response_GetItemsResponse__ __u__1;  // 0x58
 };
 

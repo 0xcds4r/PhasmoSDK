@@ -27,13 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Events_ArgumentCache;
 
 struct alignas(8) UnityEngine_Events_PersistentCall : ::pha::il2cpp::Il2CppObject {
     ::pha::unity::Object* m_Target;  // 0x10
-    ::pha::game::System_String* m_TargetAssemblyTypeName;  // 0x18
-    ::pha::game::System_String* m_MethodName;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_TargetAssemblyTypeName;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_MethodName;  // 0x20
     int32_t m_Mode;  // 0x28
     uint8_t _pad_0x2c[0x4];
     ::pha::game::UnityEngine_Events_ArgumentCache* m_Arguments;  // 0x30

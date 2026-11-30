@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct RemoveScores_EntryMetadata : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* platform;  // 0x10
-    ::pha::game::System_String* platformAccountId;  // 0x18
+    ::pha::il2cpp::Il2CppString* platform;  // 0x10
+    ::pha::il2cpp::Il2CppString* platformAccountId;  // 0x18
 };
 
 static_assert(offsetof(RemoveScores_EntryMetadata, platform) == 0x10, "RemoveScores_EntryMetadata.platform");

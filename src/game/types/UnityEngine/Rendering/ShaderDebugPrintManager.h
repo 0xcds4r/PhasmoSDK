@@ -31,7 +31,6 @@ struct System_Action_AsyncGPUReadbackRequest_;
 struct System_Action_string_;
 struct System_Collections_Generic_List_AsyncGPUReadbackRequest_;
 struct System_Collections_Generic_List_GraphicsBuffer_;
-struct System_String;
 
 struct alignas(8) UnityEngine_Rendering_ShaderDebugPrintManager : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_List_GraphicsBuffer_* m_OutputBuffers;  // 0x10
@@ -40,7 +39,7 @@ struct alignas(8) UnityEngine_Rendering_ShaderDebugPrintManager : ::pha::il2cpp:
     int32_t m_FrameCounter;  // 0x28
     bool m_FrameCleared;  // 0x2c
     uint8_t _pad_0x2d[0x3];
-    ::pha::game::System_String* m_OutputLine;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_OutputLine;  // 0x30
     ::pha::game::System_Action_string_* m_OutputAction;  // 0x38
 };
 

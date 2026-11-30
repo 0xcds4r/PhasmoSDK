@@ -31,7 +31,6 @@ struct ProfilerStats_Display_StatsDisplay_FrameValue;
 struct ProfilerStats_Display_StatsDisplay_GraphValues;
 struct ProfilerStats_ProfilerStatsSettings;
 struct System_Collections_Generic_List_IStatsRecorder_;
-struct System_String;
 struct System_Text_StringBuilder;
 struct TMPro_TextMeshProUGUI;
 struct UnityEngine_ComputeBuffer;
@@ -48,14 +47,14 @@ struct alignas(8) ProfilerStats_Display_StatsDisplay : ::pha::il2cpp::Il2CppObje
     int32_t _statsRecordersCount;  // 0x28
     int32_t _elementsHeight;  // 0x2c
     ::pha::game::System_Text_StringBuilder* _debugStringBuilder;  // 0x30
-    Il2CppArray<::pha::game::System_String*>* _displayStrings;  // 0x38
-    ::pha::game::System_String* _statsText;  // 0x40
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _displayStrings;  // 0x38
+    ::pha::il2cpp::Il2CppString* _statsText;  // 0x40
     int32_t _textFieldWidth;  // 0x48
     int32_t _textFontSize;  // 0x4c
     int32_t _valueFontSize;  // 0x50
     uint8_t _pad_0x54[0x4];
-    ::pha::game::System_String* _textFontSizeString;  // 0x58
-    ::pha::game::System_String* _valueFontSizeString;  // 0x60
+    ::pha::il2cpp::Il2CppString* _textFontSizeString;  // 0x58
+    ::pha::il2cpp::Il2CppString* _valueFontSizeString;  // 0x60
     ::pha::game::TMPro_TextMeshProUGUI* _statsUITextField;  // 0x68
     ::pha::game::UnityEngine_RectTransform* _statsUITextFieldRectTransform;  // 0x70
     ::pha::game::UnityEngine_GUIStyle* _guiTextStyle;  // 0x78

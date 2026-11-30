@@ -30,14 +30,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_IComparer_T_;
-struct System_Object;
 
 struct alignas(8) Unity_Services_Core_Scheduler_Internal_MinimumBinaryHeap_T_ : ::pha::game::Unity_Services_Core_Scheduler_Internal_MinimumBinaryHeap {
     Il2CppObject* m_Lock;  // 0x10
     ::pha::game::System_Collections_Generic_IComparer_T_* m_Comparer;  // 0x18
     int32_t m_MinimumCapacity;  // 0x20
     uint8_t _pad_0x24[0x4];
-    Il2CppArray<::pha::game::System_Object*>* m_HeapArray;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* m_HeapArray;  // 0x28
     int32_t _Count_k__BackingField;  // 0x30
     uint8_t _tail_0x34[0x4];
 };

@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct Recognissimo_Components_RemoteLanguageModelArchive {
     int32_t language;  // 0x0
     uint8_t _pad_0x4[0x4];
-    ::pha::game::System_String* url;  // 0x8
-    ::pha::game::System_String* entry;  // 0x10
+    ::pha::il2cpp::Il2CppString* url;  // 0x8
+    ::pha::il2cpp::Il2CppString* entry;  // 0x10
 };
 
 static_assert(sizeof(Recognissimo_Components_RemoteLanguageModelArchive) == 0x18, "sizeof(Recognissimo_Components_RemoteLanguageModelArchive)");

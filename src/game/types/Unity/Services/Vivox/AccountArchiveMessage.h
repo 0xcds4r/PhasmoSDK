@@ -30,24 +30,23 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_ComponentModel_PropertyChangedEventHandler;
-struct System_String;
 struct Unity_Services_Vivox_AccountId;
 struct Unity_Services_Vivox_ILoginSession;
 
 struct alignas(8) Unity_Services_Vivox_AccountArchiveMessage : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_ComponentModel_PropertyChangedEventHandler* PropertyChanged;  // 0x10
-    ::pha::game::System_String* _Key_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0x18
     ::pha::game::System_DateTime _ReceivedTime_k__BackingField;  // 0x20
-    ::pha::game::System_String* _Message_k__BackingField;  // 0x28
-    ::pha::game::System_String* _Language_k__BackingField;  // 0x30
+    ::pha::il2cpp::Il2CppString* _Message_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _Language_k__BackingField;  // 0x30
     ::pha::game::Unity_Services_Vivox_ILoginSession* _LoginSession_k__BackingField;  // 0x38
-    ::pha::game::System_String* _QueryId_k__BackingField;  // 0x40
+    ::pha::il2cpp::Il2CppString* _QueryId_k__BackingField;  // 0x40
     ::pha::game::Unity_Services_Vivox_AccountId* _Sender_k__BackingField;  // 0x48
     ::pha::game::Unity_Services_Vivox_AccountId* _RemoteParticipant_k__BackingField;  // 0x50
     bool _Inbound_k__BackingField;  // 0x58
     uint8_t _pad_0x59[0x7];
-    ::pha::game::System_String* _MessageId_k__BackingField;  // 0x60
-    ::pha::game::System_String* _SenderDisplayName_k__BackingField;  // 0x68
+    ::pha::il2cpp::Il2CppString* _MessageId_k__BackingField;  // 0x60
+    ::pha::il2cpp::Il2CppString* _SenderDisplayName_k__BackingField;  // 0x68
 };
 
 static_assert(sizeof(Unity_Services_Vivox_AccountArchiveMessage) == 0x70, "sizeof(Unity_Services_Vivox_AccountArchiveMessage)");

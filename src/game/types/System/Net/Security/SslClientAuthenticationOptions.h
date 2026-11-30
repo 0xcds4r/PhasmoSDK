@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Security_Cryptography_X509Certificates_X509CertificateCollection;
-struct System_String;
 
 struct alignas(8) System_Net_Security_SslClientAuthenticationOptions : ::pha::il2cpp::Il2CppObject {
     int32_t _encryptionPolicy;  // 0x10
@@ -36,7 +35,7 @@ struct alignas(8) System_Net_Security_SslClientAuthenticationOptions : ::pha::il
     int32_t _enabledSslProtocols;  // 0x18
     bool _allowRenegotiation;  // 0x1c
     uint8_t _pad_0x1d[0x3];
-    ::pha::game::System_String* _TargetHost_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _TargetHost_k__BackingField;  // 0x20
     ::pha::game::System_Security_Cryptography_X509Certificates_X509CertificateCollection* _ClientCertificates_k__BackingField;  // 0x28
 };
 

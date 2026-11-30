@@ -34,7 +34,6 @@ using il2cpp::Il2CppString;
 
 struct System_IO_Stream;
 struct System_Net_WebSockets_ManagedWebSocket_Utf8MessageState;
-struct System_String;
 struct System_Threading_CancellationTokenSource;
 struct System_Threading_SemaphoreSlim;
 struct System_Threading_Tasks_Task;
@@ -44,7 +43,7 @@ struct alignas(8) System_Net_WebSockets_ManagedWebSocket : ::pha::game::System_N
     ::pha::game::System_IO_Stream* _stream;  // 0x10
     bool _isServer;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::System_String* _subprotocol;  // 0x20
+    ::pha::il2cpp::Il2CppString* _subprotocol;  // 0x20
     ::pha::game::System_Threading_Timer* _keepAliveTimer;  // 0x28
     ::pha::game::System_Threading_CancellationTokenSource* _abortSource;  // 0x30
     ::pha::game::System_Memory_byte_ _receiveBuffer;  // 0x38
@@ -56,7 +55,7 @@ struct alignas(8) System_Net_WebSockets_ManagedWebSocket : ::pha::game::System_N
     bool _receivedCloseFrame;  // 0x5e
     uint8_t _pad_0x5f[0x1];
     ::pha::game::System_Nullable_WebSocketCloseStatus_ _closeStatus;  // 0x60
-    ::pha::game::System_String* _closeStatusDescription;  // 0x68
+    ::pha::il2cpp::Il2CppString* _closeStatusDescription;  // 0x68
     ::pha::game::System_Net_WebSockets_ManagedWebSocket_MessageHeader _lastReceiveHeader;  // 0x70
     int32_t _receiveBufferOffset;  // 0x88
     int32_t _receiveBufferCount;  // 0x8c

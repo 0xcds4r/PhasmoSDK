@@ -29,13 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_XmlAttribute;
 
 struct alignas(8) System_Xml_Serialization_XmlAttributeEventArgs : ::pha::game::System_EventArgs {
     Il2CppObject* o;  // 0x10
     ::pha::game::System_Xml_XmlAttribute* attr;  // 0x18
-    ::pha::game::System_String* qnames;  // 0x20
+    ::pha::il2cpp::Il2CppString* qnames;  // 0x20
     int32_t lineNumber;  // 0x28
     int32_t linePosition;  // 0x2c
 };

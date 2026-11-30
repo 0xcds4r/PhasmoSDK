@@ -28,14 +28,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ExitGames_Client_Photon_ParameterDictionary;
-struct System_String;
 
 struct alignas(8) ExitGames_Client_Photon_OperationResponse : ::pha::il2cpp::Il2CppObject {
     uint8_t OperationCode;  // 0x10
     uint8_t _pad_0x11[0x1];
     int16_t ReturnCode;  // 0x12
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* DebugMessage;  // 0x18
+    ::pha::il2cpp::Il2CppString* DebugMessage;  // 0x18
     ::pha::game::ExitGames_Client_Photon_ParameterDictionary* Parameters;  // 0x20
 };
 

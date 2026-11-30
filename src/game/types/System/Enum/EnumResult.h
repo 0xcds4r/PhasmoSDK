@@ -28,15 +28,14 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Exception;
-struct System_String;
 
 struct alignas(8) System_Enum_EnumResult : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* parsedEnum;  // 0x10
     bool canThrow;  // 0x18
     uint8_t _pad_0x19[0x3];
     int32_t m_failure;  // 0x1c
-    ::pha::game::System_String* m_failureMessageID;  // 0x20
-    ::pha::game::System_String* m_failureParameter;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_failureMessageID;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_failureParameter;  // 0x28
     Il2CppObject* m_failureMessageFormatArgument;  // 0x30
     ::pha::game::System_Exception* m_innerException;  // 0x38
 };

@@ -27,16 +27,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_AttributePSVIInfo;
 
 struct alignas(8) System_Xml_ValidatingReaderNodeData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* localName;  // 0x10
-    ::pha::game::System_String* namespaceUri;  // 0x18
-    ::pha::game::System_String* prefix;  // 0x20
-    ::pha::game::System_String* nameWPrefix;  // 0x28
-    ::pha::game::System_String* rawValue;  // 0x30
-    ::pha::game::System_String* originalStringValue;  // 0x38
+    ::pha::il2cpp::Il2CppString* localName;  // 0x10
+    ::pha::il2cpp::Il2CppString* namespaceUri;  // 0x18
+    ::pha::il2cpp::Il2CppString* prefix;  // 0x20
+    ::pha::il2cpp::Il2CppString* nameWPrefix;  // 0x28
+    ::pha::il2cpp::Il2CppString* rawValue;  // 0x30
+    ::pha::il2cpp::Il2CppString* originalStringValue;  // 0x38
     int32_t depth;  // 0x40
     uint8_t _pad_0x44[0x4];
     ::pha::game::System_Xml_AttributePSVIInfo* attributePSVIInfo;  // 0x48

@@ -31,7 +31,6 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_MaskedTextProvider_CharDescriptor_;
 struct System_Globalization_CultureInfo;
-struct System_String;
 struct System_Text_StringBuilder;
 
 struct alignas(8) System_ComponentModel_MaskedTextProvider : ::pha::il2cpp::Il2CppObject {
@@ -47,7 +46,7 @@ struct alignas(8) System_ComponentModel_MaskedTextProvider : ::pha::il2cpp::Il2C
     int32_t _AssignedEditPositionCount_k__BackingField;  // 0x38
     uint8_t _pad_0x3c[0x4];
     ::pha::game::System_Globalization_CultureInfo* _Culture_k__BackingField;  // 0x40
-    ::pha::game::System_String* _Mask_k__BackingField;  // 0x48
+    ::pha::il2cpp::Il2CppString* _Mask_k__BackingField;  // 0x48
 };
 
 static_assert(sizeof(System_ComponentModel_MaskedTextProvider) == 0x50, "sizeof(System_ComponentModel_MaskedTextProvider)");

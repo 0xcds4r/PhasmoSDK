@@ -29,10 +29,9 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_ArrayList;
 struct System_Collections_Hashtable;
-struct System_String;
 
 struct alignas(8) System_Runtime_Remoting_Channels_SinkProviderData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* sinkName;  // 0x10
+    ::pha::il2cpp::Il2CppString* sinkName;  // 0x10
     ::pha::game::System_Collections_ArrayList* children;  // 0x18
     ::pha::game::System_Collections_Hashtable* properties;  // 0x20
 };

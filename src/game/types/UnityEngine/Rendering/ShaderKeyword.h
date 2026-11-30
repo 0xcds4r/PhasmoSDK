@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_Rendering_ShaderKeyword : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_Name;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_Name;  // 0x10
     uint32_t m_Index;  // 0x18
     bool m_IsLocal;  // 0x1c
     bool m_IsCompute;  // 0x1d

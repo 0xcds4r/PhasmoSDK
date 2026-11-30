@@ -29,7 +29,6 @@ using il2cpp::Il2CppString;
 
 struct System_IO_Stream;
 struct System_IO_TextReader;
-struct System_String;
 struct System_Text_Decoder;
 struct System_Text_Encoding;
 struct System_Uri;
@@ -50,7 +49,7 @@ struct System_Xml_XmlTextReaderImpl_ParsingState {
     ::pha::game::System_IO_TextReader* textReader;  // 0x40
     int32_t lineNo;  // 0x48
     int32_t lineStartPos;  // 0x4c
-    ::pha::game::System_String* baseUriStr;  // 0x50
+    ::pha::il2cpp::Il2CppString* baseUriStr;  // 0x50
     ::pha::game::System_Uri* baseUri;  // 0x58
     bool isEof;  // 0x60
     bool isStreamEof;  // 0x61

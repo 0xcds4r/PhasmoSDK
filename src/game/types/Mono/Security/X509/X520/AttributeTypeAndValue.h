@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Mono_Security_X509_X520_AttributeTypeAndValue : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* oid;  // 0x10
-    ::pha::game::System_String* attrValue;  // 0x18
+    ::pha::il2cpp::Il2CppString* oid;  // 0x10
+    ::pha::il2cpp::Il2CppString* attrValue;  // 0x18
     int32_t upperBound;  // 0x20
     uint8_t encoding;  // 0x24
     uint8_t _tail_0x25[0x3];

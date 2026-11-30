@@ -33,7 +33,6 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_XRUIInputModule_RegisteredInteractor_;
 struct System_Collections_Generic_List_XRUIInputModule_RegisteredTouch_;
-struct System_String;
 struct UnityEngine_InputSystem_InputActionReference;
 struct UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_UIHoverEventArgs_;
 
@@ -56,10 +55,10 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_UI_XRUIInputModule : ::pha:
     bool m_EnableGamepadInput;  // 0x171
     bool m_EnableJoystickInput;  // 0x172
     uint8_t _pad_0x173[0x5];
-    ::pha::game::System_String* m_HorizontalAxis;  // 0x178
-    ::pha::game::System_String* m_VerticalAxis;  // 0x180
-    ::pha::game::System_String* m_SubmitButton;  // 0x188
-    ::pha::game::System_String* m_CancelButton;  // 0x190
+    ::pha::il2cpp::Il2CppString* m_HorizontalAxis;  // 0x178
+    ::pha::il2cpp::Il2CppString* m_VerticalAxis;  // 0x180
+    ::pha::il2cpp::Il2CppString* m_SubmitButton;  // 0x188
+    ::pha::il2cpp::Il2CppString* m_CancelButton;  // 0x190
     int32_t m_RollingPointerId;  // 0x198
     bool m_UseBuiltInInputSystemActions;  // 0x19c
     uint8_t _pad_0x19d[0x3];

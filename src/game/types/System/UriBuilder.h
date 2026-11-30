@@ -27,23 +27,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Uri;
 
 struct alignas(8) System_UriBuilder : ::pha::il2cpp::Il2CppObject {
     bool _changed;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_String* _fragment;  // 0x18
-    ::pha::game::System_String* _host;  // 0x20
-    ::pha::game::System_String* _password;  // 0x28
-    ::pha::game::System_String* _path;  // 0x30
+    ::pha::il2cpp::Il2CppString* _fragment;  // 0x18
+    ::pha::il2cpp::Il2CppString* _host;  // 0x20
+    ::pha::il2cpp::Il2CppString* _password;  // 0x28
+    ::pha::il2cpp::Il2CppString* _path;  // 0x30
     int32_t _port;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_String* _query;  // 0x40
-    ::pha::game::System_String* _scheme;  // 0x48
-    ::pha::game::System_String* _schemeDelimiter;  // 0x50
+    ::pha::il2cpp::Il2CppString* _query;  // 0x40
+    ::pha::il2cpp::Il2CppString* _scheme;  // 0x48
+    ::pha::il2cpp::Il2CppString* _schemeDelimiter;  // 0x50
     ::pha::game::System_Uri* _uri;  // 0x58
-    ::pha::game::System_String* _username;  // 0x60
+    ::pha::il2cpp::Il2CppString* _username;  // 0x60
 };
 
 static_assert(sizeof(System_UriBuilder) == 0x68, "sizeof(System_UriBuilder)");

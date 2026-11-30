@@ -30,14 +30,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Reflection_MemberInfo;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Reflection_CustomAttributeNamedArgument : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Reflection_CustomAttributeTypedArgument _TypedValue_k__BackingField;  // 0x10
     bool _IsField_k__BackingField;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_String* _MemberName_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _MemberName_k__BackingField;  // 0x28
     ::pha::game::System_Type* _attributeType;  // 0x30
     ::pha::game::System_Reflection_MemberInfo* _lazyMemberInfo;  // 0x38
 };

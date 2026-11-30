@@ -31,14 +31,13 @@ using il2cpp::Il2CppString;
 
 struct Doozy_Runtime_Mody_ModyEvent;
 struct Doozy_Runtime_Mody_ModyModule;
-struct System_String;
 struct System_Type;
 struct UnityEngine_Coroutine;
 struct UnityEngine_Events_UnityAction_ModyAction_TriggeredActionState_;
 
 struct alignas(8) Doozy_Runtime_Mody_ModyAction : ::pha::game::Doozy_Runtime_Signals_MultiSignalsReceiver_SignalReceiver_ {
     ::pha::unity::MonoBehaviour* ActionBehaviourReference;  // 0x18
-    ::pha::game::System_String* ActionName;  // 0x20
+    ::pha::il2cpp::Il2CppString* ActionName;  // 0x20
     int32_t ActionCurrentState;  // 0x28
     bool ActionEnabled;  // 0x2c
     uint8_t _pad_0x2d[0x3];

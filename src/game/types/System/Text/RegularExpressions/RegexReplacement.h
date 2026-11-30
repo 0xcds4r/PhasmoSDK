@@ -29,12 +29,11 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_int_;
 struct System_Collections_Generic_List_string_;
-struct System_String;
 
 struct alignas(8) System_Text_RegularExpressions_RegexReplacement : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_List_string_* _strings;  // 0x10
     ::pha::game::System_Collections_Generic_List_int_* _rules;  // 0x18
-    ::pha::game::System_String* _Pattern_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _Pattern_k__BackingField;  // 0x20
 };
 
 static_assert(sizeof(System_Text_RegularExpressions_RegexReplacement) == 0x28, "sizeof(System_Text_RegularExpressions_RegexReplacement)");

@@ -28,14 +28,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Doozy_Runtime_SceneManagement_SceneLoader;
-struct System_String;
 
 struct alignas(8) Doozy_Runtime_SceneManagement_SceneLoader__AsynchronousLoad_d__79 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppObject* __2__current;  // 0x18
     ::pha::game::Doozy_Runtime_SceneManagement_SceneLoader* __4__this;  // 0x20
-    ::pha::game::System_String* sceneName;  // 0x28
+    ::pha::il2cpp::Il2CppString* sceneName;  // 0x28
     int32_t mode;  // 0x30
     bool _sceneLoadedAndReady_5__2;  // 0x34
     bool _activatingScene_5__3;  // 0x35

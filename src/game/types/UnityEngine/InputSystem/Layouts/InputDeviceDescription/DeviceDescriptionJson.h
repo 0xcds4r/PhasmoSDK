@@ -27,16 +27,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_InputSystem_Layouts_InputDeviceDescription_DeviceDescriptionJson : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* interface;  // 0x10
-    ::pha::game::System_String* type;  // 0x18
-    ::pha::game::System_String* product;  // 0x20
-    ::pha::game::System_String* serial;  // 0x28
-    ::pha::game::System_String* version;  // 0x30
-    ::pha::game::System_String* manufacturer;  // 0x38
-    ::pha::game::System_String* capabilities;  // 0x40
+    ::pha::il2cpp::Il2CppString* interface;  // 0x10
+    ::pha::il2cpp::Il2CppString* type;  // 0x18
+    ::pha::il2cpp::Il2CppString* product;  // 0x20
+    ::pha::il2cpp::Il2CppString* serial;  // 0x28
+    ::pha::il2cpp::Il2CppString* version;  // 0x30
+    ::pha::il2cpp::Il2CppString* manufacturer;  // 0x38
+    ::pha::il2cpp::Il2CppString* capabilities;  // 0x40
 };
 
 static_assert(sizeof(UnityEngine_InputSystem_Layouts_InputDeviceDescription_DeviceDescriptionJson) == 0x48, "sizeof(UnityEngine_InputSystem_Layouts_InputDeviceDescription_DeviceDescriptionJson)");

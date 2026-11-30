@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Doozy_Runtime_Reactor_Targets_ProgressTargets_AudioMixerProgressTarget : ::pha::game::Doozy_Runtime_Reactor_MetaProgressTarget_AudioMixer_ {
-    ::pha::game::System_String* ExposedParameterName;  // 0x30
+    ::pha::il2cpp::Il2CppString* ExposedParameterName;  // 0x30
     bool UseLogarithmicConversion;  // 0x38
     uint8_t _tail_0x39[0x7];
 };

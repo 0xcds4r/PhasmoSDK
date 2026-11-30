@@ -31,7 +31,6 @@ struct AutomaticLOD_LODLevelData;
 struct System_Collections_Generic_Dictionary_Camera__int_;
 struct System_Collections_Generic_List_AutomaticLOD_;
 struct System_Collections_Generic_List_AutomaticLOD_LODLevelData_;
-struct System_String;
 struct UltimateGameTools_MeshSimplifier_RelevanceSphere;
 struct UltimateGameTools_MeshSimplifier_Simplifier;
 struct UnityEngine_LODGroup;
@@ -42,7 +41,7 @@ struct AutomaticLOD : ::pha::unity::MonoBehaviour {
     int32_t m_evalMode;  // 0x28
     bool m_bEnablePrefabUsage;  // 0x2c
     uint8_t _pad_0x2d[0x3];
-    ::pha::game::System_String* m_strAssetPath;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_strAssetPath;  // 0x30
     float m_fMaxCameraDistance;  // 0x38
     int32_t m_nColorEditorBarNewIndex;  // 0x3c
     ::pha::game::System_Collections_Generic_List_AutomaticLOD_LODLevelData_* m_listLODLevels;  // 0x40

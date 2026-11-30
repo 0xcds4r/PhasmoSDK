@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) System_Runtime_CompilerServices_CallSite_T_ : ::pha::game::System_Runtime_CompilerServices_CallSite {
     Il2CppObject* Target;  // 0x20
-    Il2CppArray<::pha::game::System_Object*>* Rules;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* Rules;  // 0x28
 };
 
 static_assert(sizeof(System_Runtime_CompilerServices_CallSite_T_) == 0x30, "sizeof(System_Runtime_CompilerServices_CallSite_T_)");

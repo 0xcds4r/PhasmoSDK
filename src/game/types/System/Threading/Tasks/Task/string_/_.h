@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Threading_Tasks_Task_string___ : ::pha::game::System_Threading_Tasks_Task {
-    Il2CppArray<::pha::game::System_String*>* m_result;  // 0x50
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_result;  // 0x50
 };
 
 static_assert(sizeof(System_Threading_Tasks_Task_string___) == 0x58, "sizeof(System_Threading_Tasks_Task_string___)");

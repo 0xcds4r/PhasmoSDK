@@ -38,13 +38,12 @@ struct System_Collections_Generic_List_TMP_SpriteAsset_;
 struct System_Collections_Generic_List_TMP_SpriteCharacter_;
 struct System_Collections_Generic_List_TMP_SpriteGlyph_;
 struct System_Collections_Generic_List_TMP_Sprite_;
-struct System_String;
 struct UnityEngine_Texture;
 
 struct alignas(8) TMPro_TMP_SpriteAsset : ::pha::game::TMPro_TMP_Asset {
     ::pha::game::System_Collections_Generic_Dictionary_int__int_* m_NameLookup;  // 0x30
     ::pha::game::System_Collections_Generic_Dictionary_uint__int_* m_GlyphIndexLookup;  // 0x38
-    ::pha::game::System_String* m_Version;  // 0x40
+    ::pha::il2cpp::Il2CppString* m_Version;  // 0x40
     ::pha::game::UnityEngine_TextCore_FaceInfo m_FaceInfo;  // 0x48
     ::pha::game::UnityEngine_Texture* spriteSheet;  // 0xa8
     ::pha::game::System_Collections_Generic_List_TMP_SpriteCharacter_* m_SpriteCharacterTable;  // 0xb0

@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_InputSystem_OnScreen_OnScreenButton : ::pha::game::UnityEngine_InputSystem_OnScreen_OnScreenControl {
-    ::pha::game::System_String* m_ControlPath;  // 0x38
+    ::pha::il2cpp::Il2CppString* m_ControlPath;  // 0x38
 };
 
 static_assert(sizeof(UnityEngine_InputSystem_OnScreen_OnScreenButton) == 0x40, "sizeof(UnityEngine_InputSystem_OnScreen_OnScreenButton)");

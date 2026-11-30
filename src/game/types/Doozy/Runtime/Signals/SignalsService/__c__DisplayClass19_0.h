@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Func_SignalStream__bool_;
-struct System_String;
 
 struct alignas(8) Doozy_Runtime_Signals_SignalsService___c__DisplayClass19_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* streamCategory;  // 0x10
-    ::pha::game::System_String* streamName;  // 0x18
+    ::pha::il2cpp::Il2CppString* streamCategory;  // 0x10
+    ::pha::il2cpp::Il2CppString* streamName;  // 0x18
     ::pha::game::System_Func_SignalStream__bool_* __9__0;  // 0x20
     ::pha::game::System_Func_SignalStream__bool_* __9__1;  // 0x28
 };

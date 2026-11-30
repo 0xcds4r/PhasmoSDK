@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_ComponentModel_PropertyChangedEventHandler;
-struct System_String;
 struct Unity_Services_Vivox_AccountId;
 struct Unity_Services_Vivox_IChannelSession;
 
@@ -48,7 +47,7 @@ struct alignas(8) Unity_Services_Vivox_ChannelParticipant : ::pha::il2cpp::Il2Cp
     bool _IsSelf_k__BackingField;  // 0x38
     uint8_t _pad_0x39[0x7];
     ::pha::game::Unity_Services_Vivox_AccountId* _Account_k__BackingField;  // 0x40
-    ::pha::game::System_String* _Key_k__BackingField;  // 0x48
+    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0x48
 };
 
 static_assert(sizeof(Unity_Services_Vivox_ChannelParticipant) == 0x50, "sizeof(Unity_Services_Vivox_ChannelParticipant)");

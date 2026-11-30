@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_XmlSqlBinaryReader_AttrInfo : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Xml_XmlSqlBinaryReader_QName name;  // 0x10
-    ::pha::game::System_String* val;  // 0x28
+    ::pha::il2cpp::Il2CppString* val;  // 0x28
     int32_t contentPos;  // 0x30
     int32_t hashCode;  // 0x34
     int32_t prevHash;  // 0x38

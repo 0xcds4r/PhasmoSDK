@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct MS_Internal_Xml_Cache_XPathNodeInfoAtom;
-struct System_String;
 
 struct alignas(8) MS_Internal_Xml_Cache_XPathNode : ::pha::il2cpp::Il2CppObject {
     ::pha::game::MS_Internal_Xml_Cache_XPathNodeInfoAtom* _info;  // 0x10
@@ -38,7 +37,7 @@ struct alignas(8) MS_Internal_Xml_Cache_XPathNode : ::pha::il2cpp::Il2CppObject 
     uint16_t _posOffset;  // 0x1e
     uint32_t _props;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_String* _value;  // 0x28
+    ::pha::il2cpp::Il2CppString* _value;  // 0x28
 };
 
 static_assert(sizeof(MS_Internal_Xml_Cache_XPathNode) == 0x30, "sizeof(MS_Internal_Xml_Cache_XPathNode)");

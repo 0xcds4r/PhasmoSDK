@@ -30,12 +30,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_HashSet_int_;
-struct System_Object;
 struct UnityEngine_ComputeBuffer;
 
 struct alignas(8) UnityEngine_Rendering_ConstantBuffer_CBType_ : ::pha::game::UnityEngine_Rendering_ConstantBufferBase {
     ::pha::game::System_Collections_Generic_HashSet_int_* m_GlobalBindings;  // 0x10
-    Il2CppArray<::pha::game::System_Object*>* m_Data;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* m_Data;  // 0x18
     ::pha::game::UnityEngine_ComputeBuffer* m_GPUConstantBuffer;  // 0x20
 };
 

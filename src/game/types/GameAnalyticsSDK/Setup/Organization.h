@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_Studio_;
-struct System_String;
 
 struct alignas(8) GameAnalyticsSDK_Setup_Organization : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Name_k__BackingField;  // 0x10
-    ::pha::game::System_String* _ID_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _ID_k__BackingField;  // 0x18
     ::pha::game::System_Collections_Generic_List_Studio_* _Studios_k__BackingField;  // 0x20
 };
 

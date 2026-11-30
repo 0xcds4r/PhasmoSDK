@@ -29,17 +29,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Leaderboards_Models_LeaderboardEntry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _PlayerId_k__BackingField;  // 0x10
-    ::pha::game::System_String* _PlayerName_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _PlayerId_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _PlayerName_k__BackingField;  // 0x18
     int32_t _Rank_k__BackingField;  // 0x20
     uint8_t _pad_0x24[0x4];
     double _Score_k__BackingField;  // 0x28
-    ::pha::game::System_String* _Tier_k__BackingField;  // 0x30
+    ::pha::il2cpp::Il2CppString* _Tier_k__BackingField;  // 0x30
     ::pha::game::System_DateTime _UpdatedTime_k__BackingField;  // 0x38
-    ::pha::game::System_String* _Metadata_k__BackingField;  // 0x40
+    ::pha::il2cpp::Il2CppString* _Metadata_k__BackingField;  // 0x40
 };
 
 static_assert(sizeof(Unity_Services_Leaderboards_Models_LeaderboardEntry) == 0x48, "sizeof(Unity_Services_Leaderboards_Models_LeaderboardEntry)");

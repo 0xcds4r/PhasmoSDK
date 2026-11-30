@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Runtime_Remoting_Activation_IActivator;
-struct System_String;
 
 struct alignas(8) System_Runtime_Remoting_Activation_AppDomainLevelActivator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _activationUrl;  // 0x10
+    ::pha::il2cpp::Il2CppString* _activationUrl;  // 0x10
     ::pha::game::System_Runtime_Remoting_Activation_IActivator* _next;  // 0x18
 };
 

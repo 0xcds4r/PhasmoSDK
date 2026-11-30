@@ -29,13 +29,12 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__int_;
 struct System_Collections_Generic_List_List_string__;
-struct System_String;
 struct System_Text_StringBuilder;
 
 struct alignas(8) RedScarf_EasyCSV_CsvTable : ::pha::il2cpp::Il2CppObject {
     int32_t m_LineBreak;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* m_Name;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_Name;  // 0x18
     ::pha::game::System_Collections_Generic_List_List_string__* m_RawDataList;  // 0x20
     ::pha::game::System_Text_StringBuilder* stringBuilder;  // 0x28
     ::pha::game::System_Collections_Generic_Dictionary_string__int_* columnNameDict;  // 0x30

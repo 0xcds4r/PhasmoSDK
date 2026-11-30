@@ -27,21 +27,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_InputSystem_Layouts_InputControlLayout_ControlItemJson;
 
 struct alignas(8) UnityEngine_InputSystem_Layouts_InputControlLayout_LayoutJson : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
-    ::pha::game::System_String* extend;  // 0x18
-    Il2CppArray<::pha::game::System_String*>* extendMultiple;  // 0x20
-    ::pha::game::System_String* format;  // 0x28
-    ::pha::game::System_String* beforeRender;  // 0x30
-    ::pha::game::System_String* runInBackground;  // 0x38
-    Il2CppArray<::pha::game::System_String*>* commonUsages;  // 0x40
-    ::pha::game::System_String* displayName;  // 0x48
-    ::pha::game::System_String* description;  // 0x50
-    ::pha::game::System_String* type;  // 0x58
-    ::pha::game::System_String* variant;  // 0x60
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* extend;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* extendMultiple;  // 0x20
+    ::pha::il2cpp::Il2CppString* format;  // 0x28
+    ::pha::il2cpp::Il2CppString* beforeRender;  // 0x30
+    ::pha::il2cpp::Il2CppString* runInBackground;  // 0x38
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* commonUsages;  // 0x40
+    ::pha::il2cpp::Il2CppString* displayName;  // 0x48
+    ::pha::il2cpp::Il2CppString* description;  // 0x50
+    ::pha::il2cpp::Il2CppString* type;  // 0x58
+    ::pha::il2cpp::Il2CppString* variant;  // 0x60
     bool isGenericTypeOfDevice;  // 0x68
     bool hideInUI;  // 0x69
     uint8_t _pad_0x6a[0x6];

@@ -29,7 +29,6 @@ using il2cpp::Il2CppString;
 
 struct System_Array;
 struct System_Runtime_Serialization_Formatters_Binary_ReadObjectInfo;
-struct System_String;
 
 struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ValueFixup : ::pha::il2cpp::Il2CppObject {
     int32_t valueFixupEnum;  // 0x10
@@ -39,7 +38,7 @@ struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ValueFixup : ::
     Il2CppObject* header;  // 0x28
     Il2CppObject* memberObject;  // 0x30
     ::pha::game::System_Runtime_Serialization_Formatters_Binary_ReadObjectInfo* objectInfo;  // 0x38
-    ::pha::game::System_String* memberName;  // 0x40
+    ::pha::il2cpp::Il2CppString* memberName;  // 0x40
 };
 
 static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_ValueFixup) == 0x48, "sizeof(System_Runtime_Serialization_Formatters_Binary_ValueFixup)");

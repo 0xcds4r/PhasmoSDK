@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ExitGames_Client_Photon_Hashtable;
-struct System_String;
 
 struct alignas(8) Photon_Realtime_RoomInfo : ::pha::il2cpp::Il2CppObject {
     bool RemovedFromList;  // 0x10
@@ -39,15 +38,15 @@ struct alignas(8) Photon_Realtime_RoomInfo : ::pha::il2cpp::Il2CppObject {
     int32_t emptyRoomTtl;  // 0x24
     int32_t playerTtl;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    Il2CppArray<::pha::game::System_String*>* expectedUsers;  // 0x30
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* expectedUsers;  // 0x30
     bool isOpen;  // 0x38
     bool isVisible;  // 0x39
     bool autoCleanUp;  // 0x3a
     uint8_t _pad_0x3b[0x5];
-    ::pha::game::System_String* name;  // 0x40
+    ::pha::il2cpp::Il2CppString* name;  // 0x40
     int32_t masterClientId;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    Il2CppArray<::pha::game::System_String*>* propertiesListedInLobby;  // 0x50
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* propertiesListedInLobby;  // 0x50
     int32_t _PlayerCount_k__BackingField;  // 0x58
     uint8_t _tail_0x5c[0x4];
 };

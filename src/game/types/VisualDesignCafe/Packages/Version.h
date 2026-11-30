@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct VisualDesignCafe_Packages_Version {
-    ::pha::game::System_String* _bundleIdentifier;  // 0x0
-    ::pha::game::System_String* _versionNumber;  // 0x8
+    ::pha::il2cpp::Il2CppString* _bundleIdentifier;  // 0x0
+    ::pha::il2cpp::Il2CppString* _versionNumber;  // 0x8
     int32_t _buildNumber;  // 0x10
     uint8_t _tail_0x14[0x4];
 };

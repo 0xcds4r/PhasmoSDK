@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct TMPro_TMP_Text;
 struct UnityEngine_UI_Image;
 
@@ -39,7 +38,7 @@ struct LeaderboardEntry : ::pha::unity::MonoBehaviour {
     ::pha::unity::GameObject* profileButton;  // 0x40
     int32_t platform;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::System_String* platformAccountID;  // 0x50
+    ::pha::il2cpp::Il2CppString* platformAccountID;  // 0x50
     bool isLocalPlayerEntry;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LeaderboardEntry");

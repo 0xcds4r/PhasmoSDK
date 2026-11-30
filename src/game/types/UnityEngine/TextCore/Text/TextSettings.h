@@ -33,16 +33,15 @@ struct System_Collections_Generic_Dictionary_int__FontAsset_;
 struct System_Collections_Generic_List_FontAsset_;
 struct System_Collections_Generic_List_SpriteAsset_;
 struct System_Collections_Generic_List_TextSettings_FontReferenceMap_;
-struct System_String;
 struct UnityEngine_TextCore_Text_FontAsset;
 struct UnityEngine_TextCore_Text_SpriteAsset;
 struct UnityEngine_TextCore_Text_TextStyleSheet;
 struct UnityEngine_TextCore_Text_UnicodeLineBreakingRules;
 
 struct alignas(8) UnityEngine_TextCore_Text_TextSettings : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::System_String* m_Version;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_Version;  // 0x18
     ::pha::game::UnityEngine_TextCore_Text_FontAsset* m_DefaultFontAsset;  // 0x20
-    ::pha::game::System_String* m_DefaultFontAssetPath;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_DefaultFontAssetPath;  // 0x28
     ::pha::game::System_Collections_Generic_List_FontAsset_* m_FallbackFontAssets;  // 0x30
     bool m_MatchMaterialPreset;  // 0x38
     uint8_t _pad_0x39[0x3];
@@ -50,13 +49,13 @@ struct alignas(8) UnityEngine_TextCore_Text_TextSettings : ::pha::game::UnityEng
     bool m_ClearDynamicDataOnBuild;  // 0x40
     uint8_t _pad_0x41[0x7];
     ::pha::game::UnityEngine_TextCore_Text_SpriteAsset* m_DefaultSpriteAsset;  // 0x48
-    ::pha::game::System_String* m_DefaultSpriteAssetPath;  // 0x50
+    ::pha::il2cpp::Il2CppString* m_DefaultSpriteAssetPath;  // 0x50
     ::pha::game::System_Collections_Generic_List_SpriteAsset_* m_FallbackSpriteAssets;  // 0x58
     uint32_t m_MissingSpriteCharacterUnicode;  // 0x60
     uint8_t _pad_0x64[0x4];
     ::pha::game::UnityEngine_TextCore_Text_TextStyleSheet* m_DefaultStyleSheet;  // 0x68
-    ::pha::game::System_String* m_StyleSheetsResourcePath;  // 0x70
-    ::pha::game::System_String* m_DefaultColorGradientPresetsPath;  // 0x78
+    ::pha::il2cpp::Il2CppString* m_StyleSheetsResourcePath;  // 0x70
+    ::pha::il2cpp::Il2CppString* m_DefaultColorGradientPresetsPath;  // 0x78
     ::pha::game::UnityEngine_TextCore_Text_UnicodeLineBreakingRules* m_UnicodeLineBreakingRules;  // 0x80
     bool m_UseModernHangulLineBreakingRules;  // 0x88
     bool m_DisplayWarnings;  // 0x89

@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_UIElements_UxmlTypeRestriction;
 
 struct alignas(8) UnityEngine_UIElements_UxmlAttributeDescription : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _name_k__BackingField;  // 0x10
-    Il2CppArray<::pha::game::System_String*>* m_ObsoleteNames;  // 0x18
-    ::pha::game::System_String* _type_k__BackingField;  // 0x20
-    ::pha::game::System_String* _typeNamespace_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _name_k__BackingField;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_ObsoleteNames;  // 0x18
+    ::pha::il2cpp::Il2CppString* _type_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _typeNamespace_k__BackingField;  // 0x28
     int32_t _use_k__BackingField;  // 0x30
     uint8_t _pad_0x34[0x4];
     ::pha::game::UnityEngine_UIElements_UxmlTypeRestriction* _restriction_k__BackingField;  // 0x38

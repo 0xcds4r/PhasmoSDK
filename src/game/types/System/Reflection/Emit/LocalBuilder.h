@@ -30,10 +30,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Reflection_Emit_ILGenerator;
-struct System_String;
 
 struct alignas(8) System_Reflection_Emit_LocalBuilder : ::pha::game::System_Reflection_LocalVariableInfo {
-    ::pha::game::System_String* name;  // 0x20
+    ::pha::il2cpp::Il2CppString* name;  // 0x20
     ::pha::game::System_Reflection_Emit_ILGenerator* ilgen;  // 0x28
     int32_t startOffset;  // 0x30
     int32_t endOffset;  // 0x34

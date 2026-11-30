@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) System_Collections_Queue : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Object*>* _array;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _array;  // 0x10
     int32_t _head;  // 0x18
     int32_t _tail;  // 0x1c
     int32_t _size;  // 0x20

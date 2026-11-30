@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) Micosmo_SensorToolkit_PhysicsNonAlloc_T_ : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Object*>* _Buffer_k__BackingField;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _Buffer_k__BackingField;  // 0x10
     int32_t _Count_k__BackingField;  // 0x18
     uint8_t _tail_0x1c[0x4];
 };

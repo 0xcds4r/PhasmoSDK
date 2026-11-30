@@ -29,13 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Serialization_TypeData;
 struct System_Xml_Serialization_XmlTypeMapElementInfoList;
 
 struct alignas(8) System_Xml_Serialization_XmlTypeMapMemberElement : ::pha::game::System_Xml_Serialization_XmlTypeMapMember {
     ::pha::game::System_Xml_Serialization_XmlTypeMapElementInfoList* _elementInfo;  // 0x58
-    ::pha::game::System_String* _choiceMember;  // 0x60
+    ::pha::il2cpp::Il2CppString* _choiceMember;  // 0x60
     bool _isTextCollector;  // 0x68
     uint8_t _pad_0x69[0x7];
     ::pha::game::System_Xml_Serialization_TypeData* _choiceTypeData;  // 0x70

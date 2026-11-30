@@ -36,7 +36,6 @@ using il2cpp::Il2CppString;
 struct Network_PlayerSpot;
 struct ServerManager;
 struct ServerManager___c__DisplayClass55_0;
-struct System_String;
 
 struct alignas(8) ServerManager__SetPlayerInformation_d__55 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
@@ -51,7 +50,7 @@ struct alignas(8) ServerManager__SetPlayerInformation_d__55 : ::pha::il2cpp::Il2
     int32_t roleTypeIndex;  // 0x64
     bool prestigeTheme;  // 0x68
     uint8_t _pad_0x69[0x7];
-    ::pha::game::System_String* unityPlayerID;  // 0x70
+    ::pha::il2cpp::Il2CppString* unityPlayerID;  // 0x70
     int32_t platformType;  // 0x78
     int32_t playerViewID;  // 0x7c
     ::pha::game::ServerManager___c__DisplayClass55_0* __8__1;  // 0x80

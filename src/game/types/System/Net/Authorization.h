@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Net_Authorization : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_Message;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_Message;  // 0x10
     bool m_Complete;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::System_String* ModuleAuthenticationType;  // 0x20
+    ::pha::il2cpp::Il2CppString* ModuleAuthenticationType;  // 0x20
 };
 
 static_assert(sizeof(System_Net_Authorization) == 0x28, "sizeof(System_Net_Authorization)");

@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_MissingMemberException : ::pha::game::System_MemberAccessException {
-    ::pha::game::System_String* ClassName;  // 0x90
-    ::pha::game::System_String* MemberName;  // 0x98
+    ::pha::il2cpp::Il2CppString* ClassName;  // 0x90
+    ::pha::il2cpp::Il2CppString* MemberName;  // 0x98
     Il2CppArray<uint8_t>* Signature;  // 0xa0
 };
 

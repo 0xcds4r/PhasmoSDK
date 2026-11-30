@@ -30,7 +30,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Doozy_Runtime_Reactor_ProgressorId;
-struct System_String;
 
 struct alignas(8) Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
     int32_t GetSceneBy;  // 0xb0
@@ -40,7 +39,7 @@ struct alignas(8) Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode : ::pha::gam
     float SceneActivationDelay;  // 0xbc
     int32_t SceneBuildIndex;  // 0xc0
     uint8_t _pad_0xc4[0x4];
-    ::pha::game::System_String* SceneName;  // 0xc8
+    ::pha::il2cpp::Il2CppString* SceneName;  // 0xc8
     bool WaitForSceneToLoad;  // 0xd0
     bool ConnectProgressor;  // 0xd1
     uint8_t _pad_0xd2[0x6];

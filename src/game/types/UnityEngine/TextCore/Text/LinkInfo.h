@@ -27,8 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_TextCore_Text_LinkInfo : ::pha::il2cpp::Il2CppObject {
     int32_t hashCode;  // 0x10
     int32_t linkIdFirstCharacterIndex;  // 0x14
@@ -37,8 +35,8 @@ struct alignas(8) UnityEngine_TextCore_Text_LinkInfo : ::pha::il2cpp::Il2CppObje
     int32_t linkTextLength;  // 0x20
     uint8_t _pad_0x24[0x4];
     Il2CppArray<char16_t>* linkId;  // 0x28
-    ::pha::game::System_String* m_LinkIdString;  // 0x30
-    ::pha::game::System_String* m_LinkTextString;  // 0x38
+    ::pha::il2cpp::Il2CppString* m_LinkIdString;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_LinkTextString;  // 0x38
 };
 
 static_assert(sizeof(UnityEngine_TextCore_Text_LinkInfo) == 0x40, "sizeof(UnityEngine_TextCore_Text_LinkInfo)");

@@ -30,11 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Microsoft_Win32_SafeHandles_SafeRegistryHandle;
-struct System_String;
 
 struct alignas(8) Microsoft_Win32_RegistryKey : ::pha::game::System_MarshalByRefObject {
     ::pha::game::Microsoft_Win32_SafeHandles_SafeRegistryHandle* _hkey;  // 0x18
-    ::pha::game::System_String* _keyName;  // 0x20
+    ::pha::il2cpp::Il2CppString* _keyName;  // 0x20
     bool _remoteKey;  // 0x28
     uint8_t _pad_0x29[0x3];
     int32_t _state;  // 0x2c

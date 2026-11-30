@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_ReactorAnimator_;
-struct System_String;
 
 struct alignas(8) Doozy_Runtime_Reactor_ReactorController : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_String* ControllerName;  // 0x20
+    ::pha::il2cpp::Il2CppString* ControllerName;  // 0x20
     int32_t OnStartBehaviour;  // 0x28
     int32_t OnEnableBehaviour;  // 0x2c
     bool OverrideAnimatorsBehaviors;  // 0x30

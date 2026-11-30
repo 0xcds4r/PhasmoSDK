@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) System_Data_Common_ObjectStorage : ::pha::game::System_Data_Common_DataStorage {
-    Il2CppArray<::pha::game::System_Object*>* _values;  // 0x50
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _values;  // 0x50
     bool _implementsIXmlSerializable;  // 0x58
     uint8_t _tail_0x59[0x7];
 };

@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_ExpressionEvaluator_Expression : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_String*>* rpnTokens;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* rpnTokens;  // 0x10
     bool hasVariables;  // 0x18
     uint8_t _tail_0x19[0x7];
 };

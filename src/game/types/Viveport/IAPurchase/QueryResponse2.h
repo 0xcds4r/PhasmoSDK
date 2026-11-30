@@ -27,15 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Viveport_IAPurchase_QueryResponse2 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _order_id_k__BackingField;  // 0x10
-    ::pha::game::System_String* _app_id_k__BackingField;  // 0x18
-    ::pha::game::System_String* _purchase_id_k__BackingField;  // 0x20
-    ::pha::game::System_String* _user_data_k__BackingField;  // 0x28
-    ::pha::game::System_String* _price_k__BackingField;  // 0x30
-    ::pha::game::System_String* _currency_k__BackingField;  // 0x38
+    ::pha::il2cpp::Il2CppString* _order_id_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _app_id_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _purchase_id_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _user_data_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _price_k__BackingField;  // 0x30
+    ::pha::il2cpp::Il2CppString* _currency_k__BackingField;  // 0x38
     int64_t _paid_timestamp_k__BackingField;  // 0x40
 };
 

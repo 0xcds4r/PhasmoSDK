@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Photon_Realtime_PhotonPing : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* DebugString;  // 0x10
+    ::pha::il2cpp::Il2CppString* DebugString;  // 0x10
     bool Successful;  // 0x18
     bool GotResult;  // 0x19
     uint8_t _pad_0x1a[0x2];

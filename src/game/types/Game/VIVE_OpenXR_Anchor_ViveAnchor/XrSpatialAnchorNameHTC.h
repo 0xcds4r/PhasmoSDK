@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct VIVE_OpenXR_Anchor_ViveAnchor_XrSpatialAnchorNameHTC {
-    ::pha::game::System_String* name;  // 0x0
+    ::pha::il2cpp::Il2CppString* name;  // 0x0
 };
 
 static_assert(sizeof(VIVE_OpenXR_Anchor_ViveAnchor_XrSpatialAnchorNameHTC) == 0x8, "sizeof(VIVE_OpenXR_Anchor_ViveAnchor_XrSpatialAnchorNameHTC)");

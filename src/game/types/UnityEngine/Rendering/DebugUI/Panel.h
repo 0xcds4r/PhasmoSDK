@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Action_DebugUI_Panel_;
-struct System_String;
 struct UnityEngine_Rendering_ObservableList_DebugUI_Widget_;
 
 struct alignas(8) UnityEngine_Rendering_DebugUI_Panel : ::pha::il2cpp::Il2CppObject {
     int32_t _flags_k__BackingField;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* _displayName_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _displayName_k__BackingField;  // 0x18
     int32_t _groupIndex_k__BackingField;  // 0x20
     uint8_t _pad_0x24[0x4];
     ::pha::game::UnityEngine_Rendering_ObservableList_DebugUI_Widget_* _children_k__BackingField;  // 0x28

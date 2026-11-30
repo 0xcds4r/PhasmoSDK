@@ -29,15 +29,14 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_IEnumerator_ZipArchiveEntry_;
 struct System_IO_Compression_ZipArchive;
-struct System_String;
 
 struct alignas(8) Recognissimo_Utils_ZipExtractor__ExtractEntries_d__1 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppObject* __2__current;  // 0x18
-    ::pha::game::System_String* entryPath;  // 0x20
+    ::pha::il2cpp::Il2CppString* entryPath;  // 0x20
     ::pha::game::System_IO_Compression_ZipArchive* archive;  // 0x28
-    ::pha::game::System_String* extractPath;  // 0x30
+    ::pha::il2cpp::Il2CppString* extractPath;  // 0x30
     ::pha::game::System_Collections_Generic_IEnumerator_ZipArchiveEntry_* __7__wrap1;  // 0x38
 };
 

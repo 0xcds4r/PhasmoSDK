@@ -29,12 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_ComponentModel_ToolboxItemAttribute : ::pha::game::System_Attribute {
     ::pha::game::System_Type* _toolboxItemType;  // 0x10
-    ::pha::game::System_String* _toolboxItemTypeName;  // 0x18
+    ::pha::il2cpp::Il2CppString* _toolboxItemTypeName;  // 0x18
 };
 
 static_assert(sizeof(System_ComponentModel_ToolboxItemAttribute) == 0x20, "sizeof(System_ComponentModel_ToolboxItemAttribute)");

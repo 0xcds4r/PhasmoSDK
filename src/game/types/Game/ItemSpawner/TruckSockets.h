@@ -29,10 +29,9 @@ using il2cpp::Il2CppString;
 
 struct PCSocket;
 struct StoreItem;
-struct System_String;
 
 struct ItemSpawner_TruckSockets : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* socketName;  // 0x10
+    ::pha::il2cpp::Il2CppString* socketName;  // 0x10
     Il2CppArray<::pha::game::PCSocket*>* sockets;  // 0x18
     ::pha::game::StoreItem* storeItem;  // 0x20
 };

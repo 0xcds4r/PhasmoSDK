@@ -29,12 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_TimeZoneInfo_DYNAMIC_TIME_ZONE_INFORMATION : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Interop_Kernel32_TIME_ZONE_INFORMATION TZI;  // 0x10
     uint8_t _pad_0x54[0x4];
-    ::pha::game::System_String* TimeZoneKeyName;  // 0x58
+    ::pha::il2cpp::Il2CppString* TimeZoneKeyName;  // 0x58
     uint8_t DynamicDaylightTimeDisabled;  // 0x60
     uint8_t _tail_0x61[0x7];
 };

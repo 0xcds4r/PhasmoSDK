@@ -30,11 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Microsoft_Win32_SafeHandles_SafeFileHandle;
-struct System_String;
 
 struct alignas(8) System_IO_FileStream : ::pha::game::System_IO_Stream {
     Il2CppArray<uint8_t>* buf;  // 0x28
-    ::pha::game::System_String* name;  // 0x30
+    ::pha::il2cpp::Il2CppString* name;  // 0x30
     ::pha::game::Microsoft_Win32_SafeHandles_SafeFileHandle* safeHandle;  // 0x38
     bool isExposed;  // 0x40
     uint8_t _pad_0x41[0x7];

@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_RegexNode_;
-struct System_String;
 
 struct alignas(8) System_Text_RegularExpressions_RegexNode : ::pha::il2cpp::Il2CppObject {
     int32_t NType;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Collections_Generic_List_RegexNode_* Children;  // 0x18
-    ::pha::game::System_String* Str;  // 0x20
+    ::pha::il2cpp::Il2CppString* Str;  // 0x20
     uint16_t Ch;  // 0x28
     uint8_t _pad_0x2a[0x2];
     int32_t M;  // 0x2c

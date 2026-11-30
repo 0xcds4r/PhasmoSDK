@@ -28,14 +28,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ProfilerStats_Serialization_StatsDataHeader;
-struct System_String;
 
 struct alignas(8) ProfilerStats_ProfilerStatsDataInfo : ::pha::il2cpp::Il2CppObject {
     bool enabled;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_String* name;  // 0x18
-    ::pha::game::System_String* directory;  // 0x20
-    ::pha::game::System_String* filePath;  // 0x28
+    ::pha::il2cpp::Il2CppString* name;  // 0x18
+    ::pha::il2cpp::Il2CppString* directory;  // 0x20
+    ::pha::il2cpp::Il2CppString* filePath;  // 0x28
     ::pha::game::ProfilerStats_Serialization_StatsDataHeader* header;  // 0x30
 };
 

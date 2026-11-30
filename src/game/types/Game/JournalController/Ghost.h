@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct JournalController_Ghost {
     int32_t type;  // 0x0
     uint8_t _pad_0x4[0x4];
-    ::pha::game::System_String* localisedName;  // 0x8
+    ::pha::il2cpp::Il2CppString* localisedName;  // 0x8
     int32_t evidence1;  // 0x10
     int32_t evidence2;  // 0x14
     int32_t evidence3;  // 0x18

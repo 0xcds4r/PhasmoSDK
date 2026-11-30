@@ -29,11 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Sprite;
 
 struct alignas(8) TMPro_TMP_Sprite : ::pha::game::TMPro_TMP_TextElement_Legacy {
-    ::pha::game::System_String* name;  // 0x38
+    ::pha::il2cpp::Il2CppString* name;  // 0x38
     int32_t hashCode;  // 0x40
     int32_t unicode;  // 0x44
     ::pha::unity::Vector2 pivot;  // 0x48

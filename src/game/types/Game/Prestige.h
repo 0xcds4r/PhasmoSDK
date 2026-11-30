@@ -29,7 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Sprite;
 
 struct Prestige : ::pha::game::UnityEngine_ScriptableObject {
@@ -38,7 +37,7 @@ struct Prestige : ::pha::game::UnityEngine_ScriptableObject {
     Il2CppArray<::pha::game::UnityEngine_Sprite*>* badgeSprites;  // 0x20
     ::pha::game::UnityEngine_Sprite* backgroundSprite;  // 0x28
     ::pha::game::UnityEngine_Sprite* foilBackgroundSprite;  // 0x30
-    ::pha::game::System_String* titleLocalisedKey;  // 0x38
+    ::pha::il2cpp::Il2CppString* titleLocalisedKey;  // 0x38
     ::pha::unity::Color badgeBackgroundColor;  // 0x40
     ::pha::unity::Color cardBackgroundColor;  // 0x50
     ::pha::unity::Color bannerColor;  // 0x60

@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_RemoteConfig_ConfigManagerImpl;
 
 struct alignas(8) Unity_Services_RemoteConfig_RemoteConfigService : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Unity_Services_RemoteConfig_ConfigManagerImpl* _configManagerImpl;  // 0x10
-    ::pha::game::System_String* _lastToken;  // 0x18
+    ::pha::il2cpp::Il2CppString* _lastToken;  // 0x18
     bool _autoLoadEnvironment;  // 0x20
     uint8_t _tail_0x21[0x7];
 };

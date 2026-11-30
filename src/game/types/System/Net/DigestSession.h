@@ -31,7 +31,6 @@ using il2cpp::Il2CppString;
 
 struct System_Net_DigestHeaderParser;
 struct System_Security_Cryptography_HashAlgorithm;
-struct System_String;
 
 struct alignas(8) System_Net_DigestSession : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_DateTime lastUse;  // 0x10
@@ -39,7 +38,7 @@ struct alignas(8) System_Net_DigestSession : ::pha::il2cpp::Il2CppObject {
     uint8_t _pad_0x1c[0x4];
     ::pha::game::System_Security_Cryptography_HashAlgorithm* hash;  // 0x20
     ::pha::game::System_Net_DigestHeaderParser* parser;  // 0x28
-    ::pha::game::System_String* _cnonce;  // 0x30
+    ::pha::il2cpp::Il2CppString* _cnonce;  // 0x30
 };
 
 static_assert(sizeof(System_Net_DigestSession) == 0x38, "sizeof(System_Net_DigestSession)");

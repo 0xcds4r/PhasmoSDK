@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Viveport_Leaderboard : ::pha::il2cpp::Il2CppObject {
     int32_t _Rank_k__BackingField;  // 0x10
     int32_t _Score_k__BackingField;  // 0x14
-    ::pha::game::System_String* _UserName_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _UserName_k__BackingField;  // 0x18
 };
 
 static_assert(sizeof(Viveport_Leaderboard) == 0x20, "sizeof(Viveport_Leaderboard)");

@@ -29,12 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_XmlNotation : ::pha::game::System_Xml_XmlNode {
-    ::pha::game::System_String* publicId;  // 0x18
-    ::pha::game::System_String* systemId;  // 0x20
-    ::pha::game::System_String* name;  // 0x28
+    ::pha::il2cpp::Il2CppString* publicId;  // 0x18
+    ::pha::il2cpp::Il2CppString* systemId;  // 0x20
+    ::pha::il2cpp::Il2CppString* name;  // 0x28
 };
 
 static_assert(sizeof(System_Xml_XmlNotation) == 0x30, "sizeof(System_Xml_XmlNotation)");

@@ -29,18 +29,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) MS_Internal_Xml_XPath_Axis : ::pha::game::MS_Internal_Xml_XPath_AstNode {
     int32_t _axisType;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::MS_Internal_Xml_XPath_AstNode* _input;  // 0x18
-    ::pha::game::System_String* _prefix;  // 0x20
-    ::pha::game::System_String* _name;  // 0x28
+    ::pha::il2cpp::Il2CppString* _prefix;  // 0x20
+    ::pha::il2cpp::Il2CppString* _name;  // 0x28
     int32_t _nodeType;  // 0x30
     bool abbrAxis;  // 0x34
     uint8_t _pad_0x35[0x3];
-    ::pha::game::System_String* _urn;  // 0x38
+    ::pha::il2cpp::Il2CppString* _urn;  // 0x38
 };
 
 static_assert(sizeof(MS_Internal_Xml_XPath_Axis) == 0x40, "sizeof(MS_Internal_Xml_XPath_Axis)");

@@ -30,7 +30,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct ViveportAuth;
 
 struct alignas(8) ViveportAuth__Connect_d__16 : ::pha::il2cpp::Il2CppObject {
@@ -38,7 +37,7 @@ struct alignas(8) ViveportAuth__Connect_d__16 : ::pha::il2cpp::Il2CppObject {
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder_IStoreAuth_ConnectResult_ __t__builder;  // 0x18
     ::pha::game::ViveportAuth* __4__this;  // 0x30
-    ::pha::game::System_String* _errorOverride_5__2;  // 0x38
+    ::pha::il2cpp::Il2CppString* _errorOverride_5__2;  // 0x38
     ::pha::game::System_Runtime_CompilerServices_YieldAwaitable_YieldAwaiter __u__1;  // 0x40
     uint8_t _tail_0x41[0x7];
 };

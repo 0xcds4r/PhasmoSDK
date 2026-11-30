@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) UnityEngine_Rendering_Universal_LightCookieManager_Sorting___c__DisplayClass2_0_T_ : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Object*>* data;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* data;  // 0x10
 };
 
 static_assert(sizeof(UnityEngine_Rendering_Universal_LightCookieManager_Sorting___c__DisplayClass2_0_T_) == 0x18, "sizeof(UnityEngine_Rendering_Universal_LightCookieManager_Sorting___c__DisplayClass2_0_T_)");

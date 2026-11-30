@@ -29,14 +29,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_BitStack;
 
 struct alignas(8) System_Xml_XmlEncodedRawTextWriterIndent : ::pha::game::System_Xml_XmlEncodedRawTextWriter {
     int32_t indentLevel;  // 0xc0
     bool newLineOnAttributes;  // 0xc4
     uint8_t _pad_0xc5[0x3];
-    ::pha::game::System_String* indentChars;  // 0xc8
+    ::pha::il2cpp::Il2CppString* indentChars;  // 0xc8
     bool mixedContent;  // 0xd0
     uint8_t _pad_0xd1[0x7];
     ::pha::game::System_Xml_BitStack* mixedContentStack;  // 0xd8

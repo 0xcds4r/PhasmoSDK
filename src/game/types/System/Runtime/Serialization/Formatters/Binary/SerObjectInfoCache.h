@@ -28,16 +28,15 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Reflection_MemberInfo;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* fullTypeName;  // 0x10
-    ::pha::game::System_String* assemblyString;  // 0x18
+    ::pha::il2cpp::Il2CppString* fullTypeName;  // 0x10
+    ::pha::il2cpp::Il2CppString* assemblyString;  // 0x18
     bool hasTypeForwardedFrom;  // 0x20
     uint8_t _pad_0x21[0x7];
     Il2CppArray<::pha::game::System_Reflection_MemberInfo*>* memberInfos;  // 0x28
-    Il2CppArray<::pha::game::System_String*>* memberNames;  // 0x30
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* memberNames;  // 0x30
     Il2CppArray<::pha::game::System_Type*>* memberTypes;  // 0x38
 };
 

@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_Rendering_LocalKeyword : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityEngine_Rendering_LocalKeywordSpace m_SpaceInfo;  // 0x10
-    ::pha::game::System_String* m_Name;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_Name;  // 0x18
     uint32_t m_Index;  // 0x20
     uint8_t _tail_0x24[0x4];
 };

@@ -29,10 +29,9 @@ using il2cpp::Il2CppString;
 
 struct Mono_Security_X509_X509CertificateCollection;
 struct System_Collections_ArrayList;
-struct System_String;
 
 struct alignas(8) Mono_Security_X509_X509Store : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _storePath;  // 0x10
+    ::pha::il2cpp::Il2CppString* _storePath;  // 0x10
     ::pha::game::Mono_Security_X509_X509CertificateCollection* _certificates;  // 0x18
     ::pha::game::System_Collections_ArrayList* _crls;  // 0x20
     bool _crl;  // 0x28

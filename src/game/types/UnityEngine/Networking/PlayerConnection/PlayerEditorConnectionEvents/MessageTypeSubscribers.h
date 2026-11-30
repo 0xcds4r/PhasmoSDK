@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents_MessageEvent;
 
 struct alignas(8) UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents_MessageTypeSubscribers : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_messageTypeId;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_messageTypeId;  // 0x10
     int32_t subscriberCount;  // 0x18
     uint8_t _pad_0x1c[0x4];
     ::pha::game::UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents_MessageEvent* messageCallback;  // 0x20

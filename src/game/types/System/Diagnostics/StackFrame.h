@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Reflection_MethodBase;
-struct System_String;
 
 struct alignas(8) System_Diagnostics_StackFrame : ::pha::il2cpp::Il2CppObject {
     int32_t ilOffset;  // 0x10
@@ -37,10 +36,10 @@ struct alignas(8) System_Diagnostics_StackFrame : ::pha::il2cpp::Il2CppObject {
     uint32_t methodIndex;  // 0x20
     uint8_t _pad_0x24[0x4];
     ::pha::game::System_Reflection_MethodBase* methodBase;  // 0x28
-    ::pha::game::System_String* fileName;  // 0x30
+    ::pha::il2cpp::Il2CppString* fileName;  // 0x30
     int32_t lineNumber;  // 0x38
     int32_t columnNumber;  // 0x3c
-    ::pha::game::System_String* internalMethodName;  // 0x40
+    ::pha::il2cpp::Il2CppString* internalMethodName;  // 0x40
 };
 
 static_assert(sizeof(System_Diagnostics_StackFrame) == 0x48, "sizeof(System_Diagnostics_StackFrame)");

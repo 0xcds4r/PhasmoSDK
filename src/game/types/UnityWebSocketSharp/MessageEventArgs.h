@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityWebSocketSharp_MessageEventArgs : ::pha::game::System_EventArgs {
-    ::pha::game::System_String* _data;  // 0x10
+    ::pha::il2cpp::Il2CppString* _data;  // 0x10
     bool _dataSet;  // 0x18
     uint8_t _opcode;  // 0x19
     uint8_t _pad_0x1a[0x6];

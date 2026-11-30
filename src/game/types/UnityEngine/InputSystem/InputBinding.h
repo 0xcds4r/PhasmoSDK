@@ -27,21 +27,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct UnityEngine_InputSystem_InputBinding {
-    ::pha::game::System_String* m_Name;  // 0x0
-    ::pha::game::System_String* m_Id;  // 0x8
-    ::pha::game::System_String* m_Path;  // 0x10
-    ::pha::game::System_String* m_Interactions;  // 0x18
-    ::pha::game::System_String* m_Processors;  // 0x20
-    ::pha::game::System_String* m_Groups;  // 0x28
-    ::pha::game::System_String* m_Action;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_Name;  // 0x0
+    ::pha::il2cpp::Il2CppString* m_Id;  // 0x8
+    ::pha::il2cpp::Il2CppString* m_Path;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_Interactions;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_Processors;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_Groups;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_Action;  // 0x30
     int32_t m_Flags;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_String* m_OverridePath;  // 0x40
-    ::pha::game::System_String* m_OverrideInteractions;  // 0x48
-    ::pha::game::System_String* m_OverrideProcessors;  // 0x50
+    ::pha::il2cpp::Il2CppString* m_OverridePath;  // 0x40
+    ::pha::il2cpp::Il2CppString* m_OverrideInteractions;  // 0x48
+    ::pha::il2cpp::Il2CppString* m_OverrideProcessors;  // 0x50
 };
 
 static_assert(sizeof(UnityEngine_InputSystem_InputBinding) == 0x58, "sizeof(UnityEngine_InputSystem_InputBinding)");

@@ -31,11 +31,10 @@ using il2cpp::Il2CppString;
 
 struct System_Data_DataColumn;
 struct System_Data_DataRelation;
-struct System_String;
 
 struct alignas(8) System_Data_LookupNode : ::pha::game::System_Data_ExpressionNode {
-    ::pha::game::System_String* _relationName;  // 0x18
-    ::pha::game::System_String* _columnName;  // 0x20
+    ::pha::il2cpp::Il2CppString* _relationName;  // 0x18
+    ::pha::il2cpp::Il2CppString* _columnName;  // 0x20
     ::pha::game::System_Data_DataColumn* _column;  // 0x28
     ::pha::game::System_Data_DataRelation* _relation;  // 0x30
 };

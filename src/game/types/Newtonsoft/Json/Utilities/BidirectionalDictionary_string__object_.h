@@ -29,13 +29,12 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_IDictionary_TFirst__TSecond_;
 struct System_Collections_Generic_IDictionary_TSecond__TFirst_;
-struct System_String;
 
 struct alignas(8) Newtonsoft_Json_Utilities_BidirectionalDictionary_string__object_ : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_IDictionary_TFirst__TSecond_* _firstToSecond;  // 0x10
     ::pha::game::System_Collections_Generic_IDictionary_TSecond__TFirst_* _secondToFirst;  // 0x18
-    ::pha::game::System_String* _duplicateFirstErrorMessage;  // 0x20
-    ::pha::game::System_String* _duplicateSecondErrorMessage;  // 0x28
+    ::pha::il2cpp::Il2CppString* _duplicateFirstErrorMessage;  // 0x20
+    ::pha::il2cpp::Il2CppString* _duplicateSecondErrorMessage;  // 0x28
 };
 
 static_assert(sizeof(Newtonsoft_Json_Utilities_BidirectionalDictionary_string__object_) == 0x30, "sizeof(Newtonsoft_Json_Utilities_BidirectionalDictionary_string__object_)");

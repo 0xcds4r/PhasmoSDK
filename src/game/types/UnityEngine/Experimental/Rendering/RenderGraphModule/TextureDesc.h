@@ -29,7 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Rendering_ScaleFunc;
 
 struct UnityEngine_Experimental_Rendering_RenderGraphModule_TextureDesc {
@@ -56,7 +55,7 @@ struct UnityEngine_Experimental_Rendering_RenderGraphModule_TextureDesc {
     uint8_t _pad_0x46[0x2];
     int32_t memoryless;  // 0x48
     int32_t vrUsage;  // 0x4c
-    ::pha::game::System_String* name;  // 0x50
+    ::pha::il2cpp::Il2CppString* name;  // 0x50
     ::pha::game::UnityEngine_Experimental_Rendering_RenderGraphModule_FastMemoryDesc fastMemoryDesc;  // 0x58
     bool fallBackToBlackTexture;  // 0x64
     bool disableFallBackToImportedTexture;  // 0x65

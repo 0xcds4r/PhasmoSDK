@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Net_CommandStream_PipelineEntry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Command;  // 0x10
+    ::pha::il2cpp::Il2CppString* Command;  // 0x10
     int32_t Flags;  // 0x18
     uint8_t _tail_0x1c[0x4];
 };

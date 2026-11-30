@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_Rendering_ProbeVolumeSceneData_SerializablePVBakeSettings : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* sceneGUID;  // 0x10
+    ::pha::il2cpp::Il2CppString* sceneGUID;  // 0x10
     ::pha::game::UnityEngine_Rendering_ProbeVolumeBakingProcessSettings settings;  // 0x18
 };
 

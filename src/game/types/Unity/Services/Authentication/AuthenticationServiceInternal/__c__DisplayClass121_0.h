@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Authentication_AuthenticationServiceInternal;
 
 struct alignas(8) Unity_Services_Authentication_AuthenticationServiceInternal___c__DisplayClass121_0 : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Unity_Services_Authentication_AuthenticationServiceInternal* __4__this;  // 0x10
-    ::pha::game::System_String* sessionToken;  // 0x18
+    ::pha::il2cpp::Il2CppString* sessionToken;  // 0x18
 };
 
 static_assert(sizeof(Unity_Services_Authentication_AuthenticationServiceInternal___c__DisplayClass121_0) == 0x20, "sizeof(Unity_Services_Authentication_AuthenticationServiceInternal___c__DisplayClass121_0)");

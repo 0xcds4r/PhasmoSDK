@@ -27,19 +27,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_XR_OpenXR_OpenXRAnalytics_InitializeEvent : ::pha::il2cpp::Il2CppObject {
     bool success;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_String* runtime;  // 0x18
-    ::pha::game::System_String* runtime_version;  // 0x20
-    ::pha::game::System_String* plugin_version;  // 0x28
-    ::pha::game::System_String* api_version;  // 0x30
-    Il2CppArray<::pha::game::System_String*>* available_extensions;  // 0x38
-    Il2CppArray<::pha::game::System_String*>* enabled_extensions;  // 0x40
-    Il2CppArray<::pha::game::System_String*>* enabled_features;  // 0x48
-    Il2CppArray<::pha::game::System_String*>* failed_features;  // 0x50
+    ::pha::il2cpp::Il2CppString* runtime;  // 0x18
+    ::pha::il2cpp::Il2CppString* runtime_version;  // 0x20
+    ::pha::il2cpp::Il2CppString* plugin_version;  // 0x28
+    ::pha::il2cpp::Il2CppString* api_version;  // 0x30
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* available_extensions;  // 0x38
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* enabled_extensions;  // 0x40
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* enabled_features;  // 0x48
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* failed_features;  // 0x50
 };
 
 static_assert(sizeof(UnityEngine_XR_OpenXR_OpenXRAnalytics_InitializeEvent) == 0x58, "sizeof(UnityEngine_XR_OpenXR_OpenXRAnalytics_InitializeEvent)");

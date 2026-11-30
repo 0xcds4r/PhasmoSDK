@@ -29,21 +29,20 @@ using il2cpp::Il2CppString;
 
 struct Doozy_Runtime_Nody_FlowNode;
 struct System_Collections_Generic_List_string_;
-struct System_String;
 struct System_Type;
 struct UnityEngine_Events_UnityAction;
 struct UnityEngine_Events_UnityAction_FlowDirection_;
 struct UnityEngine_Events_UnityAction_FlowPort_;
 
 struct alignas(8) Doozy_Runtime_Nody_FlowPort : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* NodeId;  // 0x10
-    ::pha::game::System_String* PortId;  // 0x18
+    ::pha::il2cpp::Il2CppString* NodeId;  // 0x10
+    ::pha::il2cpp::Il2CppString* PortId;  // 0x18
     int32_t Direction;  // 0x20
     int32_t Capacity;  // 0x24
     ::pha::game::System_Collections_Generic_List_string_* Connections;  // 0x28
-    ::pha::game::System_String* Value;  // 0x30
+    ::pha::il2cpp::Il2CppString* Value;  // 0x30
     ::pha::game::System_Type* m_ValueType;  // 0x38
-    ::pha::game::System_String* ValueTypeQualifiedName;  // 0x40
+    ::pha::il2cpp::Il2CppString* ValueTypeQualifiedName;  // 0x40
     bool CanBeDeleted;  // 0x48
     bool CanBeReordered;  // 0x49
     uint8_t _pad_0x4a[0x6];

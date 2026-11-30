@@ -30,7 +30,6 @@ using il2cpp::Il2CppString;
 struct LIV_SDK_Unity_SDKRender;
 struct System_Action;
 struct System_Action_SDKRender_;
-struct System_String;
 struct UnityEngine_Coroutine;
 
 struct alignas(8) LIV_SDK_Unity_LIV : ::pha::unity::MonoBehaviour {
@@ -49,7 +48,7 @@ struct alignas(8) LIV_SDK_Unity_LIV : ::pha::unity::MonoBehaviour {
     bool _disableStandardAssets;  // 0x80
     uint8_t _pad_0x81[0x3];
     ::pha::unity::LayerMask _spectatorLayerMask;  // 0x84
-    Il2CppArray<::pha::game::System_String*>* _excludeBehaviours;  // 0x88
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _excludeBehaviours;  // 0x88
     bool _fixPostEffectsAlpha;  // 0x90
     bool _isActive;  // 0x91
     uint8_t _pad_0x92[0x6];
@@ -60,7 +59,7 @@ struct alignas(8) LIV_SDK_Unity_LIV : ::pha::unity::MonoBehaviour {
     ::pha::unity::Transform* _stageCandidate;  // 0xa8
     ::pha::unity::Camera* _HMDCameraCandidate;  // 0xb0
     ::pha::unity::Camera* _MRCameraPrefabCandidate;  // 0xb8
-    Il2CppArray<::pha::game::System_String*>* _excludeBehavioursCandidate;  // 0xc0
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _excludeBehavioursCandidate;  // 0xc0
     bool _enabled;  // 0xc8
     uint8_t _pad_0xc9[0x7];
     ::pha::game::UnityEngine_Coroutine* _waitForEndOfFrameCoroutine;  // 0xd0

@@ -31,7 +31,6 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_JsonPosition_;
 struct System_Globalization_CultureInfo;
-struct System_String;
 
 struct alignas(8) Newtonsoft_Json_JsonWriter : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_List_JsonPosition_* _stack;  // 0x10
@@ -46,7 +45,7 @@ struct alignas(8) Newtonsoft_Json_JsonWriter : ::pha::il2cpp::Il2CppObject {
     int32_t _stringEscapeHandling;  // 0x44
     int32_t _floatFormatHandling;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::System_String* _dateFormatString;  // 0x50
+    ::pha::il2cpp::Il2CppString* _dateFormatString;  // 0x50
     ::pha::game::System_Globalization_CultureInfo* _culture;  // 0x58
 };
 

@@ -28,12 +28,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_byte__object_;
-struct System_String;
 
 struct alignas(8) ExitGames_Client_Photon_DisconnectMessage : ::pha::il2cpp::Il2CppObject {
     int16_t Code;  // 0x10
     uint8_t _pad_0x12[0x6];
-    ::pha::game::System_String* DebugMessage;  // 0x18
+    ::pha::il2cpp::Il2CppString* DebugMessage;  // 0x18
     ::pha::game::System_Collections_Generic_Dictionary_byte__object_* Parameters;  // 0x20
 };
 

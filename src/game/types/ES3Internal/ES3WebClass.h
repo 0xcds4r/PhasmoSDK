@@ -28,17 +28,16 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_KeyValuePair_string__string__;
-struct System_String;
 struct UnityEngine_Networking_UnityWebRequest;
 
 struct alignas(8) ES3Internal_ES3WebClass : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* url;  // 0x10
-    ::pha::game::System_String* apiKey;  // 0x18
+    ::pha::il2cpp::Il2CppString* url;  // 0x10
+    ::pha::il2cpp::Il2CppString* apiKey;  // 0x18
     ::pha::game::System_Collections_Generic_List_KeyValuePair_string__string__* formData;  // 0x20
     ::pha::game::UnityEngine_Networking_UnityWebRequest* _webRequest;  // 0x28
     bool isDone;  // 0x30
     uint8_t _pad_0x31[0x7];
-    ::pha::game::System_String* error;  // 0x38
+    ::pha::il2cpp::Il2CppString* error;  // 0x38
     int64_t errorCode;  // 0x40
 };
 

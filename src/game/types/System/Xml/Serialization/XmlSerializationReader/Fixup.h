@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Serialization_XmlSerializationFixupCallback;
 
 struct alignas(8) System_Xml_Serialization_XmlSerializationReader_Fixup : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* source;  // 0x10
-    Il2CppArray<::pha::game::System_String*>* ids;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* ids;  // 0x18
     ::pha::game::System_Xml_Serialization_XmlSerializationFixupCallback* callback;  // 0x20
 };
 

@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Diagnostics_Switch : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* description;  // 0x10
-    ::pha::game::System_String* displayName;  // 0x18
-    ::pha::game::System_String* switchValueString;  // 0x20
-    ::pha::game::System_String* defaultValue;  // 0x28
+    ::pha::il2cpp::Il2CppString* description;  // 0x10
+    ::pha::il2cpp::Il2CppString* displayName;  // 0x18
+    ::pha::il2cpp::Il2CppString* switchValueString;  // 0x20
+    ::pha::il2cpp::Il2CppString* defaultValue;  // 0x28
 };
 
 static_assert(sizeof(System_Diagnostics_Switch) == 0x30, "sizeof(System_Diagnostics_Switch)");

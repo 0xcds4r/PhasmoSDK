@@ -27,17 +27,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_XmlWellFormedWriter_ElementScope : ::pha::il2cpp::Il2CppObject {
     int32_t prevNSTop;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* prefix;  // 0x18
-    ::pha::game::System_String* localName;  // 0x20
-    ::pha::game::System_String* namespaceUri;  // 0x28
+    ::pha::il2cpp::Il2CppString* prefix;  // 0x18
+    ::pha::il2cpp::Il2CppString* localName;  // 0x20
+    ::pha::il2cpp::Il2CppString* namespaceUri;  // 0x28
     int32_t xmlSpace;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_String* xmlLang;  // 0x38
+    ::pha::il2cpp::Il2CppString* xmlLang;  // 0x38
 };
 
 static_assert(sizeof(System_Xml_XmlWellFormedWriter_ElementScope) == 0x40, "sizeof(System_Xml_XmlWellFormedWriter_ElementScope)");

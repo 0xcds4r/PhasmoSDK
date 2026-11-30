@@ -43,7 +43,6 @@ using il2cpp::Il2CppString;
 
 struct System_Action_TMP_TextInfo_;
 struct System_Decimal;
-struct System_String;
 struct TMPro_ITextPreprocessor;
 struct TMPro_TMP_CharacterInfo;
 struct TMPro_TMP_ColorGradient;
@@ -61,7 +60,7 @@ struct UnityEngine_RectTransform;
 struct UnityEngine_UI_LayoutElement;
 
 struct alignas(8) TMPro_TMP_Text : ::pha::game::UnityEngine_UI_MaskableGraphic {
-    ::pha::game::System_String* m_text;  // 0xe0
+    ::pha::il2cpp::Il2CppString* m_text;  // 0xe0
     bool m_IsTextBackingStringDirty;  // 0xe8
     uint8_t _pad_0xe9[0x7];
     ::pha::game::TMPro_ITextPreprocessor* m_TextPreprocessor;  // 0xf0

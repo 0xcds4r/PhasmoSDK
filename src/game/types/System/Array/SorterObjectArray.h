@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_IComparer;
-struct System_Object;
 
 struct alignas(8) System_Array_SorterObjectArray : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Object*>* keys;  // 0x10
-    Il2CppArray<::pha::game::System_Object*>* items;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* keys;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* items;  // 0x18
     ::pha::game::System_Collections_IComparer* comparer;  // 0x20
 };
 

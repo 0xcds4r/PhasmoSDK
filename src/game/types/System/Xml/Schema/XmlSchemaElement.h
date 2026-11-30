@@ -29,7 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Schema_SchemaElementDecl;
 struct System_Xml_Schema_XmlSchemaObjectCollection;
 struct System_Xml_Schema_XmlSchemaType;
@@ -46,9 +45,9 @@ struct alignas(8) System_Xml_Schema_XmlSchemaElement : ::pha::game::System_Xml_S
     int32_t final;  // 0x94
     int32_t form;  // 0x98
     uint8_t _pad_0x9c[0x4];
-    ::pha::game::System_String* defaultValue;  // 0xa0
-    ::pha::game::System_String* fixedValue;  // 0xa8
-    ::pha::game::System_String* name;  // 0xb0
+    ::pha::il2cpp::Il2CppString* defaultValue;  // 0xa0
+    ::pha::il2cpp::Il2CppString* fixedValue;  // 0xa8
+    ::pha::il2cpp::Il2CppString* name;  // 0xb0
     ::pha::game::System_Xml_XmlQualifiedName* refName;  // 0xb8
     ::pha::game::System_Xml_XmlQualifiedName* substitutionGroup;  // 0xc0
     ::pha::game::System_Xml_XmlQualifiedName* typeName;  // 0xc8

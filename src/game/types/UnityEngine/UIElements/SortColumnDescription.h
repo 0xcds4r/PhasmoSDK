@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Action_SortColumnDescription_;
-struct System_String;
 struct UnityEngine_UIElements_Column;
 
 struct alignas(8) UnityEngine_UIElements_SortColumnDescription : ::pha::il2cpp::Il2CppObject {
     int32_t m_ColumnIndex;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* m_ColumnName;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_ColumnName;  // 0x18
     int32_t m_SortDirection;  // 0x20
     uint8_t _pad_0x24[0x4];
     ::pha::game::UnityEngine_UIElements_Column* _column_k__BackingField;  // 0x28

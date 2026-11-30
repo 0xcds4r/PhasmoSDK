@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Authentication_User;
 
 struct alignas(8) Unity_Services_Authentication_SignInResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* IdToken;  // 0x10
-    ::pha::game::System_String* SessionToken;  // 0x18
+    ::pha::il2cpp::Il2CppString* IdToken;  // 0x10
+    ::pha::il2cpp::Il2CppString* SessionToken;  // 0x18
     ::pha::game::Unity_Services_Authentication_User* User;  // 0x20
-    ::pha::game::System_String* LastNotificationDate;  // 0x28
+    ::pha::il2cpp::Il2CppString* LastNotificationDate;  // 0x28
 };
 
 static_assert(sizeof(Unity_Services_Authentication_SignInResponse) == 0x30, "sizeof(Unity_Services_Authentication_SignInResponse)");

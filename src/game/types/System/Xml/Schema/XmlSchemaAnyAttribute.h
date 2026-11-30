@@ -29,11 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Schema_NamespaceList;
 
 struct alignas(8) System_Xml_Schema_XmlSchemaAnyAttribute : ::pha::game::System_Xml_Schema_XmlSchemaAnnotated {
-    ::pha::game::System_String* ns;  // 0x50
+    ::pha::il2cpp::Il2CppString* ns;  // 0x50
     int32_t processContents;  // 0x58
     uint8_t _pad_0x5c[0x4];
     ::pha::game::System_Xml_Schema_NamespaceList* namespaceList;  // 0x60

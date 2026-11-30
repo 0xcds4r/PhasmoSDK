@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Func_DiscriminatedUnionConverter_UnionCase__bool_;
-struct System_String;
 
 struct alignas(8) Newtonsoft_Json_Converters_DiscriminatedUnionConverter___c__DisplayClass9_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* caseName;  // 0x10
+    ::pha::il2cpp::Il2CppString* caseName;  // 0x10
     ::pha::game::System_Func_DiscriminatedUnionConverter_UnionCase__bool_* __9__0;  // 0x18
 };
 

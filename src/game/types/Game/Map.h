@@ -29,23 +29,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Sprite;
 
 struct Map : ::pha::game::UnityEngine_ScriptableObject {
     int32_t levelType;  // 0x18
     int32_t levelSize;  // 0x1c
-    ::pha::game::System_String* mapName;  // 0x20
-    ::pha::game::System_String* descriptionLoacaliseID;  // 0x28
+    ::pha::il2cpp::Il2CppString* mapName;  // 0x20
+    ::pha::il2cpp::Il2CppString* descriptionLoacaliseID;  // 0x28
     int32_t totalRooms;  // 0x30
     int32_t totalFloors;  // 0x34
     ::pha::game::UnityEngine_Sprite* mapSelectSprite;  // 0x38
     ::pha::game::UnityEngine_Sprite* loadingSpriteLarge;  // 0x40
     ::pha::game::UnityEngine_Sprite* loadingSpriteSmall;  // 0x48
-    ::pha::game::System_String* sceneName;  // 0x50
-    ::pha::game::System_String* easterSceneName;  // 0x58
-    ::pha::game::System_String* halloweenSceneName;  // 0x60
-    ::pha::game::System_String* holidaySceneName;  // 0x68
+    ::pha::il2cpp::Il2CppString* sceneName;  // 0x50
+    ::pha::il2cpp::Il2CppString* easterSceneName;  // 0x58
+    ::pha::il2cpp::Il2CppString* halloweenSceneName;  // 0x60
+    ::pha::il2cpp::Il2CppString* holidaySceneName;  // 0x68
     int32_t uniqueMapID;  // 0x70
     int32_t activityID;  // 0x74
     int32_t unlockAtLevel;  // 0x78

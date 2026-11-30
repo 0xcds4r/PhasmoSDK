@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_string_;
-struct System_String;
 struct UnityEngine_AnimationClip;
 struct UnityEngine_AnimationCurve;
 struct UnityEngine_Timeline_TrackAsset;
@@ -59,7 +58,7 @@ struct alignas(8) UnityEngine_Timeline_TimelineClip : ::pha::il2cpp::Il2CppObjec
     uint8_t _pad_0x9c[0x4];
     double m_PostExtrapolationTime;  // 0xa0
     double m_PreExtrapolationTime;  // 0xa8
-    ::pha::game::System_String* m_DisplayName;  // 0xb0
+    ::pha::il2cpp::Il2CppString* m_DisplayName;  // 0xb0
 };
 
 static_assert(sizeof(UnityEngine_Timeline_TimelineClip) == 0xb8, "sizeof(UnityEngine_Timeline_TimelineClip)");

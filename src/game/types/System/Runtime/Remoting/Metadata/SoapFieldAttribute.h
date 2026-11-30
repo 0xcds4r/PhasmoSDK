@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Runtime_Remoting_Metadata_SoapFieldAttribute : ::pha::game::System_Runtime_Remoting_Metadata_SoapAttribute {
-    ::pha::game::System_String* _elementName;  // 0x28
+    ::pha::il2cpp::Il2CppString* _elementName;  // 0x28
     bool _isElement;  // 0x30
     uint8_t _tail_0x31[0x7];
 };

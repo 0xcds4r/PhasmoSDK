@@ -29,15 +29,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_CloudCode_Internal_Models_AxiosInvocationErrorResponseResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Type_k__BackingField;  // 0x10
-    ::pha::game::System_String* _Title_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Type_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Title_k__BackingField;  // 0x18
     ::pha::game::System_Decimal _Status_k__BackingField;  // 0x20
     ::pha::game::System_Decimal _Code_k__BackingField;  // 0x38
-    ::pha::game::System_String* _Detail_k__BackingField;  // 0x50
-    ::pha::game::System_String* _RequestId_k__BackingField;  // 0x58
+    ::pha::il2cpp::Il2CppString* _Detail_k__BackingField;  // 0x50
+    ::pha::il2cpp::Il2CppString* _RequestId_k__BackingField;  // 0x58
 };
 
 static_assert(sizeof(Unity_Services_CloudCode_Internal_Models_AxiosInvocationErrorResponseResponse) == 0x60, "sizeof(Unity_Services_CloudCode_Internal_Models_AxiosInvocationErrorResponseResponse)");

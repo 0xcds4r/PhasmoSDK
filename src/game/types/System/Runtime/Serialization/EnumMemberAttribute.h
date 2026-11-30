@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Runtime_Serialization_EnumMemberAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* value;  // 0x10
+    ::pha::il2cpp::Il2CppString* value;  // 0x10
     bool isValueSetExplicitly;  // 0x18
     uint8_t _tail_0x19[0x7];
 };

@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct UnityEngine_TextCore_FaceInfo {
     int32_t m_FaceIndex;  // 0x0
     uint8_t _pad_0x4[0x4];
-    ::pha::game::System_String* m_FamilyName;  // 0x8
-    ::pha::game::System_String* m_StyleName;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_FamilyName;  // 0x8
+    ::pha::il2cpp::Il2CppString* m_StyleName;  // 0x10
     int32_t m_PointSize;  // 0x18
     float m_Scale;  // 0x1c
     int32_t m_UnitsPerEM;  // 0x20

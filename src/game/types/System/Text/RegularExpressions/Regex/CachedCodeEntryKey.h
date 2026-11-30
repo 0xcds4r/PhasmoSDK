@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct System_Text_RegularExpressions_Regex_CachedCodeEntryKey {
     int32_t _options;  // 0x0
     uint8_t _pad_0x4[0x4];
-    ::pha::game::System_String* _cultureKey;  // 0x8
-    ::pha::game::System_String* _pattern;  // 0x10
+    ::pha::il2cpp::Il2CppString* _cultureKey;  // 0x8
+    ::pha::il2cpp::Il2CppString* _pattern;  // 0x10
 };
 
 static_assert(sizeof(System_Text_RegularExpressions_Regex_CachedCodeEntryKey) == 0x18, "sizeof(System_Text_RegularExpressions_Regex_CachedCodeEntryKey)");

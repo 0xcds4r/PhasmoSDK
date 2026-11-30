@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Security_Cryptography_CspParameters;
-struct System_String;
 
 struct alignas(8) Mono_Security_Cryptography_KeyPairPersistence : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Security_Cryptography_CspParameters* _params;  // 0x10
-    ::pha::game::System_String* _keyvalue;  // 0x18
-    ::pha::game::System_String* _filename;  // 0x20
-    ::pha::game::System_String* _container;  // 0x28
+    ::pha::il2cpp::Il2CppString* _keyvalue;  // 0x18
+    ::pha::il2cpp::Il2CppString* _filename;  // 0x20
+    ::pha::il2cpp::Il2CppString* _container;  // 0x28
 };
 
 static_assert(sizeof(Mono_Security_Cryptography_KeyPairPersistence) == 0x30, "sizeof(Mono_Security_Cryptography_KeyPairPersistence)");

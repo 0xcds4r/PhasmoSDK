@@ -30,7 +30,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_Tween_;
-struct System_String;
 struct UnityEngine_AnimationCurve;
 
 struct alignas(8) DG_Tweening_DOTweenAnimation : ::pha::game::DG_Tweening_Core_ABSAnimationComponent {
@@ -45,7 +44,7 @@ struct alignas(8) DG_Tweening_DOTweenAnimation : ::pha::game::DG_Tweening_Core_A
     ::pha::game::UnityEngine_AnimationCurve* easeCurve;  // 0x90
     int32_t loopType;  // 0x98
     int32_t loops;  // 0x9c
-    ::pha::game::System_String* id;  // 0xa0
+    ::pha::il2cpp::Il2CppString* id;  // 0xa0
     bool isRelative;  // 0xa8
     bool isFrom;  // 0xa9
     bool isIndependentUpdate;  // 0xaa
@@ -65,7 +64,7 @@ struct alignas(8) DG_Tweening_DOTweenAnimation : ::pha::game::DG_Tweening_Core_A
     ::pha::unity::Vector3 endValueV3;  // 0xcc
     ::pha::unity::Vector2 endValueV2;  // 0xd8
     ::pha::unity::Color endValueColor;  // 0xe0
-    ::pha::game::System_String* endValueString;  // 0xf0
+    ::pha::il2cpp::Il2CppString* endValueString;  // 0xf0
     ::pha::unity::Rect endValueRect;  // 0xf8
     ::pha::unity::Transform* endValueTransform;  // 0x108
     bool optionalBool0;  // 0x110
@@ -76,7 +75,7 @@ struct alignas(8) DG_Tweening_DOTweenAnimation : ::pha::game::DG_Tweening_Core_A
     int32_t optionalRotationMode;  // 0x11c
     int32_t optionalScrambleMode;  // 0x120
     int32_t optionalShakeRandomnessMode;  // 0x124
-    ::pha::game::System_String* optionalString;  // 0x128
+    ::pha::il2cpp::Il2CppString* optionalString;  // 0x128
     bool _tweenAutoGenerationCalled;  // 0x130
     uint8_t _pad_0x131[0x3];
     int32_t _playCount;  // 0x134

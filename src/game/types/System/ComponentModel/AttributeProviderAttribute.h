@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_ComponentModel_AttributeProviderAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* _TypeName_k__BackingField;  // 0x10
-    ::pha::game::System_String* _PropertyName_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _TypeName_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _PropertyName_k__BackingField;  // 0x18
 };
 
 static_assert(sizeof(System_ComponentModel_AttributeProviderAttribute) == 0x20, "sizeof(System_ComponentModel_AttributeProviderAttribute)");

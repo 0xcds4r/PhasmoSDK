@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_int__List_WeakReference__;
-struct System_String;
 
 struct alignas(8) System_Dynamic_ExpandoClass : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_String*>* _keys;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _keys;  // 0x10
     int32_t _hashCode;  // 0x18
     uint8_t _pad_0x1c[0x4];
     ::pha::game::System_Collections_Generic_Dictionary_int__List_WeakReference__* _transitions;  // 0x20

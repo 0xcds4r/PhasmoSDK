@@ -28,12 +28,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Recognissimo_CallCondition;
-struct System_String;
 
 struct Recognissimo_SpeechProcessorDependency_TaskData {
     int32_t ID;  // 0x0
     uint8_t _pad_0x4[0x4];
-    ::pha::game::System_String* Name;  // 0x8
+    ::pha::il2cpp::Il2CppString* Name;  // 0x8
     int32_t Type;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::Recognissimo_CallCondition* Condition;  // 0x18

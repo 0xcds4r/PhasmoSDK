@@ -31,13 +31,12 @@ using il2cpp::Il2CppString;
 
 struct Recognissimo_Utils_Network_DownloadManager;
 struct System_Collections_Generic_HashSet_string_;
-struct System_String;
 
 struct alignas(8) Recognissimo_Utils_StreamingAssetsProvider_Common_RemoteStreamingAssetsProvider : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Recognissimo_Utils_Network_DownloadManager* _downloadManager;  // 0x10
     ::pha::game::System_Collections_Generic_HashSet_string_* _populatedEntries;  // 0x18
-    ::pha::game::System_String* _remoteStreamingAssetsPath;  // 0x20
-    ::pha::game::System_String* _replicatedStreamingAssetsPath;  // 0x28
+    ::pha::il2cpp::Il2CppString* _remoteStreamingAssetsPath;  // 0x20
+    ::pha::il2cpp::Il2CppString* _replicatedStreamingAssetsPath;  // 0x28
     ::pha::game::Recognissimo_Utils_Network_RemoteFilesManifest _manifest;  // 0x30
 };
 

@@ -31,10 +31,9 @@ using il2cpp::Il2CppString;
 
 struct System_Func_TSource__TResult_;
 struct System_Func_TSource__bool_;
-struct System_Object;
 
 struct alignas(8) System_Linq_Enumerable_WhereSelectArrayIterator_TSource__TResult_ : ::pha::game::System_Linq_Enumerable_Iterator_TResult_ {
-    Il2CppArray<::pha::game::System_Object*>* source;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* source;  // 0x20
     ::pha::game::System_Func_TSource__bool_* predicate;  // 0x28
     ::pha::game::System_Func_TSource__TResult_* selector;  // 0x30
     int32_t index;  // 0x38

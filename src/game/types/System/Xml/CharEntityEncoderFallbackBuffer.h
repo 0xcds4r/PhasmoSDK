@@ -29,12 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_CharEntityEncoderFallback;
 
 struct alignas(8) System_Xml_CharEntityEncoderFallbackBuffer : ::pha::game::System_Text_EncoderFallbackBuffer {
     ::pha::game::System_Xml_CharEntityEncoderFallback* parent;  // 0x30
-    ::pha::game::System_String* charEntity;  // 0x38
+    ::pha::il2cpp::Il2CppString* charEntity;  // 0x38
     int32_t charEntityIndex;  // 0x40
     uint8_t _tail_0x44[0x4];
 };

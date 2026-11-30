@@ -38,7 +38,6 @@ struct ProfilerStats_Serialization_AsyncBinaryReader;
 struct ProfilerStats_Serialization_StatsDataHeader;
 struct ProfilerStats_Serialization_TransformDataHeader;
 struct ProfilerStats_StatInfo;
-struct System_String;
 
 struct alignas(8) ProfilerStats_Serialization_StatsDataHeaderSerializer__DeserializeBinaryAsync_d__3 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
@@ -54,7 +53,7 @@ struct alignas(8) ProfilerStats_Serialization_StatsDataHeaderSerializer__Deseria
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter_long_ __u__3;  // 0x60
     int32_t _i_5__4;  // 0x68
     int32_t _count_5__5;  // 0x6c
-    Il2CppArray<::pha::game::System_String*>* __7__wrap5;  // 0x70
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* __7__wrap5;  // 0x70
     int32_t __7__wrap6;  // 0x78
     uint8_t _pad_0x7c[0x4];
     Il2CppArray<::pha::game::ProfilerStats_StatInfo*>* __7__wrap7;  // 0x80

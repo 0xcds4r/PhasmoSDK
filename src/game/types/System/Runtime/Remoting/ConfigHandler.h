@@ -30,16 +30,15 @@ using il2cpp::Il2CppString;
 struct System_Collections_ArrayList;
 struct System_Collections_Stack;
 struct System_Runtime_Remoting_ChannelData;
-struct System_String;
 
 struct alignas(8) System_Runtime_Remoting_ConfigHandler : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_ArrayList* typeEntries;  // 0x10
     ::pha::game::System_Collections_ArrayList* channelInstances;  // 0x18
     ::pha::game::System_Runtime_Remoting_ChannelData* currentChannel;  // 0x20
     ::pha::game::System_Collections_Stack* currentProviderData;  // 0x28
-    ::pha::game::System_String* currentClientUrl;  // 0x30
-    ::pha::game::System_String* appName;  // 0x38
-    ::pha::game::System_String* currentXmlPath;  // 0x40
+    ::pha::il2cpp::Il2CppString* currentClientUrl;  // 0x30
+    ::pha::il2cpp::Il2CppString* appName;  // 0x38
+    ::pha::il2cpp::Il2CppString* currentXmlPath;  // 0x40
     bool onlyDelayedChannels;  // 0x48
     uint8_t _tail_0x49[0x7];
 };

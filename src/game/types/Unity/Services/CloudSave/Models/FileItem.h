@@ -29,13 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_CloudSave_Models_FileItem : ::pha::il2cpp::Il2CppObject {
     int64_t _Size_k__BackingField;  // 0x10
-    ::pha::game::System_String* _ContentType_k__BackingField;  // 0x18
-    ::pha::game::System_String* _Key_k__BackingField;  // 0x20
-    ::pha::game::System_String* _WriteLock_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _ContentType_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _WriteLock_k__BackingField;  // 0x28
     ::pha::game::System_Nullable_DateTime_ _Modified_k__BackingField;  // 0x30
     ::pha::game::System_Nullable_DateTime_ _Created_k__BackingField;  // 0x40
 };

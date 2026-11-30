@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_string_;
-struct System_String;
 
 struct alignas(8) Unity_Services_CloudCode_Internal_Models_InvocationErrorResponseDetails : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Name_k__BackingField;  // 0x10
-    ::pha::game::System_String* _Message_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Message_k__BackingField;  // 0x18
     ::pha::game::System_Collections_Generic_List_string_* _StackTrace_k__BackingField;  // 0x20
 };
 

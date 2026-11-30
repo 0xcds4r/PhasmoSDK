@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Doozy_Runtime_UIManager_Components_UIToggle;
-struct System_String;
 
 struct alignas(8) Doozy_Runtime_UIManager_UIToggleSignalData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _toggleCategory_k__BackingField;  // 0x10
-    ::pha::game::System_String* _toggleName_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _toggleCategory_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _toggleName_k__BackingField;  // 0x18
     int32_t _state_k__BackingField;  // 0x20
     int32_t _playerIndex_k__BackingField;  // 0x24
     ::pha::game::Doozy_Runtime_UIManager_Components_UIToggle* _toggle_k__BackingField;  // 0x28

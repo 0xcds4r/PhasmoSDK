@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_RemoveScores_LeaderboardEntry_;
-struct System_String;
 
 struct RemoveScores_LeaderboardResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* tier;  // 0x10
+    ::pha::il2cpp::Il2CppString* tier;  // 0x10
     int32_t offset;  // 0x18
     int32_t limit;  // 0x1c
     int32_t total;  // 0x20

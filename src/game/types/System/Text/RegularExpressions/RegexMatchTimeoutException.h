@@ -30,11 +30,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Text_RegularExpressions_RegexMatchTimeoutException : ::pha::game::System_TimeoutException {
-    ::pha::game::System_String* _Input_k__BackingField;  // 0x90
-    ::pha::game::System_String* _Pattern_k__BackingField;  // 0x98
+    ::pha::il2cpp::Il2CppString* _Input_k__BackingField;  // 0x90
+    ::pha::il2cpp::Il2CppString* _Pattern_k__BackingField;  // 0x98
     ::pha::game::System_TimeSpan _MatchTimeout_k__BackingField;  // 0xa0
 };
 

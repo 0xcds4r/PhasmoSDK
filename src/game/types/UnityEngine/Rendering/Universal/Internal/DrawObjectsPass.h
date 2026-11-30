@@ -32,7 +32,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_ShaderTagId_;
-struct System_String;
 struct UnityEngine_Rendering_ProfilingSampler;
 struct UnityEngine_Rendering_Universal_Internal_DrawObjectsPass_PassData;
 
@@ -42,7 +41,7 @@ struct alignas(8) UnityEngine_Rendering_Universal_Internal_DrawObjectsPass : ::p
     ::pha::game::UnityEngine_Rendering_RenderStateBlock m_RenderStateBlock;  // 0x100
     uint8_t _pad_0x174[0x4];
     ::pha::game::System_Collections_Generic_List_ShaderTagId_* m_ShaderTagIdList;  // 0x178
-    ::pha::game::System_String* m_ProfilerTag;  // 0x180
+    ::pha::il2cpp::Il2CppString* m_ProfilerTag;  // 0x180
     ::pha::game::UnityEngine_Rendering_ProfilingSampler* m_ProfilingSampler;  // 0x188
     bool m_IsOpaque;  // 0x190
     bool m_IsActiveTargetBackBuffer;  // 0x191

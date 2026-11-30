@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_UIElements_TooltipEvent : ::pha::game::UnityEngine_UIElements_EventBase_TooltipEvent_ {
-    ::pha::game::System_String* _tooltip_k__BackingField;  // 0x88
+    ::pha::il2cpp::Il2CppString* _tooltip_k__BackingField;  // 0x88
     ::pha::unity::Rect _rect_k__BackingField;  // 0x90
 };
 

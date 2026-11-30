@@ -29,12 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Reflection_RuntimeConstructorInfo : ::pha::game::System_Reflection_ConstructorInfo {
     intptr_t mhandle;  // 0x10
-    ::pha::game::System_String* name;  // 0x18
+    ::pha::il2cpp::Il2CppString* name;  // 0x18
     ::pha::game::System_Type* reftype;  // 0x20
 };
 

@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) RootMotion_LargeHeader : ::pha::game::UnityEngine_PropertyAttribute {
-    ::pha::game::System_String* name;  // 0x10
-    ::pha::game::System_String* color;  // 0x18
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* color;  // 0x18
 };
 
 static_assert(sizeof(RootMotion_LargeHeader) == 0x20, "sizeof(RootMotion_LargeHeader)");

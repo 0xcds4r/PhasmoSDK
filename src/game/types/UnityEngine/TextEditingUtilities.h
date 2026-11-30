@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_TextCore_Text_TextHandle;
 struct UnityEngine_TextSelectingUtilities;
 
@@ -39,7 +38,7 @@ struct alignas(8) UnityEngine_TextEditingUtilities : ::pha::il2cpp::Il2CppObject
     bool m_UpdateImeWindowPosition;  // 0x25
     bool multiline;  // 0x26
     uint8_t _pad_0x27[0x1];
-    ::pha::game::System_String* m_Text;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_Text;  // 0x28
 };
 
 static_assert(sizeof(UnityEngine_TextEditingUtilities) == 0x30, "sizeof(UnityEngine_TextEditingUtilities)");

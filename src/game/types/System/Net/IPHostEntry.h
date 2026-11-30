@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Net_IPAddress;
-struct System_String;
 
 struct alignas(8) System_Net_IPHostEntry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* hostName;  // 0x10
-    Il2CppArray<::pha::game::System_String*>* aliases;  // 0x18
+    ::pha::il2cpp::Il2CppString* hostName;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* aliases;  // 0x18
     Il2CppArray<::pha::game::System_Net_IPAddress*>* addressList;  // 0x20
     bool isTrustedHost;  // 0x28
     uint8_t _tail_0x29[0x7];

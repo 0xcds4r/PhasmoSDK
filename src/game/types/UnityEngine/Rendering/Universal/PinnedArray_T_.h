@@ -30,10 +30,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) UnityEngine_Rendering_Universal_PinnedArray_T_ : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Object*>* managedArray;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* managedArray;  // 0x10
     ::pha::game::System_Runtime_InteropServices_GCHandle handle;  // 0x18
     ::pha::game::Unity_Collections_NativeArray_T_ nativeArray;  // 0x20
 };

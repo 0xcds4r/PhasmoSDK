@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Doozy_Runtime_Mody_ModyModule;
-struct System_String;
 
 struct alignas(8) Doozy_Runtime_Mody_ModyEventBase___c__DisplayClass10_0 : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Doozy_Runtime_Mody_ModyModule* module;  // 0x10
-    ::pha::game::System_String* actionName;  // 0x18
+    ::pha::il2cpp::Il2CppString* actionName;  // 0x18
 };
 
 static_assert(sizeof(Doozy_Runtime_Mody_ModyEventBase___c__DisplayClass10_0) == 0x20, "sizeof(Doozy_Runtime_Mody_ModyEventBase___c__DisplayClass10_0)");

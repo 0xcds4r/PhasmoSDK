@@ -30,14 +30,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Windows_Speech_SemanticMeaning;
 
 struct alignas(8) UnityEngine_Windows_Speech_PhraseRecognizedEventArgs : ::pha::il2cpp::Il2CppObject {
     int32_t confidence;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppArray<::pha::game::UnityEngine_Windows_Speech_SemanticMeaning*>* semanticMeanings;  // 0x18
-    ::pha::game::System_String* text;  // 0x20
+    ::pha::il2cpp::Il2CppString* text;  // 0x20
     ::pha::game::System_DateTime phraseStartTime;  // 0x28
     ::pha::game::System_TimeSpan phraseDuration;  // 0x30
 };

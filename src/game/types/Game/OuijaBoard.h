@@ -37,7 +37,6 @@ struct SpeechRecognitionController;
 struct System_Collections_Generic_List_Question_;
 struct System_Collections_Generic_List_Transform_;
 struct System_Collections_Generic_List_string_;
-struct System_String;
 struct UnityEngine_AudioClip;
 struct UnityEngine_MeshRenderer;
 struct UnityEngine_ParticleSystem;
@@ -56,9 +55,9 @@ struct OuijaBoard : ::pha::game::CursedItem {
     ::pha::game::UnityEngine_AudioClip* breakSound;  // 0x1c8
     ::pha::game::UnityEngine_AudioClip* moveSound;  // 0x1d0
     ::pha::game::DG_Tweening_Sequence* ouijaSequence;  // 0x1d8
-    ::pha::game::System_String* purpose;  // 0x1e0
-    ::pha::game::System_String* causeOfDeath;  // 0x1e8
-    ::pha::game::System_String* feelings;  // 0x1f0
+    ::pha::il2cpp::Il2CppString* purpose;  // 0x1e0
+    ::pha::il2cpp::Il2CppString* causeOfDeath;  // 0x1e8
+    ::pha::il2cpp::Il2CppString* feelings;  // 0x1f0
     bool isHideAndSeek;  // 0x1f8
     bool allowAnotherQuestion;  // 0x1f9
     uint8_t _pad_0x1fa[0x6];

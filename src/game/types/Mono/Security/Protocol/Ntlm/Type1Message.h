@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Mono_Security_Protocol_Ntlm_Type1Message : ::pha::game::Mono_Security_Protocol_Ntlm_MessageBase {
-    ::pha::game::System_String* _host;  // 0x18
-    ::pha::game::System_String* _domain;  // 0x20
+    ::pha::il2cpp::Il2CppString* _host;  // 0x18
+    ::pha::il2cpp::Il2CppString* _domain;  // 0x20
 };
 
 static_assert(sizeof(Mono_Security_Protocol_Ntlm_Type1Message) == 0x28, "sizeof(Mono_Security_Protocol_Ntlm_Type1Message)");

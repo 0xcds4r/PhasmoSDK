@@ -29,11 +29,10 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_IComparer;
 struct System_ComponentModel_EventDescriptor;
-struct System_String;
 
 struct alignas(8) System_ComponentModel_EventDescriptorCollection : ::pha::il2cpp::Il2CppObject {
     Il2CppArray<::pha::game::System_ComponentModel_EventDescriptor*>* _events;  // 0x10
-    Il2CppArray<::pha::game::System_String*>* _namedSort;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _namedSort;  // 0x18
     ::pha::game::System_Collections_IComparer* _comparer;  // 0x20
     bool _eventsOwned;  // 0x28
     bool _needSort;  // 0x29

@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Recognissimo_Core_SpeechRecognizerAlgorithm_Settings : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Vocabulary;  // 0x10
+    ::pha::il2cpp::Il2CppString* Vocabulary;  // 0x10
     bool EnableDetails;  // 0x18
     uint8_t _pad_0x19[0x3];
     int32_t MaxAlternatives;  // 0x1c

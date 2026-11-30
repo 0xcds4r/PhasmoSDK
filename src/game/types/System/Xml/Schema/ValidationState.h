@@ -30,7 +30,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_RangePositionInfo_;
-struct System_String;
 struct System_Xml_Schema_BitSet;
 struct System_Xml_Schema_ConstraintStruct;
 struct System_Xml_Schema_SchemaElementDecl;
@@ -46,8 +45,8 @@ struct alignas(8) System_Xml_Schema_ValidationState : ::pha::il2cpp::Il2CppObjec
     int32_t Validity;  // 0x1c
     ::pha::game::System_Xml_Schema_SchemaElementDecl* ElementDecl;  // 0x20
     ::pha::game::System_Xml_Schema_SchemaElementDecl* ElementDeclBeforeXsi;  // 0x28
-    ::pha::game::System_String* LocalName;  // 0x30
-    ::pha::game::System_String* Namespace;  // 0x38
+    ::pha::il2cpp::Il2CppString* LocalName;  // 0x30
+    ::pha::il2cpp::Il2CppString* Namespace;  // 0x38
     Il2CppArray<::pha::game::System_Xml_Schema_ConstraintStruct*>* Constr;  // 0x40
     ::pha::game::System_Xml_Schema_StateUnion CurrentState;  // 0x48
     bool HasMatched;  // 0x58

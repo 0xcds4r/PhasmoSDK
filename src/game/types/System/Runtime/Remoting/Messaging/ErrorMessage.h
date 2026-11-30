@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Runtime_Remoting_Messaging_ErrorMessage : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _uri;  // 0x10
+    ::pha::il2cpp::Il2CppString* _uri;  // 0x10
 };
 
 static_assert(sizeof(System_Runtime_Remoting_Messaging_ErrorMessage) == 0x18, "sizeof(System_Runtime_Remoting_Messaging_ErrorMessage)");

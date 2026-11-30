@@ -30,7 +30,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct TMPro_TMP_Text;
 struct UnityEngine_UI_Button;
 struct UnityEngine_UI_Image;
@@ -38,7 +37,7 @@ struct UnityEngine_UI_Image;
 struct RecentPlayer : ::pha::unity::MonoBehaviour {
     ::pha::game::PhotonPlayerId playerID;  // 0x20
     ::pha::game::PlatformPlayerId platformPlayerId;  // 0x30
-    ::pha::game::System_String* playerName;  // 0x40
+    ::pha::il2cpp::Il2CppString* playerName;  // 0x40
     ::pha::game::UnityEngine_UI_Button* reportButton;  // 0x48
     ::pha::game::UnityEngine_UI_Button* profileButton;  // 0x50
     ::pha::game::UnityEngine_UI_Image* profileButtonIcon;  // 0x58

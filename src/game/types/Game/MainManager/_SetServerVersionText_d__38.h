@@ -28,14 +28,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct MainManager;
-struct System_String;
 
 struct alignas(8) MainManager__SetServerVersionText_d__38 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppObject* __2__current;  // 0x18
     ::pha::game::MainManager* __4__this;  // 0x20
-    ::pha::game::System_String* _gameVersion_5__2;  // 0x28
+    ::pha::il2cpp::Il2CppString* _gameVersion_5__2;  // 0x28
 };
 
 static_assert(sizeof(MainManager__SetServerVersionText_d__38) == 0x30, "sizeof(MainManager__SetServerVersionText_d__38)");

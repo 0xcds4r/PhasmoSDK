@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_Linq_XText : ::pha::game::System_Xml_Linq_XNode {
-    ::pha::game::System_String* text;  // 0x28
+    ::pha::il2cpp::Il2CppString* text;  // 0x28
 };
 
 static_assert(sizeof(System_Xml_Linq_XText) == 0x30, "sizeof(System_Xml_Linq_XText)");

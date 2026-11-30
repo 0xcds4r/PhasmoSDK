@@ -36,7 +36,6 @@ struct Mono_Net_Security_MobileTlsProvider;
 struct Mono_Security_Interface_MonoTlsSettings;
 struct System_Net_Security_SslStream;
 struct System_Runtime_ExceptionServices_ExceptionDispatchInfo;
-struct System_String;
 
 struct alignas(8) Mono_Net_Security_MobileAuthenticatedStream : ::pha::game::System_Net_Security_AuthenticatedStream {
     ::pha::game::Mono_Net_Security_MobileTlsContext* xobileTlsContext;  // 0x38
@@ -55,7 +54,7 @@ struct alignas(8) Mono_Net_Security_MobileAuthenticatedStream : ::pha::game::Sys
     ::pha::game::System_Net_Security_SslStream* _SslStream_k__BackingField;  // 0x88
     ::pha::game::Mono_Security_Interface_MonoTlsSettings* _Settings_k__BackingField;  // 0x90
     ::pha::game::Mono_Net_Security_MobileTlsProvider* _Provider_k__BackingField;  // 0x98
-    ::pha::game::System_String* _TargetHost_k__BackingField;  // 0xa0
+    ::pha::il2cpp::Il2CppString* _TargetHost_k__BackingField;  // 0xa0
     int32_t ID;  // 0xa8
     uint8_t _tail_0xac[0x4];
 };

@@ -27,8 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_Rendering_SupportedRenderingFeatures : ::pha::il2cpp::Il2CppObject {
     int32_t _reflectionProbeModes_k__BackingField;  // 0x10
     int32_t _defaultMixedLightingModes_k__BackingField;  // 0x14
@@ -60,7 +58,7 @@ struct alignas(8) UnityEngine_Rendering_SupportedRenderingFeatures : ::pha::il2c
     bool _overridesLightProbeSystem_k__BackingField;  // 0x3a
     bool _supportsHDR_k__BackingField;  // 0x3b
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_String* _overridesLightProbeSystemWarningMessage_k__BackingField;  // 0x40
+    ::pha::il2cpp::Il2CppString* _overridesLightProbeSystemWarningMessage_k__BackingField;  // 0x40
 };
 
 static_assert(sizeof(UnityEngine_Rendering_SupportedRenderingFeatures) == 0x48, "sizeof(UnityEngine_Rendering_SupportedRenderingFeatures)");

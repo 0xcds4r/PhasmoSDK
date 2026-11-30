@@ -29,15 +29,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Uri_MoreInfo;
 
 struct alignas(8) System_Uri_UriInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Host;  // 0x10
-    ::pha::game::System_String* ScopeId;  // 0x18
-    ::pha::game::System_String* String;  // 0x20
+    ::pha::il2cpp::Il2CppString* Host;  // 0x10
+    ::pha::il2cpp::Il2CppString* ScopeId;  // 0x18
+    ::pha::il2cpp::Il2CppString* String;  // 0x20
     ::pha::game::System_Uri_Offset Offset;  // 0x28
-    ::pha::game::System_String* DnsSafeHost;  // 0x38
+    ::pha::il2cpp::Il2CppString* DnsSafeHost;  // 0x38
     ::pha::game::System_Uri_MoreInfo* MoreInfo;  // 0x40
 };
 

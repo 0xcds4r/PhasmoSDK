@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) TMPro_FaceInfo_Legacy : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Name;  // 0x10
+    ::pha::il2cpp::Il2CppString* Name;  // 0x10
     float PointSize;  // 0x18
     float Scale;  // 0x1c
     int32_t CharacterCount;  // 0x20

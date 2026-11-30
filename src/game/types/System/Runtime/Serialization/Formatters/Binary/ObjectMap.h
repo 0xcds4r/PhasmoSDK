@@ -27,21 +27,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
 struct System_Runtime_Serialization_Formatters_Binary_BinaryAssemblyInfo;
 struct System_Runtime_Serialization_Formatters_Binary_BinaryTypeEnum;
 struct System_Runtime_Serialization_Formatters_Binary_ObjectReader;
 struct System_Runtime_Serialization_Formatters_Binary_ReadObjectInfo;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ObjectMap : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* objectName;  // 0x10
+    ::pha::il2cpp::Il2CppString* objectName;  // 0x10
     ::pha::game::System_Type* objectType;  // 0x18
     Il2CppArray<::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryTypeEnum*>* binaryTypeEnumA;  // 0x20
-    Il2CppArray<::pha::game::System_Object*>* typeInformationA;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* typeInformationA;  // 0x28
     Il2CppArray<::pha::game::System_Type*>* memberTypes;  // 0x30
-    Il2CppArray<::pha::game::System_String*>* memberNames;  // 0x38
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* memberNames;  // 0x38
     ::pha::game::System_Runtime_Serialization_Formatters_Binary_ReadObjectInfo* objectInfo;  // 0x40
     bool isInitObjectInfo;  // 0x48
     uint8_t _pad_0x49[0x7];

@@ -31,7 +31,6 @@ struct System_Collections_Concurrent_ConcurrentDictionary_string__IList_VivoxMes
 struct System_Collections_Concurrent_ConcurrentDictionary_string__TaskCompletionSource_IChatHistoryQueryResult__;
 struct System_ComponentModel_PropertyChangedEventHandler;
 struct System_EventHandler_VivoxMessage_;
-struct System_String;
 struct System_Threading_Tasks_TaskCompletionSource_bool_;
 struct Unity_Services_Vivox_ArchiveQueryResult;
 struct Unity_Services_Vivox_ChannelId;
@@ -43,7 +42,7 @@ struct Unity_Services_Vivox_ReadWriteQueue_ITranscribedMessage_;
 
 struct alignas(8) Unity_Services_Vivox_ChannelSession : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Unity_Services_Vivox_LoginSession* _loginSession;  // 0x10
-    ::pha::game::System_String* _sessionHandle;  // 0x18
+    ::pha::il2cpp::Il2CppString* _sessionHandle;  // 0x18
     ::pha::game::Unity_Services_Vivox_ReadWriteDictionary_string__IParticipant__ChannelParticipant_* _participants;  // 0x20
     ::pha::game::Unity_Services_Vivox_ReadWriteQueue_IChannelTextMessage_* _messageLog;  // 0x28
     ::pha::game::Unity_Services_Vivox_ReadWriteQueue_ISessionArchiveMessage_* _sessionArchive;  // 0x30
@@ -60,7 +59,7 @@ struct alignas(8) Unity_Services_Vivox_ChannelSession : ::pha::il2cpp::Il2CppObj
     bool _deleted;  // 0x78
     uint8_t _pad_0x79[0x7];
     ::pha::game::System_ComponentModel_PropertyChangedEventHandler* PropertyChanged;  // 0x80
-    ::pha::game::System_String* _GroupId_k__BackingField;  // 0x88
+    ::pha::il2cpp::Il2CppString* _GroupId_k__BackingField;  // 0x88
     ::pha::game::Unity_Services_Vivox_ChannelId* _Key_k__BackingField;  // 0x90
     ::pha::game::System_EventHandler_VivoxMessage_* MessageEdited;  // 0x98
     ::pha::game::System_EventHandler_VivoxMessage_* MessageDeleted;  // 0xa0

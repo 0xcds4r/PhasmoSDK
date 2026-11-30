@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_Match_;
-struct System_String;
 struct System_Text_RegularExpressions_Regex;
 
 struct alignas(8) System_Text_RegularExpressions_MatchCollection : ::pha::il2cpp::Il2CppObject {
@@ -36,7 +35,7 @@ struct alignas(8) System_Text_RegularExpressions_MatchCollection : ::pha::il2cpp
     ::pha::game::System_Collections_Generic_List_Match_* _matches;  // 0x18
     bool _done;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_String* _input;  // 0x28
+    ::pha::il2cpp::Il2CppString* _input;  // 0x28
     int32_t _beginning;  // 0x30
     int32_t _length;  // 0x34
     int32_t _startat;  // 0x38

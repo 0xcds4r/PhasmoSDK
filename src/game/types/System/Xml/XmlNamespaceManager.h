@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__int_;
-struct System_String;
 struct System_Xml_XmlNameTable;
 struct System_Xml_XmlNamespaceManager_NamespaceDeclaration;
 
@@ -42,8 +41,8 @@ struct alignas(8) System_Xml_XmlNamespaceManager : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_Dictionary_string__int_* hashTable;  // 0x30
     bool useHashtable;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::game::System_String* xml;  // 0x40
-    ::pha::game::System_String* xmlNs;  // 0x48
+    ::pha::il2cpp::Il2CppString* xml;  // 0x40
+    ::pha::il2cpp::Il2CppString* xmlNs;  // 0x48
 };
 
 static_assert(sizeof(System_Xml_XmlNamespaceManager) == 0x50, "sizeof(System_Xml_XmlNamespaceManager)");

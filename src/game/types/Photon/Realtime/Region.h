@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Photon_Realtime_Region : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Code_k__BackingField;  // 0x10
-    ::pha::game::System_String* _Cluster_k__BackingField;  // 0x18
-    ::pha::game::System_String* _HostAndPort_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _Code_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Cluster_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _HostAndPort_k__BackingField;  // 0x20
     int32_t _Ping_k__BackingField;  // 0x28
     uint8_t _tail_0x2c[0x4];
 };

@@ -29,24 +29,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Uri;
 
 struct alignas(8) System_Net_Cookie : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_comment;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_comment;  // 0x10
     ::pha::game::System_Uri* m_commentUri;  // 0x18
     int32_t m_cookieVariant;  // 0x20
     bool m_discard;  // 0x24
     uint8_t _pad_0x25[0x3];
-    ::pha::game::System_String* m_domain;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_domain;  // 0x28
     bool m_domain_implicit;  // 0x30
     uint8_t _pad_0x31[0x7];
     ::pha::game::System_DateTime m_expires;  // 0x38
-    ::pha::game::System_String* m_name;  // 0x40
-    ::pha::game::System_String* m_path;  // 0x48
+    ::pha::il2cpp::Il2CppString* m_name;  // 0x40
+    ::pha::il2cpp::Il2CppString* m_path;  // 0x48
     bool m_path_implicit;  // 0x50
     uint8_t _pad_0x51[0x7];
-    ::pha::game::System_String* m_port;  // 0x58
+    ::pha::il2cpp::Il2CppString* m_port;  // 0x58
     bool m_port_implicit;  // 0x60
     uint8_t _pad_0x61[0x7];
     Il2CppArray<int32_t>* m_port_list;  // 0x68
@@ -54,10 +53,10 @@ struct alignas(8) System_Net_Cookie : ::pha::il2cpp::Il2CppObject {
     bool m_httpOnly;  // 0x71
     uint8_t _pad_0x72[0x6];
     ::pha::game::System_DateTime m_timeStamp;  // 0x78
-    ::pha::game::System_String* m_value;  // 0x80
+    ::pha::il2cpp::Il2CppString* m_value;  // 0x80
     int32_t m_version;  // 0x88
     uint8_t _pad_0x8c[0x4];
-    ::pha::game::System_String* m_domainKey;  // 0x90
+    ::pha::il2cpp::Il2CppString* m_domainKey;  // 0x90
     bool IsQuotedVersion;  // 0x98
     bool IsQuotedDomain;  // 0x99
     uint8_t _tail_0x9a[0x6];

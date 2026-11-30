@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_XmlQualifiedName_;
-struct System_String;
 struct System_Text_Encoding;
 
 struct alignas(8) System_Xml_XmlWriterSettings : ::pha::il2cpp::Il2CppObject {
@@ -38,10 +37,10 @@ struct alignas(8) System_Xml_XmlWriterSettings : ::pha::il2cpp::Il2CppObject {
     bool omitXmlDecl;  // 0x20
     uint8_t _pad_0x21[0x3];
     int32_t newLineHandling;  // 0x24
-    ::pha::game::System_String* newLineChars;  // 0x28
+    ::pha::il2cpp::Il2CppString* newLineChars;  // 0x28
     int32_t indent;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_String* indentChars;  // 0x38
+    ::pha::il2cpp::Il2CppString* indentChars;  // 0x38
     bool newLineOnAttributes;  // 0x40
     bool closeOutput;  // 0x41
     uint8_t _pad_0x42[0x2];
@@ -56,9 +55,9 @@ struct alignas(8) System_Xml_XmlWriterSettings : ::pha::il2cpp::Il2CppObject {
     bool doNotEscapeUriAttributes;  // 0x60
     bool mergeCDataSections;  // 0x61
     uint8_t _pad_0x62[0x6];
-    ::pha::game::System_String* mediaType;  // 0x68
-    ::pha::game::System_String* docTypeSystem;  // 0x70
-    ::pha::game::System_String* docTypePublic;  // 0x78
+    ::pha::il2cpp::Il2CppString* mediaType;  // 0x68
+    ::pha::il2cpp::Il2CppString* docTypeSystem;  // 0x70
+    ::pha::il2cpp::Il2CppString* docTypePublic;  // 0x78
     int32_t standalone;  // 0x80
     bool autoXmlDecl;  // 0x84
     bool isReadOnly;  // 0x85

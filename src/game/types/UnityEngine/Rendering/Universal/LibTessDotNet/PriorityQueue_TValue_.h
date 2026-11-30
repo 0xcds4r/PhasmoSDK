@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
 struct UnityEngine_Rendering_Universal_LibTessDotNet_PriorityHeap_LessOrEqual_TValue_;
 struct UnityEngine_Rendering_Universal_LibTessDotNet_PriorityHeap_TValue_;
 
 struct alignas(8) UnityEngine_Rendering_Universal_LibTessDotNet_PriorityQueue_TValue_ : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityEngine_Rendering_Universal_LibTessDotNet_PriorityHeap_LessOrEqual_TValue_* _leq;  // 0x10
     ::pha::game::UnityEngine_Rendering_Universal_LibTessDotNet_PriorityHeap_TValue_* _heap;  // 0x18
-    Il2CppArray<::pha::game::System_Object*>* _keys;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _keys;  // 0x20
     Il2CppArray<int32_t>* _order;  // 0x28
     int32_t _size;  // 0x30
     int32_t _max;  // 0x34

@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) RemoveScores___c__DisplayClass13_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* playerId;  // 0x10
+    ::pha::il2cpp::Il2CppString* playerId;  // 0x10
 };
 
 static_assert(sizeof(RemoveScores___c__DisplayClass13_0) == 0x18, "sizeof(RemoveScores___c__DisplayClass13_0)");

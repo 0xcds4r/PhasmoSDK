@@ -29,7 +29,6 @@ using il2cpp::Il2CppString;
 
 struct System_Action;
 struct System_Action_RequestFailedException_;
-struct System_String;
 struct Unity_Services_Authentication_PlayerAccounts_IBrowserUtils;
 struct Unity_Services_Authentication_PlayerAccounts_IJwtDecoder;
 struct Unity_Services_Authentication_PlayerAccounts_INetworkHandler;
@@ -41,14 +40,14 @@ struct alignas(8) Unity_Services_Authentication_PlayerAccounts_PlayerAccountServ
     ::pha::game::System_Action* SignedIn;  // 0x10
     ::pha::game::System_Action* SignedOut;  // 0x18
     ::pha::game::System_Action_RequestFailedException_* SignInFailed;  // 0x20
-    ::pha::game::System_String* _AccessToken_k__BackingField;  // 0x28
-    ::pha::game::System_String* _IdToken_k__BackingField;  // 0x30
-    ::pha::game::System_String* _RefreshToken_k__BackingField;  // 0x38
+    ::pha::il2cpp::Il2CppString* _AccessToken_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _IdToken_k__BackingField;  // 0x30
+    ::pha::il2cpp::Il2CppString* _RefreshToken_k__BackingField;  // 0x38
     ::pha::game::Unity_Services_Authentication_PlayerAccounts_IdToken* _IdTokenClaims_k__BackingField;  // 0x40
     int32_t _SignInState_k__BackingField;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::System_String* _RedirectUri_k__BackingField;  // 0x50
-    ::pha::game::System_String* _CodeVerifier_k__BackingField;  // 0x58
+    ::pha::il2cpp::Il2CppString* _RedirectUri_k__BackingField;  // 0x50
+    ::pha::il2cpp::Il2CppString* _CodeVerifier_k__BackingField;  // 0x58
     ::pha::game::Unity_Services_Core_Configuration_Internal_ICloudProjectId* m_CloudProjectId;  // 0x60
     ::pha::game::Unity_Services_Authentication_PlayerAccounts_IBrowserUtils* m_BrowserUtils;  // 0x68
     ::pha::game::Unity_Services_Authentication_PlayerAccounts_IJwtDecoder* m_JwtDecoder;  // 0x70

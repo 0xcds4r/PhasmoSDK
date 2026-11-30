@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_XR_Management_XRManagementAnalytics_BuildEvent : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* buildGuid;  // 0x10
-    ::pha::game::System_String* buildTarget;  // 0x18
-    ::pha::game::System_String* buildTargetGroup;  // 0x20
-    Il2CppArray<::pha::game::System_String*>* assigned_loaders;  // 0x28
+    ::pha::il2cpp::Il2CppString* buildGuid;  // 0x10
+    ::pha::il2cpp::Il2CppString* buildTarget;  // 0x18
+    ::pha::il2cpp::Il2CppString* buildTargetGroup;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* assigned_loaders;  // 0x28
 };
 
 static_assert(sizeof(UnityEngine_XR_Management_XRManagementAnalytics_BuildEvent) == 0x30, "sizeof(UnityEngine_XR_Management_XRManagementAnalytics_BuildEvent)");

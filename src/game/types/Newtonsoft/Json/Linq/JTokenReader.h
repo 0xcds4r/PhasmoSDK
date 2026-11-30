@@ -30,11 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Newtonsoft_Json_Linq_JToken;
-struct System_String;
 
 struct alignas(8) Newtonsoft_Json_Linq_JTokenReader : ::pha::game::Newtonsoft_Json_JsonReader {
     ::pha::game::Newtonsoft_Json_Linq_JToken* _root;  // 0x80
-    ::pha::game::System_String* _initialPath;  // 0x88
+    ::pha::il2cpp::Il2CppString* _initialPath;  // 0x88
     ::pha::game::Newtonsoft_Json_Linq_JToken* _parent;  // 0x90
     ::pha::game::Newtonsoft_Json_Linq_JToken* _current;  // 0x98
 };

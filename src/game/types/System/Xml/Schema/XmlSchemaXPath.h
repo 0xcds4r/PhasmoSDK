@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_Schema_XmlSchemaXPath : ::pha::game::System_Xml_Schema_XmlSchemaAnnotated {
-    ::pha::game::System_String* xpath;  // 0x50
+    ::pha::il2cpp::Il2CppString* xpath;  // 0x50
 };
 
 static_assert(sizeof(System_Xml_Schema_XmlSchemaXPath) == 0x58, "sizeof(System_Xml_Schema_XmlSchemaXPath)");

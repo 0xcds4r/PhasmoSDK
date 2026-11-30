@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) System_Runtime_CompilerServices_RuleCache_T_ : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Object*>* _rules;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _rules;  // 0x10
     Il2CppObject* _cacheLock;  // 0x18
 };
 

@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__string_;
-struct System_String;
 struct Unity_Services_Authentication_AccessTokenComponent;
 struct Unity_Services_Authentication_INetworkHandler;
 struct Unity_Services_Core_Configuration_Internal_ICloudProjectId;
@@ -39,20 +38,20 @@ struct alignas(8) Unity_Services_Authentication_AuthenticationNetworkClient : ::
     ::pha::game::Unity_Services_Core_Configuration_Internal_ICloudProjectId* _CloudProjectIdComponent_k__BackingField;  // 0x18
     ::pha::game::Unity_Services_Core_Environments_Internal_IEnvironments* _EnvironmentComponent_k__BackingField;  // 0x20
     ::pha::game::Unity_Services_Authentication_INetworkHandler* _NetworkHandler_k__BackingField;  // 0x28
-    ::pha::game::System_String* m_AnonymousUrl;  // 0x30
-    ::pha::game::System_String* m_SessionTokenUrl;  // 0x38
-    ::pha::game::System_String* m_ExternalTokenUrl;  // 0x40
-    ::pha::game::System_String* m_LinkExternalTokenUrl;  // 0x48
-    ::pha::game::System_String* m_UnlinkExternalTokenUrl;  // 0x50
-    ::pha::game::System_String* m_UsersUrl;  // 0x58
-    ::pha::game::System_String* m_UsernamePasswordSignInUrl;  // 0x60
-    ::pha::game::System_String* m_UsernamePasswordSignUpUrl;  // 0x68
-    ::pha::game::System_String* m_UpdatePasswordUrl;  // 0x70
-    ::pha::game::System_String* m_GenerateSignInCodeUrl;  // 0x78
-    ::pha::game::System_String* m_ConfirmSignInCodeUrl;  // 0x80
-    ::pha::game::System_String* m_CodeSignInUrl;  // 0x88
-    ::pha::game::System_String* m_GetCodeIdentifierUrl;  // 0x90
-    ::pha::game::System_String* m_GetNotificationsUrl;  // 0x98
+    ::pha::il2cpp::Il2CppString* m_AnonymousUrl;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_SessionTokenUrl;  // 0x38
+    ::pha::il2cpp::Il2CppString* m_ExternalTokenUrl;  // 0x40
+    ::pha::il2cpp::Il2CppString* m_LinkExternalTokenUrl;  // 0x48
+    ::pha::il2cpp::Il2CppString* m_UnlinkExternalTokenUrl;  // 0x50
+    ::pha::il2cpp::Il2CppString* m_UsersUrl;  // 0x58
+    ::pha::il2cpp::Il2CppString* m_UsernamePasswordSignInUrl;  // 0x60
+    ::pha::il2cpp::Il2CppString* m_UsernamePasswordSignUpUrl;  // 0x68
+    ::pha::il2cpp::Il2CppString* m_UpdatePasswordUrl;  // 0x70
+    ::pha::il2cpp::Il2CppString* m_GenerateSignInCodeUrl;  // 0x78
+    ::pha::il2cpp::Il2CppString* m_ConfirmSignInCodeUrl;  // 0x80
+    ::pha::il2cpp::Il2CppString* m_CodeSignInUrl;  // 0x88
+    ::pha::il2cpp::Il2CppString* m_GetCodeIdentifierUrl;  // 0x90
+    ::pha::il2cpp::Il2CppString* m_GetNotificationsUrl;  // 0x98
     ::pha::game::System_Collections_Generic_Dictionary_string__string_* m_CommonHeaders;  // 0xa0
 };
 

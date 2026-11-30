@@ -28,14 +28,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_ExternalIdentity_;
-struct System_String;
 struct Unity_Services_Authentication_UsernameInfo;
 
 struct alignas(8) Unity_Services_Authentication_User : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Id;  // 0x10
-    ::pha::game::System_String* CreatedAt;  // 0x18
+    ::pha::il2cpp::Il2CppString* Id;  // 0x10
+    ::pha::il2cpp::Il2CppString* CreatedAt;  // 0x18
     ::pha::game::System_Collections_Generic_List_ExternalIdentity_* ExternalIds;  // 0x20
-    ::pha::game::System_String* Username;  // 0x28
+    ::pha::il2cpp::Il2CppString* Username;  // 0x28
     ::pha::game::Unity_Services_Authentication_UsernameInfo* UsernameInfo;  // 0x30
 };
 

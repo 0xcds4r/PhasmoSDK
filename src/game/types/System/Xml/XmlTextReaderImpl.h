@@ -33,7 +33,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_IDtdEntityInfo__IDtdEntityInfo_;
-struct System_String;
 struct System_Text_Encoding;
 struct System_Text_StringBuilder;
 struct System_Threading_Tasks_Task_Tuple_int__int__int__bool__;
@@ -75,7 +74,7 @@ struct alignas(8) System_Xml_XmlTextReaderImpl : ::pha::game::System_Xml_XmlRead
     bool nameTableFromSettings;  // 0xe8
     uint8_t _pad_0xe9[0x7];
     ::pha::game::System_Xml_XmlResolver* xmlResolver;  // 0xf0
-    ::pha::game::System_String* url;  // 0xf8
+    ::pha::il2cpp::Il2CppString* url;  // 0xf8
     bool normalize;  // 0x100
     bool supportNamespaces;  // 0x101
     uint8_t _pad_0x102[0x2];
@@ -95,12 +94,12 @@ struct alignas(8) System_Xml_XmlTextReaderImpl : ::pha::game::System_Xml_XmlRead
     bool v1Compat;  // 0x130
     uint8_t _pad_0x131[0x7];
     ::pha::game::System_Xml_XmlNamespaceManager* namespaceManager;  // 0x138
-    ::pha::game::System_String* lastPrefix;  // 0x140
+    ::pha::il2cpp::Il2CppString* lastPrefix;  // 0x140
     ::pha::game::System_Xml_XmlTextReaderImpl_XmlContext* xmlContext;  // 0x148
     Il2CppArray<::pha::game::System_Xml_XmlTextReaderImpl_ParsingState*>* parsingStatesStack;  // 0x150
     int32_t parsingStatesStackTop;  // 0x158
     uint8_t _pad_0x15c[0x4];
-    ::pha::game::System_String* reportedBaseUri;  // 0x160
+    ::pha::il2cpp::Il2CppString* reportedBaseUri;  // 0x160
     ::pha::game::System_Text_Encoding* reportedEncoding;  // 0x168
     ::pha::game::System_Xml_IDtdInfo* dtdInfo;  // 0x170
     int32_t fragmentType;  // 0x178
@@ -144,8 +143,8 @@ struct alignas(8) System_Xml_XmlTextReaderImpl : ::pha::game::System_Xml_XmlRead
     ::pha::game::System_Xml_XmlReader* outerReader;  // 0x228
     bool xmlResolverIsSet;  // 0x230
     uint8_t _pad_0x231[0x7];
-    ::pha::game::System_String* Xml;  // 0x238
-    ::pha::game::System_String* XmlNs;  // 0x240
+    ::pha::il2cpp::Il2CppString* Xml;  // 0x238
+    ::pha::il2cpp::Il2CppString* XmlNs;  // 0x240
     ::pha::game::System_Threading_Tasks_Task_Tuple_int__int__int__bool__* parseText_dummyTask;  // 0x248
 };
 

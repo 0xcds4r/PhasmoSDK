@@ -32,15 +32,14 @@ using il2cpp::Il2CppString;
 struct System_Collections_ArrayList;
 struct System_Collections_Hashtable;
 struct System_Collections_SortedList;
-struct System_String;
 struct System_Xml_Schema_XmlSchema;
 struct System_Xml_XmlReaderSettings;
 struct System_Xml_XmlResolver;
 
 struct alignas(8) System_Xml_Schema_Preprocessor : ::pha::game::System_Xml_Schema_BaseProcessor {
-    ::pha::game::System_String* Xmlns;  // 0x40
-    ::pha::game::System_String* NsXsi;  // 0x48
-    ::pha::game::System_String* targetNamespace;  // 0x50
+    ::pha::il2cpp::Il2CppString* Xmlns;  // 0x40
+    ::pha::il2cpp::Il2CppString* NsXsi;  // 0x48
+    ::pha::il2cpp::Il2CppString* targetNamespace;  // 0x50
     ::pha::game::System_Xml_Schema_XmlSchema* rootSchema;  // 0x58
     ::pha::game::System_Xml_Schema_XmlSchema* currentSchema;  // 0x60
     int32_t elementFormDefault;  // 0x68

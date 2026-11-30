@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Doozy_Runtime_Mody_ModyModule;
-struct System_String;
 struct UnityEngine_ScriptableObject;
 struct UnityEngine_Sprite;
 struct UnityEngine_Texture;
@@ -36,7 +35,7 @@ struct UnityEngine_Texture2D;
 
 struct alignas(8) Doozy_Runtime_Mody_ModyActionRunner : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Doozy_Runtime_Mody_ModyModule* Module;  // 0x10
-    ::pha::game::System_String* ActionName;  // 0x18
+    ::pha::il2cpp::Il2CppString* ActionName;  // 0x18
     bool BoolValue;  // 0x20
     uint8_t _pad_0x21[0x3];
     ::pha::unity::Color ColorValue;  // 0x24
@@ -52,7 +51,7 @@ struct alignas(8) Doozy_Runtime_Mody_ModyActionRunner : ::pha::il2cpp::Il2CppObj
     ::pha::unity::Object* GenericValue;  // 0x68
     ::pha::game::UnityEngine_ScriptableObject* ScriptableObjectValue;  // 0x70
     ::pha::game::UnityEngine_Sprite* SpriteValue;  // 0x78
-    ::pha::game::System_String* StringValue;  // 0x80
+    ::pha::il2cpp::Il2CppString* StringValue;  // 0x80
     ::pha::game::UnityEngine_Texture* TextureValue;  // 0x88
     ::pha::game::UnityEngine_Texture2D* Texture2DValue;  // 0x90
     ::pha::unity::Vector2 Vector2Value;  // 0x98

@@ -31,7 +31,6 @@ struct System_Collections_Generic_List_RegexOptions_;
 struct System_Collections_Generic_List_string_;
 struct System_Collections_Hashtable;
 struct System_Globalization_CultureInfo;
-struct System_String;
 struct System_Text_RegularExpressions_RegexNode;
 
 struct alignas(8) System_Text_RegularExpressions_RegexParser : ::pha::il2cpp::Il2CppObject {
@@ -40,7 +39,7 @@ struct alignas(8) System_Text_RegularExpressions_RegexParser : ::pha::il2cpp::Il
     ::pha::game::System_Text_RegularExpressions_RegexNode* _alternation;  // 0x20
     ::pha::game::System_Text_RegularExpressions_RegexNode* _concatenation;  // 0x28
     ::pha::game::System_Text_RegularExpressions_RegexNode* _unit;  // 0x30
-    ::pha::game::System_String* _pattern;  // 0x38
+    ::pha::il2cpp::Il2CppString* _pattern;  // 0x38
     int32_t _currentPos;  // 0x40
     uint8_t _pad_0x44[0x4];
     ::pha::game::System_Globalization_CultureInfo* _culture;  // 0x48

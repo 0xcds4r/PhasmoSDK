@@ -29,12 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_VFX_VFXTypeAttribute : ::pha::game::System_Attribute {
     int32_t _usages_k__BackingField;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* _name_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _name_k__BackingField;  // 0x18
 };
 
 static_assert(sizeof(UnityEngine_VFX_VFXTypeAttribute) == 0x20, "sizeof(UnityEngine_VFX_VFXTypeAttribute)");

@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_ComponentModel_ComplexBindingPropertiesAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* _DataSource_k__BackingField;  // 0x10
-    ::pha::game::System_String* _DataMember_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _DataSource_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _DataMember_k__BackingField;  // 0x18
 };
 
 static_assert(sizeof(System_ComponentModel_ComplexBindingPropertiesAttribute) == 0x20, "sizeof(System_ComponentModel_ComplexBindingPropertiesAttribute)");

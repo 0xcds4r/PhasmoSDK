@@ -29,12 +29,11 @@ using il2cpp::Il2CppString;
 
 struct System_Security_Cryptography_X509Certificates_X509Certificate2;
 struct System_Security_Cryptography_X509Certificates_X509ChainStatus;
-struct System_String;
 
 struct alignas(8) System_Security_Cryptography_X509Certificates_X509ChainElement : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Security_Cryptography_X509Certificates_X509Certificate2* certificate;  // 0x10
     Il2CppArray<::pha::game::System_Security_Cryptography_X509Certificates_X509ChainStatus*>* status;  // 0x18
-    ::pha::game::System_String* info;  // 0x20
+    ::pha::il2cpp::Il2CppString* info;  // 0x20
     int32_t compressed_status_flags;  // 0x28
     uint8_t _tail_0x2c[0x4];
 };

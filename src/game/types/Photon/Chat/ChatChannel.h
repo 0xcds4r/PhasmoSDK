@@ -32,10 +32,9 @@ struct System_Collections_Generic_Dictionary_string__Dictionary_object__object__
 struct System_Collections_Generic_HashSet_string_;
 struct System_Collections_Generic_List_object_;
 struct System_Collections_Generic_List_string_;
-struct System_String;
 
 struct alignas(8) Photon_Chat_ChatChannel : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Name;  // 0x10
+    ::pha::il2cpp::Il2CppString* Name;  // 0x10
     ::pha::game::System_Collections_Generic_List_string_* Senders;  // 0x18
     ::pha::game::System_Collections_Generic_List_object_* Messages;  // 0x20
     int32_t MessageLimit;  // 0x28

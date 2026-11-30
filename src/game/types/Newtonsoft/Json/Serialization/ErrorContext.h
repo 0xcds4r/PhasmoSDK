@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Exception;
-struct System_String;
 
 struct alignas(8) Newtonsoft_Json_Serialization_ErrorContext : ::pha::il2cpp::Il2CppObject {
     bool _Traced_k__BackingField;  // 0x10
@@ -36,7 +35,7 @@ struct alignas(8) Newtonsoft_Json_Serialization_ErrorContext : ::pha::il2cpp::Il
     ::pha::game::System_Exception* _Error_k__BackingField;  // 0x18
     Il2CppObject* _OriginalObject_k__BackingField;  // 0x20
     Il2CppObject* _Member_k__BackingField;  // 0x28
-    ::pha::game::System_String* _Path_k__BackingField;  // 0x30
+    ::pha::il2cpp::Il2CppString* _Path_k__BackingField;  // 0x30
     bool _Handled_k__BackingField;  // 0x38
     uint8_t _tail_0x39[0x7];
 };

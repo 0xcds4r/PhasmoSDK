@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Newtonsoft_Json_Utilities_StructMultiKey_string__string_ : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Value1;  // 0x10
-    ::pha::game::System_String* Value2;  // 0x18
+    ::pha::il2cpp::Il2CppString* Value1;  // 0x10
+    ::pha::il2cpp::Il2CppString* Value2;  // 0x18
 };
 
 static_assert(sizeof(Newtonsoft_Json_Utilities_StructMultiKey_string__string_) == 0x20, "sizeof(Newtonsoft_Json_Utilities_StructMultiKey_string__string_)");

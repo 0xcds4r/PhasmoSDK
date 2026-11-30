@@ -29,11 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) Mono_Data_Sqlite_SqliteFunctionAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* _name;  // 0x10
+    ::pha::il2cpp::Il2CppString* _name;  // 0x10
     int32_t _arguments;  // 0x18
     int32_t _functionType;  // 0x1c
     ::pha::game::System_Type* _instanceType;  // 0x20

@@ -30,12 +30,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Action_XRDeviceSimulator_SimulatedHandExpression__InputAction_CallbackContext_;
-struct System_String;
 struct UnityEngine_InputSystem_InputActionReference;
 struct UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_Hands_HandExpressionCapture;
 
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRDeviceSimulator_SimulatedHandExpression : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_Name;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_Name;  // 0x10
     ::pha::game::UnityEngine_InputSystem_InputActionReference* m_ToggleAction;  // 0x18
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_Hands_HandExpressionCapture* m_Capture;  // 0x20
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_Hands_HandExpressionName m_ExpressionName;  // 0x28

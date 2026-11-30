@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_InputSystem_Layouts_InputDeviceMatcher_MatcherJson_Capability : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* path;  // 0x10
-    ::pha::game::System_String* value;  // 0x18
+    ::pha::il2cpp::Il2CppString* path;  // 0x10
+    ::pha::il2cpp::Il2CppString* value;  // 0x18
 };
 
 static_assert(sizeof(UnityEngine_InputSystem_Layouts_InputDeviceMatcher_MatcherJson_Capability) == 0x20, "sizeof(UnityEngine_InputSystem_Layouts_InputDeviceMatcher_MatcherJson_Capability)");

@@ -29,13 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Schema_SchemaElementDecl;
 struct System_Xml_Schema_XmlSchemaDatatype;
 struct System_Xml_XmlQualifiedName;
 
 struct alignas(8) System_Xml_Schema_XmlSchemaType : ::pha::game::System_Xml_Schema_XmlSchemaAnnotated {
-    ::pha::game::System_String* name;  // 0x50
+    ::pha::il2cpp::Il2CppString* name;  // 0x50
     int32_t final;  // 0x58
     int32_t derivedBy;  // 0x5c
     ::pha::game::System_Xml_Schema_XmlSchemaType* baseSchemaType;  // 0x60

@@ -29,7 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct TMPro_TMP_FontAsset;
 struct TMPro_TMP_InputField_OnChangeEvent;
 struct TMPro_TMP_InputField_OnValidateInput;
@@ -83,7 +82,7 @@ struct alignas(8) TMPro_TMP_InputField : ::pha::game::UnityEngine_UI_Selectable 
     uint8_t _pad_0x196[0x2];
     int32_t m_CharacterValidation;  // 0x198
     uint8_t _pad_0x19c[0x4];
-    ::pha::game::System_String* m_RegexValue;  // 0x1a0
+    ::pha::il2cpp::Il2CppString* m_RegexValue;  // 0x1a0
     float m_GlobalPointSize;  // 0x1a8
     int32_t m_CharacterLimit;  // 0x1ac
     ::pha::game::TMPro_TMP_InputField_SubmitEvent* m_OnEndEdit;  // 0x1b0
@@ -100,7 +99,7 @@ struct alignas(8) TMPro_TMP_InputField : ::pha::game::UnityEngine_UI_Selectable 
     uint8_t _pad_0x209[0x3];
     ::pha::unity::Color m_SelectionColor;  // 0x20c
     uint8_t _pad_0x21c[0x4];
-    ::pha::game::System_String* m_Text;  // 0x220
+    ::pha::il2cpp::Il2CppString* m_Text;  // 0x220
     float m_CaretBlinkRate;  // 0x228
     int32_t m_CaretWidth;  // 0x22c
     bool m_ReadOnly;  // 0x230
@@ -126,7 +125,7 @@ struct alignas(8) TMPro_TMP_InputField : ::pha::game::UnityEngine_UI_Selectable 
     float m_BlinkStartTime;  // 0x280
     uint8_t _pad_0x284[0x4];
     ::pha::game::UnityEngine_Coroutine* m_DragCoroutine;  // 0x288
-    ::pha::game::System_String* m_OriginalText;  // 0x290
+    ::pha::il2cpp::Il2CppString* m_OriginalText;  // 0x290
     bool m_WasCanceled;  // 0x298
     bool m_HasDoneFocusTransition;  // 0x299
     uint8_t _pad_0x29a[0x6];

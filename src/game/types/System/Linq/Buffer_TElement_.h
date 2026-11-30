@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct System_Linq_Buffer_TElement_ {
-    Il2CppArray<::pha::game::System_Object*>* items;  // 0x0
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* items;  // 0x0
     int32_t count;  // 0x8
     uint8_t _tail_0xc[0x4];
 };

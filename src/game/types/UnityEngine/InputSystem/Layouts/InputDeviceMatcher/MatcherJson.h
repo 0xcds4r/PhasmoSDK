@@ -27,21 +27,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_InputSystem_Layouts_InputDeviceMatcher_MatcherJson_Capability;
 
 struct UnityEngine_InputSystem_Layouts_InputDeviceMatcher_MatcherJson {
-    ::pha::game::System_String* interface;  // 0x0
-    Il2CppArray<::pha::game::System_String*>* interfaces;  // 0x8
-    ::pha::game::System_String* deviceClass;  // 0x10
-    Il2CppArray<::pha::game::System_String*>* deviceClasses;  // 0x18
-    ::pha::game::System_String* manufacturer;  // 0x20
-    ::pha::game::System_String* manufacturerContains;  // 0x28
-    Il2CppArray<::pha::game::System_String*>* manufacturers;  // 0x30
-    ::pha::game::System_String* product;  // 0x38
-    Il2CppArray<::pha::game::System_String*>* products;  // 0x40
-    ::pha::game::System_String* version;  // 0x48
-    Il2CppArray<::pha::game::System_String*>* versions;  // 0x50
+    ::pha::il2cpp::Il2CppString* interface;  // 0x0
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* interfaces;  // 0x8
+    ::pha::il2cpp::Il2CppString* deviceClass;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* deviceClasses;  // 0x18
+    ::pha::il2cpp::Il2CppString* manufacturer;  // 0x20
+    ::pha::il2cpp::Il2CppString* manufacturerContains;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* manufacturers;  // 0x30
+    ::pha::il2cpp::Il2CppString* product;  // 0x38
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* products;  // 0x40
+    ::pha::il2cpp::Il2CppString* version;  // 0x48
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* versions;  // 0x50
     Il2CppArray<::pha::game::UnityEngine_InputSystem_Layouts_InputDeviceMatcher_MatcherJson_Capability*>* capabilities;  // 0x58
 };
 

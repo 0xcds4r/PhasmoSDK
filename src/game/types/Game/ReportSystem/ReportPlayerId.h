@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct ReportSystem_ReportPlayerId {
-    ::pha::game::System_String* reportId;  // 0x0
+    ::pha::il2cpp::Il2CppString* reportId;  // 0x0
     ::pha::game::PlatformPlayerId internalId;  // 0x8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ReportSystem.ReportPlayerId");

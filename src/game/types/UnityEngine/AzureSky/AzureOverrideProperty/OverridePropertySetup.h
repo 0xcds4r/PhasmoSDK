@@ -29,7 +29,6 @@ using il2cpp::Il2CppString;
 
 struct System_Reflection_FieldInfo;
 struct System_Reflection_PropertyInfo;
-struct System_String;
 struct UnityEngine_Material;
 
 struct alignas(8) UnityEngine_AzureSky_AzureOverrideProperty_OverridePropertySetup : ::pha::il2cpp::Il2CppObject {
@@ -44,8 +43,8 @@ struct alignas(8) UnityEngine_AzureSky_AzureOverrideProperty_OverridePropertySet
     ::pha::game::System_Reflection_PropertyInfo* targetProperty;  // 0x40
     int32_t targetUniformID;  // 0x48
     float multiplier;  // 0x4c
-    ::pha::game::System_String* targetComponentName;  // 0x50
-    ::pha::game::System_String* targetPropertyName;  // 0x58
+    ::pha::il2cpp::Il2CppString* targetComponentName;  // 0x50
+    ::pha::il2cpp::Il2CppString* targetPropertyName;  // 0x58
 };
 
 static_assert(sizeof(UnityEngine_AzureSky_AzureOverrideProperty_OverridePropertySetup) == 0x60, "sizeof(UnityEngine_AzureSky_AzureOverrideProperty_OverridePropertySetup)");

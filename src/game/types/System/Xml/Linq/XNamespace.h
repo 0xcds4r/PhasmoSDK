@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Linq_XHashtable_XName_;
 
 struct alignas(8) System_Xml_Linq_XNamespace : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _namespaceName;  // 0x10
+    ::pha::il2cpp::Il2CppString* _namespaceName;  // 0x10
     int32_t _hashCode;  // 0x18
     uint8_t _pad_0x1c[0x4];
     ::pha::game::System_Xml_Linq_XHashtable_XName_* _names;  // 0x20

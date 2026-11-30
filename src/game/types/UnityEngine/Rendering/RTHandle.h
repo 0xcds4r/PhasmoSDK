@@ -30,7 +30,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_RenderTexture;
 struct UnityEngine_Rendering_RTHandleSystem;
 struct UnityEngine_Rendering_ScaleFunc;
@@ -45,7 +44,7 @@ struct alignas(8) UnityEngine_Rendering_RTHandle : ::pha::il2cpp::Il2CppObject {
     bool m_EnableRandomWrite;  // 0x51
     bool m_EnableHWDynamicScale;  // 0x52
     uint8_t _pad_0x53[0x5];
-    ::pha::game::System_String* m_Name;  // 0x58
+    ::pha::il2cpp::Il2CppString* m_Name;  // 0x58
     bool m_UseCustomHandleScales;  // 0x60
     uint8_t _pad_0x61[0x7];
     ::pha::game::UnityEngine_Rendering_RTHandleProperties m_CustomHandleProperties;  // 0x68

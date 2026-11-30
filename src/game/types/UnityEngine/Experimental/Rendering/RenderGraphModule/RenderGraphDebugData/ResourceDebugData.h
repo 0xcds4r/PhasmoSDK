@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_int_;
-struct System_String;
 
 struct alignas(8) UnityEngine_Experimental_Rendering_RenderGraphModule_RenderGraphDebugData_ResourceDebugData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
     bool imported;  // 0x18
     uint8_t _pad_0x19[0x3];
     int32_t creationPassIndex;  // 0x1c

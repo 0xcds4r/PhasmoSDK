@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_ArrayList;
-struct System_String;
 
 struct alignas(8) System_Security_SecurityElement : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* text;  // 0x10
-    ::pha::game::System_String* tag;  // 0x18
+    ::pha::il2cpp::Il2CppString* text;  // 0x10
+    ::pha::il2cpp::Il2CppString* tag;  // 0x18
     ::pha::game::System_Collections_ArrayList* attributes;  // 0x20
     ::pha::game::System_Collections_ArrayList* children;  // 0x28
 };

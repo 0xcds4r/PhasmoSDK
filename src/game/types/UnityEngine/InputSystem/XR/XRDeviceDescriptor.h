@@ -28,12 +28,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_XRFeatureDescriptor_;
-struct System_String;
 
 struct alignas(8) UnityEngine_InputSystem_XR_XRDeviceDescriptor : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* deviceName;  // 0x10
-    ::pha::game::System_String* manufacturer;  // 0x18
-    ::pha::game::System_String* serialNumber;  // 0x20
+    ::pha::il2cpp::Il2CppString* deviceName;  // 0x10
+    ::pha::il2cpp::Il2CppString* manufacturer;  // 0x18
+    ::pha::il2cpp::Il2CppString* serialNumber;  // 0x20
     uint32_t characteristics;  // 0x28
     int32_t deviceId;  // 0x2c
     ::pha::game::System_Collections_Generic_List_XRFeatureDescriptor_* inputFeatures;  // 0x30

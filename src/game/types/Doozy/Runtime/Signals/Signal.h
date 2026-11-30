@@ -29,7 +29,6 @@ using il2cpp::Il2CppString;
 
 struct Doozy_Runtime_Signals_SignalProvider;
 struct Doozy_Runtime_Signals_SignalStream;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) Doozy_Runtime_Signals_Signal : ::pha::il2cpp::Il2CppObject {
@@ -46,7 +45,7 @@ struct alignas(8) Doozy_Runtime_Signals_Signal : ::pha::il2cpp::Il2CppObject {
     bool _used_k__BackingField;  // 0x58
     uint8_t _pad_0x59[0x3];
     float _timestamp_k__BackingField;  // 0x5c
-    ::pha::game::System_String* _message_k__BackingField;  // 0x60
+    ::pha::il2cpp::Il2CppString* _message_k__BackingField;  // 0x60
 };
 
 static_assert(sizeof(Doozy_Runtime_Signals_Signal) == 0x68, "sizeof(Doozy_Runtime_Signals_Signal)");

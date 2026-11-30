@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Globalization_CultureInfo;
-struct System_String;
 
 struct alignas(8) System_Text_RegularExpressions_RegexBoyerMoore : ::pha::il2cpp::Il2CppObject {
     Il2CppArray<int32_t>* Positive;  // 0x10
     Il2CppArray<int32_t>* NegativeASCII;  // 0x18
     Il2CppArray<Il2CppArray<int32_t>>* NegativeUnicode;  // 0x20
-    ::pha::game::System_String* Pattern;  // 0x28
+    ::pha::il2cpp::Il2CppString* Pattern;  // 0x28
     int32_t LowASCII;  // 0x30
     int32_t HighASCII;  // 0x34
     bool RightToLeft;  // 0x38

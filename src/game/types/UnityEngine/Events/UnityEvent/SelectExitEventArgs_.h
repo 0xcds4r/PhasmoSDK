@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) UnityEngine_Events_UnityEvent_SelectExitEventArgs_ : ::pha::game::UnityEngine_Events_UnityEventBase {
-    Il2CppArray<::pha::game::System_Object*>* m_InvokeArray;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* m_InvokeArray;  // 0x28
 };
 
 static_assert(sizeof(UnityEngine_Events_UnityEvent_SelectExitEventArgs_) == 0x30, "sizeof(UnityEngine_Events_UnityEvent_SelectExitEventArgs_)");

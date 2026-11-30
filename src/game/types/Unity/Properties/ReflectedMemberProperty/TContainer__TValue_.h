@@ -29,7 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Properties_IMemberInfo;
 struct Unity_Properties_ReflectedMemberProperty_GetClassValueAction_TContainer__TValue_;
 struct Unity_Properties_ReflectedMemberProperty_GetStructValueAction_TContainer__TValue_;
@@ -44,7 +43,7 @@ struct alignas(8) Unity_Properties_ReflectedMemberProperty_TContainer__TValue_ :
     ::pha::game::Unity_Properties_ReflectedMemberProperty_SetStructValueAction_TContainer__TValue_* m_SetStructValueAction;  // 0x30
     ::pha::game::Unity_Properties_ReflectedMemberProperty_GetClassValueAction_TContainer__TValue_* m_GetClassValueAction;  // 0x38
     ::pha::game::Unity_Properties_ReflectedMemberProperty_SetClassValueAction_TContainer__TValue_* m_SetClassValueAction;  // 0x40
-    ::pha::game::System_String* _Name_k__BackingField;  // 0x48
+    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x48
     bool _IsReadOnly_k__BackingField;  // 0x50
     uint8_t _tail_0x51[0x7];
 };

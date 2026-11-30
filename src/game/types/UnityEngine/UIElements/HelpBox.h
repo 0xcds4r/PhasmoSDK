@@ -29,14 +29,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_UIElements_Label;
 
 struct alignas(8) UnityEngine_UIElements_HelpBox : ::pha::game::UnityEngine_UIElements_VisualElement {
     int32_t m_HelpBoxMessageType;  // 0x3c8
     uint8_t _pad_0x3cc[0x4];
     ::pha::game::UnityEngine_UIElements_VisualElement* m_Icon;  // 0x3d0
-    ::pha::game::System_String* m_IconClass;  // 0x3d8
+    ::pha::il2cpp::Il2CppString* m_IconClass;  // 0x3d8
     ::pha::game::UnityEngine_UIElements_Label* m_Label;  // 0x3e0
 };
 

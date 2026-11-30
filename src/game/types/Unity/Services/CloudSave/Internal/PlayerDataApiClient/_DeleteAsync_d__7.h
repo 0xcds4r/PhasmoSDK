@@ -30,7 +30,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_CloudSave_Internal_PlayerDataApiClient;
 
 struct alignas(8) Unity_Services_CloudSave_Internal_PlayerDataApiClient__DeleteAsync_d__7 : ::pha::il2cpp::Il2CppObject {
@@ -40,8 +39,8 @@ struct alignas(8) Unity_Services_CloudSave_Internal_PlayerDataApiClient__DeleteA
     ::pha::game::Unity_Services_CloudSave_Internal_PlayerDataApiClient* __4__this;  // 0x30
     int32_t accessClass;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_String* key;  // 0x40
-    ::pha::game::System_String* writeLock;  // 0x48
+    ::pha::il2cpp::Il2CppString* key;  // 0x40
+    ::pha::il2cpp::Il2CppString* writeLock;  // 0x48
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter_Response_ __u__1;  // 0x50
 };
 

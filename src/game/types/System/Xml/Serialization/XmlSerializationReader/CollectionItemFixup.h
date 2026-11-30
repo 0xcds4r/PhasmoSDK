@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Array;
-struct System_String;
 
 struct alignas(8) System_Xml_Serialization_XmlSerializationReader_CollectionItemFixup : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Array* list;  // 0x10
     int32_t index;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_String* id;  // 0x20
+    ::pha::il2cpp::Il2CppString* id;  // 0x20
 };
 
 static_assert(sizeof(System_Xml_Serialization_XmlSerializationReader_CollectionItemFixup) == 0x28, "sizeof(System_Xml_Serialization_XmlSerializationReader_CollectionItemFixup)");

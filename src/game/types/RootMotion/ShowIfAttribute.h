@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) RootMotion_ShowIfAttribute : ::pha::game::UnityEngine_PropertyAttribute {
-    ::pha::game::System_String* _propName_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _propName_k__BackingField;  // 0x10
     Il2CppObject* _propValue_k__BackingField;  // 0x18
     Il2CppObject* _otherPropValue_k__BackingField;  // 0x20
     bool _indent_k__BackingField;  // 0x28

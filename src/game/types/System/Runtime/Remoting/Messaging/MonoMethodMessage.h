@@ -28,19 +28,17 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Exception;
-struct System_Object;
 struct System_Reflection_RuntimeMethodInfo;
 struct System_Runtime_Remoting_Identity;
 struct System_Runtime_Remoting_Messaging_AsyncResult;
 struct System_Runtime_Remoting_Messaging_LogicalCallContext;
 struct System_Runtime_Remoting_Messaging_MCMDictionary;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Remoting_Messaging_MonoMethodMessage : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Reflection_RuntimeMethodInfo* method;  // 0x10
-    Il2CppArray<::pha::game::System_Object*>* args;  // 0x18
-    Il2CppArray<::pha::game::System_String*>* names;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* args;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* names;  // 0x20
     Il2CppArray<uint8_t>* arg_types;  // 0x28
     ::pha::game::System_Runtime_Remoting_Messaging_LogicalCallContext* ctx;  // 0x30
     Il2CppObject* rval;  // 0x38
@@ -48,7 +46,7 @@ struct alignas(8) System_Runtime_Remoting_Messaging_MonoMethodMessage : ::pha::i
     ::pha::game::System_Runtime_Remoting_Messaging_AsyncResult* asyncResult;  // 0x48
     int32_t call_type;  // 0x50
     uint8_t _pad_0x54[0x4];
-    ::pha::game::System_String* uri;  // 0x58
+    ::pha::il2cpp::Il2CppString* uri;  // 0x58
     ::pha::game::System_Runtime_Remoting_Messaging_MCMDictionary* properties;  // 0x60
     ::pha::game::System_Runtime_Remoting_Identity* identity;  // 0x68
     Il2CppArray<::pha::game::System_Type*>* methodSignature;  // 0x70

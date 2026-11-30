@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) System_Buffers_TlsOverPerCoreLockedStacksArrayPool_LockedStack_T_ : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<Il2CppArray<::pha::game::System_Object*>>* _arrays;  // 0x10
+    Il2CppArray<Il2CppArray<::pha::il2cpp::Il2CppObject*>>* _arrays;  // 0x10
     int32_t _count;  // 0x18
     uint32_t _firstStackItemMS;  // 0x1c
 };

@@ -31,7 +31,6 @@ struct Mono_Xml_SmallXmlParser_AttrListImpl;
 struct Mono_Xml_SmallXmlParser_IContentHandler;
 struct System_Collections_Stack;
 struct System_IO_TextReader;
-struct System_String;
 struct System_Text_StringBuilder;
 
 struct alignas(8) Mono_Xml_SmallXmlParser : ::pha::il2cpp::Il2CppObject {
@@ -39,7 +38,7 @@ struct alignas(8) Mono_Xml_SmallXmlParser : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_IO_TextReader* reader;  // 0x18
     ::pha::game::System_Collections_Stack* elementNames;  // 0x20
     ::pha::game::System_Collections_Stack* xmlSpaces;  // 0x28
-    ::pha::game::System_String* xmlSpace;  // 0x30
+    ::pha::il2cpp::Il2CppString* xmlSpace;  // 0x30
     ::pha::game::System_Text_StringBuilder* buffer;  // 0x38
     Il2CppArray<char16_t>* nameBuffer;  // 0x40
     bool isWhitespace;  // 0x48

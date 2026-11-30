@@ -30,13 +30,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) SteamAuth__GetSteamAuthSessionTicketAsync_d__15 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder_Dictionary_EResult__string__ __t__builder;  // 0x18
-    ::pha::game::System_String* _token_5__2;  // 0x30
+    ::pha::il2cpp::Il2CppString* _token_5__2;  // 0x30
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter_GetAuthSessionTicketResponse_t_ __u__1;  // 0x38
 };
 

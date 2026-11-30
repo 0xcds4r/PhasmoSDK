@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_string_;
-struct System_String;
 
 struct alignas(8) Unity_Services_Leaderboards_Exceptions_LeaderboardsValidationErrorDetail : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Field_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Field_k__BackingField;  // 0x10
     ::pha::game::System_Collections_Generic_List_string_* _Messages_k__BackingField;  // 0x18
 };
 

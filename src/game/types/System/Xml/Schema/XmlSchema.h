@@ -31,7 +31,6 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_ArrayList;
 struct System_Collections_Hashtable;
-struct System_String;
 struct System_Uri;
 struct System_Xml_Schema_XmlSchemaObjectCollection;
 struct System_Xml_Schema_XmlSchemaObjectTable;
@@ -43,11 +42,11 @@ struct alignas(8) System_Xml_Schema_XmlSchema : ::pha::game::System_Xml_Schema_X
     int32_t elementFormDefault;  // 0x3c
     int32_t blockDefault;  // 0x40
     int32_t finalDefault;  // 0x44
-    ::pha::game::System_String* targetNs;  // 0x48
-    ::pha::game::System_String* version;  // 0x50
+    ::pha::il2cpp::Il2CppString* targetNs;  // 0x48
+    ::pha::il2cpp::Il2CppString* version;  // 0x50
     ::pha::game::System_Xml_Schema_XmlSchemaObjectCollection* includes;  // 0x58
     ::pha::game::System_Xml_Schema_XmlSchemaObjectCollection* items;  // 0x60
-    ::pha::game::System_String* id;  // 0x68
+    ::pha::il2cpp::Il2CppString* id;  // 0x68
     Il2CppArray<::pha::game::System_Xml_XmlAttribute*>* moreAttributes;  // 0x70
     bool isCompiled;  // 0x78
     bool isCompiledBySet;  // 0x79

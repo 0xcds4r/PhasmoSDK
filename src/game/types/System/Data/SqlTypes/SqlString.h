@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Globalization_CompareInfo;
-struct System_String;
 
 struct alignas(8) System_Data_SqlTypes_SqlString : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_value;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_value;  // 0x10
     ::pha::game::System_Globalization_CompareInfo* m_cmpInfo;  // 0x18
     int32_t m_lcid;  // 0x20
     int32_t m_flag;  // 0x24

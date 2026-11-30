@@ -31,19 +31,18 @@ using il2cpp::Il2CppString;
 
 struct Doozy_Runtime_Nody_FlowGraph;
 struct System_Collections_Generic_List_FlowPort_;
-struct System_String;
 struct UnityEngine_Events_UnityAction;
 struct UnityEngine_Events_UnityAction_FlowDirection_;
 struct UnityEngine_Events_UnityAction_NodeState_;
 
 struct alignas(8) Doozy_Runtime_Nody_FlowNode : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::System_String* FlowGraphId;  // 0x18
+    ::pha::il2cpp::Il2CppString* FlowGraphId;  // 0x18
     ::pha::game::Doozy_Runtime_Nody_FlowGraph* _flowGraph_k__BackingField;  // 0x20
-    ::pha::game::System_String* NodeId;  // 0x28
+    ::pha::il2cpp::Il2CppString* NodeId;  // 0x28
     int32_t NodeType;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_String* NodeName;  // 0x38
-    ::pha::game::System_String* NodeDescription;  // 0x40
+    ::pha::il2cpp::Il2CppString* NodeName;  // 0x38
+    ::pha::il2cpp::Il2CppString* NodeDescription;  // 0x40
     ::pha::game::System_Collections_Generic_List_FlowPort_* InputPorts;  // 0x48
     ::pha::game::System_Collections_Generic_List_FlowPort_* OutputPorts;  // 0x50
     bool RunUpdate;  // 0x58

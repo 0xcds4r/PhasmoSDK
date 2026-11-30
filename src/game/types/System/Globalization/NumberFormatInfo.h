@@ -27,28 +27,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Globalization_NumberFormatInfo : ::pha::il2cpp::Il2CppObject {
     Il2CppArray<int32_t>* numberGroupSizes;  // 0x10
     Il2CppArray<int32_t>* currencyGroupSizes;  // 0x18
     Il2CppArray<int32_t>* percentGroupSizes;  // 0x20
-    ::pha::game::System_String* positiveSign;  // 0x28
-    ::pha::game::System_String* negativeSign;  // 0x30
-    ::pha::game::System_String* numberDecimalSeparator;  // 0x38
-    ::pha::game::System_String* numberGroupSeparator;  // 0x40
-    ::pha::game::System_String* currencyGroupSeparator;  // 0x48
-    ::pha::game::System_String* currencyDecimalSeparator;  // 0x50
-    ::pha::game::System_String* currencySymbol;  // 0x58
-    ::pha::game::System_String* ansiCurrencySymbol;  // 0x60
-    ::pha::game::System_String* nanSymbol;  // 0x68
-    ::pha::game::System_String* positiveInfinitySymbol;  // 0x70
-    ::pha::game::System_String* negativeInfinitySymbol;  // 0x78
-    ::pha::game::System_String* percentDecimalSeparator;  // 0x80
-    ::pha::game::System_String* percentGroupSeparator;  // 0x88
-    ::pha::game::System_String* percentSymbol;  // 0x90
-    ::pha::game::System_String* perMilleSymbol;  // 0x98
-    Il2CppArray<::pha::game::System_String*>* nativeDigits;  // 0xa0
+    ::pha::il2cpp::Il2CppString* positiveSign;  // 0x28
+    ::pha::il2cpp::Il2CppString* negativeSign;  // 0x30
+    ::pha::il2cpp::Il2CppString* numberDecimalSeparator;  // 0x38
+    ::pha::il2cpp::Il2CppString* numberGroupSeparator;  // 0x40
+    ::pha::il2cpp::Il2CppString* currencyGroupSeparator;  // 0x48
+    ::pha::il2cpp::Il2CppString* currencyDecimalSeparator;  // 0x50
+    ::pha::il2cpp::Il2CppString* currencySymbol;  // 0x58
+    ::pha::il2cpp::Il2CppString* ansiCurrencySymbol;  // 0x60
+    ::pha::il2cpp::Il2CppString* nanSymbol;  // 0x68
+    ::pha::il2cpp::Il2CppString* positiveInfinitySymbol;  // 0x70
+    ::pha::il2cpp::Il2CppString* negativeInfinitySymbol;  // 0x78
+    ::pha::il2cpp::Il2CppString* percentDecimalSeparator;  // 0x80
+    ::pha::il2cpp::Il2CppString* percentGroupSeparator;  // 0x88
+    ::pha::il2cpp::Il2CppString* percentSymbol;  // 0x90
+    ::pha::il2cpp::Il2CppString* perMilleSymbol;  // 0x98
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* nativeDigits;  // 0xa0
     int32_t m_dataItem;  // 0xa8
     int32_t numberDecimalDigits;  // 0xac
     int32_t currencyDecimalDigits;  // 0xb0

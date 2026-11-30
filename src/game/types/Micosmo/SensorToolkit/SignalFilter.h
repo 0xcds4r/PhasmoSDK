@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_GameObject_;
-struct System_String;
 
 struct alignas(8) Micosmo_SensorToolkit_SignalFilter : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_List_GameObject_* IgnoreList;  // 0x10
     bool EnableTagFilter;  // 0x18
     uint8_t _pad_0x19[0x7];
-    Il2CppArray<::pha::game::System_String*>* AllowedTags;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* AllowedTags;  // 0x20
 };
 
 static_assert(sizeof(Micosmo_SensorToolkit_SignalFilter) == 0x28, "sizeof(Micosmo_SensorToolkit_SignalFilter)");

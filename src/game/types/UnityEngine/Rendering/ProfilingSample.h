@@ -27,13 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Profiling_CustomSampler;
 struct UnityEngine_Rendering_CommandBuffer;
 
 struct alignas(8) UnityEngine_Rendering_ProfilingSample : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityEngine_Rendering_CommandBuffer* m_Cmd;  // 0x10
-    ::pha::game::System_String* m_Name;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_Name;  // 0x18
     bool m_Disposed;  // 0x20
     uint8_t _pad_0x21[0x7];
     ::pha::game::UnityEngine_Profiling_CustomSampler* m_Sampler;  // 0x28

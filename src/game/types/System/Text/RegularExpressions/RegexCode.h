@@ -30,12 +30,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Hashtable;
-struct System_String;
 struct System_Text_RegularExpressions_RegexBoyerMoore;
 
 struct alignas(8) System_Text_RegularExpressions_RegexCode : ::pha::il2cpp::Il2CppObject {
     Il2CppArray<int32_t>* Codes;  // 0x10
-    Il2CppArray<::pha::game::System_String*>* Strings;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* Strings;  // 0x18
     int32_t TrackCount;  // 0x20
     uint8_t _pad_0x24[0x4];
     ::pha::game::System_Collections_Hashtable* Caps;  // 0x28

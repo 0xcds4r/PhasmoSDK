@@ -30,12 +30,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_ComponentModel_PropertyTabScope;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_ComponentModel_PropertyTabAttribute : ::pha::game::System_Attribute {
     Il2CppArray<::pha::game::System_Type*>* _tabClasses;  // 0x10
-    Il2CppArray<::pha::game::System_String*>* _tabClassNames;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _tabClassNames;  // 0x18
     Il2CppArray<::pha::game::System_ComponentModel_PropertyTabScope*>* _TabScopes_k__BackingField;  // 0x20
 };
 

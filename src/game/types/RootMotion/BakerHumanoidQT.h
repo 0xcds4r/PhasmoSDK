@@ -27,18 +27,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_AnimationCurve;
 
 struct alignas(8) RootMotion_BakerHumanoidQT : ::pha::il2cpp::Il2CppObject {
     ::pha::unity::Transform* transform;  // 0x10
-    ::pha::game::System_String* Qx;  // 0x18
-    ::pha::game::System_String* Qy;  // 0x20
-    ::pha::game::System_String* Qz;  // 0x28
-    ::pha::game::System_String* Qw;  // 0x30
-    ::pha::game::System_String* Tx;  // 0x38
-    ::pha::game::System_String* Ty;  // 0x40
-    ::pha::game::System_String* Tz;  // 0x48
+    ::pha::il2cpp::Il2CppString* Qx;  // 0x18
+    ::pha::il2cpp::Il2CppString* Qy;  // 0x20
+    ::pha::il2cpp::Il2CppString* Qz;  // 0x28
+    ::pha::il2cpp::Il2CppString* Qw;  // 0x30
+    ::pha::il2cpp::Il2CppString* Tx;  // 0x38
+    ::pha::il2cpp::Il2CppString* Ty;  // 0x40
+    ::pha::il2cpp::Il2CppString* Tz;  // 0x48
     ::pha::game::UnityEngine_AnimationCurve* rotX;  // 0x50
     ::pha::game::UnityEngine_AnimationCurve* rotY;  // 0x58
     ::pha::game::UnityEngine_AnimationCurve* rotZ;  // 0x60

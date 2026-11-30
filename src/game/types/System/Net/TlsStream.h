@@ -31,11 +31,10 @@ using il2cpp::Il2CppString;
 
 struct System_Net_Security_SslStream;
 struct System_Security_Cryptography_X509Certificates_X509CertificateCollection;
-struct System_String;
 
 struct alignas(8) System_Net_TlsStream : ::pha::game::System_Net_Sockets_NetworkStream {
     ::pha::game::System_Net_Security_SslStream* _sslStream;  // 0x48
-    ::pha::game::System_String* _host;  // 0x50
+    ::pha::il2cpp::Il2CppString* _host;  // 0x50
     ::pha::game::System_Security_Cryptography_X509Certificates_X509CertificateCollection* _clientCertificates;  // 0x58
 };
 

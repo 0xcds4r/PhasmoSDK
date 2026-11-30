@@ -29,10 +29,9 @@ using il2cpp::Il2CppString;
 
 struct Recognissimo_Utils_StreamingAssetsProvider_Android_AndroidStreamingAssetsProvider_ObbMounter;
 struct Recognissimo_Utils_StreamingAssetsProvider_IStreamingAssetsProvider;
-struct System_String;
 
 struct alignas(8) Recognissimo_Utils_StreamingAssetsProvider_Android_AndroidStreamingAssetsProvider : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _containerPath;  // 0x10
+    ::pha::il2cpp::Il2CppString* _containerPath;  // 0x10
     ::pha::game::Recognissimo_Utils_StreamingAssetsProvider_Android_AndroidStreamingAssetsProvider_ObbMounter* _obbMounter;  // 0x18
     ::pha::game::Recognissimo_Utils_StreamingAssetsProvider_IStreamingAssetsProvider* _packedStreamingAssetsProvider;  // 0x20
     int32_t _mode;  // 0x28

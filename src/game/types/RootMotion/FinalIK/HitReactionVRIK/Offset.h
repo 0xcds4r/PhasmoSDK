@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) RootMotion_FinalIK_HitReactionVRIK_Offset : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
     ::pha::unity::Collider* collider;  // 0x18
     float crossFadeTime;  // 0x20
     float _crossFader_k__BackingField;  // 0x24

@@ -30,10 +30,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Globalization_CultureNotFoundException : ::pha::game::System_ArgumentException {
-    ::pha::game::System_String* _invalidCultureName;  // 0x98
+    ::pha::il2cpp::Il2CppString* _invalidCultureName;  // 0x98
     ::pha::game::System_Nullable_int_ _invalidCultureId;  // 0xa0
 };
 

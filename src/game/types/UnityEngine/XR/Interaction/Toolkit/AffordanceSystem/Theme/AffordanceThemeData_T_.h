@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_AffordanceThemeData_T_ : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* stateName;  // 0x10
+    ::pha::il2cpp::Il2CppString* stateName;  // 0x10
     Il2CppObject* animationStateStartValue;  // 0x18
     Il2CppObject* animationStateEndValue;  // 0x20
 };

@@ -42,7 +42,6 @@ struct Newtonsoft_Json_Serialization_IValueProvider;
 struct Newtonsoft_Json_Serialization_JsonContract;
 struct System_Action_object__object_;
 struct System_Predicate_object_;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) Newtonsoft_Json_Serialization_JsonProperty : ::pha::il2cpp::Il2CppObject {
@@ -52,14 +51,14 @@ struct alignas(8) Newtonsoft_Json_Serialization_JsonProperty : ::pha::il2cpp::Il
     Il2CppObject* _defaultValue;  // 0x20
     bool _hasGeneratedDefaultValue;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::System_String* _propertyName;  // 0x30
+    ::pha::il2cpp::Il2CppString* _propertyName;  // 0x30
     bool _skipPropertyNameEscape;  // 0x38
     uint8_t _pad_0x39[0x7];
     ::pha::game::System_Type* _propertyType;  // 0x40
     ::pha::game::Newtonsoft_Json_Serialization_JsonContract* _PropertyContract_k__BackingField;  // 0x48
     ::pha::game::System_Type* _DeclaringType_k__BackingField;  // 0x50
     ::pha::game::System_Nullable_int_ _Order_k__BackingField;  // 0x58
-    ::pha::game::System_String* _UnderlyingName_k__BackingField;  // 0x60
+    ::pha::il2cpp::Il2CppString* _UnderlyingName_k__BackingField;  // 0x60
     ::pha::game::Newtonsoft_Json_Serialization_IValueProvider* _ValueProvider_k__BackingField;  // 0x68
     ::pha::game::Newtonsoft_Json_Serialization_IAttributeProvider* _AttributeProvider_k__BackingField;  // 0x70
     ::pha::game::Newtonsoft_Json_JsonConverter* _Converter_k__BackingField;  // 0x78

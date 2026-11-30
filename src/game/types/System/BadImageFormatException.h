@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_BadImageFormatException : ::pha::game::System_SystemException {
-    ::pha::game::System_String* _fileName;  // 0x90
-    ::pha::game::System_String* _fusionLog;  // 0x98
+    ::pha::il2cpp::Il2CppString* _fileName;  // 0x90
+    ::pha::il2cpp::Il2CppString* _fusionLog;  // 0x98
 };
 
 static_assert(sizeof(System_BadImageFormatException) == 0xa0, "sizeof(System_BadImageFormatException)");

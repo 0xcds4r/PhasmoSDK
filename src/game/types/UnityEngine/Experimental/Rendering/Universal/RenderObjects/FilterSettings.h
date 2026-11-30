@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_Experimental_Rendering_Universal_RenderObjects_FilterSettings : ::pha::il2cpp::Il2CppObject {
     int32_t RenderQueueType;  // 0x10
     ::pha::unity::LayerMask LayerMask;  // 0x14
-    Il2CppArray<::pha::game::System_String*>* PassNames;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* PassNames;  // 0x18
 };
 
 static_assert(sizeof(UnityEngine_Experimental_Rendering_Universal_RenderObjects_FilterSettings) == 0x20, "sizeof(UnityEngine_Experimental_Rendering_Universal_RenderObjects_FilterSettings)");

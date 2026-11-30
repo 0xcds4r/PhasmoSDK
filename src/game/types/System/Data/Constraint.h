@@ -29,14 +29,13 @@ using il2cpp::Il2CppString;
 
 struct System_Data_DataSet;
 struct System_Data_PropertyCollection;
-struct System_String;
 
 struct alignas(8) System_Data_Constraint : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _schemaName;  // 0x10
+    ::pha::il2cpp::Il2CppString* _schemaName;  // 0x10
     bool _inCollection;  // 0x18
     uint8_t _pad_0x19[0x7];
     ::pha::game::System_Data_DataSet* _dataSet;  // 0x20
-    ::pha::game::System_String* _name;  // 0x28
+    ::pha::il2cpp::Il2CppString* _name;  // 0x28
     ::pha::game::System_Data_PropertyCollection* _extendedProperties;  // 0x30
 };
 

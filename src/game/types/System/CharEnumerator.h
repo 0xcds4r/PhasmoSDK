@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_CharEnumerator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _str;  // 0x10
+    ::pha::il2cpp::Il2CppString* _str;  // 0x10
     int32_t _index;  // 0x18
     uint16_t _currentElement;  // 0x1c
     uint8_t _tail_0x1e[0x2];

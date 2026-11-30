@@ -35,7 +35,6 @@ struct System_Collections_Generic_List_ZipGenericExtraField_;
 struct System_IO_Compression_ZipArchive;
 struct System_IO_MemoryStream;
 struct System_IO_Stream;
-struct System_String;
 
 struct alignas(8) System_IO_Compression_ZipArchiveEntry : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_IO_Compression_ZipArchive* _archive;  // 0x10
@@ -64,7 +63,7 @@ struct alignas(8) System_IO_Compression_ZipArchiveEntry : ::pha::il2cpp::Il2CppO
     ::pha::game::System_IO_Stream* _outstandingWriteStream;  // 0x88
     uint32_t _externalFileAttr;  // 0x90
     uint8_t _pad_0x94[0x4];
-    ::pha::game::System_String* _storedEntryName;  // 0x98
+    ::pha::il2cpp::Il2CppString* _storedEntryName;  // 0x98
     Il2CppArray<uint8_t>* _storedEntryNameBytes;  // 0xa0
     ::pha::game::System_Collections_Generic_List_ZipGenericExtraField_* _cdUnknownExtraFields;  // 0xa8
     ::pha::game::System_Collections_Generic_List_ZipGenericExtraField_* _lhUnknownExtraFields;  // 0xb0

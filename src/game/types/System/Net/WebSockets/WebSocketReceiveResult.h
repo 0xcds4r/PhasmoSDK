@@ -29,8 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Net_WebSockets_WebSocketReceiveResult : ::pha::il2cpp::Il2CppObject {
     int32_t _Count_k__BackingField;  // 0x10
     bool _EndOfMessage_k__BackingField;  // 0x14
@@ -38,7 +36,7 @@ struct alignas(8) System_Net_WebSockets_WebSocketReceiveResult : ::pha::il2cpp::
     int32_t _MessageType_k__BackingField;  // 0x18
     uint8_t _pad_0x1c[0x4];
     ::pha::game::System_Nullable_WebSocketCloseStatus_ _CloseStatus_k__BackingField;  // 0x20
-    ::pha::game::System_String* _CloseStatusDescription_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _CloseStatusDescription_k__BackingField;  // 0x28
 };
 
 static_assert(sizeof(System_Net_WebSockets_WebSocketReceiveResult) == 0x30, "sizeof(System_Net_WebSockets_WebSocketReceiveResult)");

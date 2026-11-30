@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Experimental_Rendering_Universal_RenderObjects_CustomCameraSettings;
 struct UnityEngine_Experimental_Rendering_Universal_RenderObjects_FilterSettings;
 struct UnityEngine_Material;
@@ -35,7 +34,7 @@ struct UnityEngine_Rendering_Universal_StencilStateData;
 struct UnityEngine_Shader;
 
 struct alignas(8) UnityEngine_Experimental_Rendering_Universal_RenderObjects_RenderObjectsSettings : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* passTag;  // 0x10
+    ::pha::il2cpp::Il2CppString* passTag;  // 0x10
     int32_t Event;  // 0x18
     uint8_t _pad_0x1c[0x4];
     ::pha::game::UnityEngine_Experimental_Rendering_Universal_RenderObjects_FilterSettings* filterSettings;  // 0x20

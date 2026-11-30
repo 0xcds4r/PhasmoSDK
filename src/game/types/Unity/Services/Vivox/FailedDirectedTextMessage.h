@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Vivox_AccountId;
 
 struct alignas(8) Unity_Services_Vivox_FailedDirectedTextMessage : ::pha::il2cpp::Il2CppObject {
     bool _FromSelf_k__BackingField;  // 0x10
     uint8_t _pad_0x11[0x7];
     ::pha::game::Unity_Services_Vivox_AccountId* _Sender_k__BackingField;  // 0x18
-    ::pha::game::System_String* _RequestId_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _RequestId_k__BackingField;  // 0x20
     int32_t _StatusCode_k__BackingField;  // 0x28
     uint8_t _tail_0x2c[0x4];
 };

@@ -31,7 +31,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Authentication_Generated_PlayerNamesApi;
 struct Unity_Services_Authentication_Generated_UpdateNameRequest;
 
@@ -39,7 +38,7 @@ struct alignas(8) Unity_Services_Authentication_Generated_PlayerNamesApi__Update
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder_ApiResponse_Player__ __t__builder;  // 0x18
-    ::pha::game::System_String* playerId;  // 0x30
+    ::pha::il2cpp::Il2CppString* playerId;  // 0x30
     ::pha::game::Unity_Services_Authentication_Generated_UpdateNameRequest* updateNameRequest;  // 0x38
     ::pha::game::Unity_Services_Authentication_Generated_PlayerNamesApi* __4__this;  // 0x40
     ::pha::game::System_Threading_CancellationToken cancellationToken;  // 0x48

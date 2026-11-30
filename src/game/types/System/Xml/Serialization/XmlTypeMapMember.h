@@ -29,11 +29,10 @@ using il2cpp::Il2CppString;
 
 struct System_Reflection_MemberInfo;
 struct System_Reflection_MethodInfo;
-struct System_String;
 struct System_Xml_Serialization_TypeData;
 
 struct alignas(8) System_Xml_Serialization_XmlTypeMapMember : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _name;  // 0x10
+    ::pha::il2cpp::Il2CppString* _name;  // 0x10
     int32_t _index;  // 0x18
     int32_t _globalIndex;  // 0x1c
     int32_t _specifiedGlobalIndex;  // 0x20

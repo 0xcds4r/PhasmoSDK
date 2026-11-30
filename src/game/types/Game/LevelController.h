@@ -45,7 +45,6 @@ struct System_Collections_Generic_List_Crucifix_;
 struct System_Collections_Generic_List_FireSource_;
 struct System_Collections_Generic_List_PhotonObjectInteract_;
 struct System_Collections_Generic_List_float_;
-struct System_String;
 
 struct LevelController : ::pha::game::Photon_Pun_MonoBehaviourPun {
     Il2CppArray<::pha::game::LevelController_SmallMapVariation*>* smallMapVariations;  // 0x28
@@ -69,9 +68,9 @@ struct LevelController : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::System_Collections_Generic_List_Crucifix_* crucifix;  // 0xb0
     ::pha::game::System_Collections_Generic_List_FireSource_* fireSources;  // 0xb8
     ::pha::game::System_Collections_Generic_List_PhotonObjectInteract_* allEquipment;  // 0xc0
-    Il2CppArray<::pha::game::System_String*>* possibleMaleFirstNames;  // 0xc8
-    Il2CppArray<::pha::game::System_String*>* possibleFemaleFirstNames;  // 0xd0
-    Il2CppArray<::pha::game::System_String*>* possibleLastNames;  // 0xd8
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* possibleMaleFirstNames;  // 0xc8
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* possibleFemaleFirstNames;  // 0xd0
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* possibleLastNames;  // 0xd8
     ::pha::game::Key* mainDoorKey;  // 0xe0
     Il2CppArray<::pha::game::BlockedZone*>* allBlockedZones;  // 0xe8
     int32_t intermediateZonesBlocked;  // 0xf0

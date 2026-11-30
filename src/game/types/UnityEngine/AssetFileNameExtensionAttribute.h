@@ -30,10 +30,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_IEnumerable_string_;
-struct System_String;
 
 struct alignas(8) UnityEngine_AssetFileNameExtensionAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* _preferredExtension_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _preferredExtension_k__BackingField;  // 0x10
     ::pha::game::System_Collections_Generic_IEnumerable_string_* _otherExtensions_k__BackingField;  // 0x18
 };
 

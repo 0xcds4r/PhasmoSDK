@@ -29,14 +29,13 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_ProfilerStatsDataInfo_;
 struct System_Collections_Generic_List_ProfilerStatsData_;
-struct System_String;
 
 struct alignas(8) ProfilerStats_ProfilerStatsDataGroup : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
-    ::pha::game::System_String* directory;  // 0x18
-    ::pha::game::System_String* platform;  // 0x20
-    ::pha::game::System_String* productName;  // 0x28
-    ::pha::game::System_String* buildGUID;  // 0x30
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* directory;  // 0x18
+    ::pha::il2cpp::Il2CppString* platform;  // 0x20
+    ::pha::il2cpp::Il2CppString* productName;  // 0x28
+    ::pha::il2cpp::Il2CppString* buildGUID;  // 0x30
     bool enabled;  // 0x38
     bool folded;  // 0x39
     uint8_t _pad_0x3a[0x6];

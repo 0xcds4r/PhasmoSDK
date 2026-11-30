@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_IO_Archive_ArchiveFileInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Filename;  // 0x10
+    ::pha::il2cpp::Il2CppString* Filename;  // 0x10
     uint64_t FileSize;  // 0x18
 };
 

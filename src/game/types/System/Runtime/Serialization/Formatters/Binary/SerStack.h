@@ -27,12 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-struct System_String;
-
 struct alignas(8) System_Runtime_Serialization_Formatters_Binary_SerStack : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Object*>* objects;  // 0x10
-    ::pha::game::System_String* stackId;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* objects;  // 0x10
+    ::pha::il2cpp::Il2CppString* stackId;  // 0x18
     int32_t top;  // 0x20
     uint8_t _tail_0x24[0x4];
 };

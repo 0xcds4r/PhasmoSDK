@@ -31,13 +31,12 @@ using il2cpp::Il2CppString;
 
 struct System_Data_Common_DataColumnMappingCollection;
 struct System_Data_Common_DataTableMappingCollection;
-struct System_String;
 
 struct alignas(8) System_Data_Common_DataTableMapping : ::pha::game::System_MarshalByRefObject {
     ::pha::game::System_Data_Common_DataTableMappingCollection* _parent;  // 0x18
     ::pha::game::System_Data_Common_DataColumnMappingCollection* _columnMappings;  // 0x20
-    ::pha::game::System_String* _dataSetTableName;  // 0x28
-    ::pha::game::System_String* _sourceTableName;  // 0x30
+    ::pha::il2cpp::Il2CppString* _dataSetTableName;  // 0x28
+    ::pha::il2cpp::Il2CppString* _sourceTableName;  // 0x30
 };
 
 static_assert(sizeof(System_Data_Common_DataTableMapping) == 0x38, "sizeof(System_Data_Common_DataTableMapping)");

@@ -30,12 +30,11 @@ using il2cpp::Il2CppString;
 struct System_Dynamic_ExpandoClass;
 struct System_Dynamic_ExpandoObject_ExpandoData;
 struct System_Dynamic_ExpandoObject_MetaExpando;
-struct System_String;
 
 struct alignas(8) System_Dynamic_ExpandoObject_MetaExpando__GetDynamicMemberNames_d__6 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* __2__current;  // 0x18
+    ::pha::il2cpp::Il2CppString* __2__current;  // 0x18
     int32_t __l__initialThreadId;  // 0x20
     uint8_t _pad_0x24[0x4];
     ::pha::game::System_Dynamic_ExpandoObject_MetaExpando* __4__this;  // 0x28

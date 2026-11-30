@@ -31,7 +31,6 @@ struct Collectables;
 struct FireSource;
 struct PhotonObjectInteract;
 struct Photon_Pun_PhotonView;
-struct System_String;
 struct TrophyUpgrades;
 struct UnityEngine_AudioClip;
 
@@ -49,8 +48,8 @@ struct Collectable : ::pha::unity::MonoBehaviour {
     bool singleplayerOnly;  // 0x4f
     bool isSeasonalEventObject;  // 0x50
     uint8_t _pad_0x51[0x7];
-    ::pha::game::System_String* saveName;  // 0x58
-    Il2CppArray<::pha::game::System_String*>* saveNames;  // 0x60
+    ::pha::il2cpp::Il2CppString* saveName;  // 0x58
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* saveNames;  // 0x60
     ::pha::unity::GameObject* visual;  // 0x68
     ::pha::unity::GameObject* textObject;  // 0x70
     Il2CppArray<::pha::unity::GameObject*>* visualUpgrades;  // 0x78

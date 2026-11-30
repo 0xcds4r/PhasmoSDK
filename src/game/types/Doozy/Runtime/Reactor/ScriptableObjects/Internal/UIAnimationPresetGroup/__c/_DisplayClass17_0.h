@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup___c__DisplayClass17_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* categoryName;  // 0x10
+    ::pha::il2cpp::Il2CppString* categoryName;  // 0x10
 };
 
 static_assert(sizeof(Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup___c__DisplayClass17_0) == 0x18, "sizeof(Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup___c__DisplayClass17_0)");

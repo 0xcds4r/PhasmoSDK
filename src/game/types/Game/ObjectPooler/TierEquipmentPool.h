@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ObjectPooler_EquipmentPool;
-struct System_String;
 
 struct ObjectPooler_TierEquipmentPool : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
     Il2CppArray<::pha::game::ObjectPooler_EquipmentPool*>* equipmentPools;  // 0x18
 };
 

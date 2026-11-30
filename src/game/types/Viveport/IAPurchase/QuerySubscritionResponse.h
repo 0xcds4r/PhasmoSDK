@@ -28,12 +28,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_IAPurchase_Subscription_;
-struct System_String;
 
 struct alignas(8) Viveport_IAPurchase_QuerySubscritionResponse : ::pha::il2cpp::Il2CppObject {
     int32_t _statusCode_k__BackingField;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* _message_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _message_k__BackingField;  // 0x18
     ::pha::game::System_Collections_Generic_List_IAPurchase_Subscription_* _subscriptions_k__BackingField;  // 0x20
 };
 

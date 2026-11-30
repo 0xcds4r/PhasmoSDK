@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Text_Encoding;
 struct System_Xml_XmlNameTable;
 struct System_Xml_XmlNamespaceManager;
@@ -35,14 +34,14 @@ struct System_Xml_XmlNamespaceManager;
 struct alignas(8) System_Xml_XmlParserContext : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Xml_XmlNameTable* _nt;  // 0x10
     ::pha::game::System_Xml_XmlNamespaceManager* _nsMgr;  // 0x18
-    ::pha::game::System_String* _docTypeName;  // 0x20
-    ::pha::game::System_String* _pubId;  // 0x28
-    ::pha::game::System_String* _sysId;  // 0x30
-    ::pha::game::System_String* _internalSubset;  // 0x38
-    ::pha::game::System_String* _xmlLang;  // 0x40
+    ::pha::il2cpp::Il2CppString* _docTypeName;  // 0x20
+    ::pha::il2cpp::Il2CppString* _pubId;  // 0x28
+    ::pha::il2cpp::Il2CppString* _sysId;  // 0x30
+    ::pha::il2cpp::Il2CppString* _internalSubset;  // 0x38
+    ::pha::il2cpp::Il2CppString* _xmlLang;  // 0x40
     int32_t _xmlSpace;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::System_String* _baseURI;  // 0x50
+    ::pha::il2cpp::Il2CppString* _baseURI;  // 0x50
     ::pha::game::System_Text_Encoding* _encoding;  // 0x58
 };
 

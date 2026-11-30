@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_Camera__bool_;
-struct System_String;
 struct UnityEngine_Material;
 
 struct alignas(8) UnityStandardAssets_Water_PlanarReflection : ::pha::unity::MonoBehaviour {
@@ -36,7 +35,7 @@ struct alignas(8) UnityStandardAssets_Water_PlanarReflection : ::pha::unity::Mon
     bool reflectSkybox;  // 0x24
     uint8_t _pad_0x25[0x3];
     ::pha::unity::Color clearColor;  // 0x28
-    ::pha::game::System_String* reflectionSampler;  // 0x38
+    ::pha::il2cpp::Il2CppString* reflectionSampler;  // 0x38
     float clipPlaneOffset;  // 0x40
     ::pha::unity::Vector3 m_Oldpos;  // 0x44
     ::pha::unity::Camera* m_ReflectionCamera;  // 0x50

@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Data_DataError_ColumnError;
-struct System_String;
 
 struct alignas(8) System_Data_DataError : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _rowError;  // 0x10
+    ::pha::il2cpp::Il2CppString* _rowError;  // 0x10
     int32_t _count;  // 0x18
     uint8_t _pad_0x1c[0x4];
     Il2CppArray<::pha::game::System_Data_DataError_ColumnError*>* _errorList;  // 0x20

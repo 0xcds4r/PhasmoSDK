@@ -29,7 +29,6 @@ using il2cpp::Il2CppString;
 
 struct ES3Cloud;
 struct ES3Settings;
-struct System_String;
 
 struct alignas(8) ES3Cloud__Sync_d__20 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
@@ -37,8 +36,8 @@ struct alignas(8) ES3Cloud__Sync_d__20 : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* __2__current;  // 0x18
     ::pha::game::ES3Cloud* __4__this;  // 0x20
     ::pha::game::ES3Settings* settings;  // 0x28
-    ::pha::game::System_String* user;  // 0x30
-    ::pha::game::System_String* password;  // 0x38
+    ::pha::il2cpp::Il2CppString* user;  // 0x30
+    ::pha::il2cpp::Il2CppString* password;  // 0x38
 };
 
 static_assert(sizeof(ES3Cloud__Sync_d__20) == 0x40, "sizeof(ES3Cloud__Sync_d__20)");

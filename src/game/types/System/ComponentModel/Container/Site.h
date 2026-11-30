@@ -29,12 +29,11 @@ using il2cpp::Il2CppString;
 
 struct System_ComponentModel_Container;
 struct System_ComponentModel_IComponent;
-struct System_String;
 
 struct alignas(8) System_ComponentModel_Container_Site : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_ComponentModel_IComponent* component;  // 0x10
     ::pha::game::System_ComponentModel_Container* container;  // 0x18
-    ::pha::game::System_String* name;  // 0x20
+    ::pha::il2cpp::Il2CppString* name;  // 0x20
 };
 
 static_assert(sizeof(System_ComponentModel_Container_Site) == 0x28, "sizeof(System_ComponentModel_Container_Site)");

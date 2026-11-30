@@ -32,7 +32,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_ShaderTagId_;
-struct System_String;
 struct UnityEngine_Experimental_Rendering_Universal_RenderObjects_CustomCameraSettings;
 struct UnityEngine_Material;
 struct UnityEngine_Rendering_ProfilingSampler;
@@ -44,7 +43,7 @@ struct alignas(8) UnityEngine_Experimental_Rendering_Universal_RenderObjectsPass
     ::pha::game::UnityEngine_Rendering_FilteringSettings m_FilteringSettings;  // 0xe8
     uint8_t _pad_0x104[0x4];
     ::pha::game::UnityEngine_Experimental_Rendering_Universal_RenderObjects_CustomCameraSettings* m_CameraSettings;  // 0x108
-    ::pha::game::System_String* m_ProfilerTag;  // 0x110
+    ::pha::il2cpp::Il2CppString* m_ProfilerTag;  // 0x110
     ::pha::game::UnityEngine_Rendering_ProfilingSampler* m_ProfilingSampler;  // 0x118
     ::pha::game::UnityEngine_Material* _overrideMaterial_k__BackingField;  // 0x120
     int32_t _overrideMaterialPassIndex_k__BackingField;  // 0x128

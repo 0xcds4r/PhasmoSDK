@@ -30,7 +30,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Reflection_FieldInfo;
-struct System_String;
 struct System_Type;
 struct UnityEngine_InputSystem_InputActionState;
 
@@ -46,7 +45,7 @@ struct alignas(8) UnityEngine_InputSystem_InputActionRebindingExtensions_Paramet
     uint8_t _pad_0x34[0x4];
     ::pha::game::UnityEngine_InputSystem_InputBinding m_BindingMask;  // 0x38
     ::pha::game::System_Type* m_ObjectType;  // 0x90
-    ::pha::game::System_String* m_ParameterName;  // 0x98
+    ::pha::il2cpp::Il2CppString* m_ParameterName;  // 0x98
     bool m_MayBeInteraction;  // 0xa0
     bool m_MayBeProcessor;  // 0xa1
     bool m_MayBeComposite;  // 0xa2

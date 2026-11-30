@@ -32,12 +32,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__string_;
-struct System_String;
 struct VIVE_OpenXR_OpenXRHelper_xrEnumerateInstanceExtensionPropertiesDelegate;
 struct VIVE_OpenXR_OpenXRHelper_xrGetInstanceProcAddrDelegate;
 
 struct alignas(8) VIVE_OpenXR_Tracker_ViveXRTracker : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature {
-    Il2CppArray<::pha::game::System_String*>* s_UltimateTrackerProduct;  // 0x50
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* s_UltimateTrackerProduct;  // 0x50
     ::pha::game::System_Collections_Generic_Dictionary_string__string_* m_UltimateTrackerActionMap;  // 0x58
     ::pha::game::System_Collections_Generic_Dictionary_string__string_* m_UltimateTrackerPathMap;  // 0x60
     ::pha::game::System_Collections_Generic_Dictionary_string__string_* m_UltimateTrackerSerialMap;  // 0x68

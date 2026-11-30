@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct RootMotion_FinalIK_HitReactionVRIK;
-struct System_String;
 
 struct alignas(8) RootMotion_Demos_HitReactionVRIKTrigger : ::pha::unity::MonoBehaviour {
     ::pha::game::RootMotion_FinalIK_HitReactionVRIK* hitReaction;  // 0x20
     float hitForce;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_String* colliderName;  // 0x30
+    ::pha::il2cpp::Il2CppString* colliderName;  // 0x30
 };
 
 static_assert(sizeof(RootMotion_Demos_HitReactionVRIKTrigger) == 0x38, "sizeof(RootMotion_Demos_HitReactionVRIKTrigger)");

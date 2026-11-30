@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Security_Cryptography_RSAPKCS1SignatureDescription : ::pha::game::System_Security_Cryptography_SignatureDescription {
-    ::pha::game::System_String* _hashAlgorithm;  // 0x30
+    ::pha::il2cpp::Il2CppString* _hashAlgorithm;  // 0x30
 };
 
 static_assert(sizeof(System_Security_Cryptography_RSAPKCS1SignatureDescription) == 0x38, "sizeof(System_Security_Cryptography_RSAPKCS1SignatureDescription)");

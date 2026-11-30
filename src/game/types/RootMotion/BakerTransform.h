@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_AnimationCurve;
 
 struct alignas(8) RootMotion_BakerTransform : ::pha::il2cpp::Il2CppObject {
@@ -39,7 +38,7 @@ struct alignas(8) RootMotion_BakerTransform : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityEngine_AnimationCurve* rotY;  // 0x38
     ::pha::game::UnityEngine_AnimationCurve* rotZ;  // 0x40
     ::pha::game::UnityEngine_AnimationCurve* rotW;  // 0x48
-    ::pha::game::System_String* relativePath;  // 0x50
+    ::pha::il2cpp::Il2CppString* relativePath;  // 0x50
     bool recordPosition;  // 0x58
     uint8_t _pad_0x59[0x3];
     ::pha::unity::Vector3 relativePosition;  // 0x5c

@@ -29,13 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct FriendRoomInvite : ::pha::il2cpp::Il2CppObject {
     uint8_t _pad_0x10[0x8];
     ::pha::game::StoreSDKManager_PlatformInvite platformInvite;  // 0x18
-    ::pha::game::System_String* roomCode;  // 0x28
-    ::pha::game::System_String* region;  // 0x30
+    ::pha::il2cpp::Il2CppString* roomCode;  // 0x28
+    ::pha::il2cpp::Il2CppString* region;  // 0x30
     bool startedFetch;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("FriendRoomInvite");

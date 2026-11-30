@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Func_T__bool_;
-struct System_String;
 
 struct alignas(8) Doozy_Runtime_Common_CategoryNameGroup___c__DisplayClass23_0_T_ : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* category;  // 0x10
+    ::pha::il2cpp::Il2CppString* category;  // 0x10
     ::pha::game::System_Func_T__bool_* __9__0;  // 0x18
 };
 

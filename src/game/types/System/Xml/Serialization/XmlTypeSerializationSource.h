@@ -29,13 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Xml_Serialization_XmlTypeSerializationSource : ::pha::game::System_Xml_Serialization_SerializationSource {
-    ::pha::game::System_String* attributeOverridesHash;  // 0x28
+    ::pha::il2cpp::Il2CppString* attributeOverridesHash;  // 0x28
     ::pha::game::System_Type* type;  // 0x30
-    ::pha::game::System_String* rootHash;  // 0x38
+    ::pha::il2cpp::Il2CppString* rootHash;  // 0x38
 };
 
 static_assert(sizeof(System_Xml_Serialization_XmlTypeSerializationSource) == 0x40, "sizeof(System_Xml_Serialization_XmlTypeSerializationSource)");

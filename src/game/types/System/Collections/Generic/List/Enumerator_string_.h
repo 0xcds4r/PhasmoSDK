@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_T_;
-struct System_String;
 
 struct System_Collections_Generic_List_Enumerator_string_ {
     ::pha::game::System_Collections_Generic_List_T_* _list;  // 0x0
     int32_t _index;  // 0x8
     int32_t _version;  // 0xc
-    ::pha::game::System_String* _current;  // 0x10
+    ::pha::il2cpp::Il2CppString* _current;  // 0x10
 };
 
 static_assert(sizeof(System_Collections_Generic_List_Enumerator_string_) == 0x18, "sizeof(System_Collections_Generic_List_Enumerator_string_)");

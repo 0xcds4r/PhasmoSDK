@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_UIElements_StyleSheet;
 
 struct alignas(8) UnityEngine_UIElements_StyleSheet_ImportStruct : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityEngine_UIElements_StyleSheet* styleSheet;  // 0x10
-    Il2CppArray<::pha::game::System_String*>* mediaQueries;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* mediaQueries;  // 0x18
 };
 
 static_assert(sizeof(UnityEngine_UIElements_StyleSheet_ImportStruct) == 0x20, "sizeof(UnityEngine_UIElements_StyleSheet_ImportStruct)");

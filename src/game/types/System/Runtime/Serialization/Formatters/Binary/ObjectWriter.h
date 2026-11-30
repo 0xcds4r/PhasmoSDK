@@ -31,7 +31,6 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Hashtable;
 struct System_Collections_Queue;
-struct System_Object;
 struct System_Runtime_Remoting_Messaging_Header;
 struct System_Runtime_Serialization_Formatters_Binary_InternalFE;
 struct System_Runtime_Serialization_Formatters_Binary_SerObjectInfoInit;
@@ -42,7 +41,6 @@ struct System_Runtime_Serialization_ISurrogateSelector;
 struct System_Runtime_Serialization_ObjectIDGenerator;
 struct System_Runtime_Serialization_SerializationBinder;
 struct System_Runtime_Serialization_SerializationObjectManager;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ObjectWriter : ::pha::il2cpp::Il2CppObject {
@@ -55,13 +53,13 @@ struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ObjectWriter : 
     ::pha::game::System_Runtime_Serialization_Formatters_Binary___BinaryWriter* serWriter;  // 0x40
     ::pha::game::System_Runtime_Serialization_SerializationObjectManager* m_objectManager;  // 0x48
     int64_t topId;  // 0x50
-    ::pha::game::System_String* topName;  // 0x58
+    ::pha::il2cpp::Il2CppString* topName;  // 0x58
     Il2CppArray<::pha::game::System_Runtime_Remoting_Messaging_Header*>* headers;  // 0x60
     ::pha::game::System_Runtime_Serialization_Formatters_Binary_InternalFE* formatterEnums;  // 0x68
     ::pha::game::System_Runtime_Serialization_SerializationBinder* m_binder;  // 0x70
     ::pha::game::System_Runtime_Serialization_Formatters_Binary_SerObjectInfoInit* serObjectInfoInit;  // 0x78
     ::pha::game::System_Runtime_Serialization_IFormatterConverter* m_formatterConverter;  // 0x80
-    Il2CppArray<::pha::game::System_Object*>* crossAppDomainArray;  // 0x88
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* crossAppDomainArray;  // 0x88
     Il2CppObject* previousObj;  // 0x90
     int64_t previousId;  // 0x98
     ::pha::game::System_Type* previousType;  // 0xa0

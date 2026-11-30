@@ -29,11 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Animator;
 
 struct InteractEffects2_AnimatorSetTriggerAction : ::pha::game::InteractEffects2_InteractableAction {
-    ::pha::game::System_String* propertyName;  // 0x18
+    ::pha::il2cpp::Il2CppString* propertyName;  // 0x18
     ::pha::game::UnityEngine_Animator* animator;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("InteractEffects2.AnimatorSetTriggerAction");

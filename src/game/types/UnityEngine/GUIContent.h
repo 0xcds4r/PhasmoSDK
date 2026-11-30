@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Action;
-struct System_String;
 struct UnityEngine_Texture;
 
 struct alignas(8) UnityEngine_GUIContent : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_Text;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_Text;  // 0x10
     ::pha::game::UnityEngine_Texture* m_Image;  // 0x18
-    ::pha::game::System_String* m_Tooltip;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_Tooltip;  // 0x20
     ::pha::game::System_Action* OnTextChanged;  // 0x28
 };
 

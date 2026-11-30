@@ -28,19 +28,18 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_IDeserializable_;
-struct System_String;
 struct Unity_Services_CloudCode_Internal_Http_IDeserializable;
 
 struct alignas(8) Unity_Services_CloudCode_Internal_Models_BasicErrorResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Type_k__BackingField;  // 0x10
-    ::pha::game::System_String* _Title_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Type_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Title_k__BackingField;  // 0x18
     int32_t _Status_k__BackingField;  // 0x20
     uint8_t _pad_0x24[0x4];
     ::pha::game::Unity_Services_CloudCode_Internal_Http_IDeserializable* _RequestId_k__BackingField;  // 0x28
     int32_t _Code_k__BackingField;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_String* _Detail_k__BackingField;  // 0x38
-    ::pha::game::System_String* _Instance_k__BackingField;  // 0x40
+    ::pha::il2cpp::Il2CppString* _Detail_k__BackingField;  // 0x38
+    ::pha::il2cpp::Il2CppString* _Instance_k__BackingField;  // 0x40
     ::pha::game::System_Collections_Generic_List_IDeserializable_* _Details_k__BackingField;  // 0x48
 };
 

@@ -28,14 +28,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_IO_Compression_ZipArchive;
-struct System_String;
 
 struct alignas(8) Recognissimo_Utils_ZipExtractor__Extract_d__0 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppObject* __2__current;  // 0x18
     ::pha::game::System_IO_Compression_ZipArchive* archive;  // 0x20
-    ::pha::game::System_String* extractPath;  // 0x28
+    ::pha::il2cpp::Il2CppString* extractPath;  // 0x28
 };
 
 static_assert(sizeof(Recognissimo_Utils_ZipExtractor__Extract_d__0) == 0x30, "sizeof(Recognissimo_Utils_ZipExtractor__Extract_d__0)");

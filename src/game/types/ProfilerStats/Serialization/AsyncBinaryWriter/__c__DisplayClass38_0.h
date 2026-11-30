@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ProfilerStats_Serialization_AsyncBinaryWriter;
-struct System_String;
 
 struct ProfilerStats_Serialization_AsyncBinaryWriter___c__DisplayClass38_0 {
-    ::pha::game::System_String* value;  // 0x0
+    ::pha::il2cpp::Il2CppString* value;  // 0x0
     ::pha::game::ProfilerStats_Serialization_AsyncBinaryWriter* __4__this;  // 0x8
 };
 

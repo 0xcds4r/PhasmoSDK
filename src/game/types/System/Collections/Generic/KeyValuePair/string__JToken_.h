@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Newtonsoft_Json_Linq_JToken;
-struct System_String;
 
 struct System_Collections_Generic_KeyValuePair_string__JToken_ {
-    ::pha::game::System_String* key;  // 0x0
+    ::pha::il2cpp::Il2CppString* key;  // 0x0
     ::pha::game::Newtonsoft_Json_Linq_JToken* value;  // 0x8
 };
 

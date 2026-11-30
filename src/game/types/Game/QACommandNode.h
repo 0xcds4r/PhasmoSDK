@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_QACommandNode_;
-struct System_String;
 
 struct QACommandNode : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_List_QACommandNode_* _children;  // 0x10
-    ::pha::game::System_String* _command;  // 0x18
+    ::pha::il2cpp::Il2CppString* _command;  // 0x18
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("QACommandNode");
         return klass;

@@ -29,11 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) UnityEngine_ResourceRequest : ::pha::game::UnityEngine_AsyncOperation {
-    ::pha::game::System_String* m_Path;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_Path;  // 0x20
     ::pha::game::System_Type* m_Type;  // 0x28
 };
 

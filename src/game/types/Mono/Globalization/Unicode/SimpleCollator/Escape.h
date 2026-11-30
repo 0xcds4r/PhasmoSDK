@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Mono_Globalization_Unicode_SimpleCollator_Escape : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Source;  // 0x10
+    ::pha::il2cpp::Il2CppString* Source;  // 0x10
     int32_t Index;  // 0x18
     int32_t Start;  // 0x1c
     int32_t End;  // 0x20

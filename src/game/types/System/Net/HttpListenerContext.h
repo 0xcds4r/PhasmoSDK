@@ -32,14 +32,13 @@ struct System_Net_HttpListener;
 struct System_Net_HttpListenerRequest;
 struct System_Net_HttpListenerResponse;
 struct System_Security_Principal_IPrincipal;
-struct System_String;
 
 struct alignas(8) System_Net_HttpListenerContext : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Net_HttpListenerRequest* request;  // 0x10
     ::pha::game::System_Net_HttpListenerResponse* response;  // 0x18
     ::pha::game::System_Security_Principal_IPrincipal* user;  // 0x20
     ::pha::game::System_Net_HttpConnection* cnc;  // 0x28
-    ::pha::game::System_String* error;  // 0x30
+    ::pha::il2cpp::Il2CppString* error;  // 0x30
     int32_t err_status;  // 0x38
     uint8_t _pad_0x3c[0x4];
     ::pha::game::System_Net_HttpListener* Listener;  // 0x40

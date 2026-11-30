@@ -27,22 +27,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Net_CookieTokenizer : ::pha::il2cpp::Il2CppObject {
     bool m_eofCookie;  // 0x10
     uint8_t _pad_0x11[0x3];
     int32_t m_index;  // 0x14
     int32_t m_length;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_String* m_name;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_name;  // 0x20
     bool m_quoted;  // 0x28
     uint8_t _pad_0x29[0x3];
     int32_t m_start;  // 0x2c
     int32_t m_token;  // 0x30
     int32_t m_tokenLength;  // 0x34
-    ::pha::game::System_String* m_tokenStream;  // 0x38
-    ::pha::game::System_String* m_value;  // 0x40
+    ::pha::il2cpp::Il2CppString* m_tokenStream;  // 0x38
+    ::pha::il2cpp::Il2CppString* m_value;  // 0x40
 };
 
 static_assert(sizeof(System_Net_CookieTokenizer) == 0x48, "sizeof(System_Net_CookieTokenizer)");

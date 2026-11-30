@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_CloudSave_Internal_Models_FileStorageSetupDetails : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _OrganizationId_k__BackingField;  // 0x10
-    ::pha::game::System_String* _ProjectName_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _OrganizationId_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _ProjectName_k__BackingField;  // 0x18
 };
 
 static_assert(sizeof(Unity_Services_CloudSave_Internal_Models_FileStorageSetupDetails) == 0x20, "sizeof(Unity_Services_CloudSave_Internal_Models_FileStorageSetupDetails)");

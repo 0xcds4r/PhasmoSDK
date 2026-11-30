@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_CloudCode_CloudCodeSettings : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::System_String* cloudCodeDebugServerPort;  // 0x18
+    ::pha::il2cpp::Il2CppString* cloudCodeDebugServerPort;  // 0x18
     bool cloudCodeDebuggerEnabled;  // 0x20
     uint8_t _tail_0x21[0x7];
 };

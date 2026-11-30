@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Doozy_Runtime_Nody_FlowNodeExtensions___c__DisplayClass2_0_T_ : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* portId;  // 0x10
+    ::pha::il2cpp::Il2CppString* portId;  // 0x10
 };
 
 static_assert(sizeof(Doozy_Runtime_Nody_FlowNodeExtensions___c__DisplayClass2_0_T_) == 0x18, "sizeof(Doozy_Runtime_Nody_FlowNodeExtensions___c__DisplayClass2_0_T_)");

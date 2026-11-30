@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_ComponentModel_DisplayNameAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* _DisplayNameValue_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _DisplayNameValue_k__BackingField;  // 0x10
 };
 
 static_assert(sizeof(System_ComponentModel_DisplayNameAttribute) == 0x18, "sizeof(System_ComponentModel_DisplayNameAttribute)");

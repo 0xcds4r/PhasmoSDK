@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Doozy_Runtime_Nody_FlowGraph___c__DisplayClass100_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* nodeName;  // 0x10
+    ::pha::il2cpp::Il2CppString* nodeName;  // 0x10
 };
 
 static_assert(sizeof(Doozy_Runtime_Nody_FlowGraph___c__DisplayClass100_0) == 0x18, "sizeof(Doozy_Runtime_Nody_FlowGraph___c__DisplayClass100_0)");

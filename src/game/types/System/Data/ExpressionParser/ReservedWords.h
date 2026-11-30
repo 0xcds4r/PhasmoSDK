@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Data_ExpressionParser_ReservedWords : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _word;  // 0x10
+    ::pha::il2cpp::Il2CppString* _word;  // 0x10
     int32_t _token;  // 0x18
     int32_t _op;  // 0x1c
 };

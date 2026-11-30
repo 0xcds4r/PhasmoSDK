@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 struct System_Xml_Serialization_XmlAttributes;
 
 struct alignas(8) System_Xml_Serialization_XmlReflectionMember : ::pha::il2cpp::Il2CppObject {
     bool isReturnValue;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_String* memberName;  // 0x18
+    ::pha::il2cpp::Il2CppString* memberName;  // 0x18
     ::pha::game::System_Type* memberType;  // 0x20
     ::pha::game::System_Xml_Serialization_XmlAttributes* xmlAttributes;  // 0x28
     ::pha::game::System_Type* declaringType;  // 0x30

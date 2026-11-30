@@ -29,16 +29,15 @@ using il2cpp::Il2CppString;
 
 struct RebindActionUI_InteractiveRebindEvent;
 struct RebindActionUI_UpdateBindingUIEvent;
-struct System_String;
 struct TMPro_TMP_Text;
 struct UnityEngine_InputSystem_InputActionRebindingExtensions_RebindingOperation;
 struct UnityEngine_InputSystem_InputActionReference;
 struct UnityEngine_UI_Image;
 
 struct RebindActionUI : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::System_String*>* excludedPaths;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* excludedPaths;  // 0x20
     ::pha::game::UnityEngine_InputSystem_InputActionReference* m_Action;  // 0x28
-    ::pha::game::System_String* m_BindingId;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_BindingId;  // 0x30
     int32_t m_DisplayStringOptions;  // 0x38
     uint8_t _pad_0x3c[0x4];
     ::pha::game::TMPro_TMP_Text* m_ActionLabel;  // 0x40

@@ -29,7 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_PositionInfo;
 struct System_Xml_Schema_SchemaBuilder;
 struct System_Xml_Schema_SchemaInfo;
@@ -66,7 +65,7 @@ struct alignas(8) System_Xml_Schema_Parser : ::pha::il2cpp::Il2CppObject {
     uint8_t _pad_0x81[0x7];
     ::pha::game::System_Xml_XmlNode* parentNode;  // 0x88
     ::pha::game::System_Xml_XmlNamespaceManager* annotationNSManager;  // 0x90
-    ::pha::game::System_String* xmlns;  // 0x98
+    ::pha::il2cpp::Il2CppString* xmlns;  // 0x98
     ::pha::game::System_Xml_XmlCharType xmlCharType;  // 0xa0
 };
 

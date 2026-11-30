@@ -29,20 +29,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) CullingSystem_Scripts_CullingSystemSettings : ::pha::game::UnityEngine_ScriptableObject {
     float _minScreenRectSize;  // 0x18
     float _minPortalAngle;  // 0x1c
     float _minDistanceToPortal;  // 0x20
     float _portalPropVisibilityScale;  // 0x24
-    Il2CppArray<::pha::game::System_String*>* _structuralNames;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _structuralNames;  // 0x28
     Il2CppArray<int32_t>* _structuralLayers;  // 0x30
-    ::pha::game::System_String* _structureContains;  // 0x38
-    ::pha::game::System_String* _propContains;  // 0x40
-    Il2CppArray<::pha::game::System_String*>* _excludePaths;  // 0x48
-    Il2CppArray<::pha::game::System_String*>* _includeNames;  // 0x50
-    Il2CppArray<::pha::game::System_String*>* _excludeNames;  // 0x58
+    ::pha::il2cpp::Il2CppString* _structureContains;  // 0x38
+    ::pha::il2cpp::Il2CppString* _propContains;  // 0x40
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _excludePaths;  // 0x48
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _includeNames;  // 0x50
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _excludeNames;  // 0x58
 };
 
 static_assert(sizeof(CullingSystem_Scripts_CullingSystemSettings) == 0x60, "sizeof(CullingSystem_Scripts_CullingSystemSettings)");

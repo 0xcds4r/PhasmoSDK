@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_Linq_XDeclaration : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _version;  // 0x10
-    ::pha::game::System_String* _encoding;  // 0x18
-    ::pha::game::System_String* _standalone;  // 0x20
+    ::pha::il2cpp::Il2CppString* _version;  // 0x10
+    ::pha::il2cpp::Il2CppString* _encoding;  // 0x18
+    ::pha::il2cpp::Il2CppString* _standalone;  // 0x20
 };
 
 static_assert(sizeof(System_Xml_Linq_XDeclaration) == 0x28, "sizeof(System_Xml_Linq_XDeclaration)");

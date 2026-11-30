@@ -29,12 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_XmlSqlBinaryReader_NamespaceDecl;
 
 struct alignas(8) System_Xml_XmlSqlBinaryReader_ElemInfo : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Xml_XmlSqlBinaryReader_QName name;  // 0x10
-    ::pha::game::System_String* xmlLang;  // 0x28
+    ::pha::il2cpp::Il2CppString* xmlLang;  // 0x28
     int32_t xmlSpace;  // 0x30
     bool xmlspacePreserve;  // 0x34
     uint8_t _pad_0x35[0x3];

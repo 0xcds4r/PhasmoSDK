@@ -27,16 +27,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_CloudSave_Internal_Models_ConflictErrorResponseData;
 
 struct alignas(8) Unity_Services_CloudSave_Internal_Models_ConflictErrorResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Type_k__BackingField;  // 0x10
-    ::pha::game::System_String* _Title_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Type_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Title_k__BackingField;  // 0x18
     int32_t _Status_k__BackingField;  // 0x20
     int32_t _Code_k__BackingField;  // 0x24
-    ::pha::game::System_String* _Detail_k__BackingField;  // 0x28
-    ::pha::game::System_String* _Instance_k__BackingField;  // 0x30
+    ::pha::il2cpp::Il2CppString* _Detail_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _Instance_k__BackingField;  // 0x30
     ::pha::game::Unity_Services_CloudSave_Internal_Models_ConflictErrorResponseData* _Data_k__BackingField;  // 0x38
 };
 

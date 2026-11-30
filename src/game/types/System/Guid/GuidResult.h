@@ -30,15 +30,14 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Exception;
-struct System_String;
 
 struct alignas(8) System_Guid_GuidResult : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Guid _parsedGuid;  // 0x10
     int32_t _throwStyle;  // 0x20
     int32_t _failure;  // 0x24
-    ::pha::game::System_String* _failureMessageID;  // 0x28
+    ::pha::il2cpp::Il2CppString* _failureMessageID;  // 0x28
     Il2CppObject* _failureMessageFormatArgument;  // 0x30
-    ::pha::game::System_String* _failureArgumentName;  // 0x38
+    ::pha::il2cpp::Il2CppString* _failureArgumentName;  // 0x38
     ::pha::game::System_Exception* _innerException;  // 0x40
 };
 

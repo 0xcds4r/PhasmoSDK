@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct VoiceRecognitionUI_VRUIButton {
-    ::pha::game::System_String* localisationKey;  // 0x0
+    ::pha::il2cpp::Il2CppString* localisationKey;  // 0x0
     int32_t questionType;  // 0x8
     int32_t wishType;  // 0xc
     int32_t page;  // 0x10

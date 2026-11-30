@@ -29,12 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialPropertyBlockHelper;
 
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_ColorMaterialPropertyAffordanceReceiver : ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Primitives_ColorAffordanceReceiver {
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialPropertyBlockHelper* m_MaterialPropertyBlockHelper;  // 0xb0
-    ::pha::game::System_String* m_ColorPropertyName;  // 0xb8
+    ::pha::il2cpp::Il2CppString* m_ColorPropertyName;  // 0xb8
     int32_t m_ColorProperty;  // 0xc0
     uint8_t _tail_0xc4[0x4];
 };

@@ -29,14 +29,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Properties_PropertyGetter_TContainer__TValue_;
 struct Unity_Properties_PropertySetter_TContainer__TValue_;
 
 struct alignas(8) Unity_Properties_DelegateProperty_TContainer__TValue_ : ::pha::game::Unity_Properties_Property_TContainer__TValue_ {
     ::pha::game::Unity_Properties_PropertyGetter_TContainer__TValue_* m_Getter;  // 0x18
     ::pha::game::Unity_Properties_PropertySetter_TContainer__TValue_* m_Setter;  // 0x20
-    ::pha::game::System_String* _Name_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x28
 };
 
 static_assert(sizeof(Unity_Properties_DelegateProperty_TContainer__TValue_) == 0x30, "sizeof(Unity_Properties_DelegateProperty_TContainer__TValue_)");

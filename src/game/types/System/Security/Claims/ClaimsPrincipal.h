@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_ClaimsIdentity_;
-struct System_String;
 
 struct alignas(8) System_Security_Claims_ClaimsPrincipal : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_version;  // 0x10
-    ::pha::game::System_String* m_serializedClaimsIdentities;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_version;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_serializedClaimsIdentities;  // 0x18
     ::pha::game::System_Collections_Generic_List_ClaimsIdentity_* m_identities;  // 0x20
 };
 

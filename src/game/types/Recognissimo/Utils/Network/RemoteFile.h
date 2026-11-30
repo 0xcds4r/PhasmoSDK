@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct Recognissimo_Utils_Network_RemoteFile {
-    ::pha::game::System_String* url;  // 0x0
-    ::pha::game::System_String* version;  // 0x8
+    ::pha::il2cpp::Il2CppString* url;  // 0x0
+    ::pha::il2cpp::Il2CppString* version;  // 0x8
 };
 
 static_assert(sizeof(Recognissimo_Utils_Network_RemoteFile) == 0x10, "sizeof(Recognissimo_Utils_Network_RemoteFile)");

@@ -31,12 +31,11 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Hashtable;
 struct System_Collections_Stack;
-struct System_String;
 struct System_Xml_Schema_XmlSchema;
 struct System_Xml_Schema_XmlSchemaObjectTable;
 
 struct alignas(8) System_Xml_Schema_Compiler : ::pha::game::System_Xml_Schema_BaseProcessor {
-    ::pha::game::System_String* restrictionErrorMsg;  // 0x40
+    ::pha::il2cpp::Il2CppString* restrictionErrorMsg;  // 0x40
     ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* attributes;  // 0x48
     ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* attributeGroups;  // 0x50
     ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* elements;  // 0x58

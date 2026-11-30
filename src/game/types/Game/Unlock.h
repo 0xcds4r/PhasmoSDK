@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Sprite;
 
 struct Unlock : ::pha::il2cpp::Il2CppObject {
     int32_t unlockType;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::UnityEngine_Sprite* unlockImage;  // 0x18
-    ::pha::game::System_String* unlockName;  // 0x20
+    ::pha::il2cpp::Il2CppString* unlockName;  // 0x20
 };
 
 static_assert(offsetof(Unlock, unlockType) == 0x10, "Unlock.unlockType");

@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct Internal_Cryptography_Pal_CertificateData_AlgorithmIdentifier {
-    ::pha::game::System_String* AlgorithmId;  // 0x0
+    ::pha::il2cpp::Il2CppString* AlgorithmId;  // 0x0
     Il2CppArray<uint8_t>* Parameters;  // 0x8
 };
 

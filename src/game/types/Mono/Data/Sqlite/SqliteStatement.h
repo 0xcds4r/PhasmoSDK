@@ -31,18 +31,17 @@ struct Mono_Data_Sqlite_SQLiteBase;
 struct Mono_Data_Sqlite_SqliteCommand;
 struct Mono_Data_Sqlite_SqliteParameter;
 struct Mono_Data_Sqlite_SqliteStatementHandle;
-struct System_String;
 
 struct alignas(8) Mono_Data_Sqlite_SqliteStatement : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Mono_Data_Sqlite_SQLiteBase* _sql;  // 0x10
-    ::pha::game::System_String* _sqlStatement;  // 0x18
+    ::pha::il2cpp::Il2CppString* _sqlStatement;  // 0x18
     ::pha::game::Mono_Data_Sqlite_SqliteStatementHandle* _sqlite_stmt;  // 0x20
     int32_t _unnamedParameters;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    Il2CppArray<::pha::game::System_String*>* _paramNames;  // 0x30
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _paramNames;  // 0x30
     Il2CppArray<::pha::game::Mono_Data_Sqlite_SqliteParameter*>* _paramValues;  // 0x38
     ::pha::game::Mono_Data_Sqlite_SqliteCommand* _command;  // 0x40
-    Il2CppArray<::pha::game::System_String*>* _types;  // 0x48
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _types;  // 0x48
 };
 
 static_assert(sizeof(Mono_Data_Sqlite_SqliteStatement) == 0x50, "sizeof(Mono_Data_Sqlite_SqliteStatement)");

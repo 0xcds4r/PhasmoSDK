@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Linq_Expressions_LabelTarget : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Name_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x10
     ::pha::game::System_Type* _Type_k__BackingField;  // 0x18
 };
 

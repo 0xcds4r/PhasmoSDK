@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Runtime_InteropServices_DllImportAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* _val;  // 0x10
-    ::pha::game::System_String* EntryPoint;  // 0x18
+    ::pha::il2cpp::Il2CppString* _val;  // 0x10
+    ::pha::il2cpp::Il2CppString* EntryPoint;  // 0x18
     int32_t CharSet;  // 0x20
     bool SetLastError;  // 0x24
     bool ExactSpelling;  // 0x25

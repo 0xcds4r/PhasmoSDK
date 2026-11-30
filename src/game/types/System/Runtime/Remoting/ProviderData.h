@@ -29,12 +29,11 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Hashtable;
 struct System_Collections_IList;
-struct System_String;
 
 struct alignas(8) System_Runtime_Remoting_ProviderData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Ref;  // 0x10
-    ::pha::game::System_String* Type;  // 0x18
-    ::pha::game::System_String* Id;  // 0x20
+    ::pha::il2cpp::Il2CppString* Ref;  // 0x10
+    ::pha::il2cpp::Il2CppString* Type;  // 0x18
+    ::pha::il2cpp::Il2CppString* Id;  // 0x20
     ::pha::game::System_Collections_Hashtable* CustomProperties;  // 0x28
     ::pha::game::System_Collections_IList* CustomData;  // 0x30
 };

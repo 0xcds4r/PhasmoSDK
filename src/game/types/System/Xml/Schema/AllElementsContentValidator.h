@@ -30,12 +30,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Hashtable;
-struct System_Object;
 struct System_Xml_Schema_BitSet;
 
 struct alignas(8) System_Xml_Schema_AllElementsContentValidator : ::pha::game::System_Xml_Schema_ContentValidator {
     ::pha::game::System_Collections_Hashtable* elements;  // 0x18
-    Il2CppArray<::pha::game::System_Object*>* particles;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* particles;  // 0x20
     ::pha::game::System_Xml_Schema_BitSet* isRequired;  // 0x28
     int32_t countRequired;  // 0x30
     uint8_t _tail_0x34[0x4];

@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) VIVE_OpenXR_Toolkits_Anchor_AnchorManager_Anchor : ::pha::game::VIVE_OpenXR_Feature_Space {
-    ::pha::game::System_String* name;  // 0x20
+    ::pha::il2cpp::Il2CppString* name;  // 0x20
 };
 
 static_assert(sizeof(VIVE_OpenXR_Toolkits_Anchor_AnchorManager_Anchor) == 0x28, "sizeof(VIVE_OpenXR_Toolkits_Anchor_AnchorManager_Anchor)");

@@ -30,18 +30,17 @@ using il2cpp::Il2CppString;
 struct System_Collections_Generic_List_ModifierSpec_;
 struct System_Collections_Generic_List_TypeIdentifier_;
 struct System_Collections_Generic_List_TypeSpec_;
-struct System_String;
 struct System_TypeIdentifier;
 
 struct alignas(8) System_TypeSpec : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_TypeIdentifier* name;  // 0x10
-    ::pha::game::System_String* assembly_name;  // 0x18
+    ::pha::il2cpp::Il2CppString* assembly_name;  // 0x18
     ::pha::game::System_Collections_Generic_List_TypeIdentifier_* nested;  // 0x20
     ::pha::game::System_Collections_Generic_List_TypeSpec_* generic_params;  // 0x28
     ::pha::game::System_Collections_Generic_List_ModifierSpec_* modifier_spec;  // 0x30
     bool is_byref;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::game::System_String* display_fullname;  // 0x40
+    ::pha::il2cpp::Il2CppString* display_fullname;  // 0x40
 };
 
 static_assert(sizeof(System_TypeSpec) == 0x48, "sizeof(System_TypeSpec)");

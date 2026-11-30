@@ -27,14 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_InputSystem_InputActionMap_BindingOverrideJson : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* action;  // 0x10
-    ::pha::game::System_String* id;  // 0x18
-    ::pha::game::System_String* path;  // 0x20
-    ::pha::game::System_String* interactions;  // 0x28
-    ::pha::game::System_String* processors;  // 0x30
+    ::pha::il2cpp::Il2CppString* action;  // 0x10
+    ::pha::il2cpp::Il2CppString* id;  // 0x18
+    ::pha::il2cpp::Il2CppString* path;  // 0x20
+    ::pha::il2cpp::Il2CppString* interactions;  // 0x28
+    ::pha::il2cpp::Il2CppString* processors;  // 0x30
 };
 
 static_assert(sizeof(UnityEngine_InputSystem_InputActionMap_BindingOverrideJson) == 0x38, "sizeof(UnityEngine_InputSystem_InputActionMap_BindingOverrideJson)");

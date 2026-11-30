@@ -28,12 +28,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Mono_Data_Sqlite_SqliteKeyReader_KeyQuery;
-struct System_String;
 
 struct alignas(8) Mono_Data_Sqlite_SqliteKeyReader_KeyInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* databaseName;  // 0x10
-    ::pha::game::System_String* tableName;  // 0x18
-    ::pha::game::System_String* columnName;  // 0x20
+    ::pha::il2cpp::Il2CppString* databaseName;  // 0x10
+    ::pha::il2cpp::Il2CppString* tableName;  // 0x18
+    ::pha::il2cpp::Il2CppString* columnName;  // 0x20
     int32_t database;  // 0x28
     int32_t rootPage;  // 0x2c
     int32_t cursor;  // 0x30

@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_UI_Collections_IndexedSet_ICanvasElement_;
 
 struct alignas(8) UnityEngine_UI_CanvasUpdateRegistry : ::pha::il2cpp::Il2CppObject {
     bool m_PerformingLayoutUpdate;  // 0x10
     bool m_PerformingGraphicUpdate;  // 0x11
     uint8_t _pad_0x12[0x6];
-    Il2CppArray<::pha::game::System_String*>* m_CanvasUpdateProfilerStrings;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_CanvasUpdateProfilerStrings;  // 0x18
     ::pha::game::UnityEngine_UI_Collections_IndexedSet_ICanvasElement_* m_LayoutRebuildQueue;  // 0x20
     ::pha::game::UnityEngine_UI_Collections_IndexedSet_ICanvasElement_* m_GraphicRebuildQueue;  // 0x28
 };

@@ -31,11 +31,10 @@ using il2cpp::Il2CppString;
 
 struct System_Action_DropdownMenuAction_;
 struct System_Func_DropdownMenuAction__DropdownMenuAction_Status_;
-struct System_String;
 struct UnityEngine_UIElements_DropdownMenuEventInfo;
 
 struct alignas(8) UnityEngine_UIElements_DropdownMenuAction : ::pha::game::UnityEngine_UIElements_DropdownMenuItem {
-    ::pha::game::System_String* _name_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _name_k__BackingField;  // 0x10
     int32_t _status_k__BackingField;  // 0x18
     uint8_t _pad_0x1c[0x4];
     ::pha::game::UnityEngine_UIElements_DropdownMenuEventInfo* _eventInfo_k__BackingField;  // 0x20

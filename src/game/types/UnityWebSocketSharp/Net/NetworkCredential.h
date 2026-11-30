@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityWebSocketSharp_Net_NetworkCredential : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _domain;  // 0x10
-    ::pha::game::System_String* _password;  // 0x18
-    ::pha::game::System_String* _username;  // 0x20
+    ::pha::il2cpp::Il2CppString* _domain;  // 0x10
+    ::pha::il2cpp::Il2CppString* _password;  // 0x18
+    ::pha::il2cpp::Il2CppString* _username;  // 0x20
 };
 
 static_assert(sizeof(UnityWebSocketSharp_Net_NetworkCredential) == 0x28, "sizeof(UnityWebSocketSharp_Net_NetworkCredential)");

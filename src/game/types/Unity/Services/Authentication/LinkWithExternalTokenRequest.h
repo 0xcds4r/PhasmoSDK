@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Authentication_LinkWithExternalTokenRequest : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* IdProvider;  // 0x10
-    ::pha::game::System_String* Token;  // 0x18
+    ::pha::il2cpp::Il2CppString* IdProvider;  // 0x10
+    ::pha::il2cpp::Il2CppString* Token;  // 0x18
     bool ForceLink;  // 0x20
     uint8_t _tail_0x21[0x7];
 };

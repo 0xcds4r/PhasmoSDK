@@ -29,7 +29,6 @@ using il2cpp::Il2CppString;
 
 struct System_Net_HttpWebRequest;
 struct System_Net_WebHeaderCollection;
-struct System_String;
 struct System_Uri;
 struct System_Version;
 
@@ -43,8 +42,8 @@ struct alignas(8) System_Net_WebConnectionTunnel : ::pha::il2cpp::Il2CppObject {
     uint8_t _pad_0x2e[0x2];
     int32_t _StatusCode_k__BackingField;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_String* _StatusDescription_k__BackingField;  // 0x38
-    Il2CppArray<::pha::game::System_String*>* _Challenge_k__BackingField;  // 0x40
+    ::pha::il2cpp::Il2CppString* _StatusDescription_k__BackingField;  // 0x38
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _Challenge_k__BackingField;  // 0x40
     ::pha::game::System_Net_WebHeaderCollection* _Headers_k__BackingField;  // 0x48
     ::pha::game::System_Version* _ProxyVersion_k__BackingField;  // 0x50
     Il2CppArray<uint8_t>* _Data_k__BackingField;  // 0x58

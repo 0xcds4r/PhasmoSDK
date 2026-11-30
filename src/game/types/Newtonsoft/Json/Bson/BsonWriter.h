@@ -30,12 +30,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Newtonsoft_Json_Bson_BsonToken;
-struct System_String;
 
 struct alignas(8) Newtonsoft_Json_Bson_BsonWriter : ::pha::game::Newtonsoft_Json_JsonWriter {
     ::pha::game::Newtonsoft_Json_Bson_BsonToken* _root;  // 0x60
     ::pha::game::Newtonsoft_Json_Bson_BsonToken* _parent;  // 0x68
-    ::pha::game::System_String* _propertyName;  // 0x70
+    ::pha::il2cpp::Il2CppString* _propertyName;  // 0x70
 };
 
 static_assert(sizeof(Newtonsoft_Json_Bson_BsonWriter) == 0x78, "sizeof(Newtonsoft_Json_Bson_BsonWriter)");

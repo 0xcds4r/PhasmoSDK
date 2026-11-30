@@ -31,18 +31,17 @@ struct Photon_Realtime_Region;
 struct System_Action_RegionHandler_;
 struct System_Collections_Generic_List_RegionPinger_;
 struct System_Collections_Generic_List_Region_;
-struct System_String;
 
 struct alignas(8) Photon_Realtime_RegionHandler : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_List_Region_* _EnabledRegions_k__BackingField;  // 0x10
-    ::pha::game::System_String* availableRegionCodes;  // 0x18
+    ::pha::il2cpp::Il2CppString* availableRegionCodes;  // 0x18
     ::pha::game::Photon_Realtime_Region* bestRegionCache;  // 0x20
     ::pha::game::System_Collections_Generic_List_RegionPinger_* pingerList;  // 0x28
     ::pha::game::System_Action_RegionHandler_* onCompleteCall;  // 0x30
     int32_t previousPing;  // 0x38
     bool _IsPinging_k__BackingField;  // 0x3c
     uint8_t _pad_0x3d[0x3];
-    ::pha::game::System_String* previousSummaryProvided;  // 0x40
+    ::pha::il2cpp::Il2CppString* previousSummaryProvided;  // 0x40
     bool _Aborted_k__BackingField;  // 0x48
     uint8_t _tail_0x49[0x7];
 };

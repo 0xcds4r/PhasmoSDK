@@ -28,14 +28,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Linq_Expressions_Interpreter_Instruction;
-struct System_String;
 
 struct alignas(8) System_Linq_Expressions_Interpreter_InstructionList_DebugView_InstructionView : ::pha::il2cpp::Il2CppObject {
     int32_t _index;  // 0x10
     int32_t _stackDepth;  // 0x14
     int32_t _continuationsDepth;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_String* _name;  // 0x20
+    ::pha::il2cpp::Il2CppString* _name;  // 0x20
     ::pha::game::System_Linq_Expressions_Interpreter_Instruction* _instruction;  // 0x28
 };
 

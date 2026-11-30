@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_GUIStyleState;
 struct UnityEngine_RectOffset;
 
@@ -45,7 +44,7 @@ struct alignas(8) UnityEngine_GUIStyle : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityEngine_RectOffset* m_Padding;  // 0x60
     ::pha::game::UnityEngine_RectOffset* m_Margin;  // 0x68
     ::pha::game::UnityEngine_RectOffset* m_Overflow;  // 0x70
-    ::pha::game::System_String* m_Name;  // 0x78
+    ::pha::il2cpp::Il2CppString* m_Name;  // 0x78
 };
 
 static_assert(sizeof(UnityEngine_GUIStyle) == 0x80, "sizeof(UnityEngine_GUIStyle)");

@@ -32,7 +32,6 @@ using il2cpp::Il2CppString;
 
 struct System_IO_Stream;
 struct System_Net_WebHeaderCollection;
-struct System_String;
 struct System_Uri;
 
 struct alignas(8) System_Net_FtpWebResponse : ::pha::game::System_Net_WebResponse {
@@ -41,12 +40,12 @@ struct alignas(8) System_Net_FtpWebResponse : ::pha::game::System_Net_WebRespons
     ::pha::game::System_Uri* _responseUri;  // 0x30
     int32_t _statusCode;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_String* _statusLine;  // 0x40
+    ::pha::il2cpp::Il2CppString* _statusLine;  // 0x40
     ::pha::game::System_Net_WebHeaderCollection* _ftpRequestHeaders;  // 0x48
     ::pha::game::System_DateTime _lastModified;  // 0x50
-    ::pha::game::System_String* _bannerMessage;  // 0x58
-    ::pha::game::System_String* _welcomeMessage;  // 0x60
-    ::pha::game::System_String* _exitMessage;  // 0x68
+    ::pha::il2cpp::Il2CppString* _bannerMessage;  // 0x58
+    ::pha::il2cpp::Il2CppString* _welcomeMessage;  // 0x60
+    ::pha::il2cpp::Il2CppString* _exitMessage;  // 0x68
 };
 
 static_assert(sizeof(System_Net_FtpWebResponse) == 0x70, "sizeof(System_Net_FtpWebResponse)");

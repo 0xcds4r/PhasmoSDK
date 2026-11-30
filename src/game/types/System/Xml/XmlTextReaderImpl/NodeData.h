@@ -29,16 +29,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_XmlTextReaderImpl_NodeData : ::pha::il2cpp::Il2CppObject {
     int32_t type;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* localName;  // 0x18
-    ::pha::game::System_String* prefix;  // 0x20
-    ::pha::game::System_String* ns;  // 0x28
-    ::pha::game::System_String* nameWPrefix;  // 0x30
-    ::pha::game::System_String* value;  // 0x38
+    ::pha::il2cpp::Il2CppString* localName;  // 0x18
+    ::pha::il2cpp::Il2CppString* prefix;  // 0x20
+    ::pha::il2cpp::Il2CppString* ns;  // 0x28
+    ::pha::il2cpp::Il2CppString* nameWPrefix;  // 0x30
+    ::pha::il2cpp::Il2CppString* value;  // 0x38
     Il2CppArray<char16_t>* chars;  // 0x40
     int32_t valueStartPos;  // 0x48
     int32_t valueLength;  // 0x4c

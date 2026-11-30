@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_CloudCode_Internal_Http_IDeserializable;
 
 struct alignas(8) Unity_Services_CloudCode_Internal_Models_AxiosInvocationErrorResponseRequest : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Unity_Services_CloudCode_Internal_Http_IDeserializable* _Data_k__BackingField;  // 0x10
     ::pha::game::Unity_Services_CloudCode_Internal_Http_IDeserializable* _Headers_k__BackingField;  // 0x18
-    ::pha::game::System_String* _Method_k__BackingField;  // 0x20
-    ::pha::game::System_String* _Url_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _Method_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _Url_k__BackingField;  // 0x28
 };
 
 static_assert(sizeof(Unity_Services_CloudCode_Internal_Models_AxiosInvocationErrorResponseRequest) == 0x30, "sizeof(Unity_Services_CloudCode_Internal_Models_AxiosInvocationErrorResponseRequest)");

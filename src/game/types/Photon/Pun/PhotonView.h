@@ -34,16 +34,15 @@ struct System_Collections_Generic_List_IOnPhotonViewOwnerChange_;
 struct System_Collections_Generic_List_IOnPhotonViewPreNetDestroy_;
 struct System_Collections_Generic_List_object_;
 struct System_Collections_Generic_Queue_PhotonView_CallbackTargetChange_;
-struct System_Object;
 
 struct alignas(8) Photon_Pun_PhotonView : ::pha::unity::MonoBehaviour {
     uint8_t Group;  // 0x20
     uint8_t _pad_0x21[0x3];
     int32_t prefixField;  // 0x24
-    Il2CppArray<::pha::game::System_Object*>* instantiationDataField;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* instantiationDataField;  // 0x28
     ::pha::game::System_Collections_Generic_List_object_* lastOnSerializeDataSent;  // 0x30
     ::pha::game::System_Collections_Generic_List_object_* syncValues;  // 0x38
-    Il2CppArray<::pha::game::System_Object*>* lastOnSerializeDataReceived;  // 0x40
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* lastOnSerializeDataReceived;  // 0x40
     int32_t Synchronization;  // 0x48
     bool mixedModeIsReliable;  // 0x4c
     uint8_t _pad_0x4d[0x3];

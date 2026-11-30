@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct System_Security_Cryptography_HashAlgorithmName {
-    ::pha::game::System_String* _name;  // 0x0
+    ::pha::il2cpp::Il2CppString* _name;  // 0x0
 };
 
 static_assert(sizeof(System_Security_Cryptography_HashAlgorithmName) == 0x8, "sizeof(System_Security_Cryptography_HashAlgorithmName)");

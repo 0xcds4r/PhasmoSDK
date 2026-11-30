@@ -31,16 +31,15 @@ using il2cpp::Il2CppString;
 
 struct Mono_Security_X509_X509ExtensionCollection;
 struct System_Collections_ArrayList;
-struct System_String;
 
 struct alignas(8) Mono_Security_X509_X509Crl : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* issuer;  // 0x10
+    ::pha::il2cpp::Il2CppString* issuer;  // 0x10
     uint8_t version;  // 0x18
     uint8_t _pad_0x19[0x7];
     ::pha::game::System_DateTime thisUpdate;  // 0x20
     ::pha::game::System_DateTime nextUpdate;  // 0x28
     ::pha::game::System_Collections_ArrayList* entries;  // 0x30
-    ::pha::game::System_String* signatureOID;  // 0x38
+    ::pha::il2cpp::Il2CppString* signatureOID;  // 0x38
     Il2CppArray<uint8_t>* signature;  // 0x40
     ::pha::game::Mono_Security_X509_X509ExtensionCollection* extensions;  // 0x48
     Il2CppArray<uint8_t>* encoded;  // 0x50

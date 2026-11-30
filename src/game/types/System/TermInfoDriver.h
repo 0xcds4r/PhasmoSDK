@@ -31,22 +31,21 @@ struct System_ByteMatcher;
 struct System_Collections_Hashtable;
 struct System_IO_CStreamWriter;
 struct System_IO_StreamReader;
-struct System_String;
 struct System_TermInfoReader;
 
 struct alignas(8) System_TermInfoDriver : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_TermInfoReader* reader;  // 0x10
     int32_t cursorLeft;  // 0x18
     int32_t cursorTop;  // 0x1c
-    ::pha::game::System_String* title;  // 0x20
-    ::pha::game::System_String* titleFormat;  // 0x28
+    ::pha::il2cpp::Il2CppString* title;  // 0x20
+    ::pha::il2cpp::Il2CppString* titleFormat;  // 0x28
     bool cursorVisible;  // 0x30
     uint8_t _pad_0x31[0x7];
-    ::pha::game::System_String* csrVisible;  // 0x38
-    ::pha::game::System_String* csrInvisible;  // 0x40
-    ::pha::game::System_String* clear;  // 0x48
-    ::pha::game::System_String* bell;  // 0x50
-    ::pha::game::System_String* term;  // 0x58
+    ::pha::il2cpp::Il2CppString* csrVisible;  // 0x38
+    ::pha::il2cpp::Il2CppString* csrInvisible;  // 0x40
+    ::pha::il2cpp::Il2CppString* clear;  // 0x48
+    ::pha::il2cpp::Il2CppString* bell;  // 0x50
+    ::pha::il2cpp::Il2CppString* term;  // 0x58
     ::pha::game::System_IO_StreamReader* stdin;  // 0x60
     ::pha::game::System_IO_CStreamWriter* stdout;  // 0x68
     int32_t windowWidth;  // 0x70
@@ -56,20 +55,20 @@ struct alignas(8) System_TermInfoDriver : ::pha::il2cpp::Il2CppObject {
     Il2CppArray<char16_t>* buffer;  // 0x80
     int32_t readpos;  // 0x88
     int32_t writepos;  // 0x8c
-    ::pha::game::System_String* keypadXmit;  // 0x90
-    ::pha::game::System_String* keypadLocal;  // 0x98
+    ::pha::il2cpp::Il2CppString* keypadXmit;  // 0x90
+    ::pha::il2cpp::Il2CppString* keypadLocal;  // 0x98
     bool inited;  // 0xa0
     uint8_t _pad_0xa1[0x7];
     Il2CppObject* initLock;  // 0xa8
     bool initKeys;  // 0xb0
     uint8_t _pad_0xb1[0x7];
-    ::pha::game::System_String* origPair;  // 0xb8
-    ::pha::game::System_String* origColors;  // 0xc0
-    ::pha::game::System_String* cursorAddress;  // 0xc8
+    ::pha::il2cpp::Il2CppString* origPair;  // 0xb8
+    ::pha::il2cpp::Il2CppString* origColors;  // 0xc0
+    ::pha::il2cpp::Il2CppString* cursorAddress;  // 0xc8
     int32_t fgcolor;  // 0xd0
     uint8_t _pad_0xd4[0x4];
-    ::pha::game::System_String* setfgcolor;  // 0xd8
-    ::pha::game::System_String* setbgcolor;  // 0xe0
+    ::pha::il2cpp::Il2CppString* setfgcolor;  // 0xd8
+    ::pha::il2cpp::Il2CppString* setbgcolor;  // 0xe0
     int32_t maxColors;  // 0xe8
     bool noGetPosition;  // 0xec
     uint8_t _pad_0xed[0x3];

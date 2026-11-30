@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct GameSettings_NetworkSettings : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* UserID;  // 0x10
-    ::pha::game::System_String* lastReport;  // 0x18
-    ::pha::game::System_String* lastNetworkRegion;  // 0x20
-    ::pha::game::System_String* BanInfo;  // 0x28
+    ::pha::il2cpp::Il2CppString* UserID;  // 0x10
+    ::pha::il2cpp::Il2CppString* lastReport;  // 0x18
+    ::pha::il2cpp::Il2CppString* lastNetworkRegion;  // 0x20
+    ::pha::il2cpp::Il2CppString* BanInfo;  // 0x28
     bool DisableCrossplay;  // 0x30
     bool altPortsValue;  // 0x31
     uint8_t _tail_0x32[0x6];

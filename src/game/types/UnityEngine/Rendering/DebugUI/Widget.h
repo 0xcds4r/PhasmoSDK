@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Func_bool_;
-struct System_String;
 struct UnityEngine_Rendering_DebugUI_IContainer;
 struct UnityEngine_Rendering_DebugUI_Panel;
 
@@ -37,9 +36,9 @@ struct alignas(8) UnityEngine_Rendering_DebugUI_Widget : ::pha::il2cpp::Il2CppOb
     ::pha::game::UnityEngine_Rendering_DebugUI_IContainer* m_Parent;  // 0x18
     int32_t _flags_k__BackingField;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_String* _displayName_k__BackingField;  // 0x28
-    ::pha::game::System_String* _tooltip_k__BackingField;  // 0x30
-    ::pha::game::System_String* _queryPath_k__BackingField;  // 0x38
+    ::pha::il2cpp::Il2CppString* _displayName_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _tooltip_k__BackingField;  // 0x30
+    ::pha::il2cpp::Il2CppString* _queryPath_k__BackingField;  // 0x38
     ::pha::game::System_Func_bool_* isHiddenCallback;  // 0x40
 };
 

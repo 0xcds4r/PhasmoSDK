@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct SaveVariableHolder : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_String* saveKey;  // 0x20
+    ::pha::il2cpp::Il2CppString* saveKey;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SaveVariableHolder");
         return klass;

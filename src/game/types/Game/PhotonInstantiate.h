@@ -29,14 +29,13 @@ using il2cpp::Il2CppString;
 
 struct PCSocket;
 struct Photon_Pun_PhotonView;
-struct System_String;
 struct VRSocket;
 
 struct PhotonInstantiate : ::pha::unity::MonoBehaviour {
     ::pha::game::PCSocket* pcSocket;  // 0x20
     ::pha::game::VRSocket* snapDropZone;  // 0x28
     ::pha::game::Photon_Pun_PhotonView* view;  // 0x30
-    ::pha::game::System_String* tag;  // 0x38
+    ::pha::il2cpp::Il2CppString* tag;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PhotonInstantiate");
         return klass;

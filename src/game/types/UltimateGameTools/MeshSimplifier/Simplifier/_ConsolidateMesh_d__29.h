@@ -35,7 +35,6 @@ struct System_Collections_Generic_List_Vector2_;
 struct System_Collections_Generic_List_Vector3_;
 struct System_Collections_Generic_List_Vector4_;
 struct System_Collections_Generic_List_int_;
-struct System_String;
 struct UltimateGameTools_MeshSimplifier_Simplifier_ProgressDelegate;
 struct UltimateGameTools_MeshSimplifier_Simplifier_TriangleList;
 struct UnityEngine_Mesh;
@@ -47,7 +46,7 @@ struct alignas(8) UltimateGameTools_MeshSimplifier_Simplifier__ConsolidateMesh_d
     ::pha::game::UnityEngine_Mesh* meshIn;  // 0x20
     Il2CppArray<::pha::game::UltimateGameTools_MeshSimplifier_Simplifier_TriangleList*>* aListTriangles;  // 0x28
     ::pha::game::UltimateGameTools_MeshSimplifier_Simplifier_ProgressDelegate* progress;  // 0x30
-    ::pha::game::System_String* strProgressDisplayObjectName;  // 0x38
+    ::pha::il2cpp::Il2CppString* strProgressDisplayObjectName;  // 0x38
     ::pha::game::UnityEngine_Mesh* meshOut;  // 0x40
     ::pha::unity::GameObject* gameObject;  // 0x48
     Il2CppArray<::pha::unity::Vector3*>* _av3NormalsIn_5__2;  // 0x50
@@ -71,7 +70,7 @@ struct alignas(8) UltimateGameTools_MeshSimplifier_Simplifier__ConsolidateMesh_d
     bool _bTangent_5__20;  // 0xcb
     int32_t _nSubMesh_5__21;  // 0xcc
     ::pha::game::System_Collections_Generic_List_int_* _listIndicesOut_5__22;  // 0xd0
-    ::pha::game::System_String* _strMesh_5__23;  // 0xd8
+    ::pha::il2cpp::Il2CppString* _strMesh_5__23;  // 0xd8
     int32_t _i_5__24;  // 0xe0
     uint8_t _tail_0xe4[0x4];
 };

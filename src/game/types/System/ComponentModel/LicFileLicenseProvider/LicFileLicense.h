@@ -30,11 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_ComponentModel_LicFileLicenseProvider;
-struct System_String;
 
 struct alignas(8) System_ComponentModel_LicFileLicenseProvider_LicFileLicense : ::pha::game::System_ComponentModel_License {
     ::pha::game::System_ComponentModel_LicFileLicenseProvider* _owner;  // 0x10
-    ::pha::game::System_String* _LicenseKey_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _LicenseKey_k__BackingField;  // 0x18
 };
 
 static_assert(sizeof(System_ComponentModel_LicFileLicenseProvider_LicFileLicense) == 0x20, "sizeof(System_ComponentModel_LicFileLicenseProvider_LicFileLicense)");

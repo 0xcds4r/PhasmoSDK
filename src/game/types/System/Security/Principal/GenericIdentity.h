@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Security_Principal_GenericIdentity : ::pha::game::System_Security_Claims_ClaimsIdentity {
-    ::pha::game::System_String* m_name;  // 0x78
-    ::pha::game::System_String* m_type;  // 0x80
+    ::pha::il2cpp::Il2CppString* m_name;  // 0x78
+    ::pha::il2cpp::Il2CppString* m_type;  // 0x80
 };
 
 static_assert(sizeof(System_Security_Principal_GenericIdentity) == 0x88, "sizeof(System_Security_Principal_GenericIdentity)");

@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Collections_Specialized_NameValueCollection : ::pha::game::System_Collections_Specialized_NameObjectCollectionBase {
-    Il2CppArray<::pha::game::System_String*>* _all;  // 0x50
-    Il2CppArray<::pha::game::System_String*>* _allKeys;  // 0x58
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _all;  // 0x50
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _allKeys;  // 0x58
 };
 
 static_assert(sizeof(System_Collections_Specialized_NameValueCollection) == 0x60, "sizeof(System_Collections_Specialized_NameValueCollection)");

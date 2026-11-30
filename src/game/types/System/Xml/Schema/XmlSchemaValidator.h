@@ -30,7 +30,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Hashtable;
-struct System_String;
 struct System_Text_StringBuilder;
 struct System_Uri;
 struct System_Xml_HWStack;
@@ -69,10 +68,10 @@ struct alignas(8) System_Xml_Schema_XmlSchemaValidator : ::pha::il2cpp::Il2CppOb
     ::pha::game::System_Collections_Hashtable* IDs;  // 0x68
     ::pha::game::System_Xml_Schema_IdRefNode* idRefListHead;  // 0x70
     ::pha::game::System_Xml_XmlQualifiedName* contextQName;  // 0x78
-    ::pha::game::System_String* NsXs;  // 0x80
-    ::pha::game::System_String* NsXsi;  // 0x88
-    ::pha::game::System_String* NsXmlNs;  // 0x90
-    ::pha::game::System_String* NsXml;  // 0x98
+    ::pha::il2cpp::Il2CppString* NsXs;  // 0x80
+    ::pha::il2cpp::Il2CppString* NsXsi;  // 0x88
+    ::pha::il2cpp::Il2CppString* NsXmlNs;  // 0x90
+    ::pha::il2cpp::Il2CppString* NsXml;  // 0x98
     ::pha::game::System_Xml_Schema_XmlSchemaObject* partialValidationType;  // 0xa0
     ::pha::game::System_Text_StringBuilder* textValue;  // 0xa8
     ::pha::game::System_Xml_Schema_ValidationEventHandler* eventHandler;  // 0xb0
@@ -82,14 +81,14 @@ struct alignas(8) System_Xml_Schema_XmlSchemaValidator : ::pha::il2cpp::Il2CppOb
     ::pha::game::System_Xml_IXmlLineInfo* dummyPositionInfo;  // 0xd0
     ::pha::game::System_Xml_XmlResolver* xmlResolver;  // 0xd8
     ::pha::game::System_Uri* sourceUri;  // 0xe0
-    ::pha::game::System_String* sourceUriString;  // 0xe8
+    ::pha::il2cpp::Il2CppString* sourceUriString;  // 0xe8
     ::pha::game::System_Xml_IXmlNamespaceResolver* nsResolver;  // 0xf0
     int32_t processContents;  // 0xf8
     uint8_t _pad_0xfc[0x4];
-    ::pha::game::System_String* xsiTypeString;  // 0x100
-    ::pha::game::System_String* xsiNilString;  // 0x108
-    ::pha::game::System_String* xsiSchemaLocationString;  // 0x110
-    ::pha::game::System_String* xsiNoNamespaceSchemaLocationString;  // 0x118
+    ::pha::il2cpp::Il2CppString* xsiTypeString;  // 0x100
+    ::pha::il2cpp::Il2CppString* xsiNilString;  // 0x108
+    ::pha::il2cpp::Il2CppString* xsiSchemaLocationString;  // 0x110
+    ::pha::il2cpp::Il2CppString* xsiNoNamespaceSchemaLocationString;  // 0x118
     ::pha::game::System_Xml_XmlCharType xmlCharType;  // 0x120
 };
 

@@ -29,14 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Diagnostics_TraceListener : ::pha::game::System_MarshalByRefObject {
     int32_t indentLevel;  // 0x18
     int32_t indentSize;  // 0x1c
     bool needIndent;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_String* listenerName;  // 0x28
+    ::pha::il2cpp::Il2CppString* listenerName;  // 0x28
 };
 
 static_assert(sizeof(System_Diagnostics_TraceListener) == 0x30, "sizeof(System_Diagnostics_TraceListener)");

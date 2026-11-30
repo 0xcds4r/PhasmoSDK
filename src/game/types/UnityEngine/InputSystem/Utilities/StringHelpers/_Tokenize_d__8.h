@@ -29,16 +29,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_InputSystem_Utilities_StringHelpers__Tokenize_d__8 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::UnityEngine_InputSystem_Utilities_Substring __2__current;  // 0x18
     int32_t __l__initialThreadId;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_String* str;  // 0x30
-    ::pha::game::System_String* __3__str;  // 0x38
+    ::pha::il2cpp::Il2CppString* str;  // 0x30
+    ::pha::il2cpp::Il2CppString* __3__str;  // 0x38
     int32_t _length_5__2;  // 0x40
     int32_t _endPos_5__3;  // 0x44
 };

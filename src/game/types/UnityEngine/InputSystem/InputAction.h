@@ -30,18 +30,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_InputSystem_InputActionMap;
 struct UnityEngine_InputSystem_InputBinding;
 
 struct alignas(8) UnityEngine_InputSystem_InputAction : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_Name;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_Name;  // 0x10
     int32_t m_Type;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_String* m_ExpectedControlType;  // 0x20
-    ::pha::game::System_String* m_Id;  // 0x28
-    ::pha::game::System_String* m_Processors;  // 0x30
-    ::pha::game::System_String* m_Interactions;  // 0x38
+    ::pha::il2cpp::Il2CppString* m_ExpectedControlType;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_Id;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_Processors;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_Interactions;  // 0x38
     Il2CppArray<::pha::game::UnityEngine_InputSystem_InputBinding*>* m_SingletonActionBindings;  // 0x40
     int32_t m_Flags;  // 0x48
     uint8_t _pad_0x4c[0x4];

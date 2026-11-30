@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct TMPro_TextMeshProUGUI;
 
 struct ConnectingText : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_String* connectingString;  // 0x20
+    ::pha::il2cpp::Il2CppString* connectingString;  // 0x20
     float timer;  // 0x28
     int32_t count;  // 0x2c
     ::pha::game::TMPro_TextMeshProUGUI* text;  // 0x30

@@ -29,12 +29,11 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_IDictionary;
 struct System_Runtime_Remoting_Messaging_IMethodMessage;
-struct System_String;
 
 struct alignas(8) System_Runtime_Remoting_Messaging_MessageDictionary : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_IDictionary* _internalProperties;  // 0x10
     ::pha::game::System_Runtime_Remoting_Messaging_IMethodMessage* _message;  // 0x18
-    Il2CppArray<::pha::game::System_String*>* _methodKeys;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _methodKeys;  // 0x20
     bool _ownProperties;  // 0x28
     uint8_t _tail_0x29[0x7];
 };

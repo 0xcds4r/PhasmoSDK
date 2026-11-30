@@ -29,15 +29,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_CloudCode_Internal_Models_RunModuleArguments;
 
 struct alignas(8) Unity_Services_CloudCode_Internal_CloudCode_RunModuleRequest : ::pha::game::Unity_Services_CloudCode_Internal_CloudCode_CloudCodeApiBaseRequest {
-    ::pha::game::System_String* _ProjectId_k__BackingField;  // 0x10
-    ::pha::game::System_String* _ModuleName_k__BackingField;  // 0x18
-    ::pha::game::System_String* _FunctionName_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _ProjectId_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _ModuleName_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _FunctionName_k__BackingField;  // 0x20
     ::pha::game::Unity_Services_CloudCode_Internal_Models_RunModuleArguments* _RunModuleArguments_k__BackingField;  // 0x28
-    ::pha::game::System_String* PathAndQueryParams;  // 0x30
+    ::pha::il2cpp::Il2CppString* PathAndQueryParams;  // 0x30
 };
 
 static_assert(sizeof(Unity_Services_CloudCode_Internal_CloudCode_RunModuleRequest) == 0x38, "sizeof(Unity_Services_CloudCode_Internal_CloudCode_RunModuleRequest)");

@@ -29,12 +29,11 @@ using il2cpp::Il2CppString;
 
 struct ChangeLightmap_LightingScenarioData;
 struct ChangeLightmap_RendererInfo;
-struct System_String;
 
 struct ChangeLightmap : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_String* jsonFileName;  // 0x20
-    ::pha::game::System_String* m_resourceFolder;  // 0x28
-    ::pha::game::System_String* absoluteName;  // 0x30
+    ::pha::il2cpp::Il2CppString* jsonFileName;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_resourceFolder;  // 0x28
+    ::pha::il2cpp::Il2CppString* absoluteName;  // 0x30
     ::pha::game::ChangeLightmap_LightingScenarioData* lightingScenariosData;  // 0x38
     bool loadOnAwake;  // 0x40
     bool verbose;  // 0x41

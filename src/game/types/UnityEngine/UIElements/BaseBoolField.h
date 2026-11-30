@@ -29,7 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_UIElements_Clickable;
 struct UnityEngine_UIElements_Label;
 struct UnityEngine_UIElements_VisualElement;
@@ -38,7 +37,7 @@ struct alignas(8) UnityEngine_UIElements_BaseBoolField : ::pha::game::UnityEngin
     ::pha::game::UnityEngine_UIElements_Label* m_Label;  // 0x440
     ::pha::game::UnityEngine_UIElements_VisualElement* m_CheckMark;  // 0x448
     ::pha::game::UnityEngine_UIElements_Clickable* m_Clickable;  // 0x450
-    ::pha::game::System_String* m_OriginalText;  // 0x458
+    ::pha::il2cpp::Il2CppString* m_OriginalText;  // 0x458
 };
 
 static_assert(sizeof(UnityEngine_UIElements_BaseBoolField) == 0x460, "sizeof(UnityEngine_UIElements_BaseBoolField)");

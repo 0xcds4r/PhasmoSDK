@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct UnityEngine_InputSystem_Users_InputUserAccountHandle {
-    ::pha::game::System_String* m_ApiName;  // 0x0
+    ::pha::il2cpp::Il2CppString* m_ApiName;  // 0x0
     uint64_t m_Handle;  // 0x8
 };
 

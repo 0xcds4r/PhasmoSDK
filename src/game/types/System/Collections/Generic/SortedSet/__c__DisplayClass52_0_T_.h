@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) System_Collections_Generic_SortedSet___c__DisplayClass52_0_T_ : ::pha::il2cpp::Il2CppObject {
     int32_t index;  // 0x10
     int32_t count;  // 0x14
-    Il2CppArray<::pha::game::System_Object*>* array;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* array;  // 0x18
 };
 
 static_assert(sizeof(System_Collections_Generic_SortedSet___c__DisplayClass52_0_T_) == 0x20, "sizeof(System_Collections_Generic_SortedSet___c__DisplayClass52_0_T_)");

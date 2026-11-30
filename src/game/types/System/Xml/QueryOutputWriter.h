@@ -30,7 +30,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_XmlQualifiedName__int_;
-struct System_String;
 struct System_Xml_BitStack;
 struct System_Xml_XmlQualifiedName;
 
@@ -46,8 +45,8 @@ struct alignas(8) System_Xml_QueryOutputWriter : ::pha::game::System_Xml_XmlRawW
     bool hasDocElem;  // 0x52
     bool inAttr;  // 0x53
     uint8_t _pad_0x54[0x4];
-    ::pha::game::System_String* systemId;  // 0x58
-    ::pha::game::System_String* publicId;  // 0x60
+    ::pha::il2cpp::Il2CppString* systemId;  // 0x58
+    ::pha::il2cpp::Il2CppString* publicId;  // 0x60
     int32_t depth;  // 0x68
     uint8_t _tail_0x6c[0x4];
 };

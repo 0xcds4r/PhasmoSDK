@@ -28,12 +28,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Stack_Stopwatch_;
-struct System_String;
 
 struct alignas(8) VisualDesignCafe_Nature_Logger : ::pha::il2cpp::Il2CppObject {
     bool _Debug_k__BackingField;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_String* _prefix;  // 0x18
+    ::pha::il2cpp::Il2CppString* _prefix;  // 0x18
     int32_t _indent;  // 0x20
     uint8_t _pad_0x24[0x4];
     ::pha::game::System_Collections_Generic_Stack_Stopwatch_* _timers;  // 0x28

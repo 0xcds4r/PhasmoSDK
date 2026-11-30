@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_SubsystemDescriptor : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _id_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _id_k__BackingField;  // 0x10
 };
 
 static_assert(sizeof(UnityEngine_SubsystemDescriptor) == 0x18, "sizeof(UnityEngine_SubsystemDescriptor)");

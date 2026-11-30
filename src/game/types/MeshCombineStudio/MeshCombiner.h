@@ -49,7 +49,6 @@ struct System_Collections_Generic_List_LODGroup_;
 struct System_Collections_Generic_List_ObjectOctree_MaxCell_;
 struct System_Collections_Generic_List_string_;
 struct System_Diagnostics_Stopwatch;
-struct System_String;
 struct UnityEngine_ComputeShader;
 struct UnityEngine_PhysicMaterial;
 
@@ -61,7 +60,7 @@ struct alignas(8) MeshCombineStudio_MeshCombiner : ::pha::unity::MonoBehaviour {
     Il2CppArray<::pha::game::MeshCombineStudio_MeshCombiner_LODGroupSettings*>* lodGroupsSettings;  // 0x40
     ::pha::game::UnityEngine_ComputeShader* computeDepthToArray;  // 0x48
     ::pha::unity::GameObject* instantiatePrefab;  // 0x50
-    ::pha::game::System_String* saveMeshesFolder;  // 0x58
+    ::pha::il2cpp::Il2CppString* saveMeshesFolder;  // 0x58
     ::pha::game::MeshCombineStudio_ObjectOctree_Cell* octree;  // 0x60
     ::pha::game::System_Collections_Generic_List_ObjectOctree_MaxCell_* changedCells;  // 0x68
     bool octreeContainsObjects;  // 0x70

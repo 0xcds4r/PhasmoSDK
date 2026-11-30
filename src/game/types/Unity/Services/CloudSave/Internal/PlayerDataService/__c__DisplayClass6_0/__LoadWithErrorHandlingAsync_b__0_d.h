@@ -31,7 +31,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__Item_;
-struct System_String;
 struct Unity_Services_CloudSave_Internal_PlayerDataService___c__DisplayClass6_0;
 
 struct alignas(8) Unity_Services_CloudSave_Internal_PlayerDataService___c__DisplayClass6_0___LoadWithErrorHandlingAsync_b__0_d : ::pha::il2cpp::Il2CppObject {
@@ -40,7 +39,7 @@ struct alignas(8) Unity_Services_CloudSave_Internal_PlayerDataService___c__Displ
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder_Dictionary_string__Item__ __t__builder;  // 0x18
     ::pha::game::Unity_Services_CloudSave_Internal_PlayerDataService___c__DisplayClass6_0* __4__this;  // 0x30
     ::pha::game::System_Collections_Generic_Dictionary_string__Item_* _result_5__2;  // 0x38
-    ::pha::game::System_String* _lastAddedKey_5__3;  // 0x40
+    ::pha::il2cpp::Il2CppString* _lastAddedKey_5__3;  // 0x40
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter_Response_GetItemsResponse__ __u__1;  // 0x48
 };
 

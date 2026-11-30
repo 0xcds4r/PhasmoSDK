@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Photon_Chat_ChatPeer : ::pha::game::ExitGames_Client_Photon_PhotonPeer {
-    ::pha::game::System_String* NameServerHost;  // 0x118
+    ::pha::il2cpp::Il2CppString* NameServerHost;  // 0x118
     uint16_t NameServerPortOverride;  // 0x120
     uint8_t _tail_0x122[0x6];
 };

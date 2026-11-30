@@ -31,7 +31,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_InputSystem_Controls_AnyKeyControl;
 struct UnityEngine_InputSystem_Controls_ButtonControl;
 struct UnityEngine_InputSystem_Controls_KeyControl;
@@ -43,7 +42,7 @@ struct alignas(8) UnityEngine_InputSystem_Keyboard : ::pha::game::UnityEngine_In
     ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _altKey_k__BackingField;  // 0x220
     ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _imeSelected_k__BackingField;  // 0x228
     ::pha::game::UnityEngine_InputSystem_Utilities_InlinedArray_Action_char__ m_TextInputListeners;  // 0x230
-    ::pha::game::System_String* m_KeyboardLayoutName;  // 0x248
+    ::pha::il2cpp::Il2CppString* m_KeyboardLayoutName;  // 0x248
     Il2CppArray<::pha::game::UnityEngine_InputSystem_Controls_KeyControl*>* m_Keys;  // 0x250
     ::pha::game::UnityEngine_InputSystem_Utilities_InlinedArray_Action_IMECompositionString__ m_ImeCompositionListeners;  // 0x258
 };

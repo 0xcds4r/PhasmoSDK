@@ -33,7 +33,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_AsyncCallback;
-struct System_String;
 struct System_Threading_CancellationTokenSource;
 struct System_Threading_Tasks_Task_string_;
 struct Unity_Services_Vivox_IReadOnlyHashSet_AccountId_;
@@ -43,7 +42,7 @@ struct alignas(8) Unity_Services_Vivox_LoginSession__LoginAsync_d__103 : ::pha::
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder __t__builder;  // 0x18
-    ::pha::game::System_String* accessToken;  // 0x30
+    ::pha::il2cpp::Il2CppString* accessToken;  // 0x30
     ::pha::game::Unity_Services_Vivox_LoginSession* __4__this;  // 0x38
     ::pha::game::Unity_Services_Vivox_IReadOnlyHashSet_AccountId_* presenceSubscriptions;  // 0x40
     ::pha::game::Unity_Services_Vivox_IReadOnlyHashSet_AccountId_* blockedPresenceSubscriptions;  // 0x48

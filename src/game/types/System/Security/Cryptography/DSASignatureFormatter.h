@@ -30,11 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Security_Cryptography_DSA;
-struct System_String;
 
 struct alignas(8) System_Security_Cryptography_DSASignatureFormatter : ::pha::game::System_Security_Cryptography_AsymmetricSignatureFormatter {
     ::pha::game::System_Security_Cryptography_DSA* _dsaKey;  // 0x10
-    ::pha::game::System_String* _oid;  // 0x18
+    ::pha::il2cpp::Il2CppString* _oid;  // 0x18
 };
 
 static_assert(sizeof(System_Security_Cryptography_DSASignatureFormatter) == 0x20, "sizeof(System_Security_Cryptography_DSASignatureFormatter)");

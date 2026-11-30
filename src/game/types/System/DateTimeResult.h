@@ -32,7 +32,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Globalization_Calendar;
-struct System_String;
 
 struct alignas(8) System_DateTimeResult : ::pha::il2cpp::Il2CppObject {
     int32_t Year;  // 0x10
@@ -49,9 +48,9 @@ struct alignas(8) System_DateTimeResult : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_DateTime parsedDate;  // 0x48
     int32_t failure;  // 0x50
     uint8_t _pad_0x54[0x4];
-    ::pha::game::System_String* failureMessageID;  // 0x58
+    ::pha::il2cpp::Il2CppString* failureMessageID;  // 0x58
     Il2CppObject* failureMessageFormatArgument;  // 0x60
-    ::pha::game::System_String* failureArgumentName;  // 0x68
+    ::pha::il2cpp::Il2CppString* failureArgumentName;  // 0x68
     ::pha::game::System_ReadOnlySpan_char_ originalDateTimeString;  // 0x70
     ::pha::game::System_ReadOnlySpan_char_ failedFormatSpecifier;  // 0x80
 };

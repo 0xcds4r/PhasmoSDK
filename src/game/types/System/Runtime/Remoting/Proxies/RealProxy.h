@@ -30,7 +30,6 @@ using il2cpp::Il2CppString;
 struct System_MarshalByRefObject;
 struct System_Runtime_Remoting_Contexts_Context;
 struct System_Runtime_Remoting_Identity;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Remoting_Proxies_RealProxy : ::pha::il2cpp::Il2CppObject {
@@ -39,7 +38,7 @@ struct alignas(8) System_Runtime_Remoting_Proxies_RealProxy : ::pha::il2cpp::Il2
     ::pha::game::System_MarshalByRefObject* _server;  // 0x20
     int32_t _targetDomainId;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_String* _targetUri;  // 0x30
+    ::pha::il2cpp::Il2CppString* _targetUri;  // 0x30
     ::pha::game::System_Runtime_Remoting_Identity* _objectIdentity;  // 0x38
     Il2CppObject* _objTP;  // 0x40
     Il2CppObject* _stubData;  // 0x48

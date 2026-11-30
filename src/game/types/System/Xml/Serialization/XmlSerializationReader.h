@@ -31,7 +31,6 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_ArrayList;
 struct System_Collections_Hashtable;
-struct System_String;
 struct System_Xml_Serialization_XmlSerializer;
 struct System_Xml_XmlDocument;
 struct System_Xml_XmlQualifiedName;
@@ -53,16 +52,16 @@ struct alignas(8) System_Xml_Serialization_XmlSerializationReader : ::pha::game:
     ::pha::game::System_Collections_Hashtable* referencedObjects;  // 0x68
     int32_t readCount;  // 0x70
     int32_t whileIterationCount;  // 0x74
-    ::pha::game::System_String* w3SchemaNS;  // 0x78
-    ::pha::game::System_String* w3InstanceNS;  // 0x80
-    ::pha::game::System_String* w3InstanceNS2000;  // 0x88
-    ::pha::game::System_String* w3InstanceNS1999;  // 0x90
-    ::pha::game::System_String* soapNS;  // 0x98
-    ::pha::game::System_String* wsdlNS;  // 0xa0
-    ::pha::game::System_String* nullX;  // 0xa8
-    ::pha::game::System_String* nil;  // 0xb0
-    ::pha::game::System_String* typeX;  // 0xb8
-    ::pha::game::System_String* arrayType;  // 0xc0
+    ::pha::il2cpp::Il2CppString* w3SchemaNS;  // 0x78
+    ::pha::il2cpp::Il2CppString* w3InstanceNS;  // 0x80
+    ::pha::il2cpp::Il2CppString* w3InstanceNS2000;  // 0x88
+    ::pha::il2cpp::Il2CppString* w3InstanceNS1999;  // 0x90
+    ::pha::il2cpp::Il2CppString* soapNS;  // 0x98
+    ::pha::il2cpp::Il2CppString* wsdlNS;  // 0xa0
+    ::pha::il2cpp::Il2CppString* nullX;  // 0xa8
+    ::pha::il2cpp::Il2CppString* nil;  // 0xb0
+    ::pha::il2cpp::Il2CppString* typeX;  // 0xb8
+    ::pha::il2cpp::Il2CppString* arrayType;  // 0xc0
     ::pha::game::System_Xml_XmlQualifiedName* arrayQName;  // 0xc8
 };
 

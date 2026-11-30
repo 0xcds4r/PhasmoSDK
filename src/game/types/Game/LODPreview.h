@@ -30,7 +30,6 @@ using il2cpp::Il2CppString;
 struct AutomaticLOD;
 struct LODPreview_ShowcaseObject;
 struct System_Collections_Generic_Dictionary_GameObject__Material___;
-struct System_String;
 struct UnityEngine_Material;
 struct UnityEngine_Mesh;
 
@@ -49,8 +48,8 @@ struct LODPreview : ::pha::unity::MonoBehaviour {
     ::pha::game::UnityEngine_Mesh* m_newMesh;  // 0x58
     int32_t m_nLastProgress;  // 0x60
     uint8_t _pad_0x64[0x4];
-    ::pha::game::System_String* m_strLastTitle;  // 0x68
-    ::pha::game::System_String* m_strLastMessage;  // 0x70
+    ::pha::il2cpp::Il2CppString* m_strLastTitle;  // 0x68
+    ::pha::il2cpp::Il2CppString* m_strLastMessage;  // 0x70
     float m_fVertexAmount;  // 0x78
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LODPreview");

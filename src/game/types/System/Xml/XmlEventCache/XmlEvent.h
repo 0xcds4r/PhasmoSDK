@@ -27,14 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_XmlEventCache_XmlEvent : ::pha::il2cpp::Il2CppObject {
     int32_t eventType;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* s1;  // 0x18
-    ::pha::game::System_String* s2;  // 0x20
-    ::pha::game::System_String* s3;  // 0x28
+    ::pha::il2cpp::Il2CppString* s1;  // 0x18
+    ::pha::il2cpp::Il2CppString* s2;  // 0x20
+    ::pha::il2cpp::Il2CppString* s3;  // 0x28
     Il2CppObject* o;  // 0x30
 };
 

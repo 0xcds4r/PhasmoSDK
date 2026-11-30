@@ -27,13 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Authentication_AuthenticationServiceInternal;
 struct Unity_Services_Authentication_SignInWithExternalTokenRequest;
 
 struct alignas(8) Unity_Services_Authentication_AuthenticationServiceInternal___c__DisplayClass174_0 : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Unity_Services_Authentication_AuthenticationServiceInternal* __4__this;  // 0x10
-    ::pha::game::System_String* idProvider;  // 0x18
+    ::pha::il2cpp::Il2CppString* idProvider;  // 0x18
     ::pha::game::Unity_Services_Authentication_SignInWithExternalTokenRequest* request;  // 0x20
 };
 

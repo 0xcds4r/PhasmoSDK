@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_InputSystem_Users_InputUserSettings : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _customBindings_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _customBindings_k__BackingField;  // 0x10
     bool _invertMouseX_k__BackingField;  // 0x18
     bool _invertMouseY_k__BackingField;  // 0x19
     uint8_t _pad_0x1a[0x6];
@@ -47,7 +45,7 @@ struct alignas(8) UnityEngine_InputSystem_Users_InputUserSettings : ::pha::il2cp
     uint8_t _pad_0x36[0x2];
     float _vibrationStrength_k__BackingField;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_String* m_CustomBindings;  // 0x40
+    ::pha::il2cpp::Il2CppString* m_CustomBindings;  // 0x40
 };
 
 static_assert(sizeof(UnityEngine_InputSystem_Users_InputUserSettings) == 0x48, "sizeof(UnityEngine_InputSystem_Users_InputUserSettings)");

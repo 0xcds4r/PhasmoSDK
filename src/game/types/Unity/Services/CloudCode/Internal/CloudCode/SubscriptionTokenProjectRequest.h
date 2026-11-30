@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_CloudCode_Internal_CloudCode_SubscriptionTokenProjectRequest : ::pha::game::Unity_Services_CloudCode_Internal_CloudCode_CloudCodeApiBaseRequest {
-    ::pha::game::System_String* _ProjectId_k__BackingField;  // 0x10
-    ::pha::game::System_String* PathAndQueryParams;  // 0x18
+    ::pha::il2cpp::Il2CppString* _ProjectId_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* PathAndQueryParams;  // 0x18
 };
 
 static_assert(sizeof(Unity_Services_CloudCode_Internal_CloudCode_SubscriptionTokenProjectRequest) == 0x20, "sizeof(Unity_Services_CloudCode_Internal_CloudCode_SubscriptionTokenProjectRequest)");

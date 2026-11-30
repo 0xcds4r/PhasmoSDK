@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_CreateAssetMenuAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* _menuName_k__BackingField;  // 0x10
-    ::pha::game::System_String* _fileName_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _menuName_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _fileName_k__BackingField;  // 0x18
     int32_t _order_k__BackingField;  // 0x20
     uint8_t _tail_0x24[0x4];
 };

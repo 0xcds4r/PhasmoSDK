@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct TextLocaliserUI_PlatformOverride {
     int32_t platform;  // 0x0
     uint8_t _pad_0x4[0x4];
-    ::pha::game::System_String* key;  // 0x8
+    ::pha::il2cpp::Il2CppString* key;  // 0x8
     int32_t spriteIndex;  // 0x10
     uint8_t _tail_0x14[0x4];
 };

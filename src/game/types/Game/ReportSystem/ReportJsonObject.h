@@ -27,20 +27,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct ReportSystem_ReportJsonObject : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* steamID;  // 0x10
-    ::pha::game::System_String* steamNickname;  // 0x18
-    ::pha::game::System_String* reportCategoryOne;  // 0x20
-    ::pha::game::System_String* reportCategoryTwo;  // 0x28
-    ::pha::game::System_String* reportCategoryThree;  // 0x30
-    ::pha::game::System_String* reportDescription;  // 0x38
-    ::pha::game::System_String* reportedBy;  // 0x40
-    ::pha::game::System_String* reportDateGameServer;  // 0x48
-    ::pha::game::System_String* reportDate;  // 0x50
-    ::pha::game::System_String* reportID;  // 0x58
-    ::pha::game::System_String* platform;  // 0x60
+    ::pha::il2cpp::Il2CppString* steamID;  // 0x10
+    ::pha::il2cpp::Il2CppString* steamNickname;  // 0x18
+    ::pha::il2cpp::Il2CppString* reportCategoryOne;  // 0x20
+    ::pha::il2cpp::Il2CppString* reportCategoryTwo;  // 0x28
+    ::pha::il2cpp::Il2CppString* reportCategoryThree;  // 0x30
+    ::pha::il2cpp::Il2CppString* reportDescription;  // 0x38
+    ::pha::il2cpp::Il2CppString* reportedBy;  // 0x40
+    ::pha::il2cpp::Il2CppString* reportDateGameServer;  // 0x48
+    ::pha::il2cpp::Il2CppString* reportDate;  // 0x50
+    ::pha::il2cpp::Il2CppString* reportID;  // 0x58
+    ::pha::il2cpp::Il2CppString* platform;  // 0x60
 };
 
 static_assert(offsetof(ReportSystem_ReportJsonObject, steamID) == 0x10, "ReportSystem_ReportJsonObject.steamID");

@@ -30,12 +30,11 @@ using il2cpp::Il2CppString;
 struct KS_Diagnostics_ProcessStartInfo;
 struct System_Collections_Generic_List_ValueTuple_EventHandler__int__;
 struct System_Collections_Generic_List_ValueTuple_Process_DataReceivedEventHandler__int__;
-struct System_String;
 
 struct alignas(8) KS_Diagnostics_Process : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_List_ValueTuple_Process_DataReceivedEventHandler__int__* OutputDataReceivedList;  // 0x10
     ::pha::game::System_Collections_Generic_List_ValueTuple_EventHandler__int__* ExitedList;  // 0x18
-    ::pha::game::System_String* processName;  // 0x20
+    ::pha::il2cpp::Il2CppString* processName;  // 0x20
     intptr_t ptr;  // 0x28
     ::pha::game::KS_Diagnostics_ProcessStartInfo* startInfo;  // 0x30
 };

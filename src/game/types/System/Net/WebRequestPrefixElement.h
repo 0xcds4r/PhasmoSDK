@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Net_IWebRequestCreate;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Net_WebRequestPrefixElement : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Prefix;  // 0x10
+    ::pha::il2cpp::Il2CppString* Prefix;  // 0x10
     ::pha::game::System_Net_IWebRequestCreate* creator;  // 0x18
     ::pha::game::System_Type* creatorType;  // 0x20
 };

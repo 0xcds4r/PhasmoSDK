@@ -30,7 +30,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Vivox_Channel3DProperties;
 struct Unity_Services_Vivox_ChannelOptions;
 struct Unity_Services_Vivox_VivoxServiceInternal;
@@ -41,7 +40,7 @@ struct alignas(8) Unity_Services_Vivox_VivoxServiceInternal__JoinChannelAsync_d_
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder __t__builder;  // 0x18
     ::pha::game::Unity_Services_Vivox_ChannelOptions* channelOptions;  // 0x30
     ::pha::game::Unity_Services_Vivox_VivoxServiceInternal* __4__this;  // 0x38
-    ::pha::game::System_String* channelName;  // 0x40
+    ::pha::il2cpp::Il2CppString* channelName;  // 0x40
     int32_t channelType;  // 0x48
     uint8_t _pad_0x4c[0x4];
     ::pha::game::Unity_Services_Vivox_Channel3DProperties* positionalChannelProperties;  // 0x50

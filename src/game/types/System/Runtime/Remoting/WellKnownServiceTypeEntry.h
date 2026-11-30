@@ -29,12 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Remoting_WellKnownServiceTypeEntry : ::pha::game::System_Runtime_Remoting_TypeEntry {
     ::pha::game::System_Type* obj_type;  // 0x20
-    ::pha::game::System_String* obj_uri;  // 0x28
+    ::pha::il2cpp::Il2CppString* obj_uri;  // 0x28
     int32_t obj_mode;  // 0x30
     uint8_t _tail_0x34[0x4];
 };

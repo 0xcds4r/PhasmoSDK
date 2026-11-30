@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ES3Settings;
-struct System_String;
 
 struct alignas(8) ES3Reader : ::pha::il2cpp::Il2CppObject {
     ::pha::game::ES3Settings* settings;  // 0x10
     int32_t serializationDepth;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_String* overridePropertiesName;  // 0x20
+    ::pha::il2cpp::Il2CppString* overridePropertiesName;  // 0x20
 };
 
 static_assert(sizeof(ES3Reader) == 0x28, "sizeof(ES3Reader)");

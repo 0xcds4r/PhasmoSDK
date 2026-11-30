@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_RectTransform;
 struct UnityEngine_UI_Toggle;
 
 struct alignas(8) Photon_Pun_UtilityScripts_TabViewManager_Tab : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* ID;  // 0x10
+    ::pha::il2cpp::Il2CppString* ID;  // 0x10
     ::pha::game::UnityEngine_UI_Toggle* Toggle;  // 0x18
     ::pha::game::UnityEngine_RectTransform* View;  // 0x20
 };

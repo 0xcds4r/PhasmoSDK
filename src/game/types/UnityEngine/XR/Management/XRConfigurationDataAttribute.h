@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_XR_Management_XRConfigurationDataAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* _displayName_k__BackingField;  // 0x10
-    ::pha::game::System_String* _buildSettingsKey_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _displayName_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _buildSettingsKey_k__BackingField;  // 0x18
 };
 
 static_assert(sizeof(UnityEngine_XR_Management_XRConfigurationDataAttribute) == 0x20, "sizeof(UnityEngine_XR_Management_XRConfigurationDataAttribute)");

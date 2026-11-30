@@ -27,15 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Photon_Chat_AuthenticationValues : ::pha::il2cpp::Il2CppObject {
     uint8_t authType;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_String* _AuthGetParameters_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _AuthGetParameters_k__BackingField;  // 0x18
     Il2CppObject* _AuthPostData_k__BackingField;  // 0x20
     Il2CppObject* _Token_k__BackingField;  // 0x28
-    ::pha::game::System_String* _UserId_k__BackingField;  // 0x30
+    ::pha::il2cpp::Il2CppString* _UserId_k__BackingField;  // 0x30
 };
 
 static_assert(sizeof(Photon_Chat_AuthenticationValues) == 0x38, "sizeof(Photon_Chat_AuthenticationValues)");

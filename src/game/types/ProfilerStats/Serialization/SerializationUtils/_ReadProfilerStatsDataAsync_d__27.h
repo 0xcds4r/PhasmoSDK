@@ -38,13 +38,12 @@ struct ProfilerStats_Serialization_ProfilerStatsData;
 struct System_Collections_Generic_List_StatsDataPayload_;
 struct System_IO_FileStream;
 struct System_IO_StreamReader;
-struct System_String;
 
 struct alignas(8) ProfilerStats_Serialization_SerializationUtils__ReadProfilerStatsDataAsync_d__27 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder_ProfilerStatsData_ __t__builder;  // 0x18
-    ::pha::game::System_String* filePath;  // 0x30
+    ::pha::il2cpp::Il2CppString* filePath;  // 0x30
     ::pha::game::ProfilerStats_Serialization_ProfilerStatsData* _statsData_5__2;  // 0x38
     ::pha::game::System_IO_FileStream* _fileStream_5__3;  // 0x40
     ::pha::game::ProfilerStats_Serialization_AsyncBinaryReader* _asyncBinaryReader_5__4;  // 0x48

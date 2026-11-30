@@ -29,7 +29,6 @@ using il2cpp::Il2CppString;
 
 struct RootMotion_Baker_BakerDelegate;
 struct RootMotion_Baker_ClipSettings;
-struct System_String;
 struct UnityEngine_AnimationClip;
 struct UnityEngine_Animator;
 struct UnityEngine_Playables_PlayableDirector;
@@ -40,10 +39,10 @@ struct alignas(8) RootMotion_Baker : ::pha::unity::MonoBehaviour {
     int32_t mode;  // 0x28
     uint8_t _pad_0x2c[0x4];
     Il2CppArray<::pha::game::UnityEngine_AnimationClip*>* animationClips;  // 0x30
-    Il2CppArray<::pha::game::System_String*>* animationStates;  // 0x38
-    ::pha::game::System_String* saveToFolder;  // 0x40
-    ::pha::game::System_String* appendName;  // 0x48
-    ::pha::game::System_String* saveName;  // 0x50
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* animationStates;  // 0x38
+    ::pha::il2cpp::Il2CppString* saveToFolder;  // 0x40
+    ::pha::il2cpp::Il2CppString* appendName;  // 0x48
+    ::pha::il2cpp::Il2CppString* saveName;  // 0x50
     bool _isBaking_k__BackingField;  // 0x58
     uint8_t _pad_0x59[0x3];
     float _bakingProgress_k__BackingField;  // 0x5c

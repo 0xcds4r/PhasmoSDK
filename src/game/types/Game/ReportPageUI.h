@@ -31,16 +31,15 @@ using il2cpp::Il2CppString;
 
 struct ReportCategoryButton;
 struct System_Collections_Generic_List_ReportSystem_ReportCategory_;
-struct System_String;
 struct TMPro_TMP_InputField;
 struct TMPro_TMP_Text;
 struct UnityEngine_UI_Button;
 struct UnityEngine_UI_InputField;
 
 struct ReportPageUI : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_String* reportID;  // 0x20
+    ::pha::il2cpp::Il2CppString* reportID;  // 0x20
     ::pha::game::PlatformPlayerId playerID;  // 0x28
-    ::pha::game::System_String* playerName;  // 0x38
+    ::pha::il2cpp::Il2CppString* playerName;  // 0x38
     ::pha::game::ReportCategoryButton* hackingCategoryButton;  // 0x40
     ::pha::game::ReportCategoryButton* hateSpeechCategoryButton;  // 0x48
     ::pha::game::ReportCategoryButton* griefingCategoryButton;  // 0x50

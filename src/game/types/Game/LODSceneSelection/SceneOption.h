@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct LODSceneSelection_SceneOption : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_sceneName;  // 0x10
-    ::pha::game::System_String* m_sceneDisplayName;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_sceneName;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_sceneDisplayName;  // 0x18
 };
 
 static_assert(offsetof(LODSceneSelection_SceneOption, m_sceneName) == 0x10, "LODSceneSelection_SceneOption.m_sceneName");

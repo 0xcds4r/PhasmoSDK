@@ -32,7 +32,6 @@ using il2cpp::Il2CppString;
 struct DOTSSignal;
 struct EventItem;
 struct Photon_Realtime_Player;
-struct System_String;
 struct UnityEngine_AudioClip;
 
 struct Jackalope : ::pha::game::Photon_Pun_MonoBehaviourPun {
@@ -46,9 +45,9 @@ struct Jackalope : ::pha::game::Photon_Pun_MonoBehaviourPun {
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* attackClip;  // 0x50
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runAwayClip;  // 0x58
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* triggerHuntClip;  // 0x60
-    ::pha::game::System_String* attackAnimTrigger;  // 0x68
-    ::pha::game::System_String* runAwayAnimTrigger;  // 0x70
-    ::pha::game::System_String* huntAnimTrigger;  // 0x78
+    ::pha::il2cpp::Il2CppString* attackAnimTrigger;  // 0x68
+    ::pha::il2cpp::Il2CppString* runAwayAnimTrigger;  // 0x70
+    ::pha::il2cpp::Il2CppString* huntAnimTrigger;  // 0x78
     float jackalopeAttackSpeed;  // 0x80
     float jackalopeRunAwaySpeed;  // 0x84
     float completionDelay;  // 0x88

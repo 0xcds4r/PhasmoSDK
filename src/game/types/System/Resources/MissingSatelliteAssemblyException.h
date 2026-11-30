@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Resources_MissingSatelliteAssemblyException : ::pha::game::System_SystemException {
-    ::pha::game::System_String* _cultureName;  // 0x90
+    ::pha::il2cpp::Il2CppString* _cultureName;  // 0x90
 };
 
 static_assert(sizeof(System_Resources_MissingSatelliteAssemblyException) == 0x98, "sizeof(System_Resources_MissingSatelliteAssemblyException)");

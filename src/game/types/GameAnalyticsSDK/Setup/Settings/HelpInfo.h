@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) GameAnalyticsSDK_Setup_Settings_HelpInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Message;  // 0x10
+    ::pha::il2cpp::Il2CppString* Message;  // 0x10
     int32_t MsgType;  // 0x18
     int32_t HelpType;  // 0x1c
 };

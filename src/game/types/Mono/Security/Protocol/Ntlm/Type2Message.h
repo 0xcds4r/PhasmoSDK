@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Mono_Security_Protocol_Ntlm_Type2Message : ::pha::game::Mono_Security_Protocol_Ntlm_MessageBase {
     Il2CppArray<uint8_t>* _nonce;  // 0x18
-    ::pha::game::System_String* _targetName;  // 0x20
+    ::pha::il2cpp::Il2CppString* _targetName;  // 0x20
     Il2CppArray<uint8_t>* _targetInfo;  // 0x28
 };
 

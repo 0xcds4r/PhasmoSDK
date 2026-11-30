@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_IO_StringReader : ::pha::game::System_IO_TextReader {
-    ::pha::game::System_String* _s;  // 0x18
+    ::pha::il2cpp::Il2CppString* _s;  // 0x18
     int32_t _pos;  // 0x20
     int32_t _length;  // 0x24
 };

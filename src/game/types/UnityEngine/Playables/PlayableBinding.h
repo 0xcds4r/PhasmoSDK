@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 struct UnityEngine_Playables_PlayableBinding_CreateOutputMethod;
 
 struct UnityEngine_Playables_PlayableBinding {
-    ::pha::game::System_String* m_StreamName;  // 0x0
+    ::pha::il2cpp::Il2CppString* m_StreamName;  // 0x0
     ::pha::unity::Object* m_SourceObject;  // 0x8
     ::pha::game::System_Type* m_SourceBindingType;  // 0x10
     ::pha::game::UnityEngine_Playables_PlayableBinding_CreateOutputMethod* m_CreateOutputMethod;  // 0x18

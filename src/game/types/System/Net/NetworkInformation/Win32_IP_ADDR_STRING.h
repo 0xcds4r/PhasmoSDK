@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct System_Net_NetworkInformation_Win32_IP_ADDR_STRING {
     intptr_t Next;  // 0x0
-    ::pha::game::System_String* IpAddress;  // 0x8
-    ::pha::game::System_String* IpMask;  // 0x10
+    ::pha::il2cpp::Il2CppString* IpAddress;  // 0x8
+    ::pha::il2cpp::Il2CppString* IpMask;  // 0x10
     uint32_t Context;  // 0x18
     uint8_t _tail_0x1c[0x4];
 };

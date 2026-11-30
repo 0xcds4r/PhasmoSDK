@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Network___c__DisplayClass69_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* banErrorMessage;  // 0x10
+    ::pha::il2cpp::Il2CppString* banErrorMessage;  // 0x10
     bool banCheckComplete;  // 0x18
     uint8_t _pad_0x19[0x3];
     int32_t result;  // 0x1c

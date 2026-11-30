@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Core_Environments_Internal_Environments : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Current_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Current_k__BackingField;  // 0x10
 };
 
 static_assert(sizeof(Unity_Services_Core_Environments_Internal_Environments) == 0x18, "sizeof(Unity_Services_Core_Environments_Internal_Environments)");

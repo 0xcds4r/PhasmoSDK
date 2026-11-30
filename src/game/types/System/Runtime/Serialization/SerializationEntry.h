@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Serialization_SerializationEntry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _name;  // 0x10
+    ::pha::il2cpp::Il2CppString* _name;  // 0x10
     Il2CppObject* _value;  // 0x18
     ::pha::game::System_Type* _type;  // 0x20
 };

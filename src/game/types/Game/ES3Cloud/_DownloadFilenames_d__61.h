@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ES3Cloud;
-struct System_String;
 struct UnityEngine_Networking_UnityWebRequest;
 
 struct alignas(8) ES3Cloud__DownloadFilenames_d__61 : ::pha::il2cpp::Il2CppObject {
@@ -36,8 +35,8 @@ struct alignas(8) ES3Cloud__DownloadFilenames_d__61 : ::pha::il2cpp::Il2CppObjec
     uint8_t _pad_0x14[0x4];
     Il2CppObject* __2__current;  // 0x18
     ::pha::game::ES3Cloud* __4__this;  // 0x20
-    ::pha::game::System_String* user;  // 0x28
-    ::pha::game::System_String* password;  // 0x30
+    ::pha::il2cpp::Il2CppString* user;  // 0x28
+    ::pha::il2cpp::Il2CppString* password;  // 0x30
     ::pha::game::UnityEngine_Networking_UnityWebRequest* _webRequest_5__2;  // 0x38
 };
 

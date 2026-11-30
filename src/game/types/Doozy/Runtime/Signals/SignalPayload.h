@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Doozy_Runtime_Signals_StreamId;
-struct System_String;
 
 struct alignas(8) Doozy_Runtime_Signals_SignalPayload : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Doozy_Runtime_Signals_StreamId* StreamId;  // 0x10
@@ -37,7 +36,7 @@ struct alignas(8) Doozy_Runtime_Signals_SignalPayload : ::pha::il2cpp::Il2CppObj
     bool BooleanValue;  // 0x20
     uint8_t _pad_0x21[0x3];
     float FloatValue;  // 0x24
-    ::pha::game::System_String* StringValue;  // 0x28
+    ::pha::il2cpp::Il2CppString* StringValue;  // 0x28
     ::pha::unity::Color ColorValue;  // 0x30
     ::pha::unity::Vector2 Vector2Value;  // 0x40
     ::pha::unity::Vector3 Vector3Value;  // 0x48

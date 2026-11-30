@@ -30,13 +30,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Func_object_;
-struct System_String;
 
 struct alignas(8) UnityEngine_Rendering_DebugUI_Value : ::pha::game::UnityEngine_Rendering_DebugUI_Widget {
     ::pha::game::System_Func_object_* _getter_k__BackingField;  // 0x48
     float refreshRate;  // 0x50
     uint8_t _pad_0x54[0x4];
-    ::pha::game::System_String* formatString;  // 0x58
+    ::pha::il2cpp::Il2CppString* formatString;  // 0x58
 };
 
 static_assert(sizeof(UnityEngine_Rendering_DebugUI_Value) == 0x60, "sizeof(UnityEngine_Rendering_DebugUI_Value)");

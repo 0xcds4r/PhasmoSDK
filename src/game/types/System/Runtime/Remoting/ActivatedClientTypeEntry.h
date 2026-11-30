@@ -29,11 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Remoting_ActivatedClientTypeEntry : ::pha::game::System_Runtime_Remoting_TypeEntry {
-    ::pha::game::System_String* applicationUrl;  // 0x20
+    ::pha::il2cpp::Il2CppString* applicationUrl;  // 0x20
     ::pha::game::System_Type* obj_type;  // 0x28
 };
 

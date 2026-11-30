@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_InteractionLayerSettings : ::pha::game::Unity_XR_CoreUtils_ScriptableSettings_InteractionLayerSettings_ {
-    Il2CppArray<::pha::game::System_String*>* m_LayerNames;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_LayerNames;  // 0x18
 };
 
 static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_InteractionLayerSettings) == 0x20, "sizeof(UnityEngine_XR_Interaction_Toolkit_InteractionLayerSettings)");

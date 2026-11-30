@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) GameAnalyticsSDK_Net_Utilities_JSONLazyCreator : ::pha::game::GameAnalyticsSDK_Net_Utilities_JSONNode {
     ::pha::game::GameAnalyticsSDK_Net_Utilities_JSONNode* m_Node;  // 0x10
-    ::pha::game::System_String* m_Key;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_Key;  // 0x18
 };
 
 static_assert(sizeof(GameAnalyticsSDK_Net_Utilities_JSONLazyCreator) == 0x20, "sizeof(GameAnalyticsSDK_Net_Utilities_JSONLazyCreator)");

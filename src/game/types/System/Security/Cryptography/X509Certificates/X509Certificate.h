@@ -30,15 +30,14 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Security_Cryptography_X509Certificates_X509CertificateImpl;
-struct System_String;
 
 struct alignas(8) System_Security_Cryptography_X509Certificates_X509Certificate : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Security_Cryptography_X509Certificates_X509CertificateImpl* impl;  // 0x10
     Il2CppArray<uint8_t>* lazyCertHash;  // 0x18
     Il2CppArray<uint8_t>* lazySerialNumber;  // 0x20
-    ::pha::game::System_String* lazyIssuer;  // 0x28
-    ::pha::game::System_String* lazySubject;  // 0x30
-    ::pha::game::System_String* lazyKeyAlgorithm;  // 0x38
+    ::pha::il2cpp::Il2CppString* lazyIssuer;  // 0x28
+    ::pha::il2cpp::Il2CppString* lazySubject;  // 0x30
+    ::pha::il2cpp::Il2CppString* lazyKeyAlgorithm;  // 0x38
     Il2CppArray<uint8_t>* lazyKeyAlgorithmParameters;  // 0x40
     Il2CppArray<uint8_t>* lazyPublicKey;  // 0x48
     ::pha::game::System_DateTime lazyNotBefore;  // 0x50

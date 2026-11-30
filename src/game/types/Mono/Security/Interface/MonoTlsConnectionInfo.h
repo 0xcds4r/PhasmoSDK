@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Mono_Security_Interface_MonoTlsConnectionInfo : ::pha::il2cpp::Il2CppObject {
     uint16_t _CipherSuiteCode_k__BackingField;  // 0x10
     uint8_t _pad_0x12[0x2];
     int32_t _ProtocolVersion_k__BackingField;  // 0x14
-    ::pha::game::System_String* _PeerDomainName_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _PeerDomainName_k__BackingField;  // 0x18
 };
 
 static_assert(sizeof(Mono_Security_Interface_MonoTlsConnectionInfo) == 0x20, "sizeof(Mono_Security_Interface_MonoTlsConnectionInfo)");

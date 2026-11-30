@@ -29,7 +29,6 @@ using il2cpp::Il2CppString;
 
 struct MeshCombineStudio_MeshCombiner;
 struct System_Collections_Generic_List_Console_LogEntry_;
-struct System_String;
 
 struct alignas(8) MeshCombineStudio_Console : ::pha::unity::MonoBehaviour {
     int32_t consoleKey;  // 0x20
@@ -46,7 +45,7 @@ struct alignas(8) MeshCombineStudio_Console : ::pha::unity::MonoBehaviour {
     ::pha::unity::Rect inputRect;  // 0x50
     ::pha::unity::Rect logRect;  // 0x60
     ::pha::unity::Rect vScrollRect;  // 0x70
-    ::pha::game::System_String* inputText;  // 0x80
+    ::pha::il2cpp::Il2CppString* inputText;  // 0x80
     float scrollPos;  // 0x88
     int32_t lines;  // 0x8c
     bool showUnityLog;  // 0x90

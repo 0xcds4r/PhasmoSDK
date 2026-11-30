@@ -28,18 +28,17 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Reflection_MethodInfo;
-struct System_String;
 struct System_Type;
 struct System_Xml_Schema_XmlSchemaPatternFacet;
 
 struct alignas(8) System_Xml_Serialization_TypeData : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Type* type;  // 0x10
-    ::pha::game::System_String* elementName;  // 0x18
+    ::pha::il2cpp::Il2CppString* elementName;  // 0x18
     int32_t sType;  // 0x20
     uint8_t _pad_0x24[0x4];
     ::pha::game::System_Type* listItemType;  // 0x28
-    ::pha::game::System_String* typeName;  // 0x30
-    ::pha::game::System_String* fullTypeName;  // 0x38
+    ::pha::il2cpp::Il2CppString* typeName;  // 0x30
+    ::pha::il2cpp::Il2CppString* fullTypeName;  // 0x38
     ::pha::game::System_Xml_Serialization_TypeData* listItemTypeData;  // 0x40
     ::pha::game::System_Xml_Serialization_TypeData* mappedType;  // 0x48
     ::pha::game::System_Xml_Schema_XmlSchemaPatternFacet* facet;  // 0x50

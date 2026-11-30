@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Runtime_Serialization_DataMemberAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
     bool isNameSetExplicitly;  // 0x18
     uint8_t _pad_0x19[0x3];
     int32_t order;  // 0x1c

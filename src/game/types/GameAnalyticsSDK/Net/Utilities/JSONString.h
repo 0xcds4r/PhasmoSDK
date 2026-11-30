@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) GameAnalyticsSDK_Net_Utilities_JSONString : ::pha::game::GameAnalyticsSDK_Net_Utilities_JSONNode {
-    ::pha::game::System_String* m_Data;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_Data;  // 0x10
 };
 
 static_assert(sizeof(GameAnalyticsSDK_Net_Utilities_JSONString) == 0x18, "sizeof(GameAnalyticsSDK_Net_Utilities_JSONString)");

@@ -28,15 +28,14 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct RemoveScores_EntryMetadata;
-struct System_String;
 
 struct RemoveScores_LeaderboardEntry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* playerId;  // 0x10
-    ::pha::game::System_String* playerName;  // 0x18
+    ::pha::il2cpp::Il2CppString* playerId;  // 0x10
+    ::pha::il2cpp::Il2CppString* playerName;  // 0x18
     double score;  // 0x20
     int32_t rank;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_String* tier;  // 0x30
+    ::pha::il2cpp::Il2CppString* tier;  // 0x30
     ::pha::game::RemoveScores_EntryMetadata* metadata;  // 0x38
 };
 

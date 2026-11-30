@@ -27,35 +27,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_InputSystem_Layouts_InputControlLayout_ControlItemJson : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
-    ::pha::game::System_String* layout;  // 0x18
-    ::pha::game::System_String* variants;  // 0x20
-    ::pha::game::System_String* usage;  // 0x28
-    ::pha::game::System_String* alias;  // 0x30
-    ::pha::game::System_String* useStateFrom;  // 0x38
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* layout;  // 0x18
+    ::pha::il2cpp::Il2CppString* variants;  // 0x20
+    ::pha::il2cpp::Il2CppString* usage;  // 0x28
+    ::pha::il2cpp::Il2CppString* alias;  // 0x30
+    ::pha::il2cpp::Il2CppString* useStateFrom;  // 0x38
     uint32_t offset;  // 0x40
     uint32_t bit;  // 0x44
     uint32_t sizeInBits;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::System_String* format;  // 0x50
+    ::pha::il2cpp::Il2CppString* format;  // 0x50
     int32_t arraySize;  // 0x58
     uint8_t _pad_0x5c[0x4];
-    Il2CppArray<::pha::game::System_String*>* usages;  // 0x60
-    Il2CppArray<::pha::game::System_String*>* aliases;  // 0x68
-    ::pha::game::System_String* parameters;  // 0x70
-    ::pha::game::System_String* processors;  // 0x78
-    ::pha::game::System_String* displayName;  // 0x80
-    ::pha::game::System_String* shortDisplayName;  // 0x88
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* usages;  // 0x60
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* aliases;  // 0x68
+    ::pha::il2cpp::Il2CppString* parameters;  // 0x70
+    ::pha::il2cpp::Il2CppString* processors;  // 0x78
+    ::pha::il2cpp::Il2CppString* displayName;  // 0x80
+    ::pha::il2cpp::Il2CppString* shortDisplayName;  // 0x88
     bool noisy;  // 0x90
     bool dontReset;  // 0x91
     bool synthetic;  // 0x92
     uint8_t _pad_0x93[0x5];
-    ::pha::game::System_String* defaultState;  // 0x98
-    ::pha::game::System_String* minValue;  // 0xa0
-    ::pha::game::System_String* maxValue;  // 0xa8
+    ::pha::il2cpp::Il2CppString* defaultState;  // 0x98
+    ::pha::il2cpp::Il2CppString* minValue;  // 0xa0
+    ::pha::il2cpp::Il2CppString* maxValue;  // 0xa8
 };
 
 static_assert(sizeof(UnityEngine_InputSystem_Layouts_InputControlLayout_ControlItemJson) == 0xb0, "sizeof(UnityEngine_InputSystem_Layouts_InputControlLayout_ControlItemJson)");

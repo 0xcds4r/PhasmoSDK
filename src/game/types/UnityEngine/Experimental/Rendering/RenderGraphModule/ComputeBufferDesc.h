@@ -27,14 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct UnityEngine_Experimental_Rendering_RenderGraphModule_ComputeBufferDesc {
     int32_t count;  // 0x0
     int32_t stride;  // 0x4
     int32_t type;  // 0x8
     uint8_t _pad_0xc[0x4];
-    ::pha::game::System_String* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
 };
 
 static_assert(sizeof(UnityEngine_Experimental_Rendering_RenderGraphModule_ComputeBufferDesc) == 0x18, "sizeof(UnityEngine_Experimental_Rendering_RenderGraphModule_ComputeBufferDesc)");

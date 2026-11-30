@@ -29,7 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_ByteStack;
 
 struct alignas(8) System_Xml_HtmlEncodedRawTextWriter : ::pha::game::System_Xml_XmlEncodedRawTextWriter {
@@ -39,7 +38,7 @@ struct alignas(8) System_Xml_HtmlEncodedRawTextWriter : ::pha::game::System_Xml_
     bool endsWithAmpersand;  // 0xd0
     uint8_t _pad_0xd1[0x7];
     Il2CppArray<uint8_t>* uriEscapingBuffer;  // 0xd8
-    ::pha::game::System_String* mediaType;  // 0xe0
+    ::pha::il2cpp::Il2CppString* mediaType;  // 0xe0
     bool doNotEscapeUriAttributes;  // 0xe8
     uint8_t _tail_0xe9[0x7];
 };

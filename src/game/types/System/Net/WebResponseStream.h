@@ -33,7 +33,6 @@ struct System_Net_WebCompletionSource;
 struct System_Net_WebHeaderCollection;
 struct System_Net_WebReadStream;
 struct System_Net_WebRequestStream;
-struct System_String;
 struct System_Version;
 
 struct alignas(8) System_Net_WebResponseStream : ::pha::game::System_Net_WebConnectionStream {
@@ -50,7 +49,7 @@ struct alignas(8) System_Net_WebResponseStream : ::pha::game::System_Net_WebConn
     ::pha::game::System_Net_WebHeaderCollection* _Headers_k__BackingField;  // 0x88
     int32_t _StatusCode_k__BackingField;  // 0x90
     uint8_t _pad_0x94[0x4];
-    ::pha::game::System_String* _StatusDescription_k__BackingField;  // 0x98
+    ::pha::il2cpp::Il2CppString* _StatusDescription_k__BackingField;  // 0x98
     ::pha::game::System_Version* _Version_k__BackingField;  // 0xa0
     bool _KeepAlive_k__BackingField;  // 0xa8
     bool _ChunkedRead_k__BackingField;  // 0xa9

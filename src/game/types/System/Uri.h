@@ -27,15 +27,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_UriParser;
 struct System_Uri_UriInfo;
 
 struct alignas(8) System_Uri : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_String;  // 0x10
-    ::pha::game::System_String* m_originalUnicodeString;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_String;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_originalUnicodeString;  // 0x18
     ::pha::game::System_UriParser* m_Syntax;  // 0x20
-    ::pha::game::System_String* m_DnsSafeHost;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_DnsSafeHost;  // 0x28
     uint64_t m_Flags;  // 0x30
     ::pha::game::System_Uri_UriInfo* m_Info;  // 0x38
     bool m_iriParsing;  // 0x40

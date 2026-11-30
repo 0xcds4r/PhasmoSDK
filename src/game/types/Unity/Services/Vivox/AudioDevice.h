@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_ComponentModel_PropertyChangedEventHandler;
-struct System_String;
 
 struct alignas(8) Unity_Services_Vivox_AudioDevice : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Name_k__BackingField;  // 0x10
-    ::pha::game::System_String* _Key_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0x18
     ::pha::game::System_ComponentModel_PropertyChangedEventHandler* PropertyChanged;  // 0x20
 };
 

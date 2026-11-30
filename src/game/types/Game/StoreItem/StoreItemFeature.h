@@ -27,13 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Sprite;
 
 struct StoreItem_StoreItemFeature : ::pha::il2cpp::Il2CppObject {
     bool positive;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_String* name;  // 0x18
+    ::pha::il2cpp::Il2CppString* name;  // 0x18
     ::pha::game::UnityEngine_Sprite* icon;  // 0x20
     int32_t feature;  // 0x28
     float floatValue;  // 0x2c

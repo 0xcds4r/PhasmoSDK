@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Xml_Serialization_SerializationSource : ::pha::il2cpp::Il2CppObject {
     Il2CppArray<::pha::game::System_Type*>* includedTypes;  // 0x10
-    ::pha::game::System_String* namspace;  // 0x18
+    ::pha::il2cpp::Il2CppString* namspace;  // 0x18
     bool canBeGenerated;  // 0x20
     uint8_t _tail_0x21[0x7];
 };

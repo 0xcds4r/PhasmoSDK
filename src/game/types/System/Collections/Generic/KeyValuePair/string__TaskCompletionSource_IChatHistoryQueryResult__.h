@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Threading_Tasks_TaskCompletionSource_IChatHistoryQueryResult_;
 
 struct alignas(8) System_Collections_Generic_KeyValuePair_string__TaskCompletionSource_IChatHistoryQueryResult__ : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* key;  // 0x10
+    ::pha::il2cpp::Il2CppString* key;  // 0x10
     ::pha::game::System_Threading_Tasks_TaskCompletionSource_IChatHistoryQueryResult_* value;  // 0x18
 };
 

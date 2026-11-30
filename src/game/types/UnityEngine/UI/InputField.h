@@ -29,7 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_CanvasRenderer;
 struct UnityEngine_Coroutine;
 struct UnityEngine_Event;
@@ -69,7 +68,7 @@ struct alignas(8) UnityEngine_UI_InputField : ::pha::game::UnityEngine_UI_Select
     uint8_t _pad_0x169[0x3];
     ::pha::unity::Color m_SelectionColor;  // 0x16c
     uint8_t _pad_0x17c[0x4];
-    ::pha::game::System_String* m_Text;  // 0x180
+    ::pha::il2cpp::Il2CppString* m_Text;  // 0x180
     float m_CaretBlinkRate;  // 0x188
     int32_t m_CaretWidth;  // 0x18c
     bool m_ReadOnly;  // 0x190
@@ -97,7 +96,7 @@ struct alignas(8) UnityEngine_UI_InputField : ::pha::game::UnityEngine_UI_Select
     int32_t m_DrawEnd;  // 0x1e8
     uint8_t _pad_0x1ec[0x4];
     ::pha::game::UnityEngine_Coroutine* m_DragCoroutine;  // 0x1f0
-    ::pha::game::System_String* m_OriginalText;  // 0x1f8
+    ::pha::il2cpp::Il2CppString* m_OriginalText;  // 0x1f8
     bool m_WasCanceled;  // 0x200
     bool m_HasDoneFocusTransition;  // 0x201
     uint8_t _pad_0x202[0x6];

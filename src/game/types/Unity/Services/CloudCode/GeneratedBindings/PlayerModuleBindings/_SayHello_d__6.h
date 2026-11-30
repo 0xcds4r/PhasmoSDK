@@ -30,7 +30,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_CloudCode_GeneratedBindings_PlayerModuleBindings;
 
 struct alignas(8) Unity_Services_CloudCode_GeneratedBindings_PlayerModuleBindings__SayHello_d__6 : ::pha::il2cpp::Il2CppObject {
@@ -38,7 +37,7 @@ struct alignas(8) Unity_Services_CloudCode_GeneratedBindings_PlayerModuleBinding
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder_string_ __t__builder;  // 0x18
     ::pha::game::Unity_Services_CloudCode_GeneratedBindings_PlayerModuleBindings* __4__this;  // 0x30
-    ::pha::game::System_String* name;  // 0x38
+    ::pha::il2cpp::Il2CppString* name;  // 0x38
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter_string_ __u__1;  // 0x40
 };
 

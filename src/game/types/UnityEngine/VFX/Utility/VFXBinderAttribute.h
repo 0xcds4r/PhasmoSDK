@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_VFX_Utility_VFXBinderAttribute : ::pha::game::UnityEngine_PropertyAttribute {
-    ::pha::game::System_String* MenuPath;  // 0x10
+    ::pha::il2cpp::Il2CppString* MenuPath;  // 0x10
 };
 
 static_assert(sizeof(UnityEngine_VFX_Utility_VFXBinderAttribute) == 0x18, "sizeof(UnityEngine_VFX_Utility_VFXBinderAttribute)");

@@ -29,13 +29,12 @@ using il2cpp::Il2CppString;
 
 struct System_AsyncCallback;
 struct System_Exception;
-struct System_String;
 struct System_Threading_EventWaitHandle;
 
 struct alignas(8) Unity_Services_Vivox_AsyncResult_string_ : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Threading_EventWaitHandle* _waitHandle;  // 0x10
     ::pha::game::System_Exception* _exception;  // 0x18
-    ::pha::game::System_String* _result;  // 0x20
+    ::pha::il2cpp::Il2CppString* _result;  // 0x20
     ::pha::game::System_AsyncCallback* _Callback_k__BackingField;  // 0x28
     Il2CppObject* _AsyncState_k__BackingField;  // 0x30
     bool _CompletedSynchronously_k__BackingField;  // 0x38

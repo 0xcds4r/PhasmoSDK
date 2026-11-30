@@ -27,19 +27,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct SaveControl : ::pha::unity::MonoBehaviour {
     ::pha::unity::GameObject* objectToTurnOn;  // 0x20
     int32_t variableType;  // 0x28
     int32_t compareType;  // 0x2c
-    ::pha::game::System_String* saveKey;  // 0x30
+    ::pha::il2cpp::Il2CppString* saveKey;  // 0x30
     bool requiredBool;  // 0x38
     uint8_t _pad_0x39[0x3];
     int32_t requiredInt;  // 0x3c
     float requiredFloat;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::game::System_String* requiredString;  // 0x48
+    ::pha::il2cpp::Il2CppString* requiredString;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SaveControl");
         return klass;

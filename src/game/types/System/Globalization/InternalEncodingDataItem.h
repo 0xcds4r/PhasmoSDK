@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Globalization_InternalEncodingDataItem : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* webName;  // 0x10
+    ::pha::il2cpp::Il2CppString* webName;  // 0x10
     uint16_t codePage;  // 0x18
     uint8_t _tail_0x1a[0x6];
 };

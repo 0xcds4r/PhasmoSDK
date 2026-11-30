@@ -27,16 +27,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Uri_MoreInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Path;  // 0x10
-    ::pha::game::System_String* Query;  // 0x18
-    ::pha::game::System_String* Fragment;  // 0x20
-    ::pha::game::System_String* AbsoluteUri;  // 0x28
+    ::pha::il2cpp::Il2CppString* Path;  // 0x10
+    ::pha::il2cpp::Il2CppString* Query;  // 0x18
+    ::pha::il2cpp::Il2CppString* Fragment;  // 0x20
+    ::pha::il2cpp::Il2CppString* AbsoluteUri;  // 0x28
     int32_t Hash;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_String* RemoteUrl;  // 0x38
+    ::pha::il2cpp::Il2CppString* RemoteUrl;  // 0x38
 };
 
 static_assert(sizeof(System_Uri_MoreInfo) == 0x40, "sizeof(System_Uri_MoreInfo)");

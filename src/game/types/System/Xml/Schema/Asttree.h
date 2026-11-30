@@ -28,12 +28,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_ArrayList;
-struct System_String;
 struct System_Xml_XmlNamespaceManager;
 
 struct alignas(8) System_Xml_Schema_Asttree : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_ArrayList* _fAxisArray;  // 0x10
-    ::pha::game::System_String* _xpathexpr;  // 0x18
+    ::pha::il2cpp::Il2CppString* _xpathexpr;  // 0x18
     bool _isField;  // 0x20
     uint8_t _pad_0x21[0x7];
     ::pha::game::System_Xml_XmlNamespaceManager* _nsmgr;  // 0x28

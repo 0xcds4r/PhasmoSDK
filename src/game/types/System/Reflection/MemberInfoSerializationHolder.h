@@ -29,13 +29,12 @@ using il2cpp::Il2CppString;
 
 struct System_RuntimeType;
 struct System_Runtime_Serialization_SerializationInfo;
-struct System_String;
 
 struct alignas(8) System_Reflection_MemberInfoSerializationHolder : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_memberName;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_memberName;  // 0x10
     ::pha::game::System_RuntimeType* m_reflectedType;  // 0x18
-    ::pha::game::System_String* m_signature;  // 0x20
-    ::pha::game::System_String* m_signature2;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_signature;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_signature2;  // 0x28
     int32_t m_memberType;  // 0x30
     uint8_t _pad_0x34[0x4];
     ::pha::game::System_Runtime_Serialization_SerializationInfo* m_info;  // 0x38

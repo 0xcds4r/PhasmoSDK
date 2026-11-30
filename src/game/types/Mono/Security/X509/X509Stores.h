@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Mono_Security_X509_X509Store;
-struct System_String;
 
 struct alignas(8) Mono_Security_X509_X509Stores : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _storePath;  // 0x10
+    ::pha::il2cpp::Il2CppString* _storePath;  // 0x10
     bool _newFormat;  // 0x18
     uint8_t _pad_0x19[0x7];
     ::pha::game::Mono_Security_X509_X509Store* _trusted;  // 0x20

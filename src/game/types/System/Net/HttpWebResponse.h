@@ -33,7 +33,6 @@ struct System_IO_Stream;
 struct System_Net_CookieCollection;
 struct System_Net_CookieContainer;
 struct System_Net_WebHeaderCollection;
-struct System_String;
 struct System_Uri;
 struct System_Version;
 
@@ -41,13 +40,13 @@ struct alignas(8) System_Net_HttpWebResponse : ::pha::game::System_Net_WebRespon
     ::pha::game::System_Uri* uri;  // 0x20
     ::pha::game::System_Net_WebHeaderCollection* webHeaders;  // 0x28
     ::pha::game::System_Net_CookieCollection* cookieCollection;  // 0x30
-    ::pha::game::System_String* method;  // 0x38
+    ::pha::il2cpp::Il2CppString* method;  // 0x38
     ::pha::game::System_Version* version;  // 0x40
     int32_t statusCode;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::System_String* statusDescription;  // 0x50
+    ::pha::il2cpp::Il2CppString* statusDescription;  // 0x50
     int64_t contentLength;  // 0x58
-    ::pha::game::System_String* contentType;  // 0x60
+    ::pha::il2cpp::Il2CppString* contentType;  // 0x60
     ::pha::game::System_Net_CookieContainer* cookie_container;  // 0x68
     bool disposed;  // 0x70
     uint8_t _pad_0x71[0x7];

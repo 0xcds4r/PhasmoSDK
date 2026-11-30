@@ -28,24 +28,23 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Newtonsoft_Json_Linq_JObject;
-struct System_String;
 
 struct Unity_Services_RemoteConfig_RemoteConfigRequest {
-    ::pha::game::System_String* projectId;  // 0x0
-    ::pha::game::System_String* userId;  // 0x8
+    ::pha::il2cpp::Il2CppString* projectId;  // 0x0
+    ::pha::il2cpp::Il2CppString* userId;  // 0x8
     bool isDebugBuild;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_String* configType;  // 0x18
-    ::pha::game::System_String* playerId;  // 0x20
-    ::pha::game::System_String* analyticsUserId;  // 0x28
-    ::pha::game::System_String* configAssignmentHash;  // 0x30
-    Il2CppArray<::pha::game::System_String*>* key;  // 0x38
-    Il2CppArray<::pha::game::System_String*>* type;  // 0x40
-    Il2CppArray<::pha::game::System_String*>* schemaId;  // 0x48
-    ::pha::game::System_String* customUserId;  // 0x50
-    ::pha::game::System_String* environmentId;  // 0x58
-    ::pha::game::System_String* packageVersion;  // 0x60
-    ::pha::game::System_String* originService;  // 0x68
+    ::pha::il2cpp::Il2CppString* configType;  // 0x18
+    ::pha::il2cpp::Il2CppString* playerId;  // 0x20
+    ::pha::il2cpp::Il2CppString* analyticsUserId;  // 0x28
+    ::pha::il2cpp::Il2CppString* configAssignmentHash;  // 0x30
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* key;  // 0x38
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* type;  // 0x40
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* schemaId;  // 0x48
+    ::pha::il2cpp::Il2CppString* customUserId;  // 0x50
+    ::pha::il2cpp::Il2CppString* environmentId;  // 0x58
+    ::pha::il2cpp::Il2CppString* packageVersion;  // 0x60
+    ::pha::il2cpp::Il2CppString* originService;  // 0x68
     ::pha::game::Newtonsoft_Json_Linq_JObject* attributionMetadata;  // 0x70
 };
 

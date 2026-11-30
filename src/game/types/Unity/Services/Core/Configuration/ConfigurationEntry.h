@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Core_Configuration_ConfigurationEntry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_Value;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_Value;  // 0x10
     bool m_IsReadOnly;  // 0x18
     uint8_t _tail_0x19[0x7];
 };

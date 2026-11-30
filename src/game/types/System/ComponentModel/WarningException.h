@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_ComponentModel_WarningException : ::pha::game::System_SystemException {
-    ::pha::game::System_String* _HelpUrl_k__BackingField;  // 0x90
-    ::pha::game::System_String* _HelpTopic_k__BackingField;  // 0x98
+    ::pha::il2cpp::Il2CppString* _HelpUrl_k__BackingField;  // 0x90
+    ::pha::il2cpp::Il2CppString* _HelpTopic_k__BackingField;  // 0x98
 };
 
 static_assert(sizeof(System_ComponentModel_WarningException) == 0xa0, "sizeof(System_ComponentModel_WarningException)");

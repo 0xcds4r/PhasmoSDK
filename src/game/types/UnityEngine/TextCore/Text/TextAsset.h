@@ -29,11 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Material;
 
 struct alignas(8) UnityEngine_TextCore_Text_TextAsset : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::System_String* m_Version;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_Version;  // 0x18
     int32_t m_InstanceID;  // 0x20
     int32_t m_HashCode;  // 0x24
     ::pha::game::UnityEngine_Material* m_Material;  // 0x28

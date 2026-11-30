@@ -33,7 +33,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_AsyncCallback;
-struct System_String;
 struct System_Threading_CancellationTokenSource;
 struct System_Threading_Tasks_Task_string_;
 struct Unity_Services_Vivox_ChannelSession;
@@ -43,7 +42,7 @@ struct alignas(8) Unity_Services_Vivox_ChannelSession__ConnectAsync_d__45 : ::ph
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder __t__builder;  // 0x18
     ::pha::game::Unity_Services_Vivox_ChannelSession* __4__this;  // 0x30
-    ::pha::game::System_String* accessToken;  // 0x38
+    ::pha::il2cpp::Il2CppString* accessToken;  // 0x38
     bool connectAudio;  // 0x40
     bool connectText;  // 0x41
     bool switchTransmission;  // 0x42

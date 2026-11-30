@@ -32,7 +32,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_HashSet_StyleSheet_;
-struct System_String;
 struct UnityEngine_UIElements_StyleSheet;
 struct UnityEngine_UIElements_VisualElementAsset;
 struct UnityEngine_UIElements_VisualTreeAsset;
@@ -50,7 +49,7 @@ struct alignas(8) UnityEngine_UIElements_VisualTreeAsset__get_stylesheets_d__23 
     ::pha::game::System_Collections_Generic_List_Enumerator_StyleSheet_ __s__4;  // 0x58
     ::pha::game::UnityEngine_UIElements_StyleSheet* _stylesheet_5__5;  // 0x70
     ::pha::game::System_Collections_Generic_List_Enumerator_string_ __s__6;  // 0x78
-    ::pha::game::System_String* _stylesheetPath_5__7;  // 0x90
+    ::pha::il2cpp::Il2CppString* _stylesheetPath_5__7;  // 0x90
     ::pha::game::UnityEngine_UIElements_StyleSheet* _stylesheet_5__8;  // 0x98
 };
 

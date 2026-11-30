@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Leaderboard_EntryMetadata : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _platform_k__BackingField;  // 0x10
-    ::pha::game::System_String* _platformAccountId_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _platform_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _platformAccountId_k__BackingField;  // 0x18
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Leaderboard.EntryMetadata");
         return klass;

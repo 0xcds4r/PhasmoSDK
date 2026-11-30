@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) UnityEngine_UIElements_VisualTreeAsset_AssetEntry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* path;  // 0x10
-    ::pha::game::System_String* typeFullName;  // 0x18
+    ::pha::il2cpp::Il2CppString* path;  // 0x10
+    ::pha::il2cpp::Il2CppString* typeFullName;  // 0x18
     ::pha::unity::Object* asset;  // 0x20
     ::pha::game::System_Type* m_CachedType;  // 0x28
 };

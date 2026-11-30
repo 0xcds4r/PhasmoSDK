@@ -28,20 +28,19 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_string_;
-struct System_String;
 struct System_Xml_Schema_XmlSchemaDatatype;
 struct System_Xml_Schema_XmlSchemaType;
 struct System_Xml_XmlQualifiedName;
 
 struct alignas(8) System_Xml_Schema_SchemaDeclBase : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Xml_XmlQualifiedName* name;  // 0x10
-    ::pha::game::System_String* prefix;  // 0x18
+    ::pha::il2cpp::Il2CppString* prefix;  // 0x18
     bool isDeclaredInExternal;  // 0x20
     uint8_t _pad_0x21[0x3];
     int32_t presence;  // 0x24
     ::pha::game::System_Xml_Schema_XmlSchemaType* schemaType;  // 0x28
     ::pha::game::System_Xml_Schema_XmlSchemaDatatype* datatype;  // 0x30
-    ::pha::game::System_String* defaultValueRaw;  // 0x38
+    ::pha::il2cpp::Il2CppString* defaultValueRaw;  // 0x38
     Il2CppObject* defaultValueTyped;  // 0x40
     int64_t maxLength;  // 0x48
     int64_t minLength;  // 0x50

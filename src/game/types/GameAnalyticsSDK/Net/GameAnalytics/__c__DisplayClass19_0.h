@@ -28,14 +28,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_IDictionary_string__object_;
-struct System_String;
 
 struct alignas(8) GameAnalyticsSDK_Net_GameAnalytics___c__DisplayClass19_0 : ::pha::il2cpp::Il2CppObject {
     int32_t progressionStatus;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* progression01;  // 0x18
-    ::pha::game::System_String* progression02;  // 0x20
-    ::pha::game::System_String* progression03;  // 0x28
+    ::pha::il2cpp::Il2CppString* progression01;  // 0x18
+    ::pha::il2cpp::Il2CppString* progression02;  // 0x20
+    ::pha::il2cpp::Il2CppString* progression03;  // 0x28
     double score;  // 0x30
     ::pha::game::System_Collections_Generic_IDictionary_string__object_* customFields;  // 0x38
     bool mergeFields;  // 0x40

@@ -27,13 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Leaderboards_Models_LeaderboardVersion;
 
 struct alignas(8) Unity_Services_Leaderboards_Models_LeaderboardVersionEntry : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Unity_Services_Leaderboards_Models_LeaderboardVersion* _Version_k__BackingField;  // 0x10
-    ::pha::game::System_String* _PlayerId_k__BackingField;  // 0x18
-    ::pha::game::System_String* _PlayerName_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _PlayerId_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _PlayerName_k__BackingField;  // 0x20
     int32_t _Rank_k__BackingField;  // 0x28
     uint8_t _pad_0x2c[0x4];
     double _Score_k__BackingField;  // 0x30

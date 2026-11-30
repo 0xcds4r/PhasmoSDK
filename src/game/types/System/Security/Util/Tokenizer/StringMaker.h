@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Text_StringBuilder;
 
 struct alignas(8) System_Security_Util_Tokenizer_StringMaker : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_String*>* aStrings;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* aStrings;  // 0x10
     uint32_t cStringsMax;  // 0x18
     uint32_t cStringsUsed;  // 0x1c
     ::pha::game::System_Text_StringBuilder* _outStringBuilder;  // 0x20

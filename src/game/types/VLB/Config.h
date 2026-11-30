@@ -29,7 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Material;
 struct UnityEngine_ParticleSystem;
 struct UnityEngine_Shader;
@@ -41,7 +40,7 @@ struct alignas(8) VLB_Config : ::pha::game::UnityEngine_ScriptableObject {
     bool geometryOverrideLayer;  // 0x18
     uint8_t _pad_0x19[0x3];
     int32_t geometryLayerID;  // 0x1c
-    ::pha::game::System_String* geometryTag;  // 0x20
+    ::pha::il2cpp::Il2CppString* geometryTag;  // 0x20
     int32_t geometryRenderQueue;  // 0x28
     int32_t geometryRenderQueueHD;  // 0x2c
     int32_t m_RenderPipeline;  // 0x30
@@ -55,7 +54,7 @@ struct alignas(8) VLB_Config : ::pha::game::UnityEngine_ScriptableObject {
     int32_t urpDepthCameraScriptableRendererIndex;  // 0x4c
     float globalNoiseScale;  // 0x50
     ::pha::unity::Vector3 globalNoiseVelocity;  // 0x54
-    ::pha::game::System_String* fadeOutCameraTag;  // 0x60
+    ::pha::il2cpp::Il2CppString* fadeOutCameraTag;  // 0x60
     ::pha::game::UnityEngine_Texture3D* noiseTexture3D;  // 0x68
     ::pha::game::UnityEngine_ParticleSystem* dustParticlesPrefab;  // 0x70
     ::pha::game::UnityEngine_Texture2D* ditheringNoiseTexture;  // 0x78

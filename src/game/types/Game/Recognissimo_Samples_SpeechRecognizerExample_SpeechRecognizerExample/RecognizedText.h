@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Recognissimo_Samples_SpeechRecognizerExample_SpeechRecognizerExample_RecognizedText : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _changingText;  // 0x10
-    ::pha::game::System_String* _stableText;  // 0x18
+    ::pha::il2cpp::Il2CppString* _changingText;  // 0x10
+    ::pha::il2cpp::Il2CppString* _stableText;  // 0x18
 };
 
 static_assert(sizeof(Recognissimo_Samples_SpeechRecognizerExample_SpeechRecognizerExample_RecognizedText) == 0x20, "sizeof(Recognissimo_Samples_SpeechRecognizerExample_SpeechRecognizerExample_RecognizedText)");

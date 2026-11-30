@@ -30,12 +30,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Data_Common_DataColumnMappingCollection;
-struct System_String;
 
 struct alignas(8) System_Data_Common_DataColumnMapping : ::pha::game::System_MarshalByRefObject {
     ::pha::game::System_Data_Common_DataColumnMappingCollection* _parent;  // 0x18
-    ::pha::game::System_String* _dataSetColumnName;  // 0x20
-    ::pha::game::System_String* _sourceColumnName;  // 0x28
+    ::pha::il2cpp::Il2CppString* _dataSetColumnName;  // 0x20
+    ::pha::il2cpp::Il2CppString* _sourceColumnName;  // 0x28
 };
 
 static_assert(sizeof(System_Data_Common_DataColumnMapping) == 0x30, "sizeof(System_Data_Common_DataColumnMapping)");

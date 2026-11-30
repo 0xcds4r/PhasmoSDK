@@ -29,7 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_IXmlLineInfo;
 struct System_Xml_Linq_XContainer;
 
@@ -38,7 +37,7 @@ struct alignas(8) System_Xml_Linq_XContainer_ContentReader : ::pha::il2cpp::Il2C
     ::pha::game::System_Xml_Linq_NamespaceCache _aCache;  // 0x20
     ::pha::game::System_Xml_IXmlLineInfo* _lineInfo;  // 0x30
     ::pha::game::System_Xml_Linq_XContainer* _currentContainer;  // 0x38
-    ::pha::game::System_String* _baseUri;  // 0x40
+    ::pha::il2cpp::Il2CppString* _baseUri;  // 0x40
 };
 
 static_assert(sizeof(System_Xml_Linq_XContainer_ContentReader) == 0x48, "sizeof(System_Xml_Linq_XContainer_ContentReader)");

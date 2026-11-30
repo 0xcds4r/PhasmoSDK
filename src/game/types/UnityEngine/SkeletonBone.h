@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_SkeletonBone : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
-    ::pha::game::System_String* parentName;  // 0x18
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* parentName;  // 0x18
     ::pha::unity::Vector3 position;  // 0x20
     ::pha::unity::Quaternion rotation;  // 0x2c
     ::pha::unity::Vector3 scale;  // 0x3c

@@ -28,14 +28,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Net_HeaderParser;
-struct System_String;
 
 struct alignas(8) System_Net_HeaderInfo : ::pha::il2cpp::Il2CppObject {
     bool IsRequestRestricted;  // 0x10
     bool IsResponseRestricted;  // 0x11
     uint8_t _pad_0x12[0x6];
     ::pha::game::System_Net_HeaderParser* Parser;  // 0x18
-    ::pha::game::System_String* HeaderName;  // 0x20
+    ::pha::il2cpp::Il2CppString* HeaderName;  // 0x20
     bool AllowMultiValues;  // 0x28
     uint8_t _tail_0x29[0x7];
 };

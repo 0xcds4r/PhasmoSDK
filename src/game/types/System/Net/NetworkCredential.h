@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Security_SecureString;
-struct System_String;
 
 struct alignas(8) System_Net_NetworkCredential : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_domain;  // 0x10
-    ::pha::game::System_String* m_userName;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_domain;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_userName;  // 0x18
     ::pha::game::System_Security_SecureString* m_password;  // 0x20
 };
 

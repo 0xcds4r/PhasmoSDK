@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Authentication_Generated_Detail : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _ErrorType_k__BackingField;  // 0x10
-    ::pha::game::System_String* _Message_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _ErrorType_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Message_k__BackingField;  // 0x18
 };
 
 static_assert(sizeof(Unity_Services_Authentication_Generated_Detail) == 0x20, "sizeof(Unity_Services_Authentication_Generated_Detail)");

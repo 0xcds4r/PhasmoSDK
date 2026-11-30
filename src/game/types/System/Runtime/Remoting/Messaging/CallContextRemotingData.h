@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Runtime_Remoting_Messaging_CallContextRemotingData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _logicalCallID;  // 0x10
+    ::pha::il2cpp::Il2CppString* _logicalCallID;  // 0x10
 };
 
 static_assert(sizeof(System_Runtime_Remoting_Messaging_CallContextRemotingData) == 0x18, "sizeof(System_Runtime_Remoting_Messaging_CallContextRemotingData)");

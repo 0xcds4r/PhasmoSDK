@@ -32,15 +32,14 @@ using il2cpp::Il2CppString;
 struct Newtonsoft_Json_JsonSerializerSettings;
 struct Newtonsoft_Json_Linq_JObject;
 struct System_Action_ConfigResponse_;
-struct System_String;
 
 struct alignas(8) Unity_Services_RemoteConfig_RuntimeConfig : ::pha::il2cpp::Il2CppObject {
     int32_t _origin_k__BackingField;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* _environmentId_k__BackingField;  // 0x18
-    ::pha::game::System_String* _assignmentId_k__BackingField;  // 0x20
-    ::pha::game::System_String* _configAssignmentHash_k__BackingField;  // 0x28
-    ::pha::game::System_String* configType;  // 0x30
+    ::pha::il2cpp::Il2CppString* _environmentId_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _assignmentId_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _configAssignmentHash_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* configType;  // 0x30
     ::pha::game::Unity_Services_RemoteConfig_ConfigResponse ConfigResponse;  // 0x38
     int32_t RequestStatus;  // 0x50
     uint8_t _pad_0x54[0x4];

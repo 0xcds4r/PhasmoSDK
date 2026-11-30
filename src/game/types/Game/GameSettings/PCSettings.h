@@ -27,8 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct GameSettings_PCSettings : ::pha::il2cpp::Il2CppObject {
     float cursorBrightnessValue;  // 0x10
     int32_t fovValue;  // 0x14
@@ -37,7 +35,7 @@ struct GameSettings_PCSettings : ::pha::il2cpp::Il2CppObject {
     bool invertedXLookValue;  // 0x1d
     bool invertedYLookValue;  // 0x1e
     uint8_t _pad_0x1f[0x1];
-    ::pha::game::System_String* ControlOverrides;  // 0x20
+    ::pha::il2cpp::Il2CppString* ControlOverrides;  // 0x20
 };
 
 static_assert(offsetof(GameSettings_PCSettings, cursorBrightnessValue) == 0x10, "GameSettings_PCSettings.cursorBrightnessValue");

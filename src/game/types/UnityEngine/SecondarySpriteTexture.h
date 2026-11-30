@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Texture2D;
 
 struct alignas(8) UnityEngine_SecondarySpriteTexture : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
     ::pha::game::UnityEngine_Texture2D* texture;  // 0x18
 };
 

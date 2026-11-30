@@ -31,7 +31,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_XmlEventCache_XmlEvent___;
-struct System_String;
 struct System_Xml_XmlEventCache_XmlEvent;
 
 struct alignas(8) System_Xml_XmlEventCache : ::pha::game::System_Xml_XmlRawWriter {
@@ -41,7 +40,7 @@ struct alignas(8) System_Xml_XmlEventCache : ::pha::game::System_Xml_XmlRawWrite
     bool hasRootNode;  // 0x3c
     uint8_t _pad_0x3d[0x3];
     ::pha::game::System_Xml_Xsl_Runtime_StringConcat singleText;  // 0x40
-    ::pha::game::System_String* baseUri;  // 0x78
+    ::pha::il2cpp::Il2CppString* baseUri;  // 0x78
 };
 
 static_assert(sizeof(System_Xml_XmlEventCache) == 0x80, "sizeof(System_Xml_XmlEventCache)");

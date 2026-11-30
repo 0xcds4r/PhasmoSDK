@@ -29,17 +29,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct TMPro_SpriteAssetUtilities_TexturePacker_JsonArray_Meta {
-    ::pha::game::System_String* app;  // 0x0
-    ::pha::game::System_String* version;  // 0x8
-    ::pha::game::System_String* image;  // 0x10
-    ::pha::game::System_String* format;  // 0x18
+    ::pha::il2cpp::Il2CppString* app;  // 0x0
+    ::pha::il2cpp::Il2CppString* version;  // 0x8
+    ::pha::il2cpp::Il2CppString* image;  // 0x10
+    ::pha::il2cpp::Il2CppString* format;  // 0x18
     ::pha::game::TMPro_SpriteAssetUtilities_TexturePacker_JsonArray_SpriteSize size;  // 0x20
     float scale;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_String* smartupdate;  // 0x30
+    ::pha::il2cpp::Il2CppString* smartupdate;  // 0x30
 };
 
 static_assert(sizeof(TMPro_SpriteAssetUtilities_TexturePacker_JsonArray_Meta) == 0x38, "sizeof(TMPro_SpriteAssetUtilities_TexturePacker_JsonArray_Meta)");

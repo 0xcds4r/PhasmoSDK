@@ -27,25 +27,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_XmlQualifiedName;
 
 struct alignas(8) System_Data_SimpleType : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _baseType;  // 0x10
+    ::pha::il2cpp::Il2CppString* _baseType;  // 0x10
     ::pha::game::System_Data_SimpleType* _baseSimpleType;  // 0x18
     ::pha::game::System_Xml_XmlQualifiedName* _xmlBaseType;  // 0x20
-    ::pha::game::System_String* _name;  // 0x28
+    ::pha::il2cpp::Il2CppString* _name;  // 0x28
     int32_t _length;  // 0x30
     int32_t _minLength;  // 0x34
     int32_t _maxLength;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_String* _pattern;  // 0x40
-    ::pha::game::System_String* _ns;  // 0x48
-    ::pha::game::System_String* _maxExclusive;  // 0x50
-    ::pha::game::System_String* _maxInclusive;  // 0x58
-    ::pha::game::System_String* _minExclusive;  // 0x60
-    ::pha::game::System_String* _minInclusive;  // 0x68
-    ::pha::game::System_String* _enumeration;  // 0x70
+    ::pha::il2cpp::Il2CppString* _pattern;  // 0x40
+    ::pha::il2cpp::Il2CppString* _ns;  // 0x48
+    ::pha::il2cpp::Il2CppString* _maxExclusive;  // 0x50
+    ::pha::il2cpp::Il2CppString* _maxInclusive;  // 0x58
+    ::pha::il2cpp::Il2CppString* _minExclusive;  // 0x60
+    ::pha::il2cpp::Il2CppString* _minInclusive;  // 0x68
+    ::pha::il2cpp::Il2CppString* _enumeration;  // 0x70
 };
 
 static_assert(sizeof(System_Data_SimpleType) == 0x78, "sizeof(System_Data_SimpleType)");

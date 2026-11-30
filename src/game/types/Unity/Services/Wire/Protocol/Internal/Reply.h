@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Wire_Protocol_Internal_ConnectResult;
 struct Unity_Services_Wire_Protocol_Internal_Error;
 struct Unity_Services_Wire_Protocol_Internal_Push;
@@ -40,7 +39,7 @@ struct alignas(8) Unity_Services_Wire_Protocol_Internal_Reply : ::pha::il2cpp::I
     ::pha::game::Unity_Services_Wire_Protocol_Internal_ConnectResult* connect;  // 0x20
     ::pha::game::Unity_Services_Wire_Protocol_Internal_SubscribeResult* subscribe;  // 0x28
     ::pha::game::Unity_Services_Wire_Protocol_Internal_Push* push;  // 0x30
-    ::pha::game::System_String* originalString;  // 0x38
+    ::pha::il2cpp::Il2CppString* originalString;  // 0x38
 };
 
 static_assert(sizeof(Unity_Services_Wire_Protocol_Internal_Reply) == 0x40, "sizeof(Unity_Services_Wire_Protocol_Internal_Reply)");

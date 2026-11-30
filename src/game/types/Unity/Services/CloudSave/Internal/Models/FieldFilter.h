@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_CloudSave_Internal_Http_IDeserializable;
 
 struct alignas(8) Unity_Services_CloudSave_Internal_Models_FieldFilter : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Key_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0x10
     ::pha::game::Unity_Services_CloudSave_Internal_Http_IDeserializable* _Value_k__BackingField;  // 0x18
     int32_t _Op_k__BackingField;  // 0x20
     bool _Asc_k__BackingField;  // 0x24

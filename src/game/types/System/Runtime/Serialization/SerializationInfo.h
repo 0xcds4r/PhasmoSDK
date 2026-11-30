@@ -28,21 +28,19 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__int_;
-struct System_Object;
 struct System_Runtime_Serialization_IFormatterConverter;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Serialization_SerializationInfo : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_String*>* m_members;  // 0x10
-    Il2CppArray<::pha::game::System_Object*>* m_data;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_members;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* m_data;  // 0x18
     Il2CppArray<::pha::game::System_Type*>* m_types;  // 0x20
     ::pha::game::System_Collections_Generic_Dictionary_string__int_* m_nameToIndex;  // 0x28
     int32_t m_currMember;  // 0x30
     uint8_t _pad_0x34[0x4];
     ::pha::game::System_Runtime_Serialization_IFormatterConverter* m_converter;  // 0x38
-    ::pha::game::System_String* m_fullTypeName;  // 0x40
-    ::pha::game::System_String* m_assemName;  // 0x48
+    ::pha::il2cpp::Il2CppString* m_fullTypeName;  // 0x40
+    ::pha::il2cpp::Il2CppString* m_assemName;  // 0x48
     ::pha::game::System_Type* objectType;  // 0x50
     bool isFullTypeNameSetExplicit;  // 0x58
     bool isAssemblyNameSetExplicit;  // 0x59

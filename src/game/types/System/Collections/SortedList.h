@@ -30,11 +30,10 @@ using il2cpp::Il2CppString;
 struct System_Collections_IComparer;
 struct System_Collections_SortedList_KeyList;
 struct System_Collections_SortedList_ValueList;
-struct System_Object;
 
 struct alignas(8) System_Collections_SortedList : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Object*>* keys;  // 0x10
-    Il2CppArray<::pha::game::System_Object*>* values;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* keys;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* values;  // 0x18
     int32_t _size;  // 0x20
     int32_t version;  // 0x24
     ::pha::game::System_Collections_IComparer* comparer;  // 0x28

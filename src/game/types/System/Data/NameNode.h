@@ -30,10 +30,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Data_DataColumn;
-struct System_String;
 
 struct alignas(8) System_Data_NameNode : ::pha::game::System_Data_ExpressionNode {
-    ::pha::game::System_String* _name;  // 0x18
+    ::pha::il2cpp::Il2CppString* _name;  // 0x18
     bool _found;  // 0x20
     uint8_t _pad_0x21[0x7];
     ::pha::game::System_Data_DataColumn* _column;  // 0x28

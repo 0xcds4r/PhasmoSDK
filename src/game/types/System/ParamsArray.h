@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) System_ParamsArray : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* _arg0;  // 0x10
     Il2CppObject* _arg1;  // 0x18
     Il2CppObject* _arg2;  // 0x20
-    Il2CppArray<::pha::game::System_Object*>* _args;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _args;  // 0x28
 };
 
 static_assert(sizeof(System_ParamsArray) == 0x30, "sizeof(System_ParamsArray)");

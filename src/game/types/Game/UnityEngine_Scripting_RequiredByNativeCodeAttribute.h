@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_Scripting_RequiredByNativeCodeAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* _Name_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x10
     bool _Optional_k__BackingField;  // 0x18
     bool _GenerateProxy_k__BackingField;  // 0x19
     uint8_t _tail_0x1a[0x6];

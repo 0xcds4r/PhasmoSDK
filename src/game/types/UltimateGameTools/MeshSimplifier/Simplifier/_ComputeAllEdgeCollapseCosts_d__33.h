@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UltimateGameTools_MeshSimplifier_RelevanceSphere;
 struct UltimateGameTools_MeshSimplifier_Simplifier;
 struct UltimateGameTools_MeshSimplifier_Simplifier_ProgressDelegate;
@@ -37,7 +36,7 @@ struct alignas(8) UltimateGameTools_MeshSimplifier_Simplifier__ComputeAllEdgeCol
     uint8_t _pad_0x14[0x4];
     Il2CppObject* __2__current;  // 0x18
     ::pha::game::UltimateGameTools_MeshSimplifier_Simplifier_ProgressDelegate* progress;  // 0x20
-    ::pha::game::System_String* strProgressDisplayObjectName;  // 0x28
+    ::pha::il2cpp::Il2CppString* strProgressDisplayObjectName;  // 0x28
     ::pha::game::UltimateGameTools_MeshSimplifier_Simplifier* __4__this;  // 0x30
     ::pha::unity::Transform* transform;  // 0x38
     Il2CppArray<::pha::game::UltimateGameTools_MeshSimplifier_RelevanceSphere*>* aRelevanceSpheres;  // 0x40

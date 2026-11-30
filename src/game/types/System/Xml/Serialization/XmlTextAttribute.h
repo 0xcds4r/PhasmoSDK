@@ -29,11 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Xml_Serialization_XmlTextAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* dataType;  // 0x10
+    ::pha::il2cpp::Il2CppString* dataType;  // 0x10
     ::pha::game::System_Type* type;  // 0x18
 };
 

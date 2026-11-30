@@ -33,14 +33,13 @@ struct Doozy_Runtime_Signals_Signal;
 struct Doozy_Runtime_Signals_SignalProvider;
 struct System_Collections_Generic_HashSet_ISignalReceiver_;
 struct System_Collections_Generic_List_ISignalReceiver_;
-struct System_String;
 struct UnityEngine_Events_UnityAction_ISignalReceiver_;
 struct UnityEngine_Events_UnityAction_Signal_;
 
 struct alignas(8) Doozy_Runtime_Signals_SignalStream : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Guid _key_k__BackingField;  // 0x10
-    ::pha::game::System_String* _category_k__BackingField;  // 0x20
-    ::pha::game::System_String* _name_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _category_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _name_k__BackingField;  // 0x28
     int32_t _signalsCounter_k__BackingField;  // 0x30
     uint8_t _pad_0x34[0x4];
     ::pha::game::System_Collections_Generic_List_ISignalReceiver_* _receivers_k__BackingField;  // 0x38
@@ -50,7 +49,7 @@ struct alignas(8) Doozy_Runtime_Signals_SignalStream : ::pha::il2cpp::Il2CppObje
     ::pha::game::Doozy_Runtime_Signals_Signal* _currentSignal_k__BackingField;  // 0x58
     ::pha::game::UnityEngine_Events_UnityAction_Signal_* OnSignal;  // 0x60
     ::pha::game::Doozy_Runtime_Signals_SignalProvider* _signalProvider_k__BackingField;  // 0x68
-    ::pha::game::System_String* _infoMessage_k__BackingField;  // 0x70
+    ::pha::il2cpp::Il2CppString* _infoMessage_k__BackingField;  // 0x70
     ::pha::game::System_Collections_Generic_HashSet_ISignalReceiver_* _sendTempList_k__BackingField;  // 0x78
     ::pha::game::System_Collections_Generic_HashSet_ISignalReceiver_* _disconnectTempList_k__BackingField;  // 0x80
 };

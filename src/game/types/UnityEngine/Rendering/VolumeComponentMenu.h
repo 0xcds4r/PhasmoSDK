@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_Rendering_VolumeComponentMenu : ::pha::game::System_Attribute {
-    ::pha::game::System_String* menu;  // 0x10
+    ::pha::il2cpp::Il2CppString* menu;  // 0x10
 };
 
 static_assert(sizeof(UnityEngine_Rendering_VolumeComponentMenu) == 0x18, "sizeof(UnityEngine_Rendering_VolumeComponentMenu)");

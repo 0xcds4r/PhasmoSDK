@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Runtime_Remoting_TypeInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* serverType;  // 0x10
-    Il2CppArray<::pha::game::System_String*>* serverHierarchy;  // 0x18
-    Il2CppArray<::pha::game::System_String*>* interfacesImplemented;  // 0x20
+    ::pha::il2cpp::Il2CppString* serverType;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* serverHierarchy;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* interfacesImplemented;  // 0x20
 };
 
 static_assert(sizeof(System_Runtime_Remoting_TypeInfo) == 0x28, "sizeof(System_Runtime_Remoting_TypeInfo)");

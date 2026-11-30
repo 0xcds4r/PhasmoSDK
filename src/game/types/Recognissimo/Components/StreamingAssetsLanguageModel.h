@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct Recognissimo_Components_StreamingAssetsLanguageModel {
     int32_t language;  // 0x0
     uint8_t _pad_0x4[0x4];
-    ::pha::game::System_String* path;  // 0x8
+    ::pha::il2cpp::Il2CppString* path;  // 0x8
 };
 
 static_assert(sizeof(Recognissimo_Components_StreamingAssetsLanguageModel) == 0x10, "sizeof(Recognissimo_Components_StreamingAssetsLanguageModel)");

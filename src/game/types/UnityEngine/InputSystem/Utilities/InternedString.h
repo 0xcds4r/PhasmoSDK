@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct UnityEngine_InputSystem_Utilities_InternedString {
-    ::pha::game::System_String* m_StringOriginalCase;  // 0x0
-    ::pha::game::System_String* m_StringLowerCase;  // 0x8
+    ::pha::il2cpp::Il2CppString* m_StringOriginalCase;  // 0x0
+    ::pha::il2cpp::Il2CppString* m_StringLowerCase;  // 0x8
 };
 
 static_assert(sizeof(UnityEngine_InputSystem_Utilities_InternedString) == 0x10, "sizeof(UnityEngine_InputSystem_Utilities_InternedString)");

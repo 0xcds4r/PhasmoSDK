@@ -29,7 +29,6 @@ using il2cpp::Il2CppString;
 
 struct LobbyController;
 struct LobbyManager;
-struct System_String;
 struct TMPro_TextMeshProUGUI;
 
 struct PasswordManager : ::pha::unity::MonoBehaviour {
@@ -39,8 +38,8 @@ struct PasswordManager : ::pha::unity::MonoBehaviour {
     ::pha::unity::GameObject* pasteButton;  // 0x38
     bool hasEnteredCode;  // 0x40
     uint8_t _pad_0x41[0x7];
-    ::pha::game::System_String* password;  // 0x48
-    ::pha::game::System_String* prefix;  // 0x50
+    ::pha::il2cpp::Il2CppString* password;  // 0x48
+    ::pha::il2cpp::Il2CppString* prefix;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PasswordManager");
         return klass;

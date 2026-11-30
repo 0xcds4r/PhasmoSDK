@@ -29,12 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Vivox_VivoxApiException : ::pha::game::System_Exception {
     int32_t _StatusCode_k__BackingField;  // 0x90
     uint8_t _pad_0x94[0x4];
-    ::pha::game::System_String* _RequestId_k__BackingField;  // 0x98
+    ::pha::il2cpp::Il2CppString* _RequestId_k__BackingField;  // 0x98
 };
 
 static_assert(sizeof(Unity_Services_Vivox_VivoxApiException) == 0xa0, "sizeof(Unity_Services_Vivox_VivoxApiException)");

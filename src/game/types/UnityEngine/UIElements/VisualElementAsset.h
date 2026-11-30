@@ -31,16 +31,15 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_StyleSheet_;
 struct System_Collections_Generic_List_string_;
-struct System_String;
 
 struct alignas(8) UnityEngine_UIElements_VisualElementAsset : ::pha::game::UnityEngine_UIElements_UxmlAsset {
-    ::pha::game::System_String* m_Name;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_Name;  // 0x30
     int32_t m_RuleIndex;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_String* m_Text;  // 0x40
+    ::pha::il2cpp::Il2CppString* m_Text;  // 0x40
     int32_t m_PickingMode;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    Il2CppArray<::pha::game::System_String*>* m_Classes;  // 0x50
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_Classes;  // 0x50
     ::pha::game::System_Collections_Generic_List_string_* m_StylesheetPaths;  // 0x58
     ::pha::game::System_Collections_Generic_List_StyleSheet_* m_Stylesheets;  // 0x60
     bool m_SkipClone;  // 0x68

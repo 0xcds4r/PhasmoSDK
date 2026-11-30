@@ -32,15 +32,14 @@ using il2cpp::Il2CppString;
 struct ProfilerStats_ProfilerStatsSettings;
 struct ProfilerStats_Serialization_StatsDataHeader;
 struct ProfilerStats_Serialization_StatsSerializerValues;
-struct System_String;
 struct System_Threading_CancellationTokenSource;
 struct System_Threading_Tasks_Task;
 
 struct alignas(8) ProfilerStats_Serialization_StatsSerializerBase : ::pha::il2cpp::Il2CppObject {
     uint16_t SERIALIZATION_VERSION;  // 0x10
     uint8_t _pad_0x12[0x6];
-    ::pha::game::System_String* _targetDir;  // 0x18
-    ::pha::game::System_String* _filePath;  // 0x20
+    ::pha::il2cpp::Il2CppString* _targetDir;  // 0x18
+    ::pha::il2cpp::Il2CppString* _filePath;  // 0x20
     ::pha::game::ProfilerStats_Serialization_StatsSerializerValues* _serializerValues;  // 0x28
     ::pha::game::ProfilerStats_ProfilerStatsSettings* _profilerStatsSettings;  // 0x30
     ::pha::game::ProfilerStats_Serialization_StatsDataHeader* _statsDataHeader;  // 0x38

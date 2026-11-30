@@ -27,13 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_XR_CoreUtils_Datums_StringDatum;
 
 struct alignas(8) Unity_XR_CoreUtils_Datums_DatumProperty_string__StringDatum_ : ::pha::il2cpp::Il2CppObject {
     bool m_UseConstant;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_String* m_ConstantValue;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_ConstantValue;  // 0x18
     ::pha::game::Unity_XR_CoreUtils_Datums_StringDatum* m_Variable;  // 0x20
 };
 

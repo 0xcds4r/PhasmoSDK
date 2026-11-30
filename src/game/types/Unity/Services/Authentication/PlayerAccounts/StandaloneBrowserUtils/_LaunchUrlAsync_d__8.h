@@ -30,14 +30,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Authentication_PlayerAccounts_StandaloneBrowserUtils;
 
 struct alignas(8) Unity_Services_Authentication_PlayerAccounts_StandaloneBrowserUtils__LaunchUrlAsync_d__8 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder __t__builder;  // 0x18
-    ::pha::game::System_String* url;  // 0x30
+    ::pha::il2cpp::Il2CppString* url;  // 0x30
     ::pha::game::Unity_Services_Authentication_PlayerAccounts_StandaloneBrowserUtils* __4__this;  // 0x38
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter_HttpListenerContext_ __u__1;  // 0x40
 };

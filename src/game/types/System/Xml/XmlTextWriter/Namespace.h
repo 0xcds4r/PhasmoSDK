@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_XmlTextWriter_Namespace : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* prefix;  // 0x10
-    ::pha::game::System_String* ns;  // 0x18
+    ::pha::il2cpp::Il2CppString* prefix;  // 0x10
+    ::pha::il2cpp::Il2CppString* ns;  // 0x18
     bool declared;  // 0x20
     uint8_t _pad_0x21[0x3];
     int32_t prevNsIndex;  // 0x24

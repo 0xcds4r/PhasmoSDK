@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Text_RegularExpressions_Capture : ::pha::il2cpp::Il2CppObject {
     int32_t _Index_k__BackingField;  // 0x10
     int32_t _Length_k__BackingField;  // 0x14
-    ::pha::game::System_String* _Text_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Text_k__BackingField;  // 0x18
 };
 
 static_assert(sizeof(System_Text_RegularExpressions_Capture) == 0x20, "sizeof(System_Text_RegularExpressions_Capture)");

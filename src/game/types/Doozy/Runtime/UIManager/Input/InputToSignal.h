@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_InputSystem_InputAction;
 struct UnityEngine_InputSystem_PlayerInput;
 struct UnityEngine_InputSystem_UI_InputSystemUIInputModule;
@@ -39,7 +38,7 @@ struct alignas(8) Doozy_Runtime_UIManager_Input_InputToSignal : ::pha::unity::Mo
     ::pha::game::UnityEngine_InputSystem_PlayerInput* PlayerInput;  // 0x30
     int32_t PlayerIndex;  // 0x38
     int32_t InputActionName;  // 0x3c
-    ::pha::game::System_String* CustomInputActionName;  // 0x40
+    ::pha::il2cpp::Il2CppString* CustomInputActionName;  // 0x40
     ::pha::game::UnityEngine_InputSystem_InputAction* m_Action;  // 0x48
     bool m_IsConnected;  // 0x50
     uint8_t _tail_0x51[0x7];

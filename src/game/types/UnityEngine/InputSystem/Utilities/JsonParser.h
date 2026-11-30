@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_InputSystem_Utilities_JsonParser : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_Text;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_Text;  // 0x10
     int32_t m_Length;  // 0x18
     int32_t m_Position;  // 0x1c
     bool m_MatchAnyElementInArray;  // 0x20

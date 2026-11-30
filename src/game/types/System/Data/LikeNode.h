@@ -29,12 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Data_LikeNode : ::pha::game::System_Data_BinaryNode {
     int32_t _kind;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_String* _pattern;  // 0x38
+    ::pha::il2cpp::Il2CppString* _pattern;  // 0x38
 };
 
 static_assert(sizeof(System_Data_LikeNode) == 0x40, "sizeof(System_Data_LikeNode)");

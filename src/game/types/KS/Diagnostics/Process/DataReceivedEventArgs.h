@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) KS_Diagnostics_Process_DataReceivedEventArgs : ::pha::game::System_EventArgs {
-    ::pha::game::System_String* _Data_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Data_k__BackingField;  // 0x10
 };
 
 static_assert(sizeof(KS_Diagnostics_Process_DataReceivedEventArgs) == 0x18, "sizeof(KS_Diagnostics_Process_DataReceivedEventArgs)");

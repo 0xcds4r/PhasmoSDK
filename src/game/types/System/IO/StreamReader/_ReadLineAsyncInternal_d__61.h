@@ -31,7 +31,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_IO_StreamReader;
-struct System_String;
 struct System_Text_StringBuilder;
 
 struct alignas(8) System_IO_StreamReader__ReadLineAsyncInternal_d__61 : ::pha::il2cpp::Il2CppObject {
@@ -41,7 +40,7 @@ struct alignas(8) System_IO_StreamReader__ReadLineAsyncInternal_d__61 : ::pha::i
     ::pha::game::System_IO_StreamReader* __4__this;  // 0x30
     ::pha::game::System_Text_StringBuilder* _sb_5__2;  // 0x38
     ::pha::game::System_Runtime_CompilerServices_ConfiguredTaskAwaitable_ConfiguredTaskAwaiter_int_ __u__1;  // 0x40
-    ::pha::game::System_String* _s_5__3;  // 0x50
+    ::pha::il2cpp::Il2CppString* _s_5__3;  // 0x50
 };
 
 static_assert(sizeof(System_IO_StreamReader__ReadLineAsyncInternal_d__61) == 0x58, "sizeof(System_IO_StreamReader__ReadLineAsyncInternal_d__61)");

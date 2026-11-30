@@ -61,7 +61,6 @@ struct System_EventHandler;
 struct System_Globalization_CompareInfo;
 struct System_Globalization_CultureInfo;
 struct System_IFormatProvider;
-struct System_String;
 struct System_StringComparer;
 struct System_Threading_ReaderWriterLockSlim;
 
@@ -82,9 +81,9 @@ struct alignas(8) System_Data_DataTable : ::pha::game::System_ComponentModel_Mar
     int32_t _shadowCount;  // 0x80
     uint8_t _pad_0x84[0x4];
     ::pha::game::System_Data_PropertyCollection* _extendedProperties;  // 0x88
-    ::pha::game::System_String* _tableName;  // 0x90
-    ::pha::game::System_String* _tableNamespace;  // 0x98
-    ::pha::game::System_String* _tablePrefix;  // 0xa0
+    ::pha::il2cpp::Il2CppString* _tableName;  // 0x90
+    ::pha::il2cpp::Il2CppString* _tableNamespace;  // 0x98
+    ::pha::il2cpp::Il2CppString* _tablePrefix;  // 0xa0
     ::pha::game::System_Data_DataExpression* _displayExpression;  // 0xa8
     bool _fNestedInDataset;  // 0xb0
     uint8_t _pad_0xb1[0x7];
@@ -99,7 +98,7 @@ struct alignas(8) System_Data_DataTable : ::pha::game::System_ComponentModel_Mar
     bool _caseSensitive;  // 0xe8
     bool _caseSensitiveUserSet;  // 0xe9
     uint8_t _pad_0xea[0x6];
-    ::pha::game::System_String* _encodedTableName;  // 0xf0
+    ::pha::il2cpp::Il2CppString* _encodedTableName;  // 0xf0
     ::pha::game::System_Data_DataColumn* _xmlText;  // 0xf8
     ::pha::game::System_Data_DataColumn* _colUnique;  // 0x100
     ::pha::game::System_Decimal _minOccurs;  // 0x108

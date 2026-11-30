@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_UI_Button;
 
 struct Tutorial : ::pha::unity::MonoBehaviour {
     ::pha::game::UnityEngine_UI_Button* nextButton;  // 0x20
     ::pha::game::UnityEngine_UI_Button* previousButton;  // 0x28
     Il2CppArray<::pha::unity::GameObject*>* pages;  // 0x30
-    ::pha::game::System_String* saveKey;  // 0x38
+    ::pha::il2cpp::Il2CppString* saveKey;  // 0x38
     int32_t currentPage;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Tutorial");

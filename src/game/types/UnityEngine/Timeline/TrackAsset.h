@@ -35,7 +35,6 @@ using il2cpp::Il2CppString;
 struct System_Collections_Generic_IEnumerable_TrackAsset_;
 struct System_Collections_Generic_List_ScriptableObject_;
 struct System_Collections_Generic_List_TimelineClip_;
-struct System_String;
 struct UnityEngine_AnimationClip;
 struct UnityEngine_Timeline_TimelineClip;
 
@@ -46,7 +45,7 @@ struct alignas(8) UnityEngine_Timeline_TrackAsset : ::pha::game::UnityEngine_Pla
     bool m_Locked;  // 0x28
     bool m_Muted;  // 0x29
     uint8_t _pad_0x2a[0x6];
-    ::pha::game::System_String* m_CustomPlayableFullTypename;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_CustomPlayableFullTypename;  // 0x30
     ::pha::game::UnityEngine_AnimationClip* m_Curves;  // 0x38
     ::pha::game::UnityEngine_Playables_PlayableAsset* m_Parent;  // 0x40
     ::pha::game::System_Collections_Generic_List_ScriptableObject_* m_Children;  // 0x48

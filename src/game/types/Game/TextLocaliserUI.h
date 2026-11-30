@@ -28,15 +28,14 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_TextLocaliserUI_PlatformOverride_;
-struct System_String;
 struct TMPro_TMP_Text;
 struct TMPro_TextMeshProUGUI;
 
 struct TextLocaliserUI : ::pha::unity::MonoBehaviour {
     ::pha::game::TMPro_TextMeshProUGUI* tmpField;  // 0x20
     ::pha::game::TMPro_TMP_Text* tmpTextField;  // 0x28
-    ::pha::game::System_String* key;  // 0x30
-    ::pha::game::System_String* suffix;  // 0x38
+    ::pha::il2cpp::Il2CppString* key;  // 0x30
+    ::pha::il2cpp::Il2CppString* suffix;  // 0x38
     int32_t language;  // 0x40
     bool wordWrapping;  // 0x44
     bool isUsingTextLanguageValue;  // 0x45
@@ -44,7 +43,7 @@ struct TextLocaliserUI : ::pha::unity::MonoBehaviour {
     ::pha::game::System_Collections_Generic_List_TextLocaliserUI_PlatformOverride_* platformOverrides;  // 0x48
     int32_t platformOverride;  // 0x50
     uint8_t _pad_0x54[0x4];
-    ::pha::game::System_String* overrideKey;  // 0x58
+    ::pha::il2cpp::Il2CppString* overrideKey;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TextLocaliserUI");
         return klass;

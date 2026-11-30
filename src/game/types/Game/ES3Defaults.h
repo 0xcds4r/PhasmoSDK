@@ -30,7 +30,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ES3SerializableSettings;
-struct System_String;
 
 struct alignas(8) ES3Defaults : ::pha::game::UnityEngine_ScriptableObject {
     ::pha::game::ES3SerializableSettings* settings;  // 0x18
@@ -44,7 +43,7 @@ struct alignas(8) ES3Defaults : ::pha::game::UnityEngine_ScriptableObject {
     bool updateReferencesWhenSceneIsSaved;  // 0x2d
     bool updateReferencesWhenSceneIsOpened;  // 0x2e
     uint8_t _pad_0x2f[0x1];
-    Il2CppArray<::pha::game::System_String*>* referenceFolders;  // 0x30
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* referenceFolders;  // 0x30
     bool logDebugInfo;  // 0x38
     bool logWarnings;  // 0x39
     bool logErrors;  // 0x3a

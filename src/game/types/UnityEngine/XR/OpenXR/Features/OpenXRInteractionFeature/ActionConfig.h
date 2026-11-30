@@ -29,13 +29,12 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_OpenXRInteractionFeature_ActionBinding_;
 struct System_Collections_Generic_List_string_;
-struct System_String;
 
 struct alignas(8) UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature_ActionConfig : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
     int32_t type;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_String* localizedName;  // 0x20
+    ::pha::il2cpp::Il2CppString* localizedName;  // 0x20
     ::pha::game::System_Collections_Generic_List_OpenXRInteractionFeature_ActionBinding_* bindings;  // 0x28
     ::pha::game::System_Collections_Generic_List_string_* usages;  // 0x30
     bool isAdditive;  // 0x38

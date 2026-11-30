@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_Detail_;
-struct System_String;
 
 struct alignas(8) Unity_Services_Authentication_Generated_ErrorStatus : ::pha::il2cpp::Il2CppObject {
     int32_t _Status_k__BackingField;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* _Title_k__BackingField;  // 0x18
-    ::pha::game::System_String* _Detail_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _Title_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Detail_k__BackingField;  // 0x20
     int32_t _Code_k__BackingField;  // 0x28
     uint8_t _pad_0x2c[0x4];
     ::pha::game::System_Collections_Generic_List_Detail_* _Details_k__BackingField;  // 0x30

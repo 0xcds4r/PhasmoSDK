@@ -30,7 +30,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Hashtable;
-struct System_String;
 struct System_Xml_HWStack;
 struct System_Xml_Schema_IdRefNode;
 struct System_Xml_Schema_Parser;
@@ -49,14 +48,14 @@ struct alignas(8) System_Xml_Schema_XsdValidator : ::pha::game::System_Xml_Schem
     ::pha::game::System_Xml_Schema_Parser* inlineSchemaParser;  // 0xb8
     int32_t processContents;  // 0xc0
     uint8_t _pad_0xc4[0x4];
-    ::pha::game::System_String* NsXmlNs;  // 0xc8
-    ::pha::game::System_String* NsXs;  // 0xd0
-    ::pha::game::System_String* NsXsi;  // 0xd8
-    ::pha::game::System_String* XsiType;  // 0xe0
-    ::pha::game::System_String* XsiNil;  // 0xe8
-    ::pha::game::System_String* XsiSchemaLocation;  // 0xf0
-    ::pha::game::System_String* XsiNoNamespaceSchemaLocation;  // 0xf8
-    ::pha::game::System_String* XsdSchema;  // 0x100
+    ::pha::il2cpp::Il2CppString* NsXmlNs;  // 0xc8
+    ::pha::il2cpp::Il2CppString* NsXs;  // 0xd0
+    ::pha::il2cpp::Il2CppString* NsXsi;  // 0xd8
+    ::pha::il2cpp::Il2CppString* XsiType;  // 0xe0
+    ::pha::il2cpp::Il2CppString* XsiNil;  // 0xe8
+    ::pha::il2cpp::Il2CppString* XsiSchemaLocation;  // 0xf0
+    ::pha::il2cpp::Il2CppString* XsiNoNamespaceSchemaLocation;  // 0xf8
+    ::pha::il2cpp::Il2CppString* XsdSchema;  // 0x100
 };
 
 static_assert(sizeof(System_Xml_Schema_XsdValidator) == 0x108, "sizeof(System_Xml_Schema_XsdValidator)");

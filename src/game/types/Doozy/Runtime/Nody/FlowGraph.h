@@ -37,14 +37,13 @@ struct System_Collections_Generic_HashSet_FlowNode_;
 struct System_Collections_Generic_HashSet_FlowPort_;
 struct System_Collections_Generic_List_FlowNode_;
 struct System_Collections_Generic_Stack_FlowGraph_GraphHistory_;
-struct System_String;
 
 struct alignas(8) Doozy_Runtime_Nody_FlowGraph : ::pha::game::UnityEngine_ScriptableObject {
     ::pha::unity::Vector3 EditorPosition;  // 0x18
     ::pha::unity::Vector3 EditorScale;  // 0x24
-    ::pha::game::System_String* Id;  // 0x30
-    ::pha::game::System_String* GraphName;  // 0x38
-    ::pha::game::System_String* GraphDescription;  // 0x40
+    ::pha::il2cpp::Il2CppString* Id;  // 0x30
+    ::pha::il2cpp::Il2CppString* GraphName;  // 0x38
+    ::pha::il2cpp::Il2CppString* GraphDescription;  // 0x40
     bool IsSubGraph;  // 0x48
     uint8_t _pad_0x49[0x3];
     int32_t GraphState;  // 0x4c

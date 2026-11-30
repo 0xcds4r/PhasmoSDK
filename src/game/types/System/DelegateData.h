@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_DelegateData : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Type* target_type;  // 0x10
-    ::pha::game::System_String* method_name;  // 0x18
+    ::pha::il2cpp::Il2CppString* method_name;  // 0x18
     bool curried_first_arg;  // 0x20
     uint8_t _tail_0x21[0x7];
 };

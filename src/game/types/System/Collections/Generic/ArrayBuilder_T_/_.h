@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct System_Collections_Generic_ArrayBuilder_T___ {
-    Il2CppArray<Il2CppArray<::pha::game::System_Object*>>* _array;  // 0x0
+    Il2CppArray<Il2CppArray<::pha::il2cpp::Il2CppObject*>>* _array;  // 0x0
     int32_t _count;  // 0x8
     uint8_t _tail_0xc[0x4];
 };

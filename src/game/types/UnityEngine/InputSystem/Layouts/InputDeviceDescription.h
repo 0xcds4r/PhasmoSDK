@@ -27,16 +27,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct UnityEngine_InputSystem_Layouts_InputDeviceDescription {
-    ::pha::game::System_String* m_InterfaceName;  // 0x0
-    ::pha::game::System_String* m_DeviceClass;  // 0x8
-    ::pha::game::System_String* m_Manufacturer;  // 0x10
-    ::pha::game::System_String* m_Product;  // 0x18
-    ::pha::game::System_String* m_Serial;  // 0x20
-    ::pha::game::System_String* m_Version;  // 0x28
-    ::pha::game::System_String* m_Capabilities;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_InterfaceName;  // 0x0
+    ::pha::il2cpp::Il2CppString* m_DeviceClass;  // 0x8
+    ::pha::il2cpp::Il2CppString* m_Manufacturer;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_Product;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_Serial;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_Version;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_Capabilities;  // 0x30
 };
 
 static_assert(sizeof(UnityEngine_InputSystem_Layouts_InputDeviceDescription) == 0x38, "sizeof(UnityEngine_InputSystem_Layouts_InputDeviceDescription)");

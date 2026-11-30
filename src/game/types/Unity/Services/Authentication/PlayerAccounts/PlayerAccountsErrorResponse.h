@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Authentication_PlayerAccounts_PlayerAccountsErrorResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Error;  // 0x10
-    ::pha::game::System_String* Description;  // 0x18
+    ::pha::il2cpp::Il2CppString* Error;  // 0x10
+    ::pha::il2cpp::Il2CppString* Description;  // 0x18
 };
 
 static_assert(sizeof(Unity_Services_Authentication_PlayerAccounts_PlayerAccountsErrorResponse) == 0x20, "sizeof(Unity_Services_Authentication_PlayerAccounts_PlayerAccountsErrorResponse)");

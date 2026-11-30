@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct UnityEngine_UIElements_StylePropertyName {
     int32_t _id_k__BackingField;  // 0x0
     uint8_t _pad_0x4[0x4];
-    ::pha::game::System_String* _name_k__BackingField;  // 0x8
+    ::pha::il2cpp::Il2CppString* _name_k__BackingField;  // 0x8
 };
 
 static_assert(sizeof(UnityEngine_UIElements_StylePropertyName) == 0x10, "sizeof(UnityEngine_UIElements_StylePropertyName)");

@@ -31,7 +31,6 @@ struct System_ComponentModel_AttributeCollection;
 struct System_ComponentModel_EventDescriptorCollection;
 struct System_ComponentModel_PropertyDescriptorCollection;
 struct System_ComponentModel_TypeConverter;
-struct System_Object;
 struct System_Type;
 
 struct alignas(8) System_ComponentModel_ReflectTypeDescriptionProvider_ReflectedTypeData : ::pha::il2cpp::Il2CppObject {
@@ -40,7 +39,7 @@ struct alignas(8) System_ComponentModel_ReflectTypeDescriptionProvider_Reflected
     ::pha::game::System_ComponentModel_EventDescriptorCollection* _events;  // 0x20
     ::pha::game::System_ComponentModel_PropertyDescriptorCollection* _properties;  // 0x28
     ::pha::game::System_ComponentModel_TypeConverter* _converter;  // 0x30
-    Il2CppArray<::pha::game::System_Object*>* _editors;  // 0x38
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _editors;  // 0x38
     Il2CppArray<::pha::game::System_Type*>* _editorTypes;  // 0x40
     int32_t _editorCount;  // 0x48
     uint8_t _tail_0x4c[0x4];

@@ -29,12 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-struct System_String;
-
 struct alignas(8) System_Runtime_CompilerServices_FormattableStringFactory_ConcreteFormattableString : ::pha::game::System_FormattableString {
-    ::pha::game::System_String* _format;  // 0x10
-    Il2CppArray<::pha::game::System_Object*>* _arguments;  // 0x18
+    ::pha::il2cpp::Il2CppString* _format;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _arguments;  // 0x18
 };
 
 static_assert(sizeof(System_Runtime_CompilerServices_FormattableStringFactory_ConcreteFormattableString) == 0x20, "sizeof(System_Runtime_CompilerServices_FormattableStringFactory_ConcreteFormattableString)");

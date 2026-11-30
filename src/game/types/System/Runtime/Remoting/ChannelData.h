@@ -29,13 +29,12 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_ArrayList;
 struct System_Collections_Hashtable;
-struct System_String;
 
 struct alignas(8) System_Runtime_Remoting_ChannelData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Ref;  // 0x10
-    ::pha::game::System_String* Type;  // 0x18
-    ::pha::game::System_String* Id;  // 0x20
-    ::pha::game::System_String* DelayLoadAsClientChannel;  // 0x28
+    ::pha::il2cpp::Il2CppString* Ref;  // 0x10
+    ::pha::il2cpp::Il2CppString* Type;  // 0x18
+    ::pha::il2cpp::Il2CppString* Id;  // 0x20
+    ::pha::il2cpp::Il2CppString* DelayLoadAsClientChannel;  // 0x28
     ::pha::game::System_Collections_ArrayList* _serverProviders;  // 0x30
     ::pha::game::System_Collections_ArrayList* _clientProviders;  // 0x38
     ::pha::game::System_Collections_Hashtable* _customProperties;  // 0x40

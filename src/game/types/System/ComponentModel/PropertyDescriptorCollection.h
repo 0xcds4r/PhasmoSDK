@@ -30,14 +30,13 @@ using il2cpp::Il2CppString;
 struct System_Collections_IComparer;
 struct System_Collections_IDictionary;
 struct System_ComponentModel_PropertyDescriptor;
-struct System_String;
 
 struct alignas(8) System_ComponentModel_PropertyDescriptorCollection : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_IDictionary* _cachedFoundProperties;  // 0x10
     bool _cachedIgnoreCase;  // 0x18
     uint8_t _pad_0x19[0x7];
     Il2CppArray<::pha::game::System_ComponentModel_PropertyDescriptor*>* _properties;  // 0x20
-    Il2CppArray<::pha::game::System_String*>* _namedSort;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _namedSort;  // 0x28
     ::pha::game::System_Collections_IComparer* _comparer;  // 0x30
     bool _propsOwned;  // 0x38
     bool _needSort;  // 0x39

@@ -29,16 +29,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Runtime_Remoting_Metadata_SoapMethodAttribute : ::pha::game::System_Runtime_Remoting_Metadata_SoapAttribute {
-    ::pha::game::System_String* _responseElement;  // 0x28
-    ::pha::game::System_String* _responseNamespace;  // 0x30
-    ::pha::game::System_String* _returnElement;  // 0x38
-    ::pha::game::System_String* _soapAction;  // 0x40
+    ::pha::il2cpp::Il2CppString* _responseElement;  // 0x28
+    ::pha::il2cpp::Il2CppString* _responseNamespace;  // 0x30
+    ::pha::il2cpp::Il2CppString* _returnElement;  // 0x38
+    ::pha::il2cpp::Il2CppString* _soapAction;  // 0x40
     bool _useAttribute;  // 0x48
     uint8_t _pad_0x49[0x7];
-    ::pha::game::System_String* _namespace;  // 0x50
+    ::pha::il2cpp::Il2CppString* _namespace;  // 0x50
 };
 
 static_assert(sizeof(System_Runtime_Remoting_Metadata_SoapMethodAttribute) == 0x58, "sizeof(System_Runtime_Remoting_Metadata_SoapMethodAttribute)");

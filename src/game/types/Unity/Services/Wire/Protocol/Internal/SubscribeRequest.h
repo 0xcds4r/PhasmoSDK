@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Wire_Protocol_Internal_SubscribeRequest : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* channel;  // 0x10
-    ::pha::game::System_String* token;  // 0x18
+    ::pha::il2cpp::Il2CppString* channel;  // 0x10
+    ::pha::il2cpp::Il2CppString* token;  // 0x18
     bool recover;  // 0x20
     uint8_t _pad_0x21[0x7];
     uint64_t offset;  // 0x28

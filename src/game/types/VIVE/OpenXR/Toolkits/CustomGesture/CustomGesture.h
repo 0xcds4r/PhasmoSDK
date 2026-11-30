@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* GestureName;  // 0x10
+    ::pha::il2cpp::Il2CppString* GestureName;  // 0x10
     int32_t TargetHand;  // 0x18
     int32_t ThumbStatus;  // 0x1c
     int32_t IndexStatus;  // 0x20

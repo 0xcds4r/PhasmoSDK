@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_ValueTuple_string__Type_ : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Item1;  // 0x10
+    ::pha::il2cpp::Il2CppString* Item1;  // 0x10
     ::pha::game::System_Type* Item2;  // 0x18
 };
 

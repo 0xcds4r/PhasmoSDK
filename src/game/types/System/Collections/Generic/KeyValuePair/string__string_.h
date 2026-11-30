@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct System_Collections_Generic_KeyValuePair_string__string_ {
-    ::pha::game::System_String* key;  // 0x0
-    ::pha::game::System_String* value;  // 0x8
+    ::pha::il2cpp::Il2CppString* key;  // 0x0
+    ::pha::il2cpp::Il2CppString* value;  // 0x8
 };
 
 static_assert(sizeof(System_Collections_Generic_KeyValuePair_string__string_) == 0x10, "sizeof(System_Collections_Generic_KeyValuePair_string__string_)");

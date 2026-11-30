@@ -32,7 +32,6 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__int_;
 struct System_IO_TextWriter;
-struct System_String;
 struct System_Text_Encoding;
 struct System_Xml_XmlTextEncoder;
 struct System_Xml_XmlTextWriterBase64Encoder;
@@ -63,7 +62,7 @@ struct alignas(8) System_Xml_XmlTextWriter : ::pha::game::System_Xml_XmlWriter {
     uint8_t _pad_0x6d[0x3];
     int32_t specialAttr;  // 0x70
     uint8_t _pad_0x74[0x4];
-    ::pha::game::System_String* prefixForXmlNs;  // 0x78
+    ::pha::il2cpp::Il2CppString* prefixForXmlNs;  // 0x78
     bool flush;  // 0x80
     uint8_t _pad_0x81[0x7];
     Il2CppArray<::pha::game::System_Xml_XmlTextWriter_Namespace*>* nsStack;  // 0x88

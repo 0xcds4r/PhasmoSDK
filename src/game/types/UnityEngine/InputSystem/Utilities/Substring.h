@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct UnityEngine_InputSystem_Utilities_Substring {
-    ::pha::game::System_String* m_String;  // 0x0
+    ::pha::il2cpp::Il2CppString* m_String;  // 0x0
     int32_t m_Index;  // 0x8
     int32_t m_Length;  // 0xc
 };

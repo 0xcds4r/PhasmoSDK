@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Text_DecoderReplacementFallbackBuffer : ::pha::game::System_Text_DecoderFallbackBuffer {
-    ::pha::game::System_String* _strDefault;  // 0x20
+    ::pha::il2cpp::Il2CppString* _strDefault;  // 0x20
     int32_t _fallbackCount;  // 0x28
     int32_t _fallbackIndex;  // 0x2c
 };

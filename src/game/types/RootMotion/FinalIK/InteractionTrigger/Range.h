@@ -30,10 +30,9 @@ using il2cpp::Il2CppString;
 struct RootMotion_FinalIK_InteractionTrigger_CameraPosition;
 struct RootMotion_FinalIK_InteractionTrigger_CharacterPosition;
 struct RootMotion_FinalIK_InteractionTrigger_Range_Interaction;
-struct System_String;
 
 struct alignas(8) RootMotion_FinalIK_InteractionTrigger_Range : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
     bool show;  // 0x18
     uint8_t _pad_0x19[0x7];
     ::pha::game::RootMotion_FinalIK_InteractionTrigger_CharacterPosition* characterPosition;  // 0x20

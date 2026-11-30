@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) UnityEngine_UIElements_VisualElement_TypeData : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Type* _type_k__BackingField;  // 0x10
-    ::pha::game::System_String* m_FullTypeName;  // 0x18
-    ::pha::game::System_String* m_TypeName;  // 0x20
-    ::pha::game::System_String* m_TypeNamespace;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_FullTypeName;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_TypeName;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_TypeNamespace;  // 0x28
 };
 
 static_assert(sizeof(UnityEngine_UIElements_VisualElement_TypeData) == 0x30, "sizeof(UnityEngine_UIElements_VisualElement_TypeData)");

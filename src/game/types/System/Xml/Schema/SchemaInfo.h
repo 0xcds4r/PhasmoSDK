@@ -32,7 +32,6 @@ struct System_Collections_Generic_Dictionary_XmlQualifiedName__SchemaElementDecl
 struct System_Collections_Generic_Dictionary_XmlQualifiedName__SchemaEntity_;
 struct System_Collections_Generic_Dictionary_string__SchemaNotation_;
 struct System_Collections_Generic_Dictionary_string__bool_;
-struct System_String;
 struct System_Xml_XmlQualifiedName;
 
 struct alignas(8) System_Xml_Schema_SchemaInfo : ::pha::il2cpp::Il2CppObject {
@@ -41,7 +40,7 @@ struct alignas(8) System_Xml_Schema_SchemaInfo : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_Dictionary_XmlQualifiedName__SchemaEntity_* generalEntities;  // 0x20
     ::pha::game::System_Collections_Generic_Dictionary_XmlQualifiedName__SchemaEntity_* parameterEntities;  // 0x28
     ::pha::game::System_Xml_XmlQualifiedName* docTypeName;  // 0x30
-    ::pha::game::System_String* internalDtdSubset;  // 0x38
+    ::pha::il2cpp::Il2CppString* internalDtdSubset;  // 0x38
     bool hasNonCDataAttributes;  // 0x40
     bool hasDefaultAttributes;  // 0x41
     uint8_t _pad_0x42[0x6];

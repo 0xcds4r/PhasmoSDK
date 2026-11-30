@@ -29,14 +29,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_TextGenerator;
 struct UnityEngine_UIVertex;
 struct UnityEngine_UI_FontData;
 
 struct alignas(8) UnityEngine_UI_Text : ::pha::game::UnityEngine_UI_MaskableGraphic {
     ::pha::game::UnityEngine_UI_FontData* m_FontData;  // 0xe0
-    ::pha::game::System_String* m_Text;  // 0xe8
+    ::pha::il2cpp::Il2CppString* m_Text;  // 0xe8
     ::pha::game::UnityEngine_TextGenerator* m_TextCache;  // 0xf0
     ::pha::game::UnityEngine_TextGenerator* m_TextCacheForLayout;  // 0xf8
     bool m_DisableFontTextureRebuiltCallback;  // 0x100

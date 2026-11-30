@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Net_HttpListenerBasicIdentity : ::pha::game::System_Security_Principal_GenericIdentity {
-    ::pha::game::System_String* password;  // 0x88
+    ::pha::il2cpp::Il2CppString* password;  // 0x88
 };
 
 static_assert(sizeof(System_Net_HttpListenerBasicIdentity) == 0x90, "sizeof(System_Net_HttpListenerBasicIdentity)");

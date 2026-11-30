@@ -27,14 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Globalization_CodePageDataItem : ::pha::il2cpp::Il2CppObject {
     int32_t m_dataIndex;  // 0x10
     int32_t m_uiFamilyCodePage;  // 0x14
-    ::pha::game::System_String* m_webName;  // 0x18
-    ::pha::game::System_String* m_headerName;  // 0x20
-    ::pha::game::System_String* m_bodyName;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_webName;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_headerName;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_bodyName;  // 0x28
     uint32_t m_flags;  // 0x30
     uint8_t _tail_0x34[0x4];
 };

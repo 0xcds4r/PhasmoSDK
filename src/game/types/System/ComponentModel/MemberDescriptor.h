@@ -29,11 +29,10 @@ using il2cpp::Il2CppString;
 
 struct System_Attribute;
 struct System_ComponentModel_AttributeCollection;
-struct System_String;
 
 struct alignas(8) System_ComponentModel_MemberDescriptor : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
-    ::pha::game::System_String* displayName;  // 0x18
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* displayName;  // 0x18
     int32_t nameHash;  // 0x20
     uint8_t _pad_0x24[0x4];
     ::pha::game::System_ComponentModel_AttributeCollection* attributeCollection;  // 0x28
@@ -43,8 +42,8 @@ struct alignas(8) System_ComponentModel_MemberDescriptor : ::pha::il2cpp::Il2Cpp
     bool attributesFilled;  // 0x41
     uint8_t _pad_0x42[0x2];
     int32_t metadataVersion;  // 0x44
-    ::pha::game::System_String* category;  // 0x48
-    ::pha::game::System_String* description;  // 0x50
+    ::pha::il2cpp::Il2CppString* category;  // 0x48
+    ::pha::il2cpp::Il2CppString* description;  // 0x50
     Il2CppObject* lockCookie;  // 0x58
 };
 

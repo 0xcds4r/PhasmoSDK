@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_Windows_Speech_SemanticMeaning : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* key;  // 0x10
-    Il2CppArray<::pha::game::System_String*>* values;  // 0x18
+    ::pha::il2cpp::Il2CppString* key;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* values;  // 0x18
 };
 
 static_assert(sizeof(UnityEngine_Windows_Speech_SemanticMeaning) == 0x20, "sizeof(UnityEngine_Windows_Speech_SemanticMeaning)");

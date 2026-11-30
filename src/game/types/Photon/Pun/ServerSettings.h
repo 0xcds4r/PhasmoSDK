@@ -31,11 +31,10 @@ using il2cpp::Il2CppString;
 
 struct Photon_Realtime_AppSettings;
 struct System_Collections_Generic_List_string_;
-struct System_String;
 
 struct alignas(8) Photon_Pun_ServerSettings : ::pha::game::UnityEngine_ScriptableObject {
     ::pha::game::Photon_Realtime_AppSettings* AppSettings;  // 0x18
-    ::pha::game::System_String* DevRegion;  // 0x20
+    ::pha::il2cpp::Il2CppString* DevRegion;  // 0x20
     int32_t PunLogging;  // 0x28
     bool EnableSupportLogger;  // 0x2c
     bool RunInBackground;  // 0x2d

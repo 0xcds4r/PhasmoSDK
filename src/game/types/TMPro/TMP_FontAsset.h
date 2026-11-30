@@ -41,7 +41,6 @@ struct System_Collections_Generic_List_TMP_Character_;
 struct System_Collections_Generic_List_TMP_FontAsset_;
 struct System_Collections_Generic_List_TMP_Glyph_;
 struct System_Collections_Generic_List_uint_;
-struct System_String;
 struct TMPro_FaceInfo_Legacy;
 struct TMPro_KerningTable;
 struct TMPro_TMP_FontFeatureTable;
@@ -50,8 +49,8 @@ struct UnityEngine_Font;
 struct UnityEngine_Texture2D;
 
 struct alignas(8) TMPro_TMP_FontAsset : ::pha::game::TMPro_TMP_Asset {
-    ::pha::game::System_String* m_Version;  // 0x30
-    ::pha::game::System_String* m_SourceFontFileGUID;  // 0x38
+    ::pha::il2cpp::Il2CppString* m_Version;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_SourceFontFileGUID;  // 0x38
     ::pha::game::UnityEngine_Font* m_SourceFontFile;  // 0x40
     int32_t m_AtlasPopulationMode;  // 0x48
     uint8_t _pad_0x4c[0x4];

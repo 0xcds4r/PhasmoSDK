@@ -28,16 +28,15 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Reflection_FieldInfo;
-struct System_String;
 
 struct alignas(8) UnityEngine_InputSystem_InputBindingComposite__GetPartNames_d__12 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* __2__current;  // 0x18
+    ::pha::il2cpp::Il2CppString* __2__current;  // 0x18
     int32_t __l__initialThreadId;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_String* composite;  // 0x28
-    ::pha::game::System_String* __3__composite;  // 0x30
+    ::pha::il2cpp::Il2CppString* composite;  // 0x28
+    ::pha::il2cpp::Il2CppString* __3__composite;  // 0x30
     Il2CppArray<::pha::game::System_Reflection_FieldInfo*>* __7__wrap1;  // 0x38
     int32_t __7__wrap2;  // 0x40
     uint8_t _tail_0x44[0x4];

@@ -29,7 +29,6 @@ using il2cpp::Il2CppString;
 
 struct Recognissimo_Components_SpeechRecognizer;
 struct Recognissimo_Components_StreamingAssetsLanguageModelProvider;
-struct System_String;
 struct UnityEngine_UI_Text;
 
 struct VoiceRecognitionManager : ::pha::unity::MonoBehaviour {
@@ -38,7 +37,7 @@ struct VoiceRecognitionManager : ::pha::unity::MonoBehaviour {
     ::pha::game::UnityEngine_UI_Text* statusText;  // 0x30
     bool phraseHasBeenRecognised;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::game::System_String* listeningString;  // 0x40
+    ::pha::il2cpp::Il2CppString* listeningString;  // 0x40
     float timer;  // 0x48
     int32_t count;  // 0x4c
     ::pha::game::Recognissimo_Components_SpeechRecognizer* recognizer;  // 0x50

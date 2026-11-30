@@ -36,7 +36,6 @@ struct System_Action_InputControl__InputEventPtr_;
 struct System_Action_InputDevice__InputDeviceChange_;
 struct System_Collections_Generic_Dictionary_string__string_;
 struct System_Func_InputDevice__InputEventPtr__bool_;
-struct System_String;
 struct UnityEngine_InputSystem_InputActionAsset;
 struct UnityEngine_InputSystem_InputActionMap;
 struct UnityEngine_InputSystem_InputValue;
@@ -57,8 +56,8 @@ struct alignas(8) UnityEngine_InputSystem_PlayerInput : ::pha::unity::MonoBehavi
     Il2CppArray<::pha::game::UnityEngine_InputSystem_PlayerInput_ActionEvent*>* m_ActionEvents;  // 0x50
     bool m_NeverAutoSwitchControlSchemes;  // 0x58
     uint8_t _pad_0x59[0x7];
-    ::pha::game::System_String* m_DefaultControlScheme;  // 0x60
-    ::pha::game::System_String* m_DefaultActionMap;  // 0x68
+    ::pha::il2cpp::Il2CppString* m_DefaultControlScheme;  // 0x60
+    ::pha::il2cpp::Il2CppString* m_DefaultActionMap;  // 0x68
     int32_t m_SplitScreenIndex;  // 0x70
     uint8_t _pad_0x74[0x4];
     ::pha::unity::Camera* m_Camera;  // 0x78

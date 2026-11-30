@@ -29,11 +29,10 @@ using il2cpp::Il2CppString;
 
 struct System_Action;
 struct System_Action_object_;
-struct System_String;
 struct UnityEngine_UIElements_VisualElement;
 
 struct alignas(8) UnityEngine_UIElements_GenericDropdownMenu_MenuItem : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
     ::pha::game::UnityEngine_UIElements_VisualElement* element;  // 0x18
     ::pha::game::System_Action* action;  // 0x20
     ::pha::game::System_Action_object_* actionUserData;  // 0x28

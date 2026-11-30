@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_UsageHint_;
-struct System_String;
 
 struct alignas(8) UnityEngine_InputSystem_XR_XRFeatureDescriptor : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
     ::pha::game::System_Collections_Generic_List_UsageHint_* usageHints;  // 0x18
     int32_t featureType;  // 0x20
     uint32_t customSize;  // 0x24

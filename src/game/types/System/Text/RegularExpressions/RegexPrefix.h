@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct System_Text_RegularExpressions_RegexPrefix {
     bool _CaseInsensitive_k__BackingField;  // 0x0
     uint8_t _pad_0x1[0x7];
-    ::pha::game::System_String* _Prefix_k__BackingField;  // 0x8
+    ::pha::il2cpp::Il2CppString* _Prefix_k__BackingField;  // 0x8
 };
 
 static_assert(sizeof(System_Text_RegularExpressions_RegexPrefix) == 0x10, "sizeof(System_Text_RegularExpressions_RegexPrefix)");

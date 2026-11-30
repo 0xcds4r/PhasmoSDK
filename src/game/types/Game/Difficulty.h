@@ -30,13 +30,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct LevelValues_GameEquipmentLoadout;
-struct System_String;
 
 struct Difficulty : ::pha::game::UnityEngine_ScriptableObject {
     int32_t difficulty;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_String* nameKey;  // 0x20
-    ::pha::game::System_String* descriptionKey;  // 0x28
+    ::pha::il2cpp::Il2CppString* nameKey;  // 0x20
+    ::pha::il2cpp::Il2CppString* descriptionKey;  // 0x28
     int32_t requiredLevel;  // 0x30
     int32_t sanityPillRestorationAmount;  // 0x34
     int32_t startingSanity;  // 0x38
@@ -74,7 +73,7 @@ struct Difficulty : ::pha::game::UnityEngine_ScriptableObject {
     int32_t actualWeather;  // 0xa4
     Il2CppArray<::pha::game::CursedItemType*>* actualCursedItems;  // 0xa8
     Il2CppArray<::pha::game::LevelValues_GameEquipmentLoadout*>* itemTiers;  // 0xb0
-    ::pha::game::System_String* mapName;  // 0xb8
+    ::pha::il2cpp::Il2CppString* mapName;  // 0xb8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Difficulty");
         return klass;

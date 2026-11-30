@@ -28,12 +28,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Func_int__bool_;
-struct System_String;
 
 struct alignas(8) UnityWebSocketSharp_Ext___c__DisplayClass17_0 : ::pha::il2cpp::Il2CppObject {
     int32_t end;  // 0x10
     uint8_t _pad_0x14[0x4];
-    Il2CppArray<::pha::game::System_String*>* values;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* values;  // 0x18
     int32_t len;  // 0x20
     uint8_t _pad_0x24[0x4];
     ::pha::game::System_Func_int__bool_* seek;  // 0x28

@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_Linq_XComment : ::pha::game::System_Xml_Linq_XNode {
-    ::pha::game::System_String* value;  // 0x28
+    ::pha::il2cpp::Il2CppString* value;  // 0x28
 };
 
 static_assert(sizeof(System_Xml_Linq_XComment) == 0x30, "sizeof(System_Xml_Linq_XComment)");

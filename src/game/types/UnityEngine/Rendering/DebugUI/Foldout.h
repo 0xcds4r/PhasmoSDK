@@ -30,15 +30,14 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_DebugUI_Foldout_ContextMenuItem_;
-struct System_String;
 
 struct alignas(8) UnityEngine_Rendering_DebugUI_Foldout : ::pha::game::UnityEngine_Rendering_DebugUI_Container {
     bool opened;  // 0x50
     bool isHeader;  // 0x51
     uint8_t _pad_0x52[0x6];
     ::pha::game::System_Collections_Generic_List_DebugUI_Foldout_ContextMenuItem_* contextMenuItems;  // 0x58
-    Il2CppArray<::pha::game::System_String*>* _columnLabels_k__BackingField;  // 0x60
-    Il2CppArray<::pha::game::System_String*>* _columnTooltips_k__BackingField;  // 0x68
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _columnLabels_k__BackingField;  // 0x60
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _columnTooltips_k__BackingField;  // 0x68
 };
 
 static_assert(sizeof(UnityEngine_Rendering_DebugUI_Foldout) == 0x70, "sizeof(UnityEngine_Rendering_DebugUI_Foldout)");

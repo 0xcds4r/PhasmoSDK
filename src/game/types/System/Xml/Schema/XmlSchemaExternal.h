@@ -29,16 +29,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Uri;
 struct System_Xml_Schema_XmlSchema;
 struct System_Xml_XmlAttribute;
 
 struct alignas(8) System_Xml_Schema_XmlSchemaExternal : ::pha::game::System_Xml_Schema_XmlSchemaObject {
-    ::pha::game::System_String* location;  // 0x38
+    ::pha::il2cpp::Il2CppString* location;  // 0x38
     ::pha::game::System_Uri* baseUri;  // 0x40
     ::pha::game::System_Xml_Schema_XmlSchema* schema;  // 0x48
-    ::pha::game::System_String* id;  // 0x50
+    ::pha::il2cpp::Il2CppString* id;  // 0x50
     Il2CppArray<::pha::game::System_Xml_XmlAttribute*>* moreAttributes;  // 0x58
     int32_t compositor;  // 0x60
     uint8_t _tail_0x64[0x4];

@@ -32,15 +32,14 @@ using il2cpp::Il2CppString;
 struct System_Data_DataColumn;
 struct System_Data_DataRelation;
 struct System_Data_DataTable;
-struct System_String;
 
 struct alignas(8) System_Data_AggregateNode : ::pha::game::System_Data_ExpressionNode {
     int32_t _type;  // 0x18
     int32_t _aggregate;  // 0x1c
     bool _local;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_String* _relationName;  // 0x28
-    ::pha::game::System_String* _columnName;  // 0x30
+    ::pha::il2cpp::Il2CppString* _relationName;  // 0x28
+    ::pha::il2cpp::Il2CppString* _columnName;  // 0x30
     ::pha::game::System_Data_DataTable* _childTable;  // 0x38
     ::pha::game::System_Data_DataColumn* _column;  // 0x40
     ::pha::game::System_Data_DataRelation* _relation;  // 0x48

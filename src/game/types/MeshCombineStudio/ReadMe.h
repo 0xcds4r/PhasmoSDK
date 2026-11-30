@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) MeshCombineStudio_ReadMe : ::pha::unity::MonoBehaviour {
     bool buttonEdit;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_String* readme;  // 0x28
+    ::pha::il2cpp::Il2CppString* readme;  // 0x28
 };
 
 static_assert(sizeof(MeshCombineStudio_ReadMe) == 0x30, "sizeof(MeshCombineStudio_ReadMe)");

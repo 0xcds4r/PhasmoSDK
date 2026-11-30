@@ -33,7 +33,6 @@ struct System_Globalization_CultureData;
 struct System_Globalization_DateTimeFormatInfo;
 struct System_Globalization_NumberFormatInfo;
 struct System_Globalization_TextInfo;
-struct System_String;
 
 struct alignas(8) System_Globalization_CultureInfo : ::pha::il2cpp::Il2CppObject {
     bool m_isReadOnly;  // 0x10
@@ -48,14 +47,14 @@ struct alignas(8) System_Globalization_CultureInfo : ::pha::il2cpp::Il2CppObject
     ::pha::game::System_Globalization_NumberFormatInfo* numInfo;  // 0x30
     ::pha::game::System_Globalization_DateTimeFormatInfo* dateTimeInfo;  // 0x38
     ::pha::game::System_Globalization_TextInfo* textInfo;  // 0x40
-    ::pha::game::System_String* m_name;  // 0x48
-    ::pha::game::System_String* englishname;  // 0x50
-    ::pha::game::System_String* nativename;  // 0x58
-    ::pha::game::System_String* iso3lang;  // 0x60
-    ::pha::game::System_String* iso2lang;  // 0x68
-    ::pha::game::System_String* win3lang;  // 0x70
-    ::pha::game::System_String* territory;  // 0x78
-    Il2CppArray<::pha::game::System_String*>* native_calendar_names;  // 0x80
+    ::pha::il2cpp::Il2CppString* m_name;  // 0x48
+    ::pha::il2cpp::Il2CppString* englishname;  // 0x50
+    ::pha::il2cpp::Il2CppString* nativename;  // 0x58
+    ::pha::il2cpp::Il2CppString* iso3lang;  // 0x60
+    ::pha::il2cpp::Il2CppString* iso2lang;  // 0x68
+    ::pha::il2cpp::Il2CppString* win3lang;  // 0x70
+    ::pha::il2cpp::Il2CppString* territory;  // 0x78
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* native_calendar_names;  // 0x80
     ::pha::game::System_Globalization_CompareInfo* compareInfo;  // 0x88
     void* textinfo_data;  // 0x90
     int32_t m_dataItem;  // 0x98

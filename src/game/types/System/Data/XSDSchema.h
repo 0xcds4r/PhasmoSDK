@@ -33,7 +33,6 @@ struct System_Collections_ArrayList;
 struct System_Collections_Generic_Dictionary_DataTable__List_DataTable__;
 struct System_Collections_Hashtable;
 struct System_Data_DataSet;
-struct System_String;
 struct System_Xml_Schema_XmlSchemaElement;
 struct System_Xml_Schema_XmlSchemaObjectCollection;
 struct System_Xml_Schema_XmlSchemaSet;
@@ -42,7 +41,7 @@ struct alignas(8) System_Data_XSDSchema : ::pha::game::System_Data_XMLSchema {
     ::pha::game::System_Xml_Schema_XmlSchemaSet* _schemaSet;  // 0x10
     ::pha::game::System_Xml_Schema_XmlSchemaElement* _dsElement;  // 0x18
     ::pha::game::System_Data_DataSet* __ds;  // 0x20
-    ::pha::game::System_String* _schemaName;  // 0x28
+    ::pha::il2cpp::Il2CppString* _schemaName;  // 0x28
     ::pha::game::System_Collections_ArrayList* _columnExpressions;  // 0x30
     ::pha::game::System_Collections_Hashtable* _constraintNodes;  // 0x38
     ::pha::game::System_Collections_ArrayList* _refTables;  // 0x40

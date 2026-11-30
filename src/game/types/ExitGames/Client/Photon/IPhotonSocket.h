@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ExitGames_Client_Photon_PeerBase;
-struct System_String;
 
 struct alignas(8) ExitGames_Client_Photon_IPhotonSocket : ::pha::il2cpp::Il2CppObject {
     ::pha::game::ExitGames_Client_Photon_PeerBase* peerBase;  // 0x10
@@ -36,14 +35,14 @@ struct alignas(8) ExitGames_Client_Photon_IPhotonSocket : ::pha::il2cpp::Il2CppO
     bool PollReceive;  // 0x19
     uint8_t _pad_0x1a[0x2];
     int32_t _State_k__BackingField;  // 0x1c
-    ::pha::game::System_String* ConnectAddress;  // 0x20
-    ::pha::game::System_String* _ServerAddress_k__BackingField;  // 0x28
-    ::pha::game::System_String* _ProxyServerAddress_k__BackingField;  // 0x30
+    ::pha::il2cpp::Il2CppString* ConnectAddress;  // 0x20
+    ::pha::il2cpp::Il2CppString* _ServerAddress_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _ProxyServerAddress_k__BackingField;  // 0x30
     int32_t _ServerPort_k__BackingField;  // 0x38
     bool _AddressResolvedAsIpv6_k__BackingField;  // 0x3c
     uint8_t _pad_0x3d[0x3];
-    ::pha::game::System_String* _UrlProtocol_k__BackingField;  // 0x40
-    ::pha::game::System_String* _UrlPath_k__BackingField;  // 0x48
+    ::pha::il2cpp::Il2CppString* _UrlProtocol_k__BackingField;  // 0x40
+    ::pha::il2cpp::Il2CppString* _UrlPath_k__BackingField;  // 0x48
 };
 
 static_assert(sizeof(ExitGames_Client_Photon_IPhotonSocket) == 0x50, "sizeof(ExitGames_Client_Photon_IPhotonSocket)");

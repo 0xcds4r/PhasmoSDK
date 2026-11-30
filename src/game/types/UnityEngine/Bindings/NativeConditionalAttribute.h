@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_Bindings_NativeConditionalAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* _Condition_k__BackingField;  // 0x10
-    ::pha::game::System_String* _StubReturnStatement_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Condition_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _StubReturnStatement_k__BackingField;  // 0x18
     bool _Enabled_k__BackingField;  // 0x20
     uint8_t _tail_0x21[0x7];
 };

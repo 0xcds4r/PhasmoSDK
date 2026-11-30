@@ -30,10 +30,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) TMPro_SpriteAssetUtilities_TexturePacker_JsonArray_Frame : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* filename;  // 0x10
+    ::pha::il2cpp::Il2CppString* filename;  // 0x10
     ::pha::game::TMPro_SpriteAssetUtilities_TexturePacker_JsonArray_SpriteFrame frame;  // 0x18
     bool rotated;  // 0x28
     bool trimmed;  // 0x29

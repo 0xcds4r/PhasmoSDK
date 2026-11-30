@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_UIElements_DropdownMenuSeparator : ::pha::game::UnityEngine_UIElements_DropdownMenuItem {
-    ::pha::game::System_String* _subMenuPath_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _subMenuPath_k__BackingField;  // 0x10
 };
 
 static_assert(sizeof(UnityEngine_UIElements_DropdownMenuSeparator) == 0x18, "sizeof(UnityEngine_UIElements_DropdownMenuSeparator)");

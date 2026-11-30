@@ -30,23 +30,22 @@ using il2cpp::Il2CppString;
 struct System_Collections_IDictionary;
 struct System_Diagnostics_StackTrace;
 struct System_Runtime_Serialization_SafeSerializationManager;
-struct System_String;
 
 struct System_Exception : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _className;  // 0x10
-    ::pha::game::System_String* _message;  // 0x18
+    ::pha::il2cpp::Il2CppString* _className;  // 0x10
+    ::pha::il2cpp::Il2CppString* _message;  // 0x18
     ::pha::game::System_Collections_IDictionary* _data;  // 0x20
     ::pha::game::System_Exception* _innerException;  // 0x28
-    ::pha::game::System_String* _helpURL;  // 0x30
+    ::pha::il2cpp::Il2CppString* _helpURL;  // 0x30
     Il2CppObject* _stackTrace;  // 0x38
-    ::pha::game::System_String* _stackTraceString;  // 0x40
-    ::pha::game::System_String* _remoteStackTraceString;  // 0x48
+    ::pha::il2cpp::Il2CppString* _stackTraceString;  // 0x40
+    ::pha::il2cpp::Il2CppString* _remoteStackTraceString;  // 0x48
     int32_t _remoteStackIndex;  // 0x50
     uint8_t _pad_0x54[0x4];
     Il2CppObject* _dynamicMethods;  // 0x58
     int32_t _HResult;  // 0x60
     uint8_t _pad_0x64[0x4];
-    ::pha::game::System_String* _source;  // 0x68
+    ::pha::il2cpp::Il2CppString* _source;  // 0x68
     ::pha::game::System_Runtime_Serialization_SafeSerializationManager* _safeSerializationManager;  // 0x70
     Il2CppArray<::pha::game::System_Diagnostics_StackTrace*>* captured_traces;  // 0x78
     Il2CppArray<intptr_t>* native_trace_ips;  // 0x80

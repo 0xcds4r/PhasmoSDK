@@ -36,7 +36,6 @@ struct System_Collections_Generic_List_ProbeVolumeSceneData_SerializableBoundIte
 struct System_Collections_Generic_List_ProbeVolumeSceneData_SerializableHasPVItem_;
 struct System_Collections_Generic_List_ProbeVolumeSceneData_SerializablePVBakeSettings_;
 struct System_Collections_Generic_List_ProbeVolumeSceneData_SerializablePVProfile_;
-struct System_String;
 
 struct alignas(8) UnityEngine_Rendering_ProbeVolumeSceneData : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_List_ProbeVolumeSceneData_SerializableBoundItem_* serializedBounds;  // 0x10
@@ -45,14 +44,14 @@ struct alignas(8) UnityEngine_Rendering_ProbeVolumeSceneData : ::pha::il2cpp::Il
     ::pha::game::System_Collections_Generic_List_ProbeVolumeSceneData_SerializablePVBakeSettings_* serializedBakeSettings;  // 0x28
     ::pha::game::System_Collections_Generic_List_ProbeVolumeSceneData_BakingSet_* serializedBakingSets;  // 0x30
     ::pha::unity::Object* parentAsset;  // 0x38
-    ::pha::game::System_String* parentSceneDataPropertyName;  // 0x40
+    ::pha::il2cpp::Il2CppString* parentSceneDataPropertyName;  // 0x40
     ::pha::game::System_Collections_Generic_Dictionary_string__Bounds_* sceneBounds;  // 0x48
     ::pha::game::System_Collections_Generic_Dictionary_string__bool_* hasProbeVolumes;  // 0x50
     ::pha::game::System_Collections_Generic_Dictionary_string__ProbeReferenceVolumeProfile_* sceneProfiles;  // 0x58
     ::pha::game::System_Collections_Generic_Dictionary_string__ProbeVolumeBakingProcessSettings_* sceneBakingSettings;  // 0x60
     ::pha::game::System_Collections_Generic_List_ProbeVolumeSceneData_BakingSet_* bakingSets;  // 0x68
-    ::pha::game::System_String* m_LightingScenario;  // 0x70
-    ::pha::game::System_String* m_OtherScenario;  // 0x78
+    ::pha::il2cpp::Il2CppString* m_LightingScenario;  // 0x70
+    ::pha::il2cpp::Il2CppString* m_OtherScenario;  // 0x78
     float m_ScenarioBlendingFactor;  // 0x80
     uint8_t _tail_0x84[0x4];
 };

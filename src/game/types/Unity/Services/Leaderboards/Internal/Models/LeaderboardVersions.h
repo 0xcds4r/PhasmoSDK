@@ -30,13 +30,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_LeaderboardVersion_;
-struct System_String;
 
 struct alignas(8) Unity_Services_Leaderboards_Internal_Models_LeaderboardVersions : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _LeaderboardId_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _LeaderboardId_k__BackingField;  // 0x10
     ::pha::game::System_Collections_Generic_List_LeaderboardVersion_* _Results_k__BackingField;  // 0x18
     ::pha::game::System_DateTime _NextReset_k__BackingField;  // 0x20
-    ::pha::game::System_String* _VersionId_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _VersionId_k__BackingField;  // 0x28
     int32_t _TotalArchivedVersions_k__BackingField;  // 0x30
     uint8_t _tail_0x34[0x4];
 };

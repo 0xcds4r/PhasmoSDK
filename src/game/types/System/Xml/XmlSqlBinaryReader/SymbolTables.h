@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_XmlSqlBinaryReader_QName;
 
 struct System_Xml_XmlSqlBinaryReader_SymbolTables {
-    Il2CppArray<::pha::game::System_String*>* symtable;  // 0x0
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* symtable;  // 0x0
     int32_t symCount;  // 0x8
     uint8_t _pad_0xc[0x4];
     Il2CppArray<::pha::game::System_Xml_XmlSqlBinaryReader_QName*>* qnametable;  // 0x10

@@ -41,7 +41,6 @@ struct System_Data_DataViewManager;
 struct System_Data_IFilter;
 struct System_Data_Index;
 struct System_EventHandler;
-struct System_String;
 
 struct alignas(8) System_Data_DataView : ::pha::game::System_ComponentModel_MarshalByValueComponent {
     ::pha::game::System_Data_DataViewManager* _dataViewManager;  // 0x20
@@ -50,7 +49,7 @@ struct alignas(8) System_Data_DataView : ::pha::game::System_ComponentModel_Mars
     uint8_t _pad_0x31[0x7];
     ::pha::game::System_Data_Index* _index;  // 0x38
     ::pha::game::System_Collections_Generic_Dictionary_string__Index_* _findIndexes;  // 0x40
-    ::pha::game::System_String* _sort;  // 0x48
+    ::pha::il2cpp::Il2CppString* _sort;  // 0x48
     ::pha::game::System_Comparison_DataRow_* _comparison;  // 0x50
     ::pha::game::System_Data_IFilter* _rowFilter;  // 0x58
     int32_t _recordStates;  // 0x60
@@ -65,8 +64,8 @@ struct alignas(8) System_Data_DataView : ::pha::game::System_ComponentModel_Mars
     ::pha::game::System_ComponentModel_ListChangedEventArgs* _addNewMoved;  // 0x78
     ::pha::game::System_ComponentModel_ListChangedEventHandler* _onListChanged;  // 0x80
     ::pha::game::System_Data_DataTable* _delayedTable;  // 0x88
-    ::pha::game::System_String* _delayedRowFilter;  // 0x90
-    ::pha::game::System_String* _delayedSort;  // 0x98
+    ::pha::il2cpp::Il2CppString* _delayedRowFilter;  // 0x90
+    ::pha::il2cpp::Il2CppString* _delayedSort;  // 0x98
     int32_t _delayedRecordStates;  // 0xa0
     bool _fInitInProgress;  // 0xa4
     bool _fEndInitInProgress;  // 0xa5

@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Diagnostics_ConditionalAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* _ConditionString_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _ConditionString_k__BackingField;  // 0x10
 };
 
 static_assert(sizeof(System_Diagnostics_ConditionalAttribute) == 0x18, "sizeof(System_Diagnostics_ConditionalAttribute)");

@@ -30,7 +30,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Hashtable;
-struct System_String;
 struct System_Text_RegularExpressions_ExclusiveReference;
 struct System_Text_RegularExpressions_RegexCode;
 struct System_WeakReference_RegexReplacement_;
@@ -42,7 +41,7 @@ struct alignas(8) System_Text_RegularExpressions_Regex_CachedCodeEntry : ::pha::
     ::pha::game::System_Text_RegularExpressions_RegexCode* Code;  // 0x38
     ::pha::game::System_Collections_Hashtable* Caps;  // 0x40
     ::pha::game::System_Collections_Hashtable* Capnames;  // 0x48
-    Il2CppArray<::pha::game::System_String*>* Capslist;  // 0x50
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* Capslist;  // 0x50
     int32_t Capsize;  // 0x58
     uint8_t _pad_0x5c[0x4];
     ::pha::game::System_Text_RegularExpressions_ExclusiveReference* Runnerref;  // 0x60

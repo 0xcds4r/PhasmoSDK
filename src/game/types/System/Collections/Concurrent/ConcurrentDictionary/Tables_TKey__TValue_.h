@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Concurrent_ConcurrentDictionary_Node_TKey__TValue_;
-struct System_Object;
 
 struct alignas(8) System_Collections_Concurrent_ConcurrentDictionary_Tables_TKey__TValue_ : ::pha::il2cpp::Il2CppObject {
     Il2CppArray<::pha::game::System_Collections_Concurrent_ConcurrentDictionary_Node_TKey__TValue_*>* _buckets;  // 0x10
-    Il2CppArray<::pha::game::System_Object*>* _locks;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _locks;  // 0x18
     Il2CppArray<int32_t>* _countPerLock;  // 0x20
 };
 

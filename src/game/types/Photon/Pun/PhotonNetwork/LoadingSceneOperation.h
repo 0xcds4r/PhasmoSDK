@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_AsyncOperation;
 
 struct alignas(8) Photon_Pun_PhotonNetwork_LoadingSceneOperation : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityEngine_AsyncOperation* _loadOp;  // 0x10
-    ::pha::game::System_String* _SceneName_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _SceneName_k__BackingField;  // 0x18
     int32_t _LevelNumber_k__BackingField;  // 0x20
     bool _isCancelled_k__BackingField;  // 0x24
     uint8_t _tail_0x25[0x3];

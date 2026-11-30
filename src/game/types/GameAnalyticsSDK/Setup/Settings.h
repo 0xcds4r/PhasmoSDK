@@ -35,7 +35,6 @@ struct System_Collections_Generic_List_Settings_HelpTypes_;
 struct System_Collections_Generic_List_bool_;
 struct System_Collections_Generic_List_int_;
 struct System_Collections_Generic_List_string_;
-struct System_String;
 struct UnityEngine_GUIStyle;
 struct UnityEngine_Texture2D;
 
@@ -52,7 +51,7 @@ struct alignas(8) GameAnalyticsSDK_Setup_Settings : ::pha::game::UnityEngine_Scr
     int32_t BusinessMessagesFailed;  // 0x3c
     int32_t UserMessagesSubmitted;  // 0x40
     int32_t UserMessagesFailed;  // 0x44
-    ::pha::game::System_String* CustomArea;  // 0x48
+    ::pha::il2cpp::Il2CppString* CustomArea;  // 0x48
     ::pha::game::System_Collections_Generic_List_string_* gameKey;  // 0x50
     ::pha::game::System_Collections_Generic_List_string_* secretKey;  // 0x58
     ::pha::game::System_Collections_Generic_List_string_* Build;  // 0x60
@@ -63,19 +62,19 @@ struct alignas(8) GameAnalyticsSDK_Setup_Settings : ::pha::game::UnityEngine_Scr
     ::pha::game::System_Collections_Generic_List_int_* SelectedOrganization;  // 0x88
     ::pha::game::System_Collections_Generic_List_int_* SelectedStudio;  // 0x90
     ::pha::game::System_Collections_Generic_List_int_* SelectedGame;  // 0x98
-    ::pha::game::System_String* NewVersion;  // 0xa0
-    ::pha::game::System_String* Changes;  // 0xa8
+    ::pha::il2cpp::Il2CppString* NewVersion;  // 0xa0
+    ::pha::il2cpp::Il2CppString* Changes;  // 0xa8
     bool SignUpOpen;  // 0xb0
     uint8_t _pad_0xb1[0x7];
-    ::pha::game::System_String* StudioName;  // 0xb8
-    ::pha::game::System_String* GameName;  // 0xc0
-    ::pha::game::System_String* OrganizationName;  // 0xc8
-    ::pha::game::System_String* OrganizationIdentifier;  // 0xd0
-    ::pha::game::System_String* EmailGA;  // 0xd8
-    ::pha::game::System_String* PasswordGA;  // 0xe0
-    ::pha::game::System_String* TokenGA;  // 0xe8
-    ::pha::game::System_String* ExpireTime;  // 0xf0
-    ::pha::game::System_String* LoginStatus;  // 0xf8
+    ::pha::il2cpp::Il2CppString* StudioName;  // 0xb8
+    ::pha::il2cpp::Il2CppString* GameName;  // 0xc0
+    ::pha::il2cpp::Il2CppString* OrganizationName;  // 0xc8
+    ::pha::il2cpp::Il2CppString* OrganizationIdentifier;  // 0xd0
+    ::pha::il2cpp::Il2CppString* EmailGA;  // 0xd8
+    ::pha::il2cpp::Il2CppString* PasswordGA;  // 0xe0
+    ::pha::il2cpp::Il2CppString* TokenGA;  // 0xe8
+    ::pha::il2cpp::Il2CppString* ExpireTime;  // 0xf0
+    ::pha::il2cpp::Il2CppString* LoginStatus;  // 0xf8
     bool JustSignedUp;  // 0x100
     bool HideSignupWarning;  // 0x101
     bool IntroScreen;  // 0x102

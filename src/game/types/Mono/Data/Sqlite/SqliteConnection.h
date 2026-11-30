@@ -38,17 +38,16 @@ struct Mono_Data_Sqlite_SQLiteUpdateCallback;
 struct Mono_Data_Sqlite_SQLiteUpdateEventHandler;
 struct System_Data_StateChangeEventHandler;
 struct System_EventHandler;
-struct System_String;
 
 struct alignas(8) Mono_Data_Sqlite_SqliteConnection : ::pha::game::System_Data_Common_DbConnection {
     int32_t _connectionState;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_String* _connectionString;  // 0x30
+    ::pha::il2cpp::Il2CppString* _connectionString;  // 0x30
     int32_t _transactionLevel;  // 0x38
     int32_t _defaultIsolation;  // 0x3c
     ::pha::game::Mono_Data_Sqlite_SQLiteEnlistment* _enlistment;  // 0x40
     ::pha::game::Mono_Data_Sqlite_SQLiteBase* _sql;  // 0x48
-    ::pha::game::System_String* _dataSource;  // 0x50
+    ::pha::il2cpp::Il2CppString* _dataSource;  // 0x50
     Il2CppArray<uint8_t>* _password;  // 0x58
     int32_t _defaultTimeout;  // 0x60
     bool _binaryGuid;  // 0x64

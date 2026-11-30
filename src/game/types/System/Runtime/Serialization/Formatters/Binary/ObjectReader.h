@@ -30,7 +30,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_IO_Stream;
-struct System_Object;
 struct System_Runtime_Remoting_Messaging_Header;
 struct System_Runtime_Remoting_Messaging_HeaderHandler;
 struct System_Runtime_Serialization_Formatters_Binary_IntSizedArray;
@@ -42,7 +41,6 @@ struct System_Runtime_Serialization_IFormatterConverter;
 struct System_Runtime_Serialization_ISurrogateSelector;
 struct System_Runtime_Serialization_ObjectManager;
 struct System_Runtime_Serialization_SerializationBinder;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ObjectReader : ::pha::il2cpp::Il2CppObject {
@@ -63,14 +61,14 @@ struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ObjectReader : 
     ::pha::game::System_Runtime_Serialization_IFormatterConverter* m_formatterConverter;  // 0x80
     ::pha::game::System_Runtime_Serialization_Formatters_Binary_SerStack* stack;  // 0x88
     ::pha::game::System_Runtime_Serialization_Formatters_Binary_SerStack* valueFixupStack;  // 0x90
-    Il2CppArray<::pha::game::System_Object*>* crossAppDomainArray;  // 0x98
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* crossAppDomainArray;  // 0x98
     bool bFullDeserialization;  // 0xa0
     bool bOldFormatDetected;  // 0xa1
     uint8_t _pad_0xa2[0x6];
     ::pha::game::System_Runtime_Serialization_Formatters_Binary_IntSizedArray* valTypeObjectIdTable;  // 0xa8
     ::pha::game::System_Runtime_Serialization_Formatters_Binary_NameCache* typeCache;  // 0xb0
-    ::pha::game::System_String* previousAssemblyString;  // 0xb8
-    ::pha::game::System_String* previousName;  // 0xc0
+    ::pha::il2cpp::Il2CppString* previousAssemblyString;  // 0xb8
+    ::pha::il2cpp::Il2CppString* previousName;  // 0xc0
     ::pha::game::System_Type* previousType;  // 0xc8
 };
 

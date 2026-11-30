@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Profiling_CustomSampler;
 struct UnityEngine_Profiling_Recorder;
 
 struct alignas(8) UnityEngine_Rendering_ProfilingSampler : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityEngine_Profiling_CustomSampler* _sampler_k__BackingField;  // 0x10
     ::pha::game::UnityEngine_Profiling_CustomSampler* _inlineSampler_k__BackingField;  // 0x18
-    ::pha::game::System_String* _name_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _name_k__BackingField;  // 0x20
     ::pha::game::UnityEngine_Profiling_Recorder* m_Recorder;  // 0x28
     ::pha::game::UnityEngine_Profiling_Recorder* m_InlineRecorder;  // 0x30
 };

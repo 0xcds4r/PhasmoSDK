@@ -31,15 +31,14 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Data_Index;
-struct System_String;
 
 struct alignas(8) System_Data_UniqueConstraint : ::pha::game::System_Data_Constraint {
     ::pha::game::System_Data_DataKey _key;  // 0x38
     ::pha::game::System_Data_Index* _constraintIndex;  // 0x40
     bool _bPrimaryKey;  // 0x48
     uint8_t _pad_0x49[0x7];
-    ::pha::game::System_String* _constraintName;  // 0x50
-    Il2CppArray<::pha::game::System_String*>* _columnNames;  // 0x58
+    ::pha::il2cpp::Il2CppString* _constraintName;  // 0x50
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _columnNames;  // 0x58
 };
 
 static_assert(sizeof(System_Data_UniqueConstraint) == 0x60, "sizeof(System_Data_UniqueConstraint)");

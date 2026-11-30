@@ -28,15 +28,14 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_IDictionary_string__object_;
-struct System_String;
 
 struct alignas(8) GameAnalyticsSDK_Net_GameAnalytics___c__DisplayClass12_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* currency;  // 0x10
+    ::pha::il2cpp::Il2CppString* currency;  // 0x10
     int32_t amount;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_String* itemType;  // 0x20
-    ::pha::game::System_String* itemId;  // 0x28
-    ::pha::game::System_String* cartType;  // 0x30
+    ::pha::il2cpp::Il2CppString* itemType;  // 0x20
+    ::pha::il2cpp::Il2CppString* itemId;  // 0x28
+    ::pha::il2cpp::Il2CppString* cartType;  // 0x30
     ::pha::game::System_Collections_Generic_IDictionary_string__object_* customFields;  // 0x38
     bool mergeFields;  // 0x40
     uint8_t _tail_0x41[0x7];

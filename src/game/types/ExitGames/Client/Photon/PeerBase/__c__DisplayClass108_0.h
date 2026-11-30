@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ExitGames_Client_Photon_PeerBase;
-struct System_String;
 
 struct alignas(8) ExitGames_Client_Photon_PeerBase___c__DisplayClass108_0 : ::pha::il2cpp::Il2CppObject {
     ::pha::game::ExitGames_Client_Photon_PeerBase* __4__this;  // 0x10
     uint8_t level;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::System_String* debugReturn;  // 0x20
+    ::pha::il2cpp::Il2CppString* debugReturn;  // 0x20
 };
 
 static_assert(sizeof(ExitGames_Client_Photon_PeerBase___c__DisplayClass108_0) == 0x28, "sizeof(ExitGames_Client_Photon_PeerBase___c__DisplayClass108_0)");

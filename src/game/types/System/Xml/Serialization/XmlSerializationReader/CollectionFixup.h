@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Serialization_XmlSerializationCollectionFixupCallback;
 
 struct alignas(8) System_Xml_Serialization_XmlSerializationReader_CollectionFixup : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Xml_Serialization_XmlSerializationCollectionFixupCallback* callback;  // 0x10
     Il2CppObject* collection;  // 0x18
     Il2CppObject* collectionItems;  // 0x20
-    ::pha::game::System_String* id;  // 0x28
+    ::pha::il2cpp::Il2CppString* id;  // 0x28
 };
 
 static_assert(sizeof(System_Xml_Serialization_XmlSerializationReader_CollectionFixup) == 0x30, "sizeof(System_Xml_Serialization_XmlSerializationReader_CollectionFixup)");

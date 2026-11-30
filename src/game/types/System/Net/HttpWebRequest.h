@@ -45,7 +45,6 @@ struct System_Net_WebHeaderCollection;
 struct System_Net_WebOperation;
 struct System_Net_WebRequestStream;
 struct System_Security_Cryptography_X509Certificates_X509CertificateCollection;
-struct System_String;
 struct System_Uri;
 struct System_Version;
 
@@ -57,7 +56,7 @@ struct alignas(8) System_Net_HttpWebRequest : ::pha::game::System_Net_WebRequest
     bool allowBuffering;  // 0x4a
     uint8_t _pad_0x4b[0x5];
     ::pha::game::System_Security_Cryptography_X509Certificates_X509CertificateCollection* certificates;  // 0x50
-    ::pha::game::System_String* connectionGroup;  // 0x58
+    ::pha::il2cpp::Il2CppString* connectionGroup;  // 0x58
     bool haveContentLength;  // 0x60
     uint8_t _pad_0x61[0x7];
     int64_t contentLength;  // 0x68
@@ -71,9 +70,9 @@ struct alignas(8) System_Net_HttpWebRequest : ::pha::game::System_Net_WebRequest
     bool keepAlive;  // 0x98
     uint8_t _pad_0x99[0x3];
     int32_t maxAutoRedirect;  // 0x9c
-    ::pha::game::System_String* mediaType;  // 0xa0
-    ::pha::game::System_String* method;  // 0xa8
-    ::pha::game::System_String* initialMethod;  // 0xb0
+    ::pha::il2cpp::Il2CppString* mediaType;  // 0xa0
+    ::pha::il2cpp::Il2CppString* method;  // 0xa8
+    ::pha::il2cpp::Il2CppString* initialMethod;  // 0xb0
     bool pipelined;  // 0xb8
     bool preAuthenticate;  // 0xb9
     bool usedPreAuth;  // 0xba

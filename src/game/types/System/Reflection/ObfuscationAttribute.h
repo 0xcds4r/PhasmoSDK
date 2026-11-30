@@ -29,14 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Reflection_ObfuscationAttribute : ::pha::game::System_Attribute {
     bool _StripAfterObfuscation_k__BackingField;  // 0x10
     bool _Exclude_k__BackingField;  // 0x11
     bool _ApplyToMembers_k__BackingField;  // 0x12
     uint8_t _pad_0x13[0x5];
-    ::pha::game::System_String* _Feature_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Feature_k__BackingField;  // 0x18
 };
 
 static_assert(sizeof(System_Reflection_ObfuscationAttribute) == 0x20, "sizeof(System_Reflection_ObfuscationAttribute)");

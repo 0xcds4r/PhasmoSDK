@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_TKey__TValue_;
-struct System_String;
 
 struct alignas(8) System_Collections_Generic_Dictionary_KeyCollection_Enumerator_string__string_ : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_Dictionary_TKey__TValue_* _dictionary;  // 0x10
     int32_t _index;  // 0x18
     int32_t _version;  // 0x1c
-    ::pha::game::System_String* _currentKey;  // 0x20
+    ::pha::il2cpp::Il2CppString* _currentKey;  // 0x20
 };
 
 static_assert(sizeof(System_Collections_Generic_Dictionary_KeyCollection_Enumerator_string__string_) == 0x28, "sizeof(System_Collections_Generic_Dictionary_KeyCollection_Enumerator_string__string_)");

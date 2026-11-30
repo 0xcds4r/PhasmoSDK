@@ -30,7 +30,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Material;
 struct UnityEngine_Rendering_ProfilingSampler;
 struct UnityEngine_Rendering_RTHandle;
@@ -39,7 +38,7 @@ struct UnityEngine_Rendering_Universal_ScriptableRenderer;
 struct UnityEngine_Texture2D;
 
 struct alignas(8) UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusion_ScreenSpaceAmbientOcclusionPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
-    ::pha::game::System_String* profilerTag;  // 0xe0
+    ::pha::il2cpp::Il2CppString* profilerTag;  // 0xe0
     bool m_SupportsR8RenderTextureFormat;  // 0xe8
     uint8_t _pad_0xe9[0x3];
     int32_t m_BlueNoiseTextureIndex;  // 0xec

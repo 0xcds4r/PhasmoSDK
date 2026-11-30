@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct ProfilerStats_Serialization_TransformDataHeader {
-    ::pha::game::System_String* Name;  // 0x0
+    ::pha::il2cpp::Il2CppString* Name;  // 0x0
     int32_t RecordData;  // 0x8
     int32_t ValuesStride;  // 0xc
 };

@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Doozy_Runtime_Reactor_Targets_ProgressTargets_AnimatorProgressTarget : ::pha::game::Doozy_Runtime_Reactor_MetaProgressTarget_Animator_ {
-    ::pha::game::System_String* ParameterName;  // 0x30
+    ::pha::il2cpp::Il2CppString* ParameterName;  // 0x30
 };
 
 static_assert(sizeof(Doozy_Runtime_Reactor_Targets_ProgressTargets_AnimatorProgressTarget) == 0x38, "sizeof(Doozy_Runtime_Reactor_Targets_ProgressTargets_AnimatorProgressTarget)");

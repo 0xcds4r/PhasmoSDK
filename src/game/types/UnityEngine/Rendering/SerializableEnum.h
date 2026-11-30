@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_Rendering_SerializableEnum : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_EnumValueAsString;  // 0x10
-    ::pha::game::System_String* m_EnumTypeAsString;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_EnumValueAsString;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_EnumTypeAsString;  // 0x18
 };
 
 static_assert(sizeof(UnityEngine_Rendering_SerializableEnum) == 0x20, "sizeof(UnityEngine_Rendering_SerializableEnum)");

@@ -29,17 +29,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_XR_OpenXR_Features_OpenXRFeature : ::pha::game::UnityEngine_ScriptableObject {
     bool m_enabled;  // 0x18
     bool _failedInitialization_k__BackingField;  // 0x19
     uint8_t _pad_0x1a[0x6];
-    ::pha::game::System_String* nameUi;  // 0x20
-    ::pha::game::System_String* version;  // 0x28
-    ::pha::game::System_String* featureIdInternal;  // 0x30
-    ::pha::game::System_String* openxrExtensionStrings;  // 0x38
-    ::pha::game::System_String* company;  // 0x40
+    ::pha::il2cpp::Il2CppString* nameUi;  // 0x20
+    ::pha::il2cpp::Il2CppString* version;  // 0x28
+    ::pha::il2cpp::Il2CppString* featureIdInternal;  // 0x30
+    ::pha::il2cpp::Il2CppString* openxrExtensionStrings;  // 0x38
+    ::pha::il2cpp::Il2CppString* company;  // 0x40
     int32_t priority;  // 0x48
     bool required;  // 0x4c
     bool internalFieldsUpdated;  // 0x4d

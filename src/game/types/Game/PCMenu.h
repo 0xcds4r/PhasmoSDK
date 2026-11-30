@@ -29,14 +29,13 @@ using il2cpp::Il2CppString;
 
 struct CameraFocusUI;
 struct Photon_Realtime_Player;
-struct System_String;
 
 struct PCMenu : ::pha::unity::MonoBehaviour {
     bool isOnMenu;  // 0x20
     uint8_t _pad_0x21[0xf];
     ::pha::unity::LayerMask mask;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_String* currentControlScheme;  // 0x38
+    ::pha::il2cpp::Il2CppString* currentControlScheme;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PCMenu");
         return klass;

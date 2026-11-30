@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_XmlWellFormedWriter_Namespace : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* prefix;  // 0x10
-    ::pha::game::System_String* namespaceUri;  // 0x18
+    ::pha::il2cpp::Il2CppString* prefix;  // 0x10
+    ::pha::il2cpp::Il2CppString* namespaceUri;  // 0x18
     int32_t kind;  // 0x20
     int32_t prevNsIndex;  // 0x24
 };

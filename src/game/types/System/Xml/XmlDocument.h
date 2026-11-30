@@ -30,7 +30,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Hashtable;
-struct System_String;
 struct System_Xml_DomNameTable;
 struct System_Xml_Schema_SchemaInfo;
 struct System_Xml_Schema_XmlSchemaSet;
@@ -63,23 +62,23 @@ struct alignas(8) System_Xml_XmlDocument : ::pha::game::System_Xml_XmlNode {
     bool preserveWhitespace;  // 0x92
     bool isLoading;  // 0x93
     uint8_t _pad_0x94[0x4];
-    ::pha::game::System_String* strDocumentName;  // 0x98
-    ::pha::game::System_String* strDocumentFragmentName;  // 0xa0
-    ::pha::game::System_String* strCommentName;  // 0xa8
-    ::pha::game::System_String* strTextName;  // 0xb0
-    ::pha::game::System_String* strCDataSectionName;  // 0xb8
-    ::pha::game::System_String* strEntityName;  // 0xc0
-    ::pha::game::System_String* strID;  // 0xc8
-    ::pha::game::System_String* strXmlns;  // 0xd0
-    ::pha::game::System_String* strXml;  // 0xd8
-    ::pha::game::System_String* strSpace;  // 0xe0
-    ::pha::game::System_String* strLang;  // 0xe8
-    ::pha::game::System_String* strEmpty;  // 0xf0
-    ::pha::game::System_String* strNonSignificantWhitespaceName;  // 0xf8
-    ::pha::game::System_String* strSignificantWhitespaceName;  // 0x100
-    ::pha::game::System_String* strReservedXmlns;  // 0x108
-    ::pha::game::System_String* strReservedXml;  // 0x110
-    ::pha::game::System_String* baseURI;  // 0x118
+    ::pha::il2cpp::Il2CppString* strDocumentName;  // 0x98
+    ::pha::il2cpp::Il2CppString* strDocumentFragmentName;  // 0xa0
+    ::pha::il2cpp::Il2CppString* strCommentName;  // 0xa8
+    ::pha::il2cpp::Il2CppString* strTextName;  // 0xb0
+    ::pha::il2cpp::Il2CppString* strCDataSectionName;  // 0xb8
+    ::pha::il2cpp::Il2CppString* strEntityName;  // 0xc0
+    ::pha::il2cpp::Il2CppString* strID;  // 0xc8
+    ::pha::il2cpp::Il2CppString* strXmlns;  // 0xd0
+    ::pha::il2cpp::Il2CppString* strXml;  // 0xd8
+    ::pha::il2cpp::Il2CppString* strSpace;  // 0xe0
+    ::pha::il2cpp::Il2CppString* strLang;  // 0xe8
+    ::pha::il2cpp::Il2CppString* strEmpty;  // 0xf0
+    ::pha::il2cpp::Il2CppString* strNonSignificantWhitespaceName;  // 0xf8
+    ::pha::il2cpp::Il2CppString* strSignificantWhitespaceName;  // 0x100
+    ::pha::il2cpp::Il2CppString* strReservedXmlns;  // 0x108
+    ::pha::il2cpp::Il2CppString* strReservedXml;  // 0x110
+    ::pha::il2cpp::Il2CppString* baseURI;  // 0x118
     ::pha::game::System_Xml_XmlResolver* resolver;  // 0x120
     bool bSetResolver;  // 0x128
     uint8_t _pad_0x129[0x7];

@@ -28,20 +28,19 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Globalization_CalendarData;
-struct System_String;
 
 struct alignas(8) System_Globalization_CultureData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* sAM1159;  // 0x10
-    ::pha::game::System_String* sPM2359;  // 0x18
-    ::pha::game::System_String* sTimeSeparator;  // 0x20
-    Il2CppArray<::pha::game::System_String*>* saLongTimes;  // 0x28
-    Il2CppArray<::pha::game::System_String*>* saShortTimes;  // 0x30
+    ::pha::il2cpp::Il2CppString* sAM1159;  // 0x10
+    ::pha::il2cpp::Il2CppString* sPM2359;  // 0x18
+    ::pha::il2cpp::Il2CppString* sTimeSeparator;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* saLongTimes;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* saShortTimes;  // 0x30
     int32_t iFirstDayOfWeek;  // 0x38
     int32_t iFirstWeekOfYear;  // 0x3c
     Il2CppArray<int32_t>* waCalendars;  // 0x40
     Il2CppArray<::pha::game::System_Globalization_CalendarData*>* calendars;  // 0x48
-    ::pha::game::System_String* sISO639Language;  // 0x50
-    ::pha::game::System_String* sRealName;  // 0x58
+    ::pha::il2cpp::Il2CppString* sISO639Language;  // 0x50
+    ::pha::il2cpp::Il2CppString* sRealName;  // 0x58
     bool bUseOverrides;  // 0x60
     uint8_t _pad_0x61[0x3];
     int32_t calendarId;  // 0x64
@@ -52,7 +51,7 @@ struct alignas(8) System_Globalization_CultureData : ::pha::il2cpp::Il2CppObject
     int32_t iDefaultEbcdicCodePage;  // 0x78
     bool isRightToLeft;  // 0x7c
     uint8_t _pad_0x7d[0x3];
-    ::pha::game::System_String* sListSeparator;  // 0x80
+    ::pha::il2cpp::Il2CppString* sListSeparator;  // 0x80
 };
 
 static_assert(sizeof(System_Globalization_CultureData) == 0x88, "sizeof(System_Globalization_CultureData)");

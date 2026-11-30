@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_Simplifier_Vertex_;
-struct System_String;
 struct UltimateGameTools_MeshSimplifier_Simplifier;
 struct UltimateGameTools_MeshSimplifier_Simplifier_ProgressDelegate;
 struct UnityEngine_Mesh;
@@ -43,7 +42,7 @@ struct alignas(8) UltimateGameTools_MeshSimplifier_Simplifier__ComputeMeshWithVe
     ::pha::game::UnityEngine_Mesh* meshOut;  // 0x30
     ::pha::unity::GameObject* gameObject;  // 0x38
     ::pha::game::UltimateGameTools_MeshSimplifier_Simplifier_ProgressDelegate* progress;  // 0x40
-    ::pha::game::System_String* strProgressDisplayObjectName;  // 0x48
+    ::pha::il2cpp::Il2CppString* strProgressDisplayObjectName;  // 0x48
     ::pha::game::System_Collections_Generic_List_Simplifier_Vertex_* _listVertices_5__2;  // 0x50
     int32_t _nTotalVertices_5__3;  // 0x58
     uint8_t _tail_0x5c[0x4];

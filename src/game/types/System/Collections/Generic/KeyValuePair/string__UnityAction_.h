@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Events_UnityAction;
 
 struct alignas(8) System_Collections_Generic_KeyValuePair_string__UnityAction_ : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* key;  // 0x10
+    ::pha::il2cpp::Il2CppString* key;  // 0x10
     ::pha::game::UnityEngine_Events_UnityAction* value;  // 0x18
 };
 

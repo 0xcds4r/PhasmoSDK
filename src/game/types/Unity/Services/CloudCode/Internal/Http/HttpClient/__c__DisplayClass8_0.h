@@ -29,13 +29,12 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_IDictionary_string__string_;
 struct System_Collections_Generic_List_IMultipartFormSection_;
-struct System_String;
 struct Unity_Services_CloudCode_Internal_Http_HttpClient;
 
 struct alignas(8) Unity_Services_CloudCode_Internal_Http_HttpClient___c__DisplayClass8_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* boundary;  // 0x10
-    ::pha::game::System_String* url;  // 0x18
-    ::pha::game::System_String* method;  // 0x20
+    ::pha::il2cpp::Il2CppString* boundary;  // 0x10
+    ::pha::il2cpp::Il2CppString* url;  // 0x18
+    ::pha::il2cpp::Il2CppString* method;  // 0x20
     ::pha::game::System_Collections_Generic_IDictionary_string__string_* headers;  // 0x28
     int32_t requestTimeout;  // 0x30
     uint8_t _pad_0x34[0x4];

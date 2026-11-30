@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityStandardAssets_CrossPlatformInput_ButtonHandler : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_String* Name;  // 0x20
+    ::pha::il2cpp::Il2CppString* Name;  // 0x20
 };
 
 static_assert(sizeof(UnityStandardAssets_CrossPlatformInput_ButtonHandler) == 0x28, "sizeof(UnityStandardAssets_CrossPlatformInput_ButtonHandler)");

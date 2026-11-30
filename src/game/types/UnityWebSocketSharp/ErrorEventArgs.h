@@ -30,11 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Exception;
-struct System_String;
 
 struct alignas(8) UnityWebSocketSharp_ErrorEventArgs : ::pha::game::System_EventArgs {
     ::pha::game::System_Exception* _exception;  // 0x10
-    ::pha::game::System_String* _message;  // 0x18
+    ::pha::il2cpp::Il2CppString* _message;  // 0x18
 };
 
 static_assert(sizeof(UnityWebSocketSharp_ErrorEventArgs) == 0x20, "sizeof(UnityWebSocketSharp_ErrorEventArgs)");

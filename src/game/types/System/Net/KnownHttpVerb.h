@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Net_KnownHttpVerb : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Name;  // 0x10
+    ::pha::il2cpp::Il2CppString* Name;  // 0x10
     bool RequireContentBody;  // 0x18
     bool ContentBodyNotAllowed;  // 0x19
     bool ConnectRequest;  // 0x1a

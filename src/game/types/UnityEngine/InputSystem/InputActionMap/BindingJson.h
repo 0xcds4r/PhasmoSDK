@@ -27,16 +27,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_InputSystem_InputActionMap_BindingJson : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
-    ::pha::game::System_String* id;  // 0x18
-    ::pha::game::System_String* path;  // 0x20
-    ::pha::game::System_String* interactions;  // 0x28
-    ::pha::game::System_String* processors;  // 0x30
-    ::pha::game::System_String* groups;  // 0x38
-    ::pha::game::System_String* action;  // 0x40
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* id;  // 0x18
+    ::pha::il2cpp::Il2CppString* path;  // 0x20
+    ::pha::il2cpp::Il2CppString* interactions;  // 0x28
+    ::pha::il2cpp::Il2CppString* processors;  // 0x30
+    ::pha::il2cpp::Il2CppString* groups;  // 0x38
+    ::pha::il2cpp::Il2CppString* action;  // 0x40
     bool isComposite;  // 0x48
     bool isPartOfComposite;  // 0x49
     uint8_t _tail_0x4a[0x6];

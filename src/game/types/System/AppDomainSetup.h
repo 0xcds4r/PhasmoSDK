@@ -27,19 +27,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_AppDomainSetup : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* application_base;  // 0x10
-    ::pha::game::System_String* application_name;  // 0x18
-    ::pha::game::System_String* cache_path;  // 0x20
-    ::pha::game::System_String* configuration_file;  // 0x28
-    ::pha::game::System_String* dynamic_base;  // 0x30
-    ::pha::game::System_String* license_file;  // 0x38
-    ::pha::game::System_String* private_bin_path;  // 0x40
-    ::pha::game::System_String* private_bin_path_probe;  // 0x48
-    ::pha::game::System_String* shadow_copy_directories;  // 0x50
-    ::pha::game::System_String* shadow_copy_files;  // 0x58
+    ::pha::il2cpp::Il2CppString* application_base;  // 0x10
+    ::pha::il2cpp::Il2CppString* application_name;  // 0x18
+    ::pha::il2cpp::Il2CppString* cache_path;  // 0x20
+    ::pha::il2cpp::Il2CppString* configuration_file;  // 0x28
+    ::pha::il2cpp::Il2CppString* dynamic_base;  // 0x30
+    ::pha::il2cpp::Il2CppString* license_file;  // 0x38
+    ::pha::il2cpp::Il2CppString* private_bin_path;  // 0x40
+    ::pha::il2cpp::Il2CppString* private_bin_path_probe;  // 0x48
+    ::pha::il2cpp::Il2CppString* shadow_copy_directories;  // 0x50
+    ::pha::il2cpp::Il2CppString* shadow_copy_files;  // 0x58
     bool publisher_policy;  // 0x60
     bool path_changed;  // 0x61
     uint8_t _pad_0x62[0x2];
@@ -50,15 +48,15 @@ struct alignas(8) System_AppDomainSetup : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* _activationArguments;  // 0x70
     Il2CppObject* domain_initializer;  // 0x78
     Il2CppObject* application_trust;  // 0x80
-    Il2CppArray<::pha::game::System_String*>* domain_initializer_args;  // 0x88
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* domain_initializer_args;  // 0x88
     bool disallow_appbase_probe;  // 0x90
     uint8_t _pad_0x91[0x7];
     Il2CppArray<uint8_t>* configuration_bytes;  // 0x98
     Il2CppArray<uint8_t>* serialized_non_primitives;  // 0xa0
-    ::pha::game::System_String* manager_assembly;  // 0xa8
-    ::pha::game::System_String* manager_type;  // 0xb0
-    Il2CppArray<::pha::game::System_String*>* partial_visible_assemblies;  // 0xb8
-    ::pha::game::System_String* _TargetFrameworkName_k__BackingField;  // 0xc0
+    ::pha::il2cpp::Il2CppString* manager_assembly;  // 0xa8
+    ::pha::il2cpp::Il2CppString* manager_type;  // 0xb0
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* partial_visible_assemblies;  // 0xb8
+    ::pha::il2cpp::Il2CppString* _TargetFrameworkName_k__BackingField;  // 0xc0
 };
 
 static_assert(sizeof(System_AppDomainSetup) == 0xc8, "sizeof(System_AppDomainSetup)");

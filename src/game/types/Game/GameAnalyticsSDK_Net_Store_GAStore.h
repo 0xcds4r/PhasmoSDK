@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Mono_Data_Sqlite_SqliteConnection;
-struct System_String;
 
 struct alignas(8) GameAnalyticsSDK_Net_Store_GAStore : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* dbPath;  // 0x10
+    ::pha::il2cpp::Il2CppString* dbPath;  // 0x10
     ::pha::game::Mono_Data_Sqlite_SqliteConnection* _SqlDatabase_k__BackingField;  // 0x18
     bool _DbReady_k__BackingField;  // 0x20
     bool _tableReady;  // 0x21

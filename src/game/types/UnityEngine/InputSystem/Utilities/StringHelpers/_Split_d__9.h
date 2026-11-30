@@ -28,16 +28,15 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Func_char__bool_;
-struct System_String;
 
 struct alignas(8) UnityEngine_InputSystem_Utilities_StringHelpers__Split_d__9 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* __2__current;  // 0x18
+    ::pha::il2cpp::Il2CppString* __2__current;  // 0x18
     int32_t __l__initialThreadId;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_String* str;  // 0x28
-    ::pha::game::System_String* __3__str;  // 0x30
+    ::pha::il2cpp::Il2CppString* str;  // 0x28
+    ::pha::il2cpp::Il2CppString* __3__str;  // 0x30
     ::pha::game::System_Func_char__bool_* predicate;  // 0x38
     ::pha::game::System_Func_char__bool_* __3__predicate;  // 0x40
     int32_t _length_5__2;  // 0x48

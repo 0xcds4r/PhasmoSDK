@@ -29,13 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_XmlDownloadManager;
 
 struct alignas(8) System_Xml_XmlRegisteredNonCachedStream : ::pha::game::System_IO_Stream {
     ::pha::game::System_IO_Stream* stream;  // 0x28
     ::pha::game::System_Xml_XmlDownloadManager* downloadManager;  // 0x30
-    ::pha::game::System_String* host;  // 0x38
+    ::pha::il2cpp::Il2CppString* host;  // 0x38
 };
 
 static_assert(sizeof(System_Xml_XmlRegisteredNonCachedStream) == 0x40, "sizeof(System_Xml_XmlRegisteredNonCachedStream)");

@@ -28,12 +28,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_ArrayList;
-struct System_String;
 
 struct alignas(8) Mono_Security_Cryptography_PKCS8_PrivateKeyInfo : ::pha::il2cpp::Il2CppObject {
     int32_t _version;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* _algorithm;  // 0x18
+    ::pha::il2cpp::Il2CppString* _algorithm;  // 0x18
     Il2CppArray<uint8_t>* _key;  // 0x20
     ::pha::game::System_Collections_ArrayList* _list;  // 0x28
 };

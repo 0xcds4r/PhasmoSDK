@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Net_IPAddress : ::pha::il2cpp::Il2CppObject {
     uint32_t _addressOrScopeId;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppArray<uint16_t>* _numbers;  // 0x18
-    ::pha::game::System_String* _toString;  // 0x20
+    ::pha::il2cpp::Il2CppString* _toString;  // 0x20
     int32_t _hashCode;  // 0x28
     uint8_t _tail_0x2c[0x4];
 };

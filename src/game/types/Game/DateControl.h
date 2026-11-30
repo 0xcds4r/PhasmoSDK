@@ -27,8 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct DateControl : ::pha::unity::MonoBehaviour {
     ::pha::unity::GameObject* objectToTurnOn;  // 0x20
     int32_t controlBy;  // 0x28
@@ -41,7 +39,7 @@ struct DateControl : ::pha::unity::MonoBehaviour {
     int32_t toYear;  // 0x44
     int32_t toMonth;  // 0x48
     int32_t toDay;  // 0x4c
-    ::pha::game::System_String* requiredId;  // 0x50
+    ::pha::il2cpp::Il2CppString* requiredId;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DateControl");
         return klass;

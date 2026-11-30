@@ -30,13 +30,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_Identity_;
-struct System_String;
 
 struct alignas(8) Unity_Services_Authentication_PlayerInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Id_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Id_k__BackingField;  // 0x10
     ::pha::game::System_Nullable_DateTime_ _CreatedAt_k__BackingField;  // 0x18
     ::pha::game::System_Collections_Generic_List_Identity_* _Identities_k__BackingField;  // 0x28
-    ::pha::game::System_String* _Username_k__BackingField;  // 0x30
+    ::pha::il2cpp::Il2CppString* _Username_k__BackingField;  // 0x30
     ::pha::game::System_Nullable_DateTime_ _LastPasswordUpdate_k__BackingField;  // 0x38
 };
 

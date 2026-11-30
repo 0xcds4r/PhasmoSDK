@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Action_string_;
-struct System_String;
 
 struct alignas(8) Unity_Services_Core_ExternalUserIdProperty : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Action_string_* UserIdChanged;  // 0x10
-    ::pha::game::System_String* m_UserId;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_UserId;  // 0x18
 };
 
 static_assert(sizeof(Unity_Services_Core_ExternalUserIdProperty) == 0x20, "sizeof(Unity_Services_Core_ExternalUserIdProperty)");

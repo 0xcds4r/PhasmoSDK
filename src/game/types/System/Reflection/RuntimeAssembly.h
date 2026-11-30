@@ -30,7 +30,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Reflection_Assembly_ResolveEventHolder;
-struct System_String;
 
 struct alignas(8) System_Reflection_RuntimeAssembly : ::pha::game::System_Reflection_Assembly {
     intptr_t _mono_assembly;  // 0x10
@@ -43,7 +42,7 @@ struct alignas(8) System_Reflection_RuntimeAssembly : ::pha::game::System_Reflec
     Il2CppObject* _denied;  // 0x48
     bool fromByteArray;  // 0x50
     uint8_t _pad_0x51[0x7];
-    ::pha::game::System_String* assemblyName;  // 0x58
+    ::pha::il2cpp::Il2CppString* assemblyName;  // 0x58
 };
 
 static_assert(sizeof(System_Reflection_RuntimeAssembly) == 0x60, "sizeof(System_Reflection_RuntimeAssembly)");

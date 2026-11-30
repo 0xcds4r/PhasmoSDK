@@ -29,11 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Rendering_CommandBuffer;
 
 struct alignas(8) UnityEngine_Experimental_Rendering_RenderGraphModule_RenderGraphParameters : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* executionName;  // 0x10
+    ::pha::il2cpp::Il2CppString* executionName;  // 0x10
     int32_t currentFrameIndex;  // 0x18
     bool rendererListCulling;  // 0x1c
     uint8_t _pad_0x1d[0x3];

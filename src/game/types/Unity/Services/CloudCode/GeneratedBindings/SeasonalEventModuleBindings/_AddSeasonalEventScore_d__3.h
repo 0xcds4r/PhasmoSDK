@@ -30,7 +30,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_CloudCode_GeneratedBindings_SeasonalEventModuleBindings;
 
 struct alignas(8) Unity_Services_CloudCode_GeneratedBindings_SeasonalEventModuleBindings__AddSeasonalEventScore_d__3 : ::pha::il2cpp::Il2CppObject {
@@ -40,8 +39,8 @@ struct alignas(8) Unity_Services_CloudCode_GeneratedBindings_SeasonalEventModule
     ::pha::game::Unity_Services_CloudCode_GeneratedBindings_SeasonalEventModuleBindings* __4__this;  // 0x30
     int32_t score;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_String* platform;  // 0x40
-    ::pha::game::System_String* platformAccountID;  // 0x48
+    ::pha::il2cpp::Il2CppString* platform;  // 0x40
+    ::pha::il2cpp::Il2CppString* platformAccountID;  // 0x48
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter_string_ __u__1;  // 0x50
 };
 

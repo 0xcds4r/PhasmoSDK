@@ -29,13 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_VFX_Utility_ExposedProperty;
 
 struct alignas(8) UnityEngine_VFX_Utility_VFXInputButtonBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
     ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_ButtonProperty;  // 0x28
     ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_ButtonSmoothProperty;  // 0x30
-    ::pha::game::System_String* ButtonName;  // 0x38
+    ::pha::il2cpp::Il2CppString* ButtonName;  // 0x38
     float SmoothSpeed;  // 0x40
     bool UseButtonSmooth;  // 0x44
     uint8_t _tail_0x45[0x3];

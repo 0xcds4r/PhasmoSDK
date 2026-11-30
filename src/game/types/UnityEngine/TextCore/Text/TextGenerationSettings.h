@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Material;
 struct UnityEngine_TextCore_Text_FontAsset;
 struct UnityEngine_TextCore_Text_SpriteAsset;
@@ -36,7 +35,7 @@ struct UnityEngine_TextCore_Text_TextSettings;
 struct UnityEngine_TextCore_Text_TextStyleSheet;
 
 struct alignas(8) UnityEngine_TextCore_Text_TextGenerationSettings : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* text;  // 0x10
+    ::pha::il2cpp::Il2CppString* text;  // 0x10
     ::pha::unity::Rect screenRect;  // 0x18
     ::pha::unity::Vector4 margins;  // 0x28
     float scale;  // 0x38

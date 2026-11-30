@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Photon_Realtime_FriendInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _UserId_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _UserId_k__BackingField;  // 0x10
     bool _IsOnline_k__BackingField;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::System_String* _Room_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _Room_k__BackingField;  // 0x20
 };
 
 static_assert(sizeof(Photon_Realtime_FriendInfo) == 0x28, "sizeof(Photon_Realtime_FriendInfo)");

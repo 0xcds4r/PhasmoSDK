@@ -27,13 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Text_StringBuilder;
 struct System_Xml_XmlWellFormedWriter_AttributeValueCache_Item;
 
 struct alignas(8) System_Xml_XmlWellFormedWriter_AttributeValueCache : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Text_StringBuilder* stringValue;  // 0x10
-    ::pha::game::System_String* singleStringValue;  // 0x18
+    ::pha::il2cpp::Il2CppString* singleStringValue;  // 0x18
     Il2CppArray<::pha::game::System_Xml_XmlWellFormedWriter_AttributeValueCache_Item*>* items;  // 0x20
     int32_t firstItem;  // 0x28
     int32_t lastItem;  // 0x2c

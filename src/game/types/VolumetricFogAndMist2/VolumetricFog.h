@@ -30,7 +30,6 @@ using il2cpp::Il2CppString;
 struct System_Collections_Generic_Dictionary_int__int_;
 struct System_Collections_Generic_List_VolumetricFogSubVolume_;
 struct System_Collections_Generic_List_string_;
-struct System_String;
 struct UnityEngine_Material;
 struct UnityEngine_Mesh;
 struct UnityEngine_MeshFilter;
@@ -75,7 +74,7 @@ struct alignas(8) VolumetricFogAndMist2_VolumetricFog : ::pha::unity::MonoBehavi
     float dayLight;  // 0xc0
     float moonLight;  // 0xc4
     ::pha::game::System_Collections_Generic_List_string_* shaderKeywords;  // 0xc8
-    Il2CppArray<::pha::game::System_String*>* keywordsArray;  // 0xd0
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* keywordsArray;  // 0xd0
     ::pha::game::UnityEngine_Texture3D* detailTex;  // 0xd8
     ::pha::game::UnityEngine_Texture3D* refDetailTex;  // 0xe0
     ::pha::game::UnityEngine_Mesh* debugMesh;  // 0xe8

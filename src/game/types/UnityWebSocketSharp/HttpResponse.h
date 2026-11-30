@@ -29,12 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityWebSocketSharp_HttpResponse : ::pha::game::UnityWebSocketSharp_HttpBase {
     int32_t _code;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_String* _reason;  // 0x38
+    ::pha::il2cpp::Il2CppString* _reason;  // 0x38
 };
 
 static_assert(sizeof(UnityWebSocketSharp_HttpResponse) == 0x40, "sizeof(UnityWebSocketSharp_HttpResponse)");

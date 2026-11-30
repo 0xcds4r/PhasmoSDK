@@ -34,7 +34,6 @@ struct System_Data_Common_DbCommandBuilder_ParameterNames;
 struct System_Data_Common_DbDataAdapter;
 struct System_Data_Common_DbSchemaRow;
 struct System_Data_DataTable;
-struct System_String;
 
 struct alignas(8) System_Data_Common_DbCommandBuilder : ::pha::game::System_ComponentModel_Component {
     ::pha::game::System_Data_Common_DbDataAdapter* _dataAdapter;  // 0x28
@@ -48,17 +47,17 @@ struct alignas(8) System_Data_Common_DbCommandBuilder : ::pha::game::System_Comp
     uint8_t _pad_0x52[0x6];
     ::pha::game::System_Data_DataTable* _dbSchemaTable;  // 0x58
     Il2CppArray<::pha::game::System_Data_Common_DbSchemaRow*>* _dbSchemaRows;  // 0x60
-    Il2CppArray<::pha::game::System_String*>* _sourceColumnNames;  // 0x68
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _sourceColumnNames;  // 0x68
     ::pha::game::System_Data_Common_DbCommandBuilder_ParameterNames* _parameterNames;  // 0x70
-    ::pha::game::System_String* _quotedBaseTableName;  // 0x78
+    ::pha::il2cpp::Il2CppString* _quotedBaseTableName;  // 0x78
     int32_t _catalogLocation;  // 0x80
     uint8_t _pad_0x84[0x4];
-    ::pha::game::System_String* _catalogSeparator;  // 0x88
-    ::pha::game::System_String* _schemaSeparator;  // 0x90
-    ::pha::game::System_String* _quotePrefix;  // 0x98
-    ::pha::game::System_String* _quoteSuffix;  // 0xa0
-    ::pha::game::System_String* _parameterNamePattern;  // 0xa8
-    ::pha::game::System_String* _parameterMarkerFormat;  // 0xb0
+    ::pha::il2cpp::Il2CppString* _catalogSeparator;  // 0x88
+    ::pha::il2cpp::Il2CppString* _schemaSeparator;  // 0x90
+    ::pha::il2cpp::Il2CppString* _quotePrefix;  // 0x98
+    ::pha::il2cpp::Il2CppString* _quoteSuffix;  // 0xa0
+    ::pha::il2cpp::Il2CppString* _parameterNamePattern;  // 0xa8
+    ::pha::il2cpp::Il2CppString* _parameterMarkerFormat;  // 0xb0
     int32_t _parameterNameMaxLength;  // 0xb8
     uint8_t _tail_0xbc[0x4];
 };

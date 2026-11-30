@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Recognissimo_Core_VoiceControlAlgorithm_Settings : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Commands;  // 0x10
+    ::pha::il2cpp::Il2CppString* Commands;  // 0x10
     bool AsapMode;  // 0x18
     uint8_t _tail_0x19[0x7];
 };

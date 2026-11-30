@@ -33,7 +33,6 @@ struct DG_Tweening_Sequence;
 struct LevelController;
 struct Noise;
 struct StoreItem;
-struct System_String;
 struct TierSocket;
 struct Tripod;
 struct UnityEngine_AudioClip;
@@ -86,7 +85,7 @@ struct Equipment : ::pha::game::Prop {
     ::pha::unity::RaycastHit hit;  // 0x138
     bool isNearActiveGhost;  // 0x164
     uint8_t _pad_0x165[0x3];
-    ::pha::game::System_String* ownerUnityID;  // 0x168
+    ::pha::il2cpp::Il2CppString* ownerUnityID;  // 0x168
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Equipment");
         return klass;

@@ -31,7 +31,6 @@ using il2cpp::Il2CppString;
 
 struct System_Action;
 struct System_Func_TValueType__TValueType_;
-struct System_String;
 struct UnityEngine_UIElements_Label;
 struct UnityEngine_UIElements_VisualElement;
 
@@ -41,7 +40,7 @@ struct alignas(8) UnityEngine_UIElements_BaseField_string_ : ::pha::game::UnityE
     float m_LabelBaseMinWidth;  // 0x3e0
     float m_LabelExtraContextWidth;  // 0x3e4
     ::pha::game::UnityEngine_UIElements_VisualElement* m_VisualInput;  // 0x3e8
-    ::pha::game::System_String* m_Value;  // 0x3f0
+    ::pha::il2cpp::Il2CppString* m_Value;  // 0x3f0
     ::pha::game::System_Func_TValueType__TValueType_* onValidateValue;  // 0x3f8
     ::pha::game::UnityEngine_UIElements_Label* _labelElement_k__BackingField;  // 0x400
     bool m_ShowMixedValue;  // 0x408

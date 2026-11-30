@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_IO_LowLevel_Unsafe_AsyncReadManagerRequestMetric : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _AssetName_k__BackingField;  // 0x10
-    ::pha::game::System_String* _FileName_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _AssetName_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _FileName_k__BackingField;  // 0x18
     uint64_t _OffsetBytes_k__BackingField;  // 0x20
     uint64_t _SizeBytes_k__BackingField;  // 0x28
     uint64_t _AssetTypeId_k__BackingField;  // 0x30

@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Wire_Internal_WireMessage : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* payload;  // 0x10
+    ::pha::il2cpp::Il2CppString* payload;  // 0x10
 };
 
 static_assert(sizeof(Unity_Services_Wire_Internal_WireMessage) == 0x18, "sizeof(Unity_Services_Wire_Internal_WireMessage)");

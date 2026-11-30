@@ -29,12 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Doozy_Runtime_SceneManagement_Nodes_UnloadSceneNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
     int32_t GetSceneBy;  // 0xb0
     int32_t SceneBuildIndex;  // 0xb4
-    ::pha::game::System_String* SceneName;  // 0xb8
+    ::pha::il2cpp::Il2CppString* SceneName;  // 0xb8
     bool WaitForSceneToUnload;  // 0xc0
     uint8_t _tail_0xc1[0x7];
 };

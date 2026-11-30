@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Micosmo_SensorToolkit_DrawIfAttribute : ::pha::game::UnityEngine_PropertyAttribute {
-    ::pha::game::System_String* _comparedPropertyName_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _comparedPropertyName_k__BackingField;  // 0x10
     Il2CppObject* _comparedValue_k__BackingField;  // 0x18
     int32_t _disablingType_k__BackingField;  // 0x20
     uint8_t _tail_0x24[0x4];

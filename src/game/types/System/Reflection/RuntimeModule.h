@@ -30,14 +30,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Reflection_Assembly;
-struct System_String;
 
 struct alignas(8) System_Reflection_RuntimeModule : ::pha::game::System_Reflection_Module {
     intptr_t _impl;  // 0x10
     ::pha::game::System_Reflection_Assembly* assembly;  // 0x18
-    ::pha::game::System_String* fqname;  // 0x20
-    ::pha::game::System_String* name;  // 0x28
-    ::pha::game::System_String* scopename;  // 0x30
+    ::pha::il2cpp::Il2CppString* fqname;  // 0x20
+    ::pha::il2cpp::Il2CppString* name;  // 0x28
+    ::pha::il2cpp::Il2CppString* scopename;  // 0x30
     bool is_resource;  // 0x38
     uint8_t _pad_0x39[0x3];
     int32_t token;  // 0x3c

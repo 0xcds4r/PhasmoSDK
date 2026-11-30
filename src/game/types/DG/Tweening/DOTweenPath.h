@@ -31,7 +31,6 @@ using il2cpp::Il2CppString;
 
 struct DG_Tweening_Plugins_Core_PathCore_Path;
 struct System_Collections_Generic_List_Vector3_;
-struct System_String;
 struct UnityEngine_AnimationCurve;
 
 struct alignas(8) DG_Tweening_DOTweenPath : ::pha::game::DG_Tweening_Core_ABSAnimationComponent {
@@ -42,7 +41,7 @@ struct alignas(8) DG_Tweening_DOTweenPath : ::pha::game::DG_Tweening_Core_ABSAni
     ::pha::game::UnityEngine_AnimationCurve* easeCurve;  // 0x80
     int32_t loops;  // 0x88
     uint8_t _pad_0x8c[0x4];
-    ::pha::game::System_String* id;  // 0x90
+    ::pha::il2cpp::Il2CppString* id;  // 0x90
     int32_t loopType;  // 0x98
     int32_t orientType;  // 0x9c
     ::pha::unity::Transform* lookAtTransform;  // 0xa0

@@ -29,13 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_InputSystem_InputActionRebindingExtensions___c__DisplayClass25_0 : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityEngine_InputSystem_Utilities_ReadOnlyArray_InputBinding_ bindings;  // 0x10
     int32_t firstPartIndex;  // 0x20
     uint8_t _pad_0x24[0x4];
-    Il2CppArray<::pha::game::System_String*>* partStrings;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* partStrings;  // 0x28
     int32_t partCount;  // 0x30
     uint8_t _tail_0x34[0x4];
 };

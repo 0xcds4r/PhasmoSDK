@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_string_;
-struct System_String;
 
 struct alignas(8) Doozy_Runtime_Reactor_ScriptableObjects_Internal_PresetCategory : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Category;  // 0x10
+    ::pha::il2cpp::Il2CppString* Category;  // 0x10
     ::pha::game::System_Collections_Generic_List_string_* Names;  // 0x18
 };
 

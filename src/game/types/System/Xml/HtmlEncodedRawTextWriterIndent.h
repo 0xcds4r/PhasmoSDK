@@ -29,12 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_HtmlEncodedRawTextWriterIndent : ::pha::game::System_Xml_HtmlEncodedRawTextWriter {
     int32_t indentLevel;  // 0xf0
     int32_t endBlockPos;  // 0xf4
-    ::pha::game::System_String* indentChars;  // 0xf8
+    ::pha::il2cpp::Il2CppString* indentChars;  // 0xf8
     bool newLineOnAttributes;  // 0x100
     uint8_t _tail_0x101[0x7];
 };

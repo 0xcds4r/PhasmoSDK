@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) MeshCombineStudio_FastListBase_T_ : ::pha::game::MeshCombineStudio_FastListBase {
-    Il2CppArray<::pha::game::System_Object*>* items;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* items;  // 0x20
 };
 
 static_assert(sizeof(MeshCombineStudio_FastListBase_T_) == 0x28, "sizeof(MeshCombineStudio_FastListBase_T_)");

@@ -29,14 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_CloudSave_Internal_Data_DeleteProtectedItemRequest : ::pha::game::Unity_Services_CloudSave_Internal_Data_DataApiBaseRequest {
-    ::pha::game::System_String* _Key_k__BackingField;  // 0x10
-    ::pha::game::System_String* _ProjectId_k__BackingField;  // 0x18
-    ::pha::game::System_String* _PlayerId_k__BackingField;  // 0x20
-    ::pha::game::System_String* _WriteLock_k__BackingField;  // 0x28
-    ::pha::game::System_String* PathAndQueryParams;  // 0x30
+    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _ProjectId_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _PlayerId_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _WriteLock_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* PathAndQueryParams;  // 0x30
 };
 
 static_assert(sizeof(Unity_Services_CloudSave_Internal_Data_DeleteProtectedItemRequest) == 0x38, "sizeof(Unity_Services_CloudSave_Internal_Data_DeleteProtectedItemRequest)");

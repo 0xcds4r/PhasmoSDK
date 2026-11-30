@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct LayerDistanceProfile;
-struct System_String;
 
 struct alignas(8) Clipping_LayerProfileCollection_LayerDistanceScene : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _sceneName;  // 0x10
+    ::pha::il2cpp::Il2CppString* _sceneName;  // 0x10
     ::pha::game::LayerDistanceProfile* _profile;  // 0x18
 };
 

@@ -27,14 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Vivox_ArchiveQueryResult : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _QueryId_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _QueryId_k__BackingField;  // 0x10
     int32_t _ReturnCode_k__BackingField;  // 0x18
     int32_t _StatusCode_k__BackingField;  // 0x1c
-    ::pha::game::System_String* _FirstId_k__BackingField;  // 0x20
-    ::pha::game::System_String* _LastId_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _FirstId_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _LastId_k__BackingField;  // 0x28
     uint32_t _FirstIndex_k__BackingField;  // 0x30
     uint32_t _TotalCount_k__BackingField;  // 0x34
     bool _Running_k__BackingField;  // 0x38

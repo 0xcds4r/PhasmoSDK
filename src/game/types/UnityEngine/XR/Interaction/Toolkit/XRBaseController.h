@@ -29,7 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Animator;
 struct UnityEngine_XR_Interaction_Toolkit_XRControllerState;
 
@@ -43,8 +42,8 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRBaseController : ::pha::u
     ::pha::unity::Transform* m_Model;  // 0x38
     bool m_AnimateModel;  // 0x40
     uint8_t _pad_0x41[0x7];
-    ::pha::game::System_String* m_ModelSelectTransition;  // 0x48
-    ::pha::game::System_String* m_ModelDeSelectTransition;  // 0x50
+    ::pha::il2cpp::Il2CppString* m_ModelSelectTransition;  // 0x48
+    ::pha::il2cpp::Il2CppString* m_ModelDeSelectTransition;  // 0x50
     bool m_HideControllerModel;  // 0x58
     uint8_t _pad_0x59[0x7];
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_InteractionState m_SelectInteractionState;  // 0x60

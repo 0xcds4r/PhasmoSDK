@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Reflection_StrongNameKeyPair : ::pha::il2cpp::Il2CppObject {
     Il2CppArray<uint8_t>* _publicKey;  // 0x10
-    ::pha::game::System_String* _keyPairContainer;  // 0x18
+    ::pha::il2cpp::Il2CppString* _keyPairContainer;  // 0x18
     bool _keyPairExported;  // 0x20
     uint8_t _pad_0x21[0x7];
     Il2CppArray<uint8_t>* _keyPairArray;  // 0x28

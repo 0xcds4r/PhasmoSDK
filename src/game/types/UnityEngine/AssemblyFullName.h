@@ -29,13 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_AssemblyFullName : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Name;  // 0x10
+    ::pha::il2cpp::Il2CppString* Name;  // 0x10
     ::pha::game::UnityEngine_AssemblyVersion Version;  // 0x18
-    ::pha::game::System_String* PublicKeyToken;  // 0x20
-    ::pha::game::System_String* Culture;  // 0x28
+    ::pha::il2cpp::Il2CppString* PublicKeyToken;  // 0x20
+    ::pha::il2cpp::Il2CppString* Culture;  // 0x28
 };
 
 static_assert(sizeof(UnityEngine_AssemblyFullName) == 0x30, "sizeof(UnityEngine_AssemblyFullName)");

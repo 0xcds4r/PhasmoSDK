@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct Doozy_Runtime_Signals_ProviderId {
     int32_t Type;  // 0x0
     uint8_t _pad_0x4[0x4];
-    ::pha::game::System_String* Category;  // 0x8
-    ::pha::game::System_String* Name;  // 0x10
+    ::pha::il2cpp::Il2CppString* Category;  // 0x8
+    ::pha::il2cpp::Il2CppString* Name;  // 0x10
 };
 
 static_assert(sizeof(Doozy_Runtime_Signals_ProviderId) == 0x18, "sizeof(Doozy_Runtime_Signals_ProviderId)");

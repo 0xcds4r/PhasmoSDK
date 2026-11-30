@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__AsyncResult_vx_resp_base_t__;
-struct System_String;
 struct Unity_Services_Vivox_VxClient_HandleEventMessage;
 struct Unity_Services_Vivox_VxTokenGen;
 
@@ -37,7 +36,7 @@ struct alignas(8) Unity_Services_Vivox_VxClient : ::pha::il2cpp::Il2CppObject {
     int64_t _nextRequestId;  // 0x18
     int32_t _startCount;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_String* defaultRealm;  // 0x28
+    ::pha::il2cpp::Il2CppString* defaultRealm;  // 0x28
     bool IsQuitting;  // 0x30
     uint8_t _pad_0x31[0x7];
     ::pha::game::Unity_Services_Vivox_VxTokenGen* tokenGen;  // 0x38

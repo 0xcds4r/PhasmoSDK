@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_Word_;
-struct System_String;
 
 struct alignas(8) Recognissimo_Components_PartialResult : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_List_Word_* result;  // 0x10
-    ::pha::game::System_String* partial;  // 0x18
+    ::pha::il2cpp::Il2CppString* partial;  // 0x18
 };
 
 static_assert(sizeof(Recognissimo_Components_PartialResult) == 0x20, "sizeof(Recognissimo_Components_PartialResult)");

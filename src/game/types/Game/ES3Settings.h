@@ -27,16 +27,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Text_Encoding;
 
 struct alignas(8) ES3Settings : ::pha::il2cpp::Il2CppObject {
     int32_t _location;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* path;  // 0x18
+    ::pha::il2cpp::Il2CppString* path;  // 0x18
     int32_t encryptionType;  // 0x20
     int32_t compressionType;  // 0x24
-    ::pha::game::System_String* encryptionPassword;  // 0x28
+    ::pha::il2cpp::Il2CppString* encryptionPassword;  // 0x28
     int32_t directory;  // 0x30
     int32_t format;  // 0x34
     bool prettyPrint;  // 0x38
@@ -50,7 +49,7 @@ struct alignas(8) ES3Settings : ::pha::il2cpp::Il2CppObject {
     int32_t memberReferenceMode;  // 0x4c
     int32_t referenceMode;  // 0x50
     int32_t serializationDepthLimit;  // 0x54
-    Il2CppArray<::pha::game::System_String*>* assemblyNames;  // 0x58
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* assemblyNames;  // 0x58
 };
 
 static_assert(sizeof(ES3Settings) == 0x60, "sizeof(ES3Settings)");

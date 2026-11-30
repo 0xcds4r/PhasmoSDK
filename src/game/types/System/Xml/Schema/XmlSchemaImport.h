@@ -29,11 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Schema_XmlSchemaAnnotation;
 
 struct alignas(8) System_Xml_Schema_XmlSchemaImport : ::pha::game::System_Xml_Schema_XmlSchemaExternal {
-    ::pha::game::System_String* ns;  // 0x68
+    ::pha::il2cpp::Il2CppString* ns;  // 0x68
     ::pha::game::System_Xml_Schema_XmlSchemaAnnotation* annotation;  // 0x70
 };
 

@@ -31,7 +31,6 @@ using il2cpp::Il2CppString;
 
 struct ProfilerStats_ProfilerStatsProjectSettings;
 struct ProfilerStats_StatInfo;
-struct System_String;
 
 struct alignas(8) ProfilerStats_ProfilerStatsSettings : ::pha::game::UnityEngine_ScriptableObject {
     int32_t valueUpdateInterval;  // 0x18
@@ -54,8 +53,8 @@ struct alignas(8) ProfilerStats_ProfilerStatsSettings : ::pha::game::UnityEngine
     uint8_t _pad_0x47[0x1];
     int32_t serializationInterval;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::System_String* serializeFilePath;  // 0x50
-    ::pha::game::System_String* serializeSubfolder;  // 0x58
+    ::pha::il2cpp::Il2CppString* serializeFilePath;  // 0x50
+    ::pha::il2cpp::Il2CppString* serializeSubfolder;  // 0x58
     int32_t serializeFileType;  // 0x60
     int32_t serializationCompression;  // 0x64
     ::pha::game::ProfilerStats_ProfilerStatsProjectSettings* statsProjectSettings;  // 0x68

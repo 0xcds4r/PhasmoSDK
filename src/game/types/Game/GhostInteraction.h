@@ -32,7 +32,6 @@ struct GhostAI;
 struct PhotonObjectInteract;
 struct Photon_Pun_PhotonView;
 struct System_Collections_Generic_List_AudioClip_;
-struct System_String;
 
 struct GhostInteraction : ::pha::unity::MonoBehaviour {
     ::pha::game::GhostAI* ghostAI;  // 0x20
@@ -48,7 +47,7 @@ struct GhostInteraction : ::pha::unity::MonoBehaviour {
     float walkedInSaltTimer;  // 0x5c
     int32_t footstepIndex;  // 0x60
     uint8_t _pad_0x64[0x4];
-    ::pha::game::System_String* lastGhostFootstepTag;  // 0x68
+    ::pha::il2cpp::Il2CppString* lastGhostFootstepTag;  // 0x68
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostInteraction");
         return klass;

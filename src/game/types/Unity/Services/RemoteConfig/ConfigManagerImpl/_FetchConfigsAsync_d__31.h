@@ -30,7 +30,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Networking_UnityWebRequest;
 struct Unity_Services_RemoteConfig_ConfigManagerImpl;
 
@@ -38,7 +37,7 @@ struct alignas(8) Unity_Services_RemoteConfig_ConfigManagerImpl__FetchConfigsAsy
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder_RuntimeConfig_ __t__builder;  // 0x18
-    ::pha::game::System_String* configType;  // 0x30
+    ::pha::il2cpp::Il2CppString* configType;  // 0x30
     ::pha::game::Unity_Services_RemoteConfig_ConfigManagerImpl* __4__this;  // 0x38
     Il2CppObject* userAttributes;  // 0x40
     Il2CppObject* appAttributes;  // 0x48

@@ -35,7 +35,6 @@ struct System_Collections_Generic_List_IXRInteractable_;
 struct System_Collections_Generic_List_Object_;
 struct System_Collections_Generic_List_XRBaseInteractable_;
 struct System_Collections_Generic_List_XRInteractionGroup_GroupMemberAndOverridesPair_;
-struct System_String;
 struct UnityEngine_XR_Interaction_Toolkit_IXRFocusInteractable;
 struct UnityEngine_XR_Interaction_Toolkit_IXRInteractionGroup;
 struct UnityEngine_XR_Interaction_Toolkit_IXRInteractor;
@@ -45,7 +44,7 @@ struct UnityEngine_XR_Interaction_Toolkit_XRInteractionManager;
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRInteractionGroup : ::pha::unity::MonoBehaviour {
     ::pha::game::System_Action_InteractionGroupRegisteredEventArgs_* registered;  // 0x20
     ::pha::game::System_Action_InteractionGroupUnregisteredEventArgs_* unregistered;  // 0x28
-    ::pha::game::System_String* m_GroupName;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_GroupName;  // 0x30
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractionManager* m_InteractionManager;  // 0x38
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractionManager* m_RegisteredInteractionManager;  // 0x40
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRInteractionGroup* _containingGroup_k__BackingField;  // 0x48

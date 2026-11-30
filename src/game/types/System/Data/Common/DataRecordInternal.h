@@ -32,11 +32,10 @@ using il2cpp::Il2CppString;
 struct System_ComponentModel_PropertyDescriptorCollection;
 struct System_Data_Common_SchemaInfo;
 struct System_Data_ProviderBase_FieldNameLookup;
-struct System_Object;
 
 struct alignas(8) System_Data_Common_DataRecordInternal : ::pha::game::System_Data_Common_DbDataRecord {
     Il2CppArray<::pha::game::System_Data_Common_SchemaInfo*>* _schemaInfo;  // 0x10
-    Il2CppArray<::pha::game::System_Object*>* _values;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _values;  // 0x18
     ::pha::game::System_ComponentModel_PropertyDescriptorCollection* _propertyDescriptors;  // 0x20
     ::pha::game::System_Data_ProviderBase_FieldNameLookup* _fieldNameLookup;  // 0x28
 };

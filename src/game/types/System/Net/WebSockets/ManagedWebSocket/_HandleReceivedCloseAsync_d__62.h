@@ -33,7 +33,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Net_WebSockets_ManagedWebSocket;
-struct System_String;
 
 struct alignas(8) System_Net_WebSockets_ManagedWebSocket__HandleReceivedCloseAsync_d__62 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
@@ -44,7 +43,7 @@ struct alignas(8) System_Net_WebSockets_ManagedWebSocket__HandleReceivedCloseAsy
     ::pha::game::System_Threading_CancellationToken cancellationToken;  // 0x50
     int32_t _closeStatus_5__2;  // 0x58
     uint8_t _pad_0x5c[0x4];
-    ::pha::game::System_String* _closeStatusDescription_5__3;  // 0x60
+    ::pha::il2cpp::Il2CppString* _closeStatusDescription_5__3;  // 0x60
     ::pha::game::System_Runtime_CompilerServices_ConfiguredTaskAwaitable_ConfiguredTaskAwaiter __u__1;  // 0x68
 };
 

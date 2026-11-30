@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct IStoreAuth_ConnectResult {
     bool Success;  // 0x0
     uint8_t _pad_0x1[0x7];
-    ::pha::game::System_String* Error;  // 0x8
+    ::pha::il2cpp::Il2CppString* Error;  // 0x8
 };
 
 static_assert(sizeof(IStoreAuth_ConnectResult) == 0x10, "sizeof(IStoreAuth_ConnectResult)");

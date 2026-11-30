@@ -32,7 +32,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__int_;
-struct System_String;
 struct UnityEngine_InputSystem_InputAction;
 struct UnityEngine_InputSystem_InputActionAsset;
 struct UnityEngine_InputSystem_InputActionRebindingExtensions_ParameterOverride;
@@ -41,8 +40,8 @@ struct UnityEngine_InputSystem_InputBinding;
 struct UnityEngine_InputSystem_InputControl;
 
 struct alignas(8) UnityEngine_InputSystem_InputActionMap : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_Name;  // 0x10
-    ::pha::game::System_String* m_Id;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_Name;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_Id;  // 0x18
     ::pha::game::UnityEngine_InputSystem_InputActionAsset* m_Asset;  // 0x20
     Il2CppArray<::pha::game::UnityEngine_InputSystem_InputAction*>* m_Actions;  // 0x28
     Il2CppArray<::pha::game::UnityEngine_InputSystem_InputBinding*>* m_Bindings;  // 0x30

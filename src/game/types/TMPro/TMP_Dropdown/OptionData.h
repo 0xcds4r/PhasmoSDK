@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Sprite;
 
 struct alignas(8) TMPro_TMP_Dropdown_OptionData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_Text;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_Text;  // 0x10
     ::pha::game::UnityEngine_Sprite* m_Image;  // 0x18
 };
 

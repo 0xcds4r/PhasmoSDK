@@ -29,22 +29,21 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_Claim_;
 struct System_Collections_ObjectModel_Collection_IEnumerable_Claim__;
-struct System_String;
 
 struct alignas(8) System_Security_Claims_ClaimsIdentity : ::pha::il2cpp::Il2CppObject {
     Il2CppArray<uint8_t>* m_userSerializationData;  // 0x10
     ::pha::game::System_Collections_Generic_List_Claim_* m_instanceClaims;  // 0x18
     ::pha::game::System_Collections_ObjectModel_Collection_IEnumerable_Claim__* m_externalClaims;  // 0x20
-    ::pha::game::System_String* m_nameType;  // 0x28
-    ::pha::game::System_String* m_roleType;  // 0x30
-    ::pha::game::System_String* m_version;  // 0x38
+    ::pha::il2cpp::Il2CppString* m_nameType;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_roleType;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_version;  // 0x38
     ::pha::game::System_Security_Claims_ClaimsIdentity* m_actor;  // 0x40
-    ::pha::game::System_String* m_authenticationType;  // 0x48
+    ::pha::il2cpp::Il2CppString* m_authenticationType;  // 0x48
     Il2CppObject* m_bootstrapContext;  // 0x50
-    ::pha::game::System_String* m_label;  // 0x58
-    ::pha::game::System_String* m_serializedNameType;  // 0x60
-    ::pha::game::System_String* m_serializedRoleType;  // 0x68
-    ::pha::game::System_String* m_serializedClaims;  // 0x70
+    ::pha::il2cpp::Il2CppString* m_label;  // 0x58
+    ::pha::il2cpp::Il2CppString* m_serializedNameType;  // 0x60
+    ::pha::il2cpp::Il2CppString* m_serializedRoleType;  // 0x68
+    ::pha::il2cpp::Il2CppString* m_serializedClaims;  // 0x70
 };
 
 static_assert(sizeof(System_Security_Claims_ClaimsIdentity) == 0x78, "sizeof(System_Security_Claims_ClaimsIdentity)");

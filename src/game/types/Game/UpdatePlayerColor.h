@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct TMPro_TMP_Text;
 struct UnityEngine_CanvasGroup;
 struct UnityEngine_UI_Image;
@@ -37,7 +36,7 @@ struct UpdatePlayerColor : ::pha::unity::MonoBehaviour {
     Il2CppArray<::pha::game::TMPro_TMP_Text*>* texts;  // 0x28
     int32_t playerID;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_String* saveString;  // 0x38
+    ::pha::il2cpp::Il2CppString* saveString;  // 0x38
     ::pha::game::UnityEngine_CanvasGroup* canvasGroup;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UpdatePlayerColor");

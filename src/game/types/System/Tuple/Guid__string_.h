@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Tuple_Guid__string_ : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Guid m_Item1;  // 0x10
-    ::pha::game::System_String* m_Item2;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_Item2;  // 0x20
 };
 
 static_assert(sizeof(System_Tuple_Guid__string_) == 0x28, "sizeof(System_Tuple_Guid__string_)");

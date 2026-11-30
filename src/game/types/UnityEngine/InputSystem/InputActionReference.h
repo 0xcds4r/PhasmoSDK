@@ -29,13 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_InputSystem_InputAction;
 struct UnityEngine_InputSystem_InputActionAsset;
 
 struct alignas(8) UnityEngine_InputSystem_InputActionReference : ::pha::game::UnityEngine_ScriptableObject {
     ::pha::game::UnityEngine_InputSystem_InputActionAsset* m_Asset;  // 0x18
-    ::pha::game::System_String* m_ActionId;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_ActionId;  // 0x20
     ::pha::game::UnityEngine_InputSystem_InputAction* m_Action;  // 0x28
 };
 

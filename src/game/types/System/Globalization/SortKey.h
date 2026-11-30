@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Globalization_SortKey : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* source;  // 0x10
+    ::pha::il2cpp::Il2CppString* source;  // 0x10
     Il2CppArray<uint8_t>* key;  // 0x18
     int32_t options;  // 0x20
     int32_t lcid;  // 0x24

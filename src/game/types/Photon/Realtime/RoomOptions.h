@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ExitGames_Client_Photon_Hashtable;
-struct System_String;
 
 struct alignas(8) Photon_Realtime_RoomOptions : ::pha::il2cpp::Il2CppObject {
     bool isVisible;  // 0x10
@@ -40,8 +39,8 @@ struct alignas(8) Photon_Realtime_RoomOptions : ::pha::il2cpp::Il2CppObject {
     bool cleanupCacheOnLeave;  // 0x1c
     uint8_t _pad_0x1d[0x3];
     ::pha::game::ExitGames_Client_Photon_Hashtable* CustomRoomProperties;  // 0x20
-    Il2CppArray<::pha::game::System_String*>* CustomRoomPropertiesForLobby;  // 0x28
-    Il2CppArray<::pha::game::System_String*>* Plugins;  // 0x30
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* CustomRoomPropertiesForLobby;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* Plugins;  // 0x30
     bool _SuppressRoomEvents_k__BackingField;  // 0x38
     bool _SuppressPlayerInfo_k__BackingField;  // 0x39
     bool _PublishUserId_k__BackingField;  // 0x3a

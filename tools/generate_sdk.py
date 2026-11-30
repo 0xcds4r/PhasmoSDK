@@ -768,6 +768,12 @@ class Mapper:
         # Fully qualified: a member named after a type must not shadow it.
         if name in RENAME:
             return "::pha::" + RENAME[name]
+        # Corlib primitives with a dedicated runtime type: keep the two worlds
+        # identical so a field can be handed to il2cpp::String directly.
+        if name == "System_String":
+            return "::pha::il2cpp::Il2CppString"
+        if name == "System_Object":
+            return "::pha::il2cpp::Il2CppObject"
         return "::pha::game::" + sanitize_ident(name)
 
     def field_type(self, ida_type: str) -> str:

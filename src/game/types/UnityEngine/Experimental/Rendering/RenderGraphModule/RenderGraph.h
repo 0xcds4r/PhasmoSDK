@@ -33,7 +33,6 @@ struct System_Collections_Generic_List_RenderGraphPass_;
 struct System_Collections_Generic_List_RendererListHandle_;
 struct System_Collections_Generic_List_int_;
 struct System_Collections_Generic_Stack_int_;
-struct System_String;
 struct UnityEngine_Experimental_Rendering_RenderGraphModule_RenderGraphContext;
 struct UnityEngine_Experimental_Rendering_RenderGraphModule_RenderGraphDebugParams;
 struct UnityEngine_Experimental_Rendering_RenderGraphModule_RenderGraphDefaultResources;
@@ -67,11 +66,11 @@ struct alignas(8) UnityEngine_Experimental_Rendering_RenderGraphModule_RenderGra
     int32_t m_CurrentFrameIndex;  // 0x94
     bool m_HasRenderGraphBegun;  // 0x98
     uint8_t _pad_0x99[0x7];
-    ::pha::game::System_String* m_CurrentExecutionName;  // 0xa0
+    ::pha::il2cpp::Il2CppString* m_CurrentExecutionName;  // 0xa0
     bool m_RendererListCulling;  // 0xa8
     uint8_t _pad_0xa9[0x7];
     ::pha::game::System_Collections_Generic_Dictionary_string__RenderGraphDebugData_* m_DebugData;  // 0xb0
-    ::pha::game::System_String* _name_k__BackingField;  // 0xb8
+    ::pha::il2cpp::Il2CppString* _name_k__BackingField;  // 0xb8
 };
 
 static_assert(sizeof(UnityEngine_Experimental_Rendering_RenderGraphModule_RenderGraph) == 0xc0, "sizeof(UnityEngine_Experimental_Rendering_RenderGraphModule_RenderGraph)");

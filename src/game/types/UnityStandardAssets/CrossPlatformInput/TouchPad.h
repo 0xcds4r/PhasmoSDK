@@ -27,15 +27,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_UI_Image;
 struct UnityStandardAssets_CrossPlatformInput_CrossPlatformInputManager_VirtualAxis;
 
 struct alignas(8) UnityStandardAssets_CrossPlatformInput_TouchPad : ::pha::unity::MonoBehaviour {
     int32_t axesToUse;  // 0x20
     int32_t controlStyle;  // 0x24
-    ::pha::game::System_String* horizontalAxisName;  // 0x28
-    ::pha::game::System_String* verticalAxisName;  // 0x30
+    ::pha::il2cpp::Il2CppString* horizontalAxisName;  // 0x28
+    ::pha::il2cpp::Il2CppString* verticalAxisName;  // 0x30
     float Xsensitivity;  // 0x38
     float Ysensitivity;  // 0x3c
     ::pha::unity::Vector3 m_StartPos;  // 0x40

@@ -31,10 +31,9 @@ struct BlockedZone;
 struct Door;
 struct LevelRoom;
 struct System_Collections_Generic_List_CCTV_;
-struct System_String;
 
 struct LevelController_SmallMapVariation : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
     Il2CppArray<::pha::game::Door*>* doorsToDisable;  // 0x18
     ::pha::game::System_Collections_Generic_List_CCTV_* cctv;  // 0x20
     Il2CppArray<::pha::game::LevelRoom*>* rooms;  // 0x28

@@ -29,14 +29,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_TimeZoneInfo_AdjustmentRule;
 
 struct alignas(8) System_TimeZoneInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _id;  // 0x10
-    ::pha::game::System_String* _displayName;  // 0x18
-    ::pha::game::System_String* _standardDisplayName;  // 0x20
-    ::pha::game::System_String* _daylightDisplayName;  // 0x28
+    ::pha::il2cpp::Il2CppString* _id;  // 0x10
+    ::pha::il2cpp::Il2CppString* _displayName;  // 0x18
+    ::pha::il2cpp::Il2CppString* _standardDisplayName;  // 0x20
+    ::pha::il2cpp::Il2CppString* _daylightDisplayName;  // 0x28
     ::pha::game::System_TimeSpan _baseUtcOffset;  // 0x30
     bool _supportsDaylightSavingTime;  // 0x38
     uint8_t _pad_0x39[0x7];

@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Doozy_Runtime_Nody_NodyMenuPathAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* _category_k__BackingField;  // 0x10
-    ::pha::game::System_String* _name_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _category_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _name_k__BackingField;  // 0x18
 };
 
 static_assert(sizeof(Doozy_Runtime_Nody_NodyMenuPathAttribute) == 0x20, "sizeof(Doozy_Runtime_Nody_NodyMenuPathAttribute)");

@@ -31,7 +31,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Vivox_VivoxJWTTokenGen;
 
 struct alignas(8) Unity_Services_Vivox_VivoxJWTTokenGen__GetTokenAsync_d__4 : ::pha::il2cpp::Il2CppObject {
@@ -39,12 +38,12 @@ struct alignas(8) Unity_Services_Vivox_VivoxJWTTokenGen__GetTokenAsync_d__4 : ::
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder_string_ __t__builder;  // 0x18
     ::pha::game::Unity_Services_Vivox_VivoxJWTTokenGen* __4__this;  // 0x30
-    ::pha::game::System_String* issuer;  // 0x38
+    ::pha::il2cpp::Il2CppString* issuer;  // 0x38
     ::pha::game::System_Nullable_TimeSpan_ expiration;  // 0x40
-    ::pha::game::System_String* targetUserUri;  // 0x50
-    ::pha::game::System_String* action;  // 0x58
-    ::pha::game::System_String* channelUri;  // 0x60
-    ::pha::game::System_String* fromUserUri;  // 0x68
+    ::pha::il2cpp::Il2CppString* targetUserUri;  // 0x50
+    ::pha::il2cpp::Il2CppString* action;  // 0x58
+    ::pha::il2cpp::Il2CppString* channelUri;  // 0x60
+    ::pha::il2cpp::Il2CppString* fromUserUri;  // 0x68
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter_string_ __u__1;  // 0x70
 };
 

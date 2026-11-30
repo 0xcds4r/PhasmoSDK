@@ -30,11 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Reflection_RuntimeFieldInfo;
-struct System_String;
 
 struct alignas(8) System_Runtime_Serialization_SerializationFieldInfo : ::pha::game::System_Reflection_FieldInfo {
     ::pha::game::System_Reflection_RuntimeFieldInfo* m_field;  // 0x10
-    ::pha::game::System_String* m_serializationName;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_serializationName;  // 0x18
 };
 
 static_assert(sizeof(System_Runtime_Serialization_SerializationFieldInfo) == 0x20, "sizeof(System_Runtime_Serialization_SerializationFieldInfo)");

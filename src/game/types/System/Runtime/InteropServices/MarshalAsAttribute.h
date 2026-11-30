@@ -29,12 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_InteropServices_MarshalAsAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* MarshalCookie;  // 0x10
-    ::pha::game::System_String* MarshalType;  // 0x18
+    ::pha::il2cpp::Il2CppString* MarshalCookie;  // 0x10
+    ::pha::il2cpp::Il2CppString* MarshalType;  // 0x18
     ::pha::game::System_Type* MarshalTypeRef;  // 0x20
     ::pha::game::System_Type* SafeArrayUserDefinedSubType;  // 0x28
     int32_t utype;  // 0x30

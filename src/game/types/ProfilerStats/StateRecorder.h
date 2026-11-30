@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) ProfilerStats_StateRecorder : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_String*>* _states_k__BackingField;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _states_k__BackingField;  // 0x10
     int32_t _recorderCapacity;  // 0x18
     int32_t _valuesBufferCapacity;  // 0x1c
     int32_t _LastValue_k__BackingField;  // 0x20

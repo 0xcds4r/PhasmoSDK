@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_Serialization_EnumMap_EnumMapMember : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _xmlName;  // 0x10
-    ::pha::game::System_String* _enumName;  // 0x18
+    ::pha::il2cpp::Il2CppString* _xmlName;  // 0x10
+    ::pha::il2cpp::Il2CppString* _enumName;  // 0x18
     int64_t _value;  // 0x20
 };
 

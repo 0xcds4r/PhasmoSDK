@@ -27,27 +27,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_XmlNameTable;
 struct System_Xml_XmlQualifiedName;
 
 struct alignas(8) System_Xml_Schema_SchemaNames : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Xml_XmlNameTable* nameTable;  // 0x10
-    ::pha::game::System_String* NsDataType;  // 0x18
-    ::pha::game::System_String* NsDataTypeAlias;  // 0x20
-    ::pha::game::System_String* NsDataTypeOld;  // 0x28
-    ::pha::game::System_String* NsXml;  // 0x30
-    ::pha::game::System_String* NsXmlNs;  // 0x38
-    ::pha::game::System_String* NsXdr;  // 0x40
-    ::pha::game::System_String* NsXdrAlias;  // 0x48
-    ::pha::game::System_String* NsXs;  // 0x50
-    ::pha::game::System_String* NsXsi;  // 0x58
-    ::pha::game::System_String* XsiType;  // 0x60
-    ::pha::game::System_String* XsiNil;  // 0x68
-    ::pha::game::System_String* XsiSchemaLocation;  // 0x70
-    ::pha::game::System_String* XsiNoNamespaceSchemaLocation;  // 0x78
-    ::pha::game::System_String* XsdSchema;  // 0x80
-    ::pha::game::System_String* XdrSchema;  // 0x88
+    ::pha::il2cpp::Il2CppString* NsDataType;  // 0x18
+    ::pha::il2cpp::Il2CppString* NsDataTypeAlias;  // 0x20
+    ::pha::il2cpp::Il2CppString* NsDataTypeOld;  // 0x28
+    ::pha::il2cpp::Il2CppString* NsXml;  // 0x30
+    ::pha::il2cpp::Il2CppString* NsXmlNs;  // 0x38
+    ::pha::il2cpp::Il2CppString* NsXdr;  // 0x40
+    ::pha::il2cpp::Il2CppString* NsXdrAlias;  // 0x48
+    ::pha::il2cpp::Il2CppString* NsXs;  // 0x50
+    ::pha::il2cpp::Il2CppString* NsXsi;  // 0x58
+    ::pha::il2cpp::Il2CppString* XsiType;  // 0x60
+    ::pha::il2cpp::Il2CppString* XsiNil;  // 0x68
+    ::pha::il2cpp::Il2CppString* XsiSchemaLocation;  // 0x70
+    ::pha::il2cpp::Il2CppString* XsiNoNamespaceSchemaLocation;  // 0x78
+    ::pha::il2cpp::Il2CppString* XsdSchema;  // 0x80
+    ::pha::il2cpp::Il2CppString* XdrSchema;  // 0x88
     ::pha::game::System_Xml_XmlQualifiedName* QnPCData;  // 0x90
     ::pha::game::System_Xml_XmlQualifiedName* QnXml;  // 0x98
     ::pha::game::System_Xml_XmlQualifiedName* QnXmlNs;  // 0xa0

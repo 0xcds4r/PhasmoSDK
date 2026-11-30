@@ -27,23 +27,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Diagnostics_FileVersionInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* comments;  // 0x10
-    ::pha::game::System_String* companyname;  // 0x18
-    ::pha::game::System_String* filedescription;  // 0x20
-    ::pha::game::System_String* filename;  // 0x28
-    ::pha::game::System_String* fileversion;  // 0x30
-    ::pha::game::System_String* internalname;  // 0x38
-    ::pha::game::System_String* language;  // 0x40
-    ::pha::game::System_String* legalcopyright;  // 0x48
-    ::pha::game::System_String* legaltrademarks;  // 0x50
-    ::pha::game::System_String* originalfilename;  // 0x58
-    ::pha::game::System_String* privatebuild;  // 0x60
-    ::pha::game::System_String* productname;  // 0x68
-    ::pha::game::System_String* productversion;  // 0x70
-    ::pha::game::System_String* specialbuild;  // 0x78
+    ::pha::il2cpp::Il2CppString* comments;  // 0x10
+    ::pha::il2cpp::Il2CppString* companyname;  // 0x18
+    ::pha::il2cpp::Il2CppString* filedescription;  // 0x20
+    ::pha::il2cpp::Il2CppString* filename;  // 0x28
+    ::pha::il2cpp::Il2CppString* fileversion;  // 0x30
+    ::pha::il2cpp::Il2CppString* internalname;  // 0x38
+    ::pha::il2cpp::Il2CppString* language;  // 0x40
+    ::pha::il2cpp::Il2CppString* legalcopyright;  // 0x48
+    ::pha::il2cpp::Il2CppString* legaltrademarks;  // 0x50
+    ::pha::il2cpp::Il2CppString* originalfilename;  // 0x58
+    ::pha::il2cpp::Il2CppString* privatebuild;  // 0x60
+    ::pha::il2cpp::Il2CppString* productname;  // 0x68
+    ::pha::il2cpp::Il2CppString* productversion;  // 0x70
+    ::pha::il2cpp::Il2CppString* specialbuild;  // 0x78
     bool isdebug;  // 0x80
     bool ispatched;  // 0x81
     bool isprerelease;  // 0x82

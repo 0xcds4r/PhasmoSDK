@@ -34,7 +34,6 @@ struct DOTSSignal;
 struct GhostAI;
 struct System_Collections_Generic_List_AudioClip_;
 struct System_Collections_Generic_List_Material_;
-struct System_String;
 struct UnityEngine_Animator;
 struct UnityEngine_AudioClip;
 struct UnityEngine_ParticleSystem;
@@ -49,7 +48,7 @@ struct GhostModel : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::UnityEngine_AudioClip* musicBoxSound;  // 0x58
     ::pha::game::System_Collections_Generic_List_AudioClip_* huntingSoundClips;  // 0x60
     ::pha::unity::Transform* rigHipsPoint;  // 0x68
-    ::pha::game::System_String* customFootstepOverrideTag;  // 0x70
+    ::pha::il2cpp::Il2CppString* customFootstepOverrideTag;  // 0x70
     ::pha::game::UnityEngine_ParticleSystem* hantuBreathParticles;  // 0x78
     ::pha::game::DG_Tweening_Sequence* dotsSequence;  // 0x80
     bool isInDOTSState;  // 0x88

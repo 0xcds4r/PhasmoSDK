@@ -27,14 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) GameAnalyticsSDK_Setup_Game : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Name_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x10
     int32_t _ID_k__BackingField;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_String* _GameKey_k__BackingField;  // 0x20
-    ::pha::game::System_String* _SecretKey_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _GameKey_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _SecretKey_k__BackingField;  // 0x28
 };
 
 static_assert(sizeof(GameAnalyticsSDK_Setup_Game) == 0x30, "sizeof(GameAnalyticsSDK_Setup_Game)");

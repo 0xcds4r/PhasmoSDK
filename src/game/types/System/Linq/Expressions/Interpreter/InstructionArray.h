@@ -30,13 +30,12 @@ using il2cpp::Il2CppString;
 struct System_Collections_Generic_List_KeyValuePair_int__object__;
 struct System_Linq_Expressions_Interpreter_Instruction;
 struct System_Linq_Expressions_Interpreter_RuntimeLabel;
-struct System_Object;
 
 struct System_Linq_Expressions_Interpreter_InstructionArray {
     int32_t MaxStackDepth;  // 0x0
     int32_t MaxContinuationDepth;  // 0x4
     Il2CppArray<::pha::game::System_Linq_Expressions_Interpreter_Instruction*>* Instructions;  // 0x8
-    Il2CppArray<::pha::game::System_Object*>* Objects;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* Objects;  // 0x10
     Il2CppArray<::pha::game::System_Linq_Expressions_Interpreter_RuntimeLabel*>* Labels;  // 0x18
     ::pha::game::System_Collections_Generic_List_KeyValuePair_int__object__* DebugCookies;  // 0x20
 };

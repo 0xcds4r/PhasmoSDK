@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_WaitForSecondsRealtime;
 struct Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor;
 
@@ -43,9 +42,9 @@ struct alignas(8) Unity_Services_Vivox_AudioTaps_VivoxAudioTap : ::pha::unity::M
     bool m_AutoAcquireChannel;  // 0x40
     bool m_LastAutoAcquireChannel;  // 0x41
     uint8_t _pad_0x42[0x6];
-    ::pha::game::System_String* m_ChannelUri;  // 0x48
-    ::pha::game::System_String* m_ChannelName;  // 0x50
-    ::pha::game::System_String* m_LastChannelName;  // 0x58
+    ::pha::il2cpp::Il2CppString* m_ChannelUri;  // 0x48
+    ::pha::il2cpp::Il2CppString* m_ChannelName;  // 0x50
+    ::pha::il2cpp::Il2CppString* m_LastChannelName;  // 0x58
     int32_t _ChannelCount_k__BackingField;  // 0x60
     uint8_t _tail_0x64[0x4];
 };

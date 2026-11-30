@@ -29,12 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Diagnostics_DebuggerDisplayAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* name;  // 0x10
-    ::pha::game::System_String* value;  // 0x18
-    ::pha::game::System_String* type;  // 0x20
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* value;  // 0x18
+    ::pha::il2cpp::Il2CppString* type;  // 0x20
 };
 
 static_assert(sizeof(System_Diagnostics_DebuggerDisplayAttribute) == 0x28, "sizeof(System_Diagnostics_DebuggerDisplayAttribute)");

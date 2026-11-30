@@ -32,11 +32,10 @@ using il2cpp::Il2CppString;
 struct Interop_NtDll_FILE_FULL_DIR_INFORMATION;
 struct System_Collections_Generic_Queue_ValueTuple_IntPtr__string__;
 struct System_IO_EnumerationOptions;
-struct System_String;
 
 struct alignas(8) System_IO_Enumeration_FileSystemEnumerator_TResult_ : ::pha::game::System_Runtime_ConstrainedExecution_CriticalFinalizerObject {
-    ::pha::game::System_String* _originalRootDirectory;  // 0x10
-    ::pha::game::System_String* _rootDirectory;  // 0x18
+    ::pha::il2cpp::Il2CppString* _originalRootDirectory;  // 0x10
+    ::pha::il2cpp::Il2CppString* _rootDirectory;  // 0x18
     ::pha::game::System_IO_EnumerationOptions* _options;  // 0x20
     Il2CppObject* _lock;  // 0x28
     ::pha::game::Interop_NtDll_FILE_FULL_DIR_INFORMATION* _entry;  // 0x30
@@ -45,7 +44,7 @@ struct alignas(8) System_IO_Enumeration_FileSystemEnumerator_TResult_ : ::pha::g
     int32_t _bufferLength;  // 0x48
     uint8_t _pad_0x4c[0x4];
     intptr_t _directoryHandle;  // 0x50
-    ::pha::game::System_String* _currentPath;  // 0x58
+    ::pha::il2cpp::Il2CppString* _currentPath;  // 0x58
     bool _lastEntryFound;  // 0x60
     uint8_t _pad_0x61[0x7];
     ::pha::game::System_Collections_Generic_Queue_ValueTuple_IntPtr__string__* _pending;  // 0x68

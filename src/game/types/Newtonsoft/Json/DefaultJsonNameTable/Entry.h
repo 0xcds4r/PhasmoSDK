@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Newtonsoft_Json_DefaultJsonNameTable_Entry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Value;  // 0x10
+    ::pha::il2cpp::Il2CppString* Value;  // 0x10
     int32_t HashCode;  // 0x18
     uint8_t _pad_0x1c[0x4];
     ::pha::game::Newtonsoft_Json_DefaultJsonNameTable_Entry* Next;  // 0x20

@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityStandardAssets_CrossPlatformInput_CrossPlatformInputManager_VirtualAxis;
 
 struct alignas(8) UnityStandardAssets_CrossPlatformInput_AxisTouchButton : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_String* axisName;  // 0x20
+    ::pha::il2cpp::Il2CppString* axisName;  // 0x20
     float axisValue;  // 0x28
     float responseSpeed;  // 0x2c
     float returnToCentreSpeed;  // 0x30

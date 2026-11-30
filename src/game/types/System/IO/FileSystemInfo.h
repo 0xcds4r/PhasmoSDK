@@ -30,15 +30,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_IO_FileSystemInfo : ::pha::game::System_MarshalByRefObject {
     ::pha::game::Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA _data;  // 0x18
     int32_t _dataInitialized;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::game::System_String* FullPath;  // 0x48
-    ::pha::game::System_String* OriginalPath;  // 0x50
-    ::pha::game::System_String* _name;  // 0x58
+    ::pha::il2cpp::Il2CppString* FullPath;  // 0x48
+    ::pha::il2cpp::Il2CppString* OriginalPath;  // 0x50
+    ::pha::il2cpp::Il2CppString* _name;  // 0x58
 };
 
 static_assert(sizeof(System_IO_FileSystemInfo) == 0x60, "sizeof(System_IO_FileSystemInfo)");

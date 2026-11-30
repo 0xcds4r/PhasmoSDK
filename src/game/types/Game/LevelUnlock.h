@@ -29,14 +29,13 @@ using il2cpp::Il2CppString;
 
 struct Map;
 struct StoreItem;
-struct System_String;
 
 struct LevelUnlock : ::pha::il2cpp::Il2CppObject {
     Il2CppArray<::pha::game::StoreItem*>* equipment;  // 0x10
     Il2CppArray<::pha::game::Map*>* maps;  // 0x18
     int32_t money;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_String* difficulty;  // 0x28
+    ::pha::il2cpp::Il2CppString* difficulty;  // 0x28
 };
 
 static_assert(offsetof(LevelUnlock, equipment) == 0x10, "LevelUnlock.equipment");

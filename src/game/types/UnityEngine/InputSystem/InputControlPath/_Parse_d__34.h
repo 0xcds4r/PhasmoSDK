@@ -30,16 +30,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_InputSystem_InputControlPath__Parse_d__34 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::UnityEngine_InputSystem_InputControlPath_ParsedPathComponent __2__current;  // 0x18
     int32_t __l__initialThreadId;  // 0x68
     uint8_t _pad_0x6c[0x4];
-    ::pha::game::System_String* path;  // 0x70
-    ::pha::game::System_String* __3__path;  // 0x78
+    ::pha::il2cpp::Il2CppString* path;  // 0x70
+    ::pha::il2cpp::Il2CppString* __3__path;  // 0x78
     ::pha::game::UnityEngine_InputSystem_InputControlPath_PathParser _parser_5__2;  // 0x80
 };
 

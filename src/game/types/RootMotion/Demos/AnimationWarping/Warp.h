@@ -27,13 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_AnimationCurve;
 
 struct alignas(8) RootMotion_Demos_AnimationWarping_Warp : ::pha::il2cpp::Il2CppObject {
     int32_t animationLayer;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* animationState;  // 0x18
+    ::pha::il2cpp::Il2CppString* animationState;  // 0x18
     ::pha::game::UnityEngine_AnimationCurve* weightCurve;  // 0x20
     ::pha::unity::Transform* warpFrom;  // 0x28
     ::pha::unity::Transform* warpTo;  // 0x30

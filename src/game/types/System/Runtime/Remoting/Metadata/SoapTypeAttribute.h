@@ -29,15 +29,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Runtime_Remoting_Metadata_SoapTypeAttribute : ::pha::game::System_Runtime_Remoting_Metadata_SoapAttribute {
     bool _useAttribute;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::System_String* _xmlElementName;  // 0x30
-    ::pha::game::System_String* _xmlNamespace;  // 0x38
-    ::pha::game::System_String* _xmlTypeName;  // 0x40
-    ::pha::game::System_String* _xmlTypeNamespace;  // 0x48
+    ::pha::il2cpp::Il2CppString* _xmlElementName;  // 0x30
+    ::pha::il2cpp::Il2CppString* _xmlNamespace;  // 0x38
+    ::pha::il2cpp::Il2CppString* _xmlTypeName;  // 0x40
+    ::pha::il2cpp::Il2CppString* _xmlTypeNamespace;  // 0x48
     bool _isType;  // 0x50
     bool _isElement;  // 0x51
     uint8_t _tail_0x52[0x6];

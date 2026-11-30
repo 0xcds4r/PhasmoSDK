@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_NativeClassAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* _QualifiedNativeName_k__BackingField;  // 0x10
-    ::pha::game::System_String* _Declaration_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _QualifiedNativeName_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Declaration_k__BackingField;  // 0x18
 };
 
 static_assert(sizeof(UnityEngine_NativeClassAttribute) == 0x20, "sizeof(UnityEngine_NativeClassAttribute)");

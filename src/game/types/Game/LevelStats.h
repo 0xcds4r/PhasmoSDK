@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Authenticate;
-struct System_String;
 
 struct LevelStats : ::pha::il2cpp::Il2CppObject {
     int32_t diedAmount;  // 0x10
@@ -73,7 +72,7 @@ struct LevelStats : ::pha::il2cpp::Il2CppObject {
     int32_t amountOfGhostEvents;  // 0xa4
     int32_t amountOfGhostHunts;  // 0xa8
     int32_t amountOfGhostInteractions;  // 0xac
-    ::pha::game::System_String* boneRoom;  // 0xb0
+    ::pha::il2cpp::Il2CppString* boneRoom;  // 0xb0
     int32_t shortRoams;  // 0xb8
     int32_t longRoams;  // 0xbc
     float timeSpentChasingPlayers;  // 0xc0

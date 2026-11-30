@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Action;
-struct System_String;
 
 struct alignas(8) UnityEngine_Rendering_DebugUI_Foldout_ContextMenuItem : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* displayName;  // 0x10
+    ::pha::il2cpp::Il2CppString* displayName;  // 0x10
     ::pha::game::System_Action* action;  // 0x18
 };
 

@@ -28,12 +28,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_IDictionary_string__object_;
-struct System_String;
 
 struct alignas(8) GameAnalyticsSDK_Net_GameAnalytics___c__DisplayClass22_0 : ::pha::il2cpp::Il2CppObject {
     int32_t severity;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* message;  // 0x18
+    ::pha::il2cpp::Il2CppString* message;  // 0x18
     ::pha::game::System_Collections_Generic_IDictionary_string__object_* customFields;  // 0x20
     bool mergeFields;  // 0x28
     uint8_t _tail_0x29[0x7];

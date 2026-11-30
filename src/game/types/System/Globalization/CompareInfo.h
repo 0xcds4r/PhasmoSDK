@@ -29,11 +29,10 @@ using il2cpp::Il2CppString;
 
 struct System_Globalization_ISimpleCollator;
 struct System_Globalization_SortVersion;
-struct System_String;
 
 struct alignas(8) System_Globalization_CompareInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_name;  // 0x10
-    ::pha::game::System_String* _sortName;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_name;  // 0x10
+    ::pha::il2cpp::Il2CppString* _sortName;  // 0x18
     ::pha::game::System_Globalization_SortVersion* m_SortVersion;  // 0x20
     int32_t culture;  // 0x28
     uint8_t _pad_0x2c[0x4];

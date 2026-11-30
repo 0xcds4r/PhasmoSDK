@@ -27,15 +27,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Version;
 
 struct alignas(8) System_OperatingSystem : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Version* _version;  // 0x10
     int32_t _platform;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_String* _servicePack;  // 0x20
-    ::pha::game::System_String* _versionString;  // 0x28
+    ::pha::il2cpp::Il2CppString* _servicePack;  // 0x20
+    ::pha::il2cpp::Il2CppString* _versionString;  // 0x28
 };
 
 static_assert(sizeof(System_OperatingSystem) == 0x30, "sizeof(System_OperatingSystem)");

@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_object_;
-struct System_String;
 
 struct alignas(8) Unity_Services_Authentication_AuthenticationErrorResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Title;  // 0x10
-    ::pha::game::System_String* Detail;  // 0x18
+    ::pha::il2cpp::Il2CppString* Title;  // 0x10
+    ::pha::il2cpp::Il2CppString* Detail;  // 0x18
     ::pha::game::System_Collections_Generic_List_object_* Details;  // 0x20
 };
 

@@ -31,13 +31,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_IO_StreamWriter;
-struct System_String;
 
 struct alignas(8) System_IO_StreamWriter__WriteAsyncInternal_d__59 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder __t__builder;  // 0x18
-    ::pha::game::System_String* value;  // 0x30
+    ::pha::il2cpp::Il2CppString* value;  // 0x30
     int32_t charPos;  // 0x38
     int32_t charLen;  // 0x3c
     ::pha::game::System_IO_StreamWriter* _this;  // 0x40

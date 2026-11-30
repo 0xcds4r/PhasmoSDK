@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Text_RegularExpressions_Match;
 struct System_Text_RegularExpressions_Regex;
 
@@ -36,7 +35,7 @@ struct alignas(8) System_Text_RegularExpressions_RegexRunner : ::pha::il2cpp::Il
     int32_t runtextend;  // 0x14
     int32_t runtextstart;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_String* runtext;  // 0x20
+    ::pha::il2cpp::Il2CppString* runtext;  // 0x20
     int32_t runtextpos;  // 0x28
     uint8_t _pad_0x2c[0x4];
     Il2CppArray<int32_t>* runtrack;  // 0x30

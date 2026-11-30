@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_UIElements_StyleSheets_MatchResult : ::pha::il2cpp::Il2CppObject {
     int32_t errorCode;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* errorValue;  // 0x18
+    ::pha::il2cpp::Il2CppString* errorValue;  // 0x18
 };
 
 static_assert(sizeof(UnityEngine_UIElements_StyleSheets_MatchResult) == 0x20, "sizeof(UnityEngine_UIElements_StyleSheets_MatchResult)");

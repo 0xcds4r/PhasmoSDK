@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Leaderboards_Internal_Models_LeaderboardVersion : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Id_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Id_k__BackingField;  // 0x10
     ::pha::game::System_DateTime _Start_k__BackingField;  // 0x18
     ::pha::game::System_DateTime _End_k__BackingField;  // 0x20
 };

@@ -34,7 +34,6 @@ struct Recognissimo_Utils_Network_DownloadManager;
 struct Recognissimo_Utils_Network_DownloadManager___c__DisplayClass6_0;
 struct System_IO_Compression_ZipArchive;
 struct System_IO_MemoryStream;
-struct System_String;
 struct UnityEngine_Networking_DownloadHandlerBuffer;
 
 struct alignas(8) Recognissimo_Utils_Network_DownloadManager__DownloadAndExtractZip_d__6 : ::pha::il2cpp::Il2CppObject {
@@ -45,7 +44,7 @@ struct alignas(8) Recognissimo_Utils_Network_DownloadManager__DownloadAndExtract
     ::pha::game::Recognissimo_Utils_Network_DownloadManager* __4__this;  // 0x28
     ::pha::game::Recognissimo_Utils_Network_RemoteFile remote;  // 0x30
     ::pha::game::Recognissimo_Utils_Network_DownloadManager___c__DisplayClass6_0* __8__1;  // 0x40
-    ::pha::game::System_String* _extractPath_5__2;  // 0x48
+    ::pha::il2cpp::Il2CppString* _extractPath_5__2;  // 0x48
     ::pha::game::UnityEngine_Networking_DownloadHandlerBuffer* _downloadHandler_5__3;  // 0x50
     ::pha::game::System_IO_MemoryStream* _stream_5__4;  // 0x58
     ::pha::game::System_IO_Compression_ZipArchive* _archive_5__5;  // 0x60

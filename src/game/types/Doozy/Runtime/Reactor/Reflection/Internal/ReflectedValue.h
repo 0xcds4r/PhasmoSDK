@@ -30,12 +30,11 @@ using il2cpp::Il2CppString;
 struct System_Collections_Generic_HashSet_ReflectedValue_SearchItem_;
 struct System_Reflection_FieldInfo;
 struct System_Reflection_PropertyInfo;
-struct System_String;
 
 struct alignas(8) Doozy_Runtime_Reactor_Reflection_Internal_ReflectedValue : ::pha::il2cpp::Il2CppObject {
     ::pha::unity::Object* Target;  // 0x10
-    ::pha::game::System_String* FieldName;  // 0x18
-    ::pha::game::System_String* PropertyName;  // 0x20
+    ::pha::il2cpp::Il2CppString* FieldName;  // 0x18
+    ::pha::il2cpp::Il2CppString* PropertyName;  // 0x20
     int32_t ValueDetails;  // 0x28
     uint8_t _pad_0x2c[0x4];
     ::pha::game::System_Reflection_FieldInfo* _targetField_k__BackingField;  // 0x30

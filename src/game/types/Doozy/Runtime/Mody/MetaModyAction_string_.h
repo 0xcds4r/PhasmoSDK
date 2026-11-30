@@ -29,11 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Events_UnityAction_T_;
 
 struct alignas(8) Doozy_Runtime_Mody_MetaModyAction_string_ : ::pha::game::Doozy_Runtime_Mody_ModyAction {
-    ::pha::game::System_String* ActionValue;  // 0x98
+    ::pha::il2cpp::Il2CppString* ActionValue;  // 0x98
     ::pha::game::UnityEngine_Events_UnityAction_T_* _actionCallback_k__BackingField;  // 0xa0
 };
 

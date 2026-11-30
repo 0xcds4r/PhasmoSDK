@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_Assertions_AssertionException : ::pha::game::System_Exception {
-    ::pha::game::System_String* m_UserMessage;  // 0x90
+    ::pha::il2cpp::Il2CppString* m_UserMessage;  // 0x90
 };
 
 static_assert(sizeof(UnityEngine_Assertions_AssertionException) == 0x98, "sizeof(UnityEngine_Assertions_AssertionException)");

@@ -30,7 +30,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Wire_Internal_Client;
 
 struct alignas(8) Unity_Services_Wire_Internal_Client__WebsocketErrorListener_d__47 : ::pha::il2cpp::Il2CppObject {
@@ -38,7 +37,7 @@ struct alignas(8) Unity_Services_Wire_Internal_Client__WebsocketErrorListener_d_
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncVoidMethodBuilder __t__builder;  // 0x18
     ::pha::game::Unity_Services_Wire_Internal_Client* __4__this;  // 0x38
-    ::pha::game::System_String* msg;  // 0x40
+    ::pha::il2cpp::Il2CppString* msg;  // 0x40
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter __u__1;  // 0x48
 };
 

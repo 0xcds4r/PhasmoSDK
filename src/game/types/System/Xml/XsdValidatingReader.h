@@ -31,7 +31,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_ArrayList;
-struct System_String;
 struct System_Xml_AttributePSVIInfo;
 struct System_Xml_IXmlLineInfo;
 struct System_Xml_IXmlNamespaceResolver;
@@ -73,18 +72,18 @@ struct alignas(8) System_Xml_XsdValidatingReader : ::pha::game::System_Xml_XmlRe
     ::pha::game::System_Xml_Schema_Parser* inlineSchemaParser;  // 0x90
     Il2CppObject* atomicValue;  // 0x98
     ::pha::game::System_Xml_Schema_XmlSchemaInfo* xmlSchemaInfo;  // 0xa0
-    ::pha::game::System_String* originalAtomicValueString;  // 0xa8
+    ::pha::il2cpp::Il2CppString* originalAtomicValueString;  // 0xa8
     ::pha::game::System_Xml_XmlNameTable* coreReaderNameTable;  // 0xb0
     ::pha::game::System_Xml_XsdCachingReader* cachingReader;  // 0xb8
     ::pha::game::System_Xml_ValidatingReaderNodeData* textNode;  // 0xc0
-    ::pha::game::System_String* NsXmlNs;  // 0xc8
-    ::pha::game::System_String* NsXs;  // 0xd0
-    ::pha::game::System_String* NsXsi;  // 0xd8
-    ::pha::game::System_String* XsiType;  // 0xe0
-    ::pha::game::System_String* XsiNil;  // 0xe8
-    ::pha::game::System_String* XsdSchema;  // 0xf0
-    ::pha::game::System_String* XsiSchemaLocation;  // 0xf8
-    ::pha::game::System_String* XsiNoNamespaceSchemaLocation;  // 0x100
+    ::pha::il2cpp::Il2CppString* NsXmlNs;  // 0xc8
+    ::pha::il2cpp::Il2CppString* NsXs;  // 0xd0
+    ::pha::il2cpp::Il2CppString* NsXsi;  // 0xd8
+    ::pha::il2cpp::Il2CppString* XsiType;  // 0xe0
+    ::pha::il2cpp::Il2CppString* XsiNil;  // 0xe8
+    ::pha::il2cpp::Il2CppString* XsdSchema;  // 0xf0
+    ::pha::il2cpp::Il2CppString* XsiSchemaLocation;  // 0xf8
+    ::pha::il2cpp::Il2CppString* XsiNoNamespaceSchemaLocation;  // 0x100
     ::pha::game::System_Xml_XmlCharType xmlCharType;  // 0x108
     ::pha::game::System_Xml_IXmlLineInfo* lineInfo;  // 0x110
     ::pha::game::System_Xml_ReadContentAsBinaryHelper* readBinaryHelper;  // 0x118

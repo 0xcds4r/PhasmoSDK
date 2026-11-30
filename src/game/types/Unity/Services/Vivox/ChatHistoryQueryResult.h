@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_IList_VivoxMessage_;
-struct System_String;
 
 struct alignas(8) Unity_Services_Vivox_ChatHistoryQueryResult : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _RequestId_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _RequestId_k__BackingField;  // 0x10
     ::pha::game::System_Collections_Generic_IList_VivoxMessage_* _VivoxMessages_k__BackingField;  // 0x18
 };
 

@@ -29,12 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
 struct System_Type;
 
 struct alignas(8) Newtonsoft_Json_JsonConverterAttribute : ::pha::game::System_Attribute {
     ::pha::game::System_Type* _converterType;  // 0x10
-    Il2CppArray<::pha::game::System_Object*>* _ConverterParameters_k__BackingField;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _ConverterParameters_k__BackingField;  // 0x18
 };
 
 static_assert(sizeof(Newtonsoft_Json_JsonConverterAttribute) == 0x20, "sizeof(Newtonsoft_Json_JsonConverterAttribute)");

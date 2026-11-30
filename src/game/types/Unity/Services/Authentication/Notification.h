@@ -27,16 +27,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Authentication_Notification : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Id;  // 0x10
-    ::pha::game::System_String* CaseId;  // 0x18
-    ::pha::game::System_String* Message;  // 0x20
-    ::pha::game::System_String* PlayerId;  // 0x28
-    ::pha::game::System_String* ProjectId;  // 0x30
-    ::pha::game::System_String* Type;  // 0x38
-    ::pha::game::System_String* CreatedAt;  // 0x40
+    ::pha::il2cpp::Il2CppString* Id;  // 0x10
+    ::pha::il2cpp::Il2CppString* CaseId;  // 0x18
+    ::pha::il2cpp::Il2CppString* Message;  // 0x20
+    ::pha::il2cpp::Il2CppString* PlayerId;  // 0x28
+    ::pha::il2cpp::Il2CppString* ProjectId;  // 0x30
+    ::pha::il2cpp::Il2CppString* Type;  // 0x38
+    ::pha::il2cpp::Il2CppString* CreatedAt;  // 0x40
 };
 
 static_assert(sizeof(Unity_Services_Authentication_Notification) == 0x48, "sizeof(Unity_Services_Authentication_Notification)");

@@ -35,18 +35,17 @@ struct System_Net_IWebProxy;
 struct System_Net_LazyAsyncResult;
 struct System_Net_WebHeaderCollection;
 struct System_Net_WebResponse;
-struct System_String;
 struct System_Threading_ManualResetEvent;
 struct System_Uri;
 
 struct alignas(8) System_Net_FileWebRequest : ::pha::game::System_Net_WebRequest {
-    ::pha::game::System_String* m_connectionGroupName;  // 0x38
+    ::pha::il2cpp::Il2CppString* m_connectionGroupName;  // 0x38
     int64_t m_contentLength;  // 0x40
     ::pha::game::System_Net_ICredentials* m_credentials;  // 0x48
     int32_t m_fileAccess;  // 0x50
     uint8_t _pad_0x54[0x4];
     ::pha::game::System_Net_WebHeaderCollection* m_headers;  // 0x58
-    ::pha::game::System_String* m_method;  // 0x60
+    ::pha::il2cpp::Il2CppString* m_method;  // 0x60
     ::pha::game::System_Net_IWebProxy* m_proxy;  // 0x68
     ::pha::game::System_Threading_ManualResetEvent* m_readerEvent;  // 0x70
     bool m_readPending;  // 0x78

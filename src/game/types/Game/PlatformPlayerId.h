@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct PlatformPlayerId {
-    ::pha::game::System_String* _Id_k__BackingField;  // 0x0
+    ::pha::il2cpp::Il2CppString* _Id_k__BackingField;  // 0x0
     int32_t _Platform_k__BackingField;  // 0x8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlatformPlayerId");

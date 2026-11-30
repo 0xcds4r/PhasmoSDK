@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_XR_OpenXR_OpenXRLoaderBase_FeatureLoggingInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_nameUi;  // 0x10
-    ::pha::game::System_String* m_version;  // 0x18
-    ::pha::game::System_String* m_company;  // 0x20
-    ::pha::game::System_String* m_openxrExtensionStrings;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_nameUi;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_version;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_company;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_openxrExtensionStrings;  // 0x28
 };
 
 static_assert(sizeof(UnityEngine_XR_OpenXR_OpenXRLoaderBase_FeatureLoggingInfo) == 0x30, "sizeof(UnityEngine_XR_OpenXR_OpenXRLoaderBase_FeatureLoggingInfo)");

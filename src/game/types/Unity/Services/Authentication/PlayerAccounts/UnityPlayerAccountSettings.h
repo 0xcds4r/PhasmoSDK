@@ -29,15 +29,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Authentication_PlayerAccounts_UnityPlayerAccountSettings : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::System_String* clientId;  // 0x18
+    ::pha::il2cpp::Il2CppString* clientId;  // 0x18
     int32_t scopeMask;  // 0x20
     bool useCustomDeepLinkUri;  // 0x24
     uint8_t _pad_0x25[0x3];
-    ::pha::game::System_String* customScheme;  // 0x28
-    ::pha::game::System_String* customHost;  // 0x30
+    ::pha::il2cpp::Il2CppString* customScheme;  // 0x28
+    ::pha::il2cpp::Il2CppString* customHost;  // 0x30
 };
 
 static_assert(sizeof(Unity_Services_Authentication_PlayerAccounts_UnityPlayerAccountSettings) == 0x38, "sizeof(Unity_Services_Authentication_PlayerAccounts_UnityPlayerAccountSettings)");

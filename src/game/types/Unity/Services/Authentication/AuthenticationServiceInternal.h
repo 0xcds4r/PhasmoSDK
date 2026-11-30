@@ -33,7 +33,6 @@ struct System_Action;
 struct System_Action_AuthenticationState__AuthenticationState_;
 struct System_Action_RequestFailedException_;
 struct System_Collections_Generic_List_Notification_;
-struct System_String;
 struct Unity_Services_Authentication_AccessTokenComponent;
 struct Unity_Services_Authentication_EnvironmentIdComponent;
 struct Unity_Services_Authentication_Generated_IPlayerNamesApi;
@@ -57,7 +56,7 @@ struct alignas(8) Unity_Services_Authentication_AuthenticationServiceInternal : 
     ::pha::game::System_Action* SignedOut;  // 0x20
     ::pha::game::System_Action* Expired;  // 0x28
     ::pha::game::Unity_Services_Authentication_PlayerInfo* _PlayerInfo_k__BackingField;  // 0x30
-    ::pha::game::System_String* _LastNotificationDate_k__BackingField;  // 0x38
+    ::pha::il2cpp::Il2CppString* _LastNotificationDate_k__BackingField;  // 0x38
     ::pha::game::System_Nullable_long_ _ExpirationActionId_k__BackingField;  // 0x40
     ::pha::game::System_Nullable_long_ _RefreshActionId_k__BackingField;  // 0x50
     ::pha::game::Unity_Services_Authentication_AccessTokenComponent* _AccessTokenComponent_k__BackingField;  // 0x60

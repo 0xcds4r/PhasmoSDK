@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_MonoTODOAttribute_2 : ::pha::game::System_Attribute {
-    ::pha::game::System_String* comment;  // 0x10
+    ::pha::il2cpp::Il2CppString* comment;  // 0x10
 };
 
 static_assert(sizeof(System_MonoTODOAttribute_2) == 0x18, "sizeof(System_MonoTODOAttribute_2)");

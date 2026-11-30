@@ -29,12 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Vivox_ValueEventArg_TK__TV_ : ::pha::game::System_EventArgs {
     Il2CppObject* _Key_k__BackingField;  // 0x10
     Il2CppObject* _Value_k__BackingField;  // 0x18
-    ::pha::game::System_String* _PropertyName_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _PropertyName_k__BackingField;  // 0x20
 };
 
 static_assert(sizeof(Unity_Services_Vivox_ValueEventArg_TK__TV_) == 0x28, "sizeof(Unity_Services_Vivox_ValueEventArg_TK__TV_)");

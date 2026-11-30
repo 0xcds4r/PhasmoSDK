@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) System_Xml_HWStack : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Object*>* stack;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* stack;  // 0x10
     int32_t growthRate;  // 0x18
     int32_t used;  // 0x1c
     int32_t size;  // 0x20

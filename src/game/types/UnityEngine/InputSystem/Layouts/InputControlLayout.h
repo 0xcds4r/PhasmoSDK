@@ -32,7 +32,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 struct UnityEngine_InputSystem_Layouts_InputControlLayout_ControlItem;
 
@@ -48,8 +47,8 @@ struct alignas(8) UnityEngine_InputSystem_Layouts_InputControlLayout : ::pha::il
     ::pha::game::UnityEngine_InputSystem_Utilities_InlinedArray_InternedString_ m_AppliedOverrides;  // 0x68
     Il2CppArray<::pha::game::UnityEngine_InputSystem_Utilities_InternedString*>* m_CommonUsages;  // 0x88
     Il2CppArray<::pha::game::UnityEngine_InputSystem_Layouts_InputControlLayout_ControlItem*>* m_Controls;  // 0x90
-    ::pha::game::System_String* m_DisplayName;  // 0x98
-    ::pha::game::System_String* m_Description;  // 0xa0
+    ::pha::il2cpp::Il2CppString* m_DisplayName;  // 0x98
+    ::pha::il2cpp::Il2CppString* m_Description;  // 0xa0
     int32_t m_Flags;  // 0xa8
     uint8_t _tail_0xac[0x4];
 };

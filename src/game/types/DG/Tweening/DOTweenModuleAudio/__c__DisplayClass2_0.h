@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Audio_AudioMixer;
 
 struct alignas(8) DG_Tweening_DOTweenModuleAudio___c__DisplayClass2_0 : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityEngine_Audio_AudioMixer* target;  // 0x10
-    ::pha::game::System_String* floatName;  // 0x18
+    ::pha::il2cpp::Il2CppString* floatName;  // 0x18
 };
 
 static_assert(sizeof(DG_Tweening_DOTweenModuleAudio___c__DisplayClass2_0) == 0x20, "sizeof(DG_Tweening_DOTweenModuleAudio___c__DisplayClass2_0)");

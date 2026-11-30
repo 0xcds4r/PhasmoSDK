@@ -27,25 +27,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Globalization_CalendarData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* sNativeName;  // 0x10
-    Il2CppArray<::pha::game::System_String*>* saShortDates;  // 0x18
-    Il2CppArray<::pha::game::System_String*>* saYearMonths;  // 0x20
-    Il2CppArray<::pha::game::System_String*>* saLongDates;  // 0x28
-    ::pha::game::System_String* sMonthDay;  // 0x30
-    Il2CppArray<::pha::game::System_String*>* saEraNames;  // 0x38
-    Il2CppArray<::pha::game::System_String*>* saAbbrevEraNames;  // 0x40
-    Il2CppArray<::pha::game::System_String*>* saAbbrevEnglishEraNames;  // 0x48
-    Il2CppArray<::pha::game::System_String*>* saDayNames;  // 0x50
-    Il2CppArray<::pha::game::System_String*>* saAbbrevDayNames;  // 0x58
-    Il2CppArray<::pha::game::System_String*>* saSuperShortDayNames;  // 0x60
-    Il2CppArray<::pha::game::System_String*>* saMonthNames;  // 0x68
-    Il2CppArray<::pha::game::System_String*>* saAbbrevMonthNames;  // 0x70
-    Il2CppArray<::pha::game::System_String*>* saMonthGenitiveNames;  // 0x78
-    Il2CppArray<::pha::game::System_String*>* saAbbrevMonthGenitiveNames;  // 0x80
-    Il2CppArray<::pha::game::System_String*>* saLeapYearMonthNames;  // 0x88
+    ::pha::il2cpp::Il2CppString* sNativeName;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* saShortDates;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* saYearMonths;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* saLongDates;  // 0x28
+    ::pha::il2cpp::Il2CppString* sMonthDay;  // 0x30
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* saEraNames;  // 0x38
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* saAbbrevEraNames;  // 0x40
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* saAbbrevEnglishEraNames;  // 0x48
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* saDayNames;  // 0x50
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* saAbbrevDayNames;  // 0x58
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* saSuperShortDayNames;  // 0x60
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* saMonthNames;  // 0x68
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* saAbbrevMonthNames;  // 0x70
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* saMonthGenitiveNames;  // 0x78
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* saAbbrevMonthGenitiveNames;  // 0x80
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* saLeapYearMonthNames;  // 0x88
     int32_t iTwoDigitYearMax;  // 0x90
     int32_t iCurrentEra;  // 0x94
     bool bUseUserOverrides;  // 0x98

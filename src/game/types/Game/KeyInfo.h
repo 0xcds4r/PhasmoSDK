@@ -29,13 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Sprite;
 
 struct KeyInfo : ::pha::game::UnityEngine_ScriptableObject {
     int32_t keyType;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_String* localeID;  // 0x20
+    ::pha::il2cpp::Il2CppString* localeID;  // 0x20
     ::pha::game::UnityEngine_Sprite* journalSprite;  // 0x28
 };
 

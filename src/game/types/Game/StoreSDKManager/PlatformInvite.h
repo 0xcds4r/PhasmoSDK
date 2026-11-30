@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct StoreSDKManager_PlatformInvite {
-    ::pha::game::System_String* region;  // 0x0
-    ::pha::game::System_String* roomCode;  // 0x8
+    ::pha::il2cpp::Il2CppString* region;  // 0x0
+    ::pha::il2cpp::Il2CppString* roomCode;  // 0x8
 };
 
 static_assert(offsetof(StoreSDKManager_PlatformInvite, region) == 0x0, "StoreSDKManager_PlatformInvite.region");

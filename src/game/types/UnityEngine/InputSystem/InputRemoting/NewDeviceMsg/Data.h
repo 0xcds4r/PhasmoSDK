@@ -29,14 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_InputSystem_InputRemoting_NewDeviceMsg_Data : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
-    ::pha::game::System_String* layout;  // 0x18
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* layout;  // 0x18
     int32_t deviceId;  // 0x20
     uint8_t _pad_0x24[0x4];
-    Il2CppArray<::pha::game::System_String*>* usages;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* usages;  // 0x28
     ::pha::game::UnityEngine_InputSystem_Layouts_InputDeviceDescription description;  // 0x30
 };
 

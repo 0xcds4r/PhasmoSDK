@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Serialization_Formatters_Binary_BinaryMethodReturn : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* returnValue;  // 0x10
-    Il2CppArray<::pha::game::System_Object*>* args;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* args;  // 0x18
     Il2CppObject* callContext;  // 0x20
     Il2CppArray<::pha::game::System_Type*>* argTypes;  // 0x28
     bool bArgsPrimitive;  // 0x30

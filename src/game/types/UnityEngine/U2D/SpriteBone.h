@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_U2D_SpriteBone : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_Name;  // 0x10
-    ::pha::game::System_String* m_Guid;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_Name;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_Guid;  // 0x18
     ::pha::unity::Vector3 m_Position;  // 0x20
     ::pha::unity::Quaternion m_Rotation;  // 0x2c
     float m_Length;  // 0x3c

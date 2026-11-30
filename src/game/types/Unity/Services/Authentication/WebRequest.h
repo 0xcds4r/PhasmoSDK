@@ -29,16 +29,15 @@ using il2cpp::Il2CppString;
 
 struct Newtonsoft_Json_JsonSerializerSettings;
 struct System_Collections_Generic_IDictionary_string__string_;
-struct System_String;
 struct Unity_Services_Authentication_INetworkConfiguration;
 
 struct alignas(8) Unity_Services_Authentication_WebRequest : ::pha::il2cpp::Il2CppObject {
     int32_t m_Verb;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* m_Url;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_Url;  // 0x18
     ::pha::game::System_Collections_Generic_IDictionary_string__string_* m_Headers;  // 0x20
-    ::pha::game::System_String* m_Payload;  // 0x28
-    ::pha::game::System_String* m_PayloadContentType;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_Payload;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_PayloadContentType;  // 0x30
     ::pha::game::Newtonsoft_Json_JsonSerializerSettings* m_JsonSerializerSettings;  // 0x38
     ::pha::game::Unity_Services_Authentication_INetworkConfiguration* _Configuration_k__BackingField;  // 0x40
     int32_t _Retries_k__BackingField;  // 0x48

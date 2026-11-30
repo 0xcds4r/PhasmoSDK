@@ -28,12 +28,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Specialized_NameValueCollection;
-struct System_String;
 struct System_Version;
 
 struct alignas(8) UnityWebSocketSharp_HttpBase : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Specialized_NameValueCollection* _headers;  // 0x10
-    ::pha::game::System_String* _messageBody;  // 0x18
+    ::pha::il2cpp::Il2CppString* _messageBody;  // 0x18
     Il2CppArray<uint8_t>* _messageBodyData;  // 0x20
     ::pha::game::System_Version* _version;  // 0x28
 };

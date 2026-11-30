@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_TypeIdentifiers_Display : ::pha::game::System_TypeNames_ATypeName {
-    ::pha::game::System_String* displayName;  // 0x10
-    ::pha::game::System_String* internal_name;  // 0x18
+    ::pha::il2cpp::Il2CppString* displayName;  // 0x10
+    ::pha::il2cpp::Il2CppString* internal_name;  // 0x18
 };
 
 static_assert(sizeof(System_TypeIdentifiers_Display) == 0x20, "sizeof(System_TypeIdentifiers_Display)");

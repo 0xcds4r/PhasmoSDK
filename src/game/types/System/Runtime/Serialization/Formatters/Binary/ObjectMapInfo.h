@@ -27,13 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ObjectMapInfo : ::pha::il2cpp::Il2CppObject {
     int32_t objectId;  // 0x10
     int32_t numMembers;  // 0x14
-    Il2CppArray<::pha::game::System_String*>* memberNames;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* memberNames;  // 0x18
     Il2CppArray<::pha::game::System_Type*>* memberTypes;  // 0x20
 };
 

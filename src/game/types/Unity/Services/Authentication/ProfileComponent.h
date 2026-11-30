@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Action_ProfileEventArgs_;
-struct System_String;
 
 struct alignas(8) Unity_Services_Authentication_ProfileComponent : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Action_ProfileEventArgs_* ProfileChange;  // 0x10
-    ::pha::game::System_String* _current;  // 0x18
+    ::pha::il2cpp::Il2CppString* _current;  // 0x18
 };
 
 static_assert(sizeof(Unity_Services_Authentication_ProfileComponent) == 0x20, "sizeof(Unity_Services_Authentication_ProfileComponent)");

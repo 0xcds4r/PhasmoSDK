@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityWebSocketSharp_WebSocket___c__DisplayClass117_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* subp;  // 0x10
+    ::pha::il2cpp::Il2CppString* subp;  // 0x10
 };
 
 static_assert(sizeof(UnityWebSocketSharp_WebSocket___c__DisplayClass117_0) == 0x18, "sizeof(UnityWebSocketSharp_WebSocket___c__DisplayClass117_0)");

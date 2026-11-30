@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct FriendRoomInvite_MetadataFetchResult {
     bool Success;  // 0x0
     uint8_t _pad_0x1[0x7];
-    ::pha::game::System_String* Region;  // 0x8
-    ::pha::game::System_String* RoomCode;  // 0x10
+    ::pha::il2cpp::Il2CppString* Region;  // 0x8
+    ::pha::il2cpp::Il2CppString* RoomCode;  // 0x10
 };
 
 static_assert(offsetof(FriendRoomInvite_MetadataFetchResult, Success) == 0x0, "FriendRoomInvite_MetadataFetchResult.Success");

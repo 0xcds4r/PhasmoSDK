@@ -29,8 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_UIElements_StyleSheets_Syntax_Expression : ::pha::il2cpp::Il2CppObject {
     int32_t type;  // 0x10
     uint8_t _pad_0x14[0x4];
@@ -39,7 +37,7 @@ struct alignas(8) UnityEngine_UIElements_StyleSheets_Syntax_Expression : ::pha::
     int32_t combinator;  // 0x28
     uint8_t _pad_0x2c[0x4];
     Il2CppArray<::pha::game::UnityEngine_UIElements_StyleSheets_Syntax_Expression*>* subExpressions;  // 0x30
-    ::pha::game::System_String* keyword;  // 0x38
+    ::pha::il2cpp::Il2CppString* keyword;  // 0x38
 };
 
 static_assert(sizeof(UnityEngine_UIElements_StyleSheets_Syntax_Expression) == 0x40, "sizeof(UnityEngine_UIElements_StyleSheets_Syntax_Expression)");

@@ -27,13 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_InputSystem_InputActionMap_BindingJson;
 struct UnityEngine_InputSystem_InputActionMap_ReadActionJson;
 
 struct alignas(8) UnityEngine_InputSystem_InputActionMap_ReadMapJson : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
-    ::pha::game::System_String* id;  // 0x18
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* id;  // 0x18
     Il2CppArray<::pha::game::UnityEngine_InputSystem_InputActionMap_ReadActionJson*>* actions;  // 0x20
     Il2CppArray<::pha::game::UnityEngine_InputSystem_InputActionMap_BindingJson*>* bindings;  // 0x28
 };

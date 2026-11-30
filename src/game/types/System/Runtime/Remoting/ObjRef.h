@@ -30,12 +30,11 @@ using il2cpp::Il2CppString;
 struct System_Runtime_Remoting_IChannelInfo;
 struct System_Runtime_Remoting_IEnvoyInfo;
 struct System_Runtime_Remoting_IRemotingTypeInfo;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Remoting_ObjRef : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Runtime_Remoting_IChannelInfo* channel_info;  // 0x10
-    ::pha::game::System_String* uri;  // 0x18
+    ::pha::il2cpp::Il2CppString* uri;  // 0x18
     ::pha::game::System_Runtime_Remoting_IRemotingTypeInfo* typeInfo;  // 0x20
     ::pha::game::System_Runtime_Remoting_IEnvoyInfo* envoyInfo;  // 0x28
     int32_t flags;  // 0x30

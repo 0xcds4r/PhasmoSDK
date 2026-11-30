@@ -32,13 +32,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Data_DataRowView;
-struct System_Object;
 
 struct alignas(8) System_Data_RelatedView : ::pha::game::System_Data_DataView {
     ::pha::game::System_Nullable_DataKey_ _parentKey;  // 0xd0
     ::pha::game::System_Data_DataKey _childKey;  // 0xe0
     ::pha::game::System_Data_DataRowView* _parentRowView;  // 0xe8
-    Il2CppArray<::pha::game::System_Object*>* _filterValues;  // 0xf0
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _filterValues;  // 0xf0
 };
 
 static_assert(sizeof(System_Data_RelatedView) == 0xf8, "sizeof(System_Data_RelatedView)");

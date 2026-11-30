@@ -27,13 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Serialization_XmlSerializerNamespaces;
 
 struct alignas(8) System_Xml_Schema_XmlSchemaObject : ::pha::il2cpp::Il2CppObject {
     int32_t lineNum;  // 0x10
     int32_t linePos;  // 0x14
-    ::pha::game::System_String* sourceUri;  // 0x18
+    ::pha::il2cpp::Il2CppString* sourceUri;  // 0x18
     ::pha::game::System_Xml_Serialization_XmlSerializerNamespaces* namespaces;  // 0x20
     ::pha::game::System_Xml_Schema_XmlSchemaObject* parent;  // 0x28
     bool isProcessing;  // 0x30

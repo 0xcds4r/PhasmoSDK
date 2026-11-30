@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
 struct System_Runtime_Serialization_Formatters_Binary_PrimitiveArray;
 struct System_Runtime_Serialization_Formatters_Binary_ReadObjectInfo;
 struct System_Runtime_Serialization_SerializationInfo;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ParseRecord : ::pha::il2cpp::Il2CppObject {
@@ -41,17 +39,17 @@ struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ParseRecord : :
     int32_t PRmemberTypeEnum;  // 0x1c
     int32_t PRmemberValueEnum;  // 0x20
     int32_t PRobjectPositionEnum;  // 0x24
-    ::pha::game::System_String* PRname;  // 0x28
-    ::pha::game::System_String* PRvalue;  // 0x30
+    ::pha::il2cpp::Il2CppString* PRname;  // 0x28
+    ::pha::il2cpp::Il2CppString* PRvalue;  // 0x30
     Il2CppObject* PRvarValue;  // 0x38
-    ::pha::game::System_String* PRkeyDt;  // 0x40
+    ::pha::il2cpp::Il2CppString* PRkeyDt;  // 0x40
     ::pha::game::System_Type* PRdtType;  // 0x48
     int32_t PRdtTypeCode;  // 0x50
     bool PRisEnum;  // 0x54
     uint8_t _pad_0x55[0x3];
     int64_t PRobjectId;  // 0x58
     int64_t PRidRef;  // 0x60
-    ::pha::game::System_String* PRarrayElementTypeString;  // 0x68
+    ::pha::il2cpp::Il2CppString* PRarrayElementTypeString;  // 0x68
     ::pha::game::System_Type* PRarrayElementType;  // 0x70
     bool PRisArrayVariant;  // 0x78
     uint8_t _pad_0x79[0x3];
@@ -74,11 +72,11 @@ struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ParseRecord : :
     bool PRisValueTypeFixup;  // 0xe0
     uint8_t _pad_0xe1[0x7];
     Il2CppObject* PRnewObj;  // 0xe8
-    Il2CppArray<::pha::game::System_Object*>* PRobjectA;  // 0xf0
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* PRobjectA;  // 0xf0
     ::pha::game::System_Runtime_Serialization_Formatters_Binary_PrimitiveArray* PRprimitiveArray;  // 0xf8
     bool PRisRegistered;  // 0x100
     uint8_t _pad_0x101[0x7];
-    Il2CppArray<::pha::game::System_Object*>* PRmemberData;  // 0x108
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* PRmemberData;  // 0x108
     ::pha::game::System_Runtime_Serialization_SerializationInfo* PRsi;  // 0x110
     int32_t PRnullCount;  // 0x118
     uint8_t _tail_0x11c[0x4];

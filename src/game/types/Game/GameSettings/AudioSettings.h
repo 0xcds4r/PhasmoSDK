@@ -27,8 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct GameSettings_AudioSettings : ::pha::il2cpp::Il2CppObject {
     int32_t AudioHasBeenSet;  // 0x10
     int32_t FirstSession;  // 0x14
@@ -36,8 +34,8 @@ struct GameSettings_AudioSettings : ::pha::il2cpp::Il2CppObject {
     int32_t VoiceInputMode;  // 0x1c
     int32_t speakerModeValue;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_String* microphoneDevice;  // 0x28
-    ::pha::game::System_String* outputDevice;  // 0x30
+    ::pha::il2cpp::Il2CppString* microphoneDevice;  // 0x28
+    ::pha::il2cpp::Il2CppString* outputDevice;  // 0x30
 };
 
 static_assert(offsetof(GameSettings_AudioSettings, AudioHasBeenSet) == 0x10, "GameSettings_AudioSettings.AudioHasBeenSet");

@@ -36,13 +36,12 @@ using il2cpp::Il2CppString;
 struct System_Net_IPAddress;
 struct System_Net_Sockets_Socket;
 struct System_Net_WebSockets_WebSocketHandle;
-struct System_String;
 
 struct alignas(8) System_Net_WebSockets_WebSocketHandle__ConnectSocketAsync_d__27 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder_Socket_ __t__builder;  // 0x18
-    ::pha::game::System_String* host;  // 0x30
+    ::pha::il2cpp::Il2CppString* host;  // 0x30
     ::pha::game::System_Threading_CancellationToken cancellationToken;  // 0x38
     ::pha::game::System_Net_WebSockets_WebSocketHandle* __4__this;  // 0x40
     int32_t port;  // 0x48

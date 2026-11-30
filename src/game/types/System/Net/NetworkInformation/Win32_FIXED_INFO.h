@@ -29,16 +29,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Net_NetworkInformation_Win32_FIXED_INFO : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* HostName;  // 0x10
-    ::pha::game::System_String* DomainName;  // 0x18
+    ::pha::il2cpp::Il2CppString* HostName;  // 0x10
+    ::pha::il2cpp::Il2CppString* DomainName;  // 0x18
     intptr_t CurrentDnsServer;  // 0x20
     ::pha::game::System_Net_NetworkInformation_Win32_IP_ADDR_STRING DnsServerList;  // 0x28
     int32_t NodeType;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::System_String* ScopeId;  // 0x50
+    ::pha::il2cpp::Il2CppString* ScopeId;  // 0x50
     uint32_t EnableRouting;  // 0x58
     uint32_t EnableProxy;  // 0x5c
     uint32_t EnableDns;  // 0x60

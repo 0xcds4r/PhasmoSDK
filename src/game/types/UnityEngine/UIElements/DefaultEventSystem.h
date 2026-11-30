@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Event;
 struct UnityEngine_UIElements_BaseRuntimePanel;
 struct UnityEngine_UIElements_DefaultEventSystem_IInput;
@@ -35,10 +34,10 @@ struct UnityEngine_UIElements_Focusable;
 
 struct alignas(8) UnityEngine_UIElements_DefaultEventSystem : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityEngine_UIElements_DefaultEventSystem_IInput* m_Input;  // 0x10
-    ::pha::game::System_String* m_HorizontalAxis;  // 0x18
-    ::pha::game::System_String* m_VerticalAxis;  // 0x20
-    ::pha::game::System_String* m_SubmitButton;  // 0x28
-    ::pha::game::System_String* m_CancelButton;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_HorizontalAxis;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_VerticalAxis;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_SubmitButton;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_CancelButton;  // 0x30
     float m_InputActionsPerSecond;  // 0x38
     float m_RepeatDelay;  // 0x3c
     bool m_SendingTouchEvents;  // 0x40

@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_evidenceType_;
-struct System_String;
 
 struct GhostTraits {
     int32_t initialGhostType;  // 0x0
@@ -38,7 +37,7 @@ struct GhostTraits {
     int32_t ghostAge;  // 0x18
     bool isMale;  // 0x1c
     uint8_t _pad_0x1d[0x3];
-    ::pha::game::System_String* GhostName;  // 0x20
+    ::pha::il2cpp::Il2CppString* GhostName;  // 0x20
     int32_t ghostFirstNameID;  // 0x28
     int32_t ghostLastNameID;  // 0x2c
     bool isShy;  // 0x30

@@ -33,7 +33,6 @@ struct Doozy_Runtime_Reactor_ReactorController;
 struct Doozy_Runtime_UIManager_Components_UISelectable;
 struct Doozy_Runtime_UIManager_Containers_UIContainer;
 struct System_Collections_Generic_List_UIMenuCamera_SnapshotData_;
-struct System_String;
 struct UnityEngine_Canvas;
 struct UnityEngine_Events_UnityAction_UIMenuCamera_State_;
 struct UnityEngine_Events_UnityAction_string__string__List_UIMenuCamera_SnapshotData__;
@@ -45,8 +44,8 @@ struct UnityEngine_UI_CanvasScaler;
 struct alignas(8) Doozy_Runtime_UIManager_UIMenu_UIMenuCamera : ::pha::unity::MonoBehaviour {
     ::pha::game::UnityEngine_RectTransform* SnapshotTarget;  // 0x20
     ::pha::unity::Camera* SnapshotCamera;  // 0x28
-    ::pha::game::System_String* SnapshotsFolderName;  // 0x30
-    ::pha::game::System_String* TargetPath;  // 0x38
+    ::pha::il2cpp::Il2CppString* SnapshotsFolderName;  // 0x30
+    ::pha::il2cpp::Il2CppString* TargetPath;  // 0x38
     bool AutoDeleteFilesFromTargetPath;  // 0x40
     uint8_t _pad_0x41[0x3];
     int32_t MultiShotFPS;  // 0x44

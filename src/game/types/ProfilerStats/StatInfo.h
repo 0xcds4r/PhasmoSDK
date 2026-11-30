@@ -27,19 +27,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct ProfilerStats_StatInfo {
-    ::pha::game::System_String* Category;  // 0x0
-    ::pha::game::System_String* Name;  // 0x8
-    ::pha::game::System_String* DisplayName;  // 0x10
+    ::pha::il2cpp::Il2CppString* Category;  // 0x0
+    ::pha::il2cpp::Il2CppString* Name;  // 0x8
+    ::pha::il2cpp::Il2CppString* DisplayName;  // 0x10
     float ValueBudget;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_String* UnitSuffix;  // 0x20
+    ::pha::il2cpp::Il2CppString* UnitSuffix;  // 0x20
     bool IsTypedRecorder;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::System_String* AssemblyName;  // 0x30
-    ::pha::game::System_String* TypeName;  // 0x38
+    ::pha::il2cpp::Il2CppString* AssemblyName;  // 0x30
+    ::pha::il2cpp::Il2CppString* TypeName;  // 0x38
 };
 
 static_assert(sizeof(ProfilerStats_StatInfo) == 0x40, "sizeof(ProfilerStats_StatInfo)");

@@ -29,8 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature {
     float forceThresholdLeft;  // 0x50
     float forceThresholdReleaseLeft;  // 0x54
@@ -44,7 +42,7 @@ struct alignas(8) UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction : 
     float wedgeAngleRight;  // 0x70
     bool isStickyRight;  // 0x74
     uint8_t _pad_0x75[0x3];
-    Il2CppArray<::pha::game::System_String*>* extensionStrings;  // 0x78
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* extensionStrings;  // 0x78
 };
 
 static_assert(sizeof(UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction) == 0x80, "sizeof(UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction)");

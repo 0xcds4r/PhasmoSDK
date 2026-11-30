@@ -29,7 +29,6 @@ using il2cpp::Il2CppString;
 
 struct JournalController;
 struct Player;
-struct System_String;
 struct UnityEngine_Sprite;
 struct UnityEngine_UI_Image;
 
@@ -44,7 +43,7 @@ struct PCCanvas : ::pha::unity::MonoBehaviour {
     ::pha::game::JournalController* journalController;  // 0x58
     ::pha::unity::Color defaultColour;  // 0x60
     ::pha::unity::Color activeColour;  // 0x70
-    ::pha::game::System_String* currentControlScheme;  // 0x80
+    ::pha::il2cpp::Il2CppString* currentControlScheme;  // 0x80
     int32_t state;  // 0x88
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PCCanvas");

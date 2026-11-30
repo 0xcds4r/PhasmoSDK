@@ -39,7 +39,6 @@ struct StoreItem;
 struct StoreSDKManager_PlatformInvite;
 struct System_Collections_Generic_HashSet_string_;
 struct System_Collections_Generic_List_Network_PlayerSpot_;
-struct System_String;
 struct UnityEngine_Events_UnityEvent;
 struct UnityEngine_Events_UnityEvent_Color__int_;
 
@@ -63,7 +62,7 @@ struct Network : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
     ::pha::game::Lavender_Progression_LevelSystem* m_levelSystem;  // 0xa8
     bool isChangingScenes;  // 0xb0
     uint8_t _pad_0xb1[0x7];
-    ::pha::game::System_String* lastOnlineRoomName;  // 0xb8
+    ::pha::il2cpp::Il2CppString* lastOnlineRoomName;  // 0xb8
     ::pha::game::System_Collections_Generic_HashSet_string_* recentKickedFromRooms;  // 0xc0
     bool failedToConnectToVivox;  // 0xc8
     bool isAttemptingVivoxLogin;  // 0xc9
@@ -71,7 +70,7 @@ struct Network : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
     ::pha::game::Network_InviteSystem* inviteSystem;  // 0xd0
     bool isChangingRegion;  // 0xd8
     uint8_t _pad_0xd9[0x7];
-    ::pha::game::System_String* changeToRegionOnDisconnect;  // 0xe0
+    ::pha::il2cpp::Il2CppString* changeToRegionOnDisconnect;  // 0xe0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Network");
         return klass;

@@ -30,7 +30,6 @@ using il2cpp::Il2CppString;
 struct System_Collections_Generic_IDictionary_string__JsonData_;
 struct System_Collections_Generic_IList_JsonData_;
 struct System_Collections_Generic_IList_KeyValuePair_string__JsonData__;
-struct System_String;
 
 struct alignas(8) LitJson_JsonData : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_IList_JsonData_* inst_array;  // 0x10
@@ -41,8 +40,8 @@ struct alignas(8) LitJson_JsonData : ::pha::il2cpp::Il2CppObject {
     uint8_t _pad_0x2c[0x4];
     int64_t inst_long;  // 0x30
     ::pha::game::System_Collections_Generic_IDictionary_string__JsonData_* inst_object;  // 0x38
-    ::pha::game::System_String* inst_string;  // 0x40
-    ::pha::game::System_String* json;  // 0x48
+    ::pha::il2cpp::Il2CppString* inst_string;  // 0x40
+    ::pha::il2cpp::Il2CppString* json;  // 0x48
     int32_t type;  // 0x50
     uint8_t _pad_0x54[0x4];
     ::pha::game::System_Collections_Generic_IList_KeyValuePair_string__JsonData__* object_list;  // 0x58

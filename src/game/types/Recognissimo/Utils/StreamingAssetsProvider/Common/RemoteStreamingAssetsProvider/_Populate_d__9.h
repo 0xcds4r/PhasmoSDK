@@ -31,13 +31,12 @@ struct Recognissimo_Utils_StreamingAssetsProvider_Common_RemoteStreamingAssetsPr
 struct Recognissimo_Utils_StreamingAssetsProvider_Common_RemoteStreamingAssetsProvider___c__DisplayClass9_0;
 struct Recognissimo_Utils_StreamingAssetsProvider_StreamingAssetsProvisionFailedCallback;
 struct System_Collections_Generic_IEnumerator_RemoteFile_;
-struct System_String;
 
 struct alignas(8) Recognissimo_Utils_StreamingAssetsProvider_Common_RemoteStreamingAssetsProvider__Populate_d__9 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppObject* __2__current;  // 0x18
-    ::pha::game::System_String* streamingAssetsRelativePath;  // 0x20
+    ::pha::il2cpp::Il2CppString* streamingAssetsRelativePath;  // 0x20
     ::pha::game::Recognissimo_Utils_StreamingAssetsProvider_StreamingAssetsProvisionFailedCallback* callback;  // 0x28
     ::pha::game::Recognissimo_Utils_StreamingAssetsProvider_Common_RemoteStreamingAssetsProvider* __4__this;  // 0x30
     ::pha::game::Recognissimo_Utils_StreamingAssetsProvider_Common_RemoteStreamingAssetsProvider___c__DisplayClass9_0* __8__1;  // 0x38

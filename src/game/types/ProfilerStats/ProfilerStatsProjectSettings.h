@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) ProfilerStats_ProfilerStatsProjectSettings : ::pha::game::UnityEngine_ScriptableObject {
-    Il2CppArray<::pha::game::System_String*>* states;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* states;  // 0x18
     bool autoGenStateEnumClass;  // 0x20
     uint8_t _pad_0x21[0x3];
     int32_t analysisHistogramValuesCount;  // 0x24

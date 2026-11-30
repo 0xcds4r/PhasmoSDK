@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__string_;
-struct System_String;
 
 struct alignas(8) Unity_Services_RemoteConfig_WebRequest_WebRequestResponse : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_Dictionary_string__string_* _Headers_k__BackingField;  // 0x10
@@ -36,8 +35,8 @@ struct alignas(8) Unity_Services_RemoteConfig_WebRequest_WebRequestResponse : ::
     bool _IsHttpError_k__BackingField;  // 0x20
     bool _IsNetworkError_k__BackingField;  // 0x21
     uint8_t _pad_0x22[0x6];
-    ::pha::game::System_String* _Data_k__BackingField;  // 0x28
-    ::pha::game::System_String* _ErrorMessage_k__BackingField;  // 0x30
+    ::pha::il2cpp::Il2CppString* _Data_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _ErrorMessage_k__BackingField;  // 0x30
 };
 
 static_assert(sizeof(Unity_Services_RemoteConfig_WebRequest_WebRequestResponse) == 0x38, "sizeof(Unity_Services_RemoteConfig_WebRequest_WebRequestResponse)");

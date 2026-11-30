@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_GUIContent;
 struct UnityEngine_GUIStyle;
 struct UnityEngine_TouchScreenKeyboard;
@@ -59,7 +58,7 @@ struct alignas(8) UnityEngine_TextEditor : ::pha::il2cpp::Il2CppObject {
     uint8_t _pad_0x76[0x2];
     int32_t m_iAltCursorPos;  // 0x78
     uint8_t _pad_0x7c[0x4];
-    ::pha::game::System_String* oldText;  // 0x80
+    ::pha::il2cpp::Il2CppString* oldText;  // 0x80
     int32_t oldPos;  // 0x88
     int32_t oldSelectPos;  // 0x8c
 };

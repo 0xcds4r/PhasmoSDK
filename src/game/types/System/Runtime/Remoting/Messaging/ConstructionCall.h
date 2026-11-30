@@ -30,18 +30,16 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_IList;
-struct System_Object;
 struct System_Runtime_Remoting_Activation_IActivator;
 struct System_Runtime_Remoting_Proxies_RemotingProxy;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Remoting_Messaging_ConstructionCall : ::pha::game::System_Runtime_Remoting_Messaging_MethodCall {
     ::pha::game::System_Runtime_Remoting_Activation_IActivator* _activator;  // 0x68
-    Il2CppArray<::pha::game::System_Object*>* _activationAttributes;  // 0x70
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _activationAttributes;  // 0x70
     ::pha::game::System_Collections_IList* _contextProperties;  // 0x78
     ::pha::game::System_Type* _activationType;  // 0x80
-    ::pha::game::System_String* _activationTypeName;  // 0x88
+    ::pha::il2cpp::Il2CppString* _activationTypeName;  // 0x88
     bool _isContextOk;  // 0x90
     uint8_t _pad_0x91[0x7];
     ::pha::game::System_Runtime_Remoting_Proxies_RemotingProxy* _sourceProxy;  // 0x98

@@ -33,7 +33,6 @@ struct DG_Tweening_EaseFunction;
 struct DG_Tweening_Sequence;
 struct DG_Tweening_TweenCallback;
 struct DG_Tweening_TweenCallback_int_;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) DG_Tweening_Tween : ::pha::game::DG_Tweening_Core_ABSSequentiable {
@@ -42,7 +41,7 @@ struct alignas(8) DG_Tweening_Tween : ::pha::game::DG_Tweening_Core_ABSSequentia
     bool isInverted;  // 0x2d
     uint8_t _pad_0x2e[0x2];
     Il2CppObject* id;  // 0x30
-    ::pha::game::System_String* stringId;  // 0x38
+    ::pha::il2cpp::Il2CppString* stringId;  // 0x38
     int32_t intId;  // 0x40
     uint8_t _pad_0x44[0x4];
     Il2CppObject* target;  // 0x48
@@ -73,7 +72,7 @@ struct alignas(8) DG_Tweening_Tween : ::pha::game::DG_Tweening_Core_ABSSequentia
     ::pha::game::DG_Tweening_EaseFunction* customEase;  // 0xb8
     float easeOvershootOrAmplitude;  // 0xc0
     float easePeriod;  // 0xc4
-    ::pha::game::System_String* debugTargetId;  // 0xc8
+    ::pha::il2cpp::Il2CppString* debugTargetId;  // 0xc8
     ::pha::game::System_Type* typeofT1;  // 0xd0
     ::pha::game::System_Type* typeofT2;  // 0xd8
     ::pha::game::System_Type* typeofTPlugOptions;  // 0xe0

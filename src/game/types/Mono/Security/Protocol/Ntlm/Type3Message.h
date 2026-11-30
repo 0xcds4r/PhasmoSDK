@@ -30,16 +30,15 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Mono_Security_Protocol_Ntlm_Type2Message;
-struct System_String;
 
 struct alignas(8) Mono_Security_Protocol_Ntlm_Type3Message : ::pha::game::Mono_Security_Protocol_Ntlm_MessageBase {
     int32_t _level;  // 0x18
     uint8_t _pad_0x1c[0x4];
     Il2CppArray<uint8_t>* _challenge;  // 0x20
-    ::pha::game::System_String* _host;  // 0x28
-    ::pha::game::System_String* _domain;  // 0x30
-    ::pha::game::System_String* _username;  // 0x38
-    ::pha::game::System_String* _password;  // 0x40
+    ::pha::il2cpp::Il2CppString* _host;  // 0x28
+    ::pha::il2cpp::Il2CppString* _domain;  // 0x30
+    ::pha::il2cpp::Il2CppString* _username;  // 0x38
+    ::pha::il2cpp::Il2CppString* _password;  // 0x40
     ::pha::game::Mono_Security_Protocol_Ntlm_Type2Message* _type2;  // 0x48
     Il2CppArray<uint8_t>* _lm;  // 0x50
     Il2CppArray<uint8_t>* _nt;  // 0x58

@@ -29,12 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Vivox_AudioTaps_VivoxParticipantTap : ::pha::game::Unity_Services_Vivox_AudioTaps_VivoxAudioTap {
-    ::pha::game::System_String* m_ParticipantUri;  // 0x68
-    ::pha::game::System_String* m_ParticipantName;  // 0x70
-    ::pha::game::System_String* m_LastParticipantName;  // 0x78
+    ::pha::il2cpp::Il2CppString* m_ParticipantUri;  // 0x68
+    ::pha::il2cpp::Il2CppString* m_ParticipantName;  // 0x70
+    ::pha::il2cpp::Il2CppString* m_LastParticipantName;  // 0x78
     bool m_SilenceInChannelAudioMix;  // 0x80
     bool m_LastSilenceInChannelAudioMix;  // 0x81
     uint8_t _tail_0x82[0x6];

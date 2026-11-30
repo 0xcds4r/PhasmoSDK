@@ -30,11 +30,10 @@ using il2cpp::Il2CppString;
 struct System_Collections_Generic_LinkedList_WebConnection_;
 struct System_Collections_Generic_LinkedList_WebOperation_;
 struct System_Net_ServicePointScheduler;
-struct System_String;
 
 struct alignas(8) System_Net_ServicePointScheduler_ConnectionGroup : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Net_ServicePointScheduler* _Scheduler_k__BackingField;  // 0x10
-    ::pha::game::System_String* _Name_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x18
     int32_t ID;  // 0x20
     uint8_t _pad_0x24[0x4];
     ::pha::game::System_Collections_Generic_LinkedList_WebConnection_* connections;  // 0x28

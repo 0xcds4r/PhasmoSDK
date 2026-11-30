@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Linq_XNamespace;
 
 struct alignas(8) System_Xml_Linq_NamespaceResolver_NamespaceDeclaration : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* prefix;  // 0x10
+    ::pha::il2cpp::Il2CppString* prefix;  // 0x10
     ::pha::game::System_Xml_Linq_XNamespace* ns;  // 0x18
     int32_t scope;  // 0x20
     uint8_t _pad_0x24[0x4];

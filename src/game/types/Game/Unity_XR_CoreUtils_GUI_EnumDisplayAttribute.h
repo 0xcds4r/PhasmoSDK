@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_XR_CoreUtils_GUI_EnumDisplayAttribute : ::pha::game::UnityEngine_PropertyAttribute {
-    Il2CppArray<::pha::game::System_String*>* Names;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* Names;  // 0x10
     Il2CppArray<int32_t>* Values;  // 0x18
 };
 

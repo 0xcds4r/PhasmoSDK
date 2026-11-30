@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Schema_SchemaInfo;
 struct System_Xml_Schema_XmlSchema;
 
 struct alignas(8) System_Xml_Schema_XmlSchemaCollectionNode : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* namespaceUri;  // 0x10
+    ::pha::il2cpp::Il2CppString* namespaceUri;  // 0x10
     ::pha::game::System_Xml_Schema_SchemaInfo* schemaInfo;  // 0x18
     ::pha::game::System_Xml_Schema_XmlSchema* schema;  // 0x20
 };

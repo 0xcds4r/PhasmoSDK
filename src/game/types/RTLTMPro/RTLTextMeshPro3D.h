@@ -30,13 +30,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct RTLTMPro_FastStringBuilder;
-struct System_String;
 
 struct alignas(8) RTLTMPro_RTLTextMeshPro3D : ::pha::game::TMPro_TextMeshPro {
     bool preserveNumbers;  // 0x780
     bool farsi;  // 0x781
     uint8_t _pad_0x782[0x6];
-    ::pha::game::System_String* originalText;  // 0x788
+    ::pha::il2cpp::Il2CppString* originalText;  // 0x788
     bool fixTags;  // 0x790
     bool forceFix;  // 0x791
     uint8_t _pad_0x792[0x6];

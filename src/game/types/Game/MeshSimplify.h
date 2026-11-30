@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_MeshSimplify_;
-struct System_String;
 struct UltimateGameTools_MeshSimplifier_RelevanceSphere;
 struct UltimateGameTools_MeshSimplifier_Simplifier;
 struct UnityEngine_Mesh;
@@ -39,7 +38,7 @@ struct MeshSimplify : ::pha::unity::MonoBehaviour {
     bool m_bEnablePrefabUsage;  // 0x30
     uint8_t _pad_0x31[0x3];
     float m_fVertexAmount;  // 0x34
-    ::pha::game::System_String* m_strAssetPath;  // 0x38
+    ::pha::il2cpp::Il2CppString* m_strAssetPath;  // 0x38
     ::pha::game::MeshSimplify* m_meshSimplifyRoot;  // 0x40
     ::pha::game::System_Collections_Generic_List_MeshSimplify_* m_listDependentChildren;  // 0x48
     bool m_bExpandRelevanceSpheres;  // 0x50

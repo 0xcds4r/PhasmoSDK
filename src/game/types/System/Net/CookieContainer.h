@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Hashtable;
-struct System_String;
 
 struct alignas(8) System_Net_CookieContainer : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Hashtable* m_domainTable;  // 0x10
@@ -36,7 +35,7 @@ struct alignas(8) System_Net_CookieContainer : ::pha::il2cpp::Il2CppObject {
     int32_t m_maxCookies;  // 0x1c
     int32_t m_maxCookiesPerDomain;  // 0x20
     int32_t m_count;  // 0x24
-    ::pha::game::System_String* m_fqdnMyDomain;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_fqdnMyDomain;  // 0x28
 };
 
 static_assert(sizeof(System_Net_CookieContainer) == 0x30, "sizeof(System_Net_CookieContainer)");

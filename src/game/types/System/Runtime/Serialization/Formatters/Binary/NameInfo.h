@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Serialization_Formatters_Binary_NameInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* NIFullName;  // 0x10
+    ::pha::il2cpp::Il2CppString* NIFullName;  // 0x10
     int64_t NIobjectId;  // 0x18
     int64_t NIassemId;  // 0x20
     int32_t NIprimitiveTypeEnum;  // 0x28

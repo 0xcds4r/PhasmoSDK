@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Text_StringBuilder;
 struct System_Uri;
 struct System_Xml_IValidationEventHandling;
@@ -54,7 +53,7 @@ struct alignas(8) System_Xml_Schema_BaseValidator : ::pha::il2cpp::Il2CppObject 
     ::pha::game::System_Xml_XmlQualifiedName* elementName;  // 0x58
     ::pha::game::System_Xml_Schema_ValidationState* context;  // 0x60
     ::pha::game::System_Text_StringBuilder* textValue;  // 0x68
-    ::pha::game::System_String* textString;  // 0x70
+    ::pha::il2cpp::Il2CppString* textString;  // 0x70
     bool hasSibling;  // 0x78
     bool checkDatatype;  // 0x79
     uint8_t _tail_0x7a[0x6];

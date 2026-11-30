@@ -33,13 +33,12 @@ using il2cpp::Il2CppString;
 struct DG_Tweening_Core_DOGetter_T1_;
 struct DG_Tweening_Core_DOSetter_T1_;
 struct DG_Tweening_Plugins_Core_ABSTweenPlugin_T1__T2__TPlugOptions_;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) DG_Tweening_Core_TweenerCore_string__string__StringOptions_ : ::pha::game::DG_Tweening_Tweener {
-    ::pha::game::System_String* startValue;  // 0x128
-    ::pha::game::System_String* endValue;  // 0x130
-    ::pha::game::System_String* changeValue;  // 0x138
+    ::pha::il2cpp::Il2CppString* startValue;  // 0x128
+    ::pha::il2cpp::Il2CppString* endValue;  // 0x130
+    ::pha::il2cpp::Il2CppString* changeValue;  // 0x138
     ::pha::game::DG_Tweening_Plugins_Options_StringOptions plugOptions;  // 0x140
     ::pha::game::DG_Tweening_Core_DOGetter_T1_* getter;  // 0x158
     ::pha::game::DG_Tweening_Core_DOSetter_T1_* setter;  // 0x160

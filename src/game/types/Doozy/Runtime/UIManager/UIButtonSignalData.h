@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Doozy_Runtime_UIManager_Components_UIButton;
-struct System_String;
 
 struct alignas(8) Doozy_Runtime_UIManager_UIButtonSignalData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _buttonCategory_k__BackingField;  // 0x10
-    ::pha::game::System_String* _buttonName_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _buttonCategory_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _buttonName_k__BackingField;  // 0x18
     int32_t _trigger_k__BackingField;  // 0x20
     int32_t _playerIndex_k__BackingField;  // 0x24
     ::pha::game::Doozy_Runtime_UIManager_Components_UIButton* _button_k__BackingField;  // 0x28

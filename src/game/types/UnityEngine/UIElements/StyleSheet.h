@@ -31,7 +31,6 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__StyleComplexSelector_;
 struct System_Collections_Generic_List_StyleSheet_;
-struct System_String;
 struct UnityEngine_UIElements_StyleComplexSelector;
 struct UnityEngine_UIElements_StyleRule;
 struct UnityEngine_UIElements_StyleSheet_ImportStruct;
@@ -47,7 +46,7 @@ struct alignas(8) UnityEngine_UIElements_StyleSheet : ::pha::game::UnityEngine_S
     Il2CppArray<float>* floats;  // 0x30
     Il2CppArray<::pha::game::UnityEngine_UIElements_StyleSheets_Dimension*>* dimensions;  // 0x38
     Il2CppArray<::pha::unity::Color*>* colors;  // 0x40
-    Il2CppArray<::pha::game::System_String*>* strings;  // 0x48
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* strings;  // 0x48
     Il2CppArray<::pha::unity::Object*>* assets;  // 0x50
     Il2CppArray<::pha::game::UnityEngine_UIElements_StyleSheet_ImportStruct*>* imports;  // 0x58
     ::pha::game::System_Collections_Generic_List_StyleSheet_* m_FlattenedImportedStyleSheets;  // 0x60

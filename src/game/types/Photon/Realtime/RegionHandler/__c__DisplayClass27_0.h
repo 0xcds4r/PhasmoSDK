@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Photon_Realtime_RegionHandler___c__DisplayClass27_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* prevBestRegionCode;  // 0x10
+    ::pha::il2cpp::Il2CppString* prevBestRegionCode;  // 0x10
 };
 
 static_assert(sizeof(Photon_Realtime_RegionHandler___c__DisplayClass27_0) == 0x18, "sizeof(Photon_Realtime_RegionHandler___c__DisplayClass27_0)");

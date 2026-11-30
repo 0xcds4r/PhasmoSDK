@@ -28,12 +28,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_ISet_string_;
-struct System_String;
 struct Unity_Services_CloudSave_Internal_CustomDataService;
 
 struct alignas(8) Unity_Services_CloudSave_Internal_CustomDataService___c__DisplayClass6_0 : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Unity_Services_CloudSave_Internal_CustomDataService* __4__this;  // 0x10
-    ::pha::game::System_String* customID;  // 0x18
+    ::pha::il2cpp::Il2CppString* customID;  // 0x18
     ::pha::game::System_Collections_Generic_ISet_string_* keys;  // 0x20
 };
 

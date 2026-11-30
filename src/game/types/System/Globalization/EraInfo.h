@@ -27,8 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Globalization_EraInfo : ::pha::il2cpp::Il2CppObject {
     int32_t era;  // 0x10
     uint8_t _pad_0x14[0x4];
@@ -37,9 +35,9 @@ struct alignas(8) System_Globalization_EraInfo : ::pha::il2cpp::Il2CppObject {
     int32_t minEraYear;  // 0x24
     int32_t maxEraYear;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_String* eraName;  // 0x30
-    ::pha::game::System_String* abbrevEraName;  // 0x38
-    ::pha::game::System_String* englishEraName;  // 0x40
+    ::pha::il2cpp::Il2CppString* eraName;  // 0x30
+    ::pha::il2cpp::Il2CppString* abbrevEraName;  // 0x38
+    ::pha::il2cpp::Il2CppString* englishEraName;  // 0x40
 };
 
 static_assert(sizeof(System_Globalization_EraInfo) == 0x48, "sizeof(System_Globalization_EraInfo)");

@@ -32,7 +32,6 @@ struct System_Action_SubscriptionState_;
 struct System_Action_TaskCompletionSource_bool__;
 struct System_Action_byte___;
 struct System_Action_string_;
-struct System_String;
 struct Unity_Services_Wire_Internal_IChannelTokenProvider;
 
 struct alignas(8) Unity_Services_Wire_Internal_Subscription : ::pha::il2cpp::Il2CppObject {
@@ -44,9 +43,9 @@ struct alignas(8) Unity_Services_Wire_Internal_Subscription : ::pha::il2cpp::Il2
     ::pha::game::System_Action_TaskCompletionSource_bool__* SubscribeReceived;  // 0x38
     ::pha::game::System_Action_string_* ErrorReceived;  // 0x40
     ::pha::game::System_Action* DisposeReceived;  // 0x48
-    ::pha::game::System_String* Channel;  // 0x50
+    ::pha::il2cpp::Il2CppString* Channel;  // 0x50
     uint64_t Offset;  // 0x58
-    ::pha::game::System_String* Epoch;  // 0x60
+    ::pha::il2cpp::Il2CppString* Epoch;  // 0x60
     int32_t m_State;  // 0x68
     uint8_t _pad_0x6c[0x4];
     ::pha::game::Unity_Services_Wire_Internal_IChannelTokenProvider* m_TokenProvider;  // 0x70

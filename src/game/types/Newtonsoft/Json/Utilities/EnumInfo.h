@@ -27,14 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Newtonsoft_Json_Utilities_EnumInfo : ::pha::il2cpp::Il2CppObject {
     bool IsFlags;  // 0x10
     uint8_t _pad_0x11[0x7];
     Il2CppArray<uint64_t>* Values;  // 0x18
-    Il2CppArray<::pha::game::System_String*>* Names;  // 0x20
-    Il2CppArray<::pha::game::System_String*>* ResolvedNames;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* Names;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* ResolvedNames;  // 0x28
 };
 
 static_assert(sizeof(Newtonsoft_Json_Utilities_EnumInfo) == 0x30, "sizeof(Newtonsoft_Json_Utilities_EnumInfo)");

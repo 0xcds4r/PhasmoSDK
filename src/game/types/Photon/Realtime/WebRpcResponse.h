@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__object_;
-struct System_String;
 
 struct alignas(8) Photon_Realtime_WebRpcResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Name_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x10
     int32_t _ResultCode_k__BackingField;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_String* _Message_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _Message_k__BackingField;  // 0x20
     ::pha::game::System_Collections_Generic_Dictionary_string__object_* _Parameters_k__BackingField;  // 0x28
 };
 

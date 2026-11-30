@@ -29,12 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Runtime_Remoting_Metadata_SoapAttribute : ::pha::game::System_Attribute {
     bool _useAttribute;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_String* ProtXmlNamespace;  // 0x18
+    ::pha::il2cpp::Il2CppString* ProtXmlNamespace;  // 0x18
     Il2CppObject* ReflectInfo;  // 0x20
 };
 

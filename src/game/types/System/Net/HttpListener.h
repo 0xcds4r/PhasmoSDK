@@ -36,7 +36,6 @@ struct System_Net_HttpListenerPrefixCollection;
 struct System_Net_ServiceNameStore;
 struct System_Security_Authentication_ExtendedProtection_ExtendedProtectionPolicy;
 struct System_Security_Cryptography_X509Certificates_X509Certificate;
-struct System_String;
 
 struct alignas(8) System_Net_HttpListener : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Mono_Security_Interface_MonoTlsProvider* tlsProvider;  // 0x10
@@ -46,7 +45,7 @@ struct alignas(8) System_Net_HttpListener : ::pha::il2cpp::Il2CppObject {
     uint8_t _pad_0x2c[0x4];
     ::pha::game::System_Net_HttpListenerPrefixCollection* prefixes;  // 0x30
     ::pha::game::System_Net_AuthenticationSchemeSelector* auth_selector;  // 0x38
-    ::pha::game::System_String* realm;  // 0x40
+    ::pha::il2cpp::Il2CppString* realm;  // 0x40
     bool ignore_write_exceptions;  // 0x48
     bool listening;  // 0x49
     bool disposed;  // 0x4a

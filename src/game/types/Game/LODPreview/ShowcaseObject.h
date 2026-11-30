@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct AutomaticLOD;
-struct System_String;
 
 struct LODPreview_ShowcaseObject : ::pha::il2cpp::Il2CppObject {
     ::pha::game::AutomaticLOD* m_automaticLOD;  // 0x10
@@ -36,7 +35,7 @@ struct LODPreview_ShowcaseObject : ::pha::il2cpp::Il2CppObject {
     ::pha::unity::Vector3 m_angles;  // 0x24
     ::pha::unity::Vector3 m_rotationAxis;  // 0x30
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_String* m_description;  // 0x40
+    ::pha::il2cpp::Il2CppString* m_description;  // 0x40
 };
 
 static_assert(offsetof(LODPreview_ShowcaseObject, m_automaticLOD) == 0x10, "LODPreview_ShowcaseObject.m_automaticLOD");

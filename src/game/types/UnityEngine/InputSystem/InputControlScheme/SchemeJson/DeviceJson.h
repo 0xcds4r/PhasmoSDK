@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_InputSystem_InputControlScheme_SchemeJson_DeviceJson : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* devicePath;  // 0x10
+    ::pha::il2cpp::Il2CppString* devicePath;  // 0x10
     bool isOptional;  // 0x18
     bool isOR;  // 0x19
     uint8_t _tail_0x1a[0x6];

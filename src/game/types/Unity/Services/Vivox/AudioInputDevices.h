@@ -28,14 +28,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_ComponentModel_PropertyChangedEventHandler;
-struct System_String;
 struct Unity_Services_Vivox_AudioDevice;
 struct Unity_Services_Vivox_ReadWriteDictionary_string__IAudioDevice__AudioDevice_;
 struct Unity_Services_Vivox_VxClient;
 
 struct alignas(8) Unity_Services_Vivox_AudioInputDevices : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* DefaultSystemDevice;  // 0x10
-    ::pha::game::System_String* DefaultCommunicationDevice;  // 0x18
+    ::pha::il2cpp::Il2CppString* DefaultSystemDevice;  // 0x10
+    ::pha::il2cpp::Il2CppString* DefaultCommunicationDevice;  // 0x18
     ::pha::game::Unity_Services_Vivox_AudioDevice* _defaultSystemDevice;  // 0x20
     ::pha::game::Unity_Services_Vivox_AudioDevice* _defaultCommunicationDevice;  // 0x28
     ::pha::game::Unity_Services_Vivox_AudioDevice* _currentSystemDevice;  // 0x30

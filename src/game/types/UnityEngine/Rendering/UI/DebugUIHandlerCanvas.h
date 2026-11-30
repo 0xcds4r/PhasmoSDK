@@ -30,7 +30,6 @@ using il2cpp::Il2CppString;
 struct System_Collections_Generic_Dictionary_Type__Transform_;
 struct System_Collections_Generic_List_DebugUIHandlerPanel_;
 struct System_Collections_Generic_List_DebugUIPrefabBundle_;
-struct System_String;
 struct UnityEngine_Rendering_UI_DebugUIHandlerWidget;
 
 struct alignas(8) UnityEngine_Rendering_UI_DebugUIHandlerCanvas : ::pha::unity::MonoBehaviour {
@@ -43,7 +42,7 @@ struct alignas(8) UnityEngine_Rendering_UI_DebugUIHandlerCanvas : ::pha::unity::
     int32_t m_SelectedPanel;  // 0x48
     uint8_t _pad_0x4c[0x4];
     ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerWidget* m_SelectedWidget;  // 0x50
-    ::pha::game::System_String* m_CurrentQueryPath;  // 0x58
+    ::pha::il2cpp::Il2CppString* m_CurrentQueryPath;  // 0x58
 };
 
 static_assert(sizeof(UnityEngine_Rendering_UI_DebugUIHandlerCanvas) == 0x60, "sizeof(UnityEngine_Rendering_UI_DebugUIHandlerCanvas)");

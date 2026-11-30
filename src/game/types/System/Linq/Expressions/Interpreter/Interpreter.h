@@ -32,15 +32,13 @@ using il2cpp::Il2CppString;
 struct System_Collections_Generic_Dictionary_ParameterExpression__LocalVariable_;
 struct System_Linq_Expressions_Interpreter_DebugInfo;
 struct System_Linq_Expressions_Interpreter_RuntimeLabel;
-struct System_Object;
-struct System_String;
 
 struct alignas(8) System_Linq_Expressions_Interpreter_Interpreter : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Linq_Expressions_Interpreter_InstructionArray _instructions;  // 0x10
-    Il2CppArray<::pha::game::System_Object*>* _objects;  // 0x38
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _objects;  // 0x38
     Il2CppArray<::pha::game::System_Linq_Expressions_Interpreter_RuntimeLabel*>* _labels;  // 0x40
     Il2CppArray<::pha::game::System_Linq_Expressions_Interpreter_DebugInfo*>* _debugInfos;  // 0x48
-    ::pha::game::System_String* _Name_k__BackingField;  // 0x50
+    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x50
     int32_t _LocalCount_k__BackingField;  // 0x58
     uint8_t _pad_0x5c[0x4];
     ::pha::game::System_Collections_Generic_Dictionary_ParameterExpression__LocalVariable_* _ClosureVariables_k__BackingField;  // 0x60

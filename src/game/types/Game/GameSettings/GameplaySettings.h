@@ -27,15 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct GameSettings_GameplaySettings : ::pha::il2cpp::Il2CppObject {
     bool PlayerDied;  // 0x10
     uint8_t _pad_0x11[0x3];
     int32_t MissionStatus;  // 0x14
     int32_t CaseNo;  // 0x18
     int32_t SavedPhotosIndex;  // 0x1c
-    ::pha::game::System_String* LastBadges;  // 0x20
+    ::pha::il2cpp::Il2CppString* LastBadges;  // 0x20
     int32_t HoopCounter;  // 0x28
     int32_t highestLevel;  // 0x2c
     int32_t CharacterIndex;  // 0x30

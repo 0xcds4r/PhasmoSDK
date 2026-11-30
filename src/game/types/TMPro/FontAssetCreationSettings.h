@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct TMPro_FontAssetCreationSettings {
-    ::pha::game::System_String* sourceFontFileName;  // 0x0
-    ::pha::game::System_String* sourceFontFileGUID;  // 0x8
+    ::pha::il2cpp::Il2CppString* sourceFontFileName;  // 0x0
+    ::pha::il2cpp::Il2CppString* sourceFontFileGUID;  // 0x8
     int32_t pointSizeSamplingMode;  // 0x10
     int32_t pointSize;  // 0x14
     int32_t padding;  // 0x18
@@ -40,9 +38,9 @@ struct TMPro_FontAssetCreationSettings {
     int32_t atlasHeight;  // 0x24
     int32_t characterSetSelectionMode;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_String* characterSequence;  // 0x30
-    ::pha::game::System_String* referencedFontAssetGUID;  // 0x38
-    ::pha::game::System_String* referencedTextAssetGUID;  // 0x40
+    ::pha::il2cpp::Il2CppString* characterSequence;  // 0x30
+    ::pha::il2cpp::Il2CppString* referencedFontAssetGUID;  // 0x38
+    ::pha::il2cpp::Il2CppString* referencedTextAssetGUID;  // 0x40
     int32_t fontStyle;  // 0x48
     float fontStyleModifier;  // 0x4c
     int32_t renderMode;  // 0x50

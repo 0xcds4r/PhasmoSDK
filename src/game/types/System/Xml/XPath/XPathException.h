@@ -29,12 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_XPath_XPathException : ::pha::game::System_SystemException {
-    ::pha::game::System_String* res;  // 0x90
-    Il2CppArray<::pha::game::System_String*>* args;  // 0x98
-    ::pha::game::System_String* message;  // 0xa0
+    ::pha::il2cpp::Il2CppString* res;  // 0x90
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* args;  // 0x98
+    ::pha::il2cpp::Il2CppString* message;  // 0xa0
 };
 
 static_assert(sizeof(System_Xml_XPath_XPathException) == 0xa8, "sizeof(System_Xml_XPath_XPathException)");

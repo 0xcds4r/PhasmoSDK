@@ -29,13 +29,12 @@ using il2cpp::Il2CppString;
 
 struct System_Security_AccessControl_CryptoKeySecurity;
 struct System_Security_SecureString;
-struct System_String;
 
 struct alignas(8) System_Security_Cryptography_CspParameters : ::pha::il2cpp::Il2CppObject {
     int32_t ProviderType;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* ProviderName;  // 0x18
-    ::pha::game::System_String* KeyContainerName;  // 0x20
+    ::pha::il2cpp::Il2CppString* ProviderName;  // 0x18
+    ::pha::il2cpp::Il2CppString* KeyContainerName;  // 0x20
     int32_t KeyNumber;  // 0x28
     int32_t m_flags;  // 0x2c
     ::pha::game::System_Security_AccessControl_CryptoKeySecurity* m_cryptoKeySecurity;  // 0x30

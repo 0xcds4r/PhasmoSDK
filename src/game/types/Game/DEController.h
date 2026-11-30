@@ -30,7 +30,6 @@ using il2cpp::Il2CppString;
 struct System_Collections_Generic_List_Action_;
 struct System_Collections_Generic_List_GUIContent_;
 struct System_Collections_Generic_List_bool_;
-struct System_String;
 struct UnityEngine_WindZone;
 
 struct alignas(8) DEController : ::pha::unity::MonoBehaviour {
@@ -82,32 +81,32 @@ struct alignas(8) DEController : ::pha::unity::MonoBehaviour {
     float windDirection;  // 0xb4
     float windPulse;  // 0xb8
     float windTurbulence;  // 0xbc
-    ::pha::game::System_String* _WindStrength;  // 0xc0
-    ::pha::game::System_String* _WindFadeDistanceMode;  // 0xc8
-    ::pha::game::System_String* _WindFadeDistanceBias;  // 0xd0
-    ::pha::game::System_String* _WindDirection;  // 0xd8
-    ::pha::game::System_String* _WindPulse;  // 0xe0
-    ::pha::game::System_String* _WindTurbulence;  // 0xe8
-    ::pha::game::System_String* _RandomWind;  // 0xf0
-    ::pha::game::System_String* _BillboardWindEnabled;  // 0xf8
-    ::pha::game::System_String* _BillboardWindIntensity;  // 0x100
-    ::pha::game::System_String* _FabricWindEnabled;  // 0x108
-    ::pha::game::System_String* _FabricWindIntensity;  // 0x110
-    ::pha::game::System_String* _SnowEnabled;  // 0x118
-    ::pha::game::System_String* _SnowIntensityTopDown;  // 0x120
-    ::pha::game::System_String* _SnowIntensityBottomUp;  // 0x128
-    ::pha::game::System_String* _SnowTerrainEnabled;  // 0x130
-    ::pha::game::System_String* _SnowTerrainIntensity;  // 0x138
-    ::pha::game::System_String* _WetnessEnabled;  // 0x140
-    ::pha::game::System_String* _WetnessIntensity;  // 0x148
-    ::pha::game::System_String* _WetnessTerrainEnabled;  // 0x150
-    ::pha::game::System_String* _WetnessTerraiIntensity;  // 0x158
-    ::pha::game::System_String* _EmissionEnabled;  // 0x160
-    ::pha::game::System_String* _EmissionIntensity;  // 0x168
-    ::pha::game::System_String* _RainEnabled;  // 0x170
-    ::pha::game::System_String* _RainIntensity;  // 0x178
-    ::pha::game::System_String* _WindWaterEnabled;  // 0x180
-    ::pha::game::System_String* _WindWaterIntensity;  // 0x188
+    ::pha::il2cpp::Il2CppString* _WindStrength;  // 0xc0
+    ::pha::il2cpp::Il2CppString* _WindFadeDistanceMode;  // 0xc8
+    ::pha::il2cpp::Il2CppString* _WindFadeDistanceBias;  // 0xd0
+    ::pha::il2cpp::Il2CppString* _WindDirection;  // 0xd8
+    ::pha::il2cpp::Il2CppString* _WindPulse;  // 0xe0
+    ::pha::il2cpp::Il2CppString* _WindTurbulence;  // 0xe8
+    ::pha::il2cpp::Il2CppString* _RandomWind;  // 0xf0
+    ::pha::il2cpp::Il2CppString* _BillboardWindEnabled;  // 0xf8
+    ::pha::il2cpp::Il2CppString* _BillboardWindIntensity;  // 0x100
+    ::pha::il2cpp::Il2CppString* _FabricWindEnabled;  // 0x108
+    ::pha::il2cpp::Il2CppString* _FabricWindIntensity;  // 0x110
+    ::pha::il2cpp::Il2CppString* _SnowEnabled;  // 0x118
+    ::pha::il2cpp::Il2CppString* _SnowIntensityTopDown;  // 0x120
+    ::pha::il2cpp::Il2CppString* _SnowIntensityBottomUp;  // 0x128
+    ::pha::il2cpp::Il2CppString* _SnowTerrainEnabled;  // 0x130
+    ::pha::il2cpp::Il2CppString* _SnowTerrainIntensity;  // 0x138
+    ::pha::il2cpp::Il2CppString* _WetnessEnabled;  // 0x140
+    ::pha::il2cpp::Il2CppString* _WetnessIntensity;  // 0x148
+    ::pha::il2cpp::Il2CppString* _WetnessTerrainEnabled;  // 0x150
+    ::pha::il2cpp::Il2CppString* _WetnessTerraiIntensity;  // 0x158
+    ::pha::il2cpp::Il2CppString* _EmissionEnabled;  // 0x160
+    ::pha::il2cpp::Il2CppString* _EmissionIntensity;  // 0x168
+    ::pha::il2cpp::Il2CppString* _RainEnabled;  // 0x170
+    ::pha::il2cpp::Il2CppString* _RainIntensity;  // 0x178
+    ::pha::il2cpp::Il2CppString* _WindWaterEnabled;  // 0x180
+    ::pha::il2cpp::Il2CppString* _WindWaterIntensity;  // 0x188
 };
 
 static_assert(sizeof(DEController) == 0x190, "sizeof(DEController)");

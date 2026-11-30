@@ -30,14 +30,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) UnityEngine_InputSystem_Layouts_InputControlLayoutAttribute : ::pha::game::System_Attribute {
     ::pha::game::System_Type* _stateType_k__BackingField;  // 0x10
-    ::pha::game::System_String* _stateFormat_k__BackingField;  // 0x18
-    Il2CppArray<::pha::game::System_String*>* _commonUsages_k__BackingField;  // 0x20
-    ::pha::game::System_String* _variants_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _stateFormat_k__BackingField;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _commonUsages_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _variants_k__BackingField;  // 0x28
     bool _isNoisy_k__BackingField;  // 0x30
     uint8_t _pad_0x31[0x7];
     ::pha::game::System_Nullable_bool_ canRunInBackgroundInternal;  // 0x38
@@ -45,8 +44,8 @@ struct alignas(8) UnityEngine_InputSystem_Layouts_InputControlLayoutAttribute : 
     ::pha::game::System_Nullable_bool_ updateBeforeRenderInternal;  // 0x40
     bool _isGenericTypeOfDevice_k__BackingField;  // 0x42
     uint8_t _pad_0x43[0x5];
-    ::pha::game::System_String* _displayName_k__BackingField;  // 0x48
-    ::pha::game::System_String* _description_k__BackingField;  // 0x50
+    ::pha::il2cpp::Il2CppString* _displayName_k__BackingField;  // 0x48
+    ::pha::il2cpp::Il2CppString* _description_k__BackingField;  // 0x50
     bool _hideInUI_k__BackingField;  // 0x58
     uint8_t _tail_0x59[0x7];
 };

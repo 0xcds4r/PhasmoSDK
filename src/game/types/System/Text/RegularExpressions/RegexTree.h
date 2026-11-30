@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Hashtable;
-struct System_String;
 struct System_Text_RegularExpressions_RegexNode;
 
 struct alignas(8) System_Text_RegularExpressions_RegexTree : ::pha::il2cpp::Il2CppObject {
@@ -38,7 +37,7 @@ struct alignas(8) System_Text_RegularExpressions_RegexTree : ::pha::il2cpp::Il2C
     int32_t CapTop;  // 0x28
     uint8_t _pad_0x2c[0x4];
     ::pha::game::System_Collections_Hashtable* CapNames;  // 0x30
-    Il2CppArray<::pha::game::System_String*>* CapsList;  // 0x38
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* CapsList;  // 0x38
     int32_t Options;  // 0x40
     uint8_t _tail_0x44[0x4];
 };

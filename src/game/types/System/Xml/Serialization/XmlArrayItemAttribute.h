@@ -29,15 +29,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Xml_Serialization_XmlArrayItemAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* dataType;  // 0x10
-    ::pha::game::System_String* elementName;  // 0x18
+    ::pha::il2cpp::Il2CppString* dataType;  // 0x10
+    ::pha::il2cpp::Il2CppString* elementName;  // 0x18
     int32_t form;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_String* ns;  // 0x28
+    ::pha::il2cpp::Il2CppString* ns;  // 0x28
     bool isNullable;  // 0x30
     bool isNullableSpecified;  // 0x31
     uint8_t _pad_0x32[0x2];

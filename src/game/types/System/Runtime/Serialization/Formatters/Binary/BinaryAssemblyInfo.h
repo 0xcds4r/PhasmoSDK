@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Reflection_Assembly;
-struct System_String;
 
 struct alignas(8) System_Runtime_Serialization_Formatters_Binary_BinaryAssemblyInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* assemblyString;  // 0x10
+    ::pha::il2cpp::Il2CppString* assemblyString;  // 0x10
     ::pha::game::System_Reflection_Assembly* assembly;  // 0x18
 };
 

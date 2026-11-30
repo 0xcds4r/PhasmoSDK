@@ -29,23 +29,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings : ::pha::game::UnityEngine_Rendering_RenderPipelineGlobalSettings {
     int32_t k_AssetVersion;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    Il2CppArray<::pha::game::System_String*>* m_RenderingLayerNames;  // 0x20
-    Il2CppArray<::pha::game::System_String*>* m_PrefixedRenderingLayerNames;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_RenderingLayerNames;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_PrefixedRenderingLayerNames;  // 0x28
     uint32_t m_ValidRenderingLayers;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_String* lightLayerName0;  // 0x38
-    ::pha::game::System_String* lightLayerName1;  // 0x40
-    ::pha::game::System_String* lightLayerName2;  // 0x48
-    ::pha::game::System_String* lightLayerName3;  // 0x50
-    ::pha::game::System_String* lightLayerName4;  // 0x58
-    ::pha::game::System_String* lightLayerName5;  // 0x60
-    ::pha::game::System_String* lightLayerName6;  // 0x68
-    ::pha::game::System_String* lightLayerName7;  // 0x70
+    ::pha::il2cpp::Il2CppString* lightLayerName0;  // 0x38
+    ::pha::il2cpp::Il2CppString* lightLayerName1;  // 0x40
+    ::pha::il2cpp::Il2CppString* lightLayerName2;  // 0x48
+    ::pha::il2cpp::Il2CppString* lightLayerName3;  // 0x50
+    ::pha::il2cpp::Il2CppString* lightLayerName4;  // 0x58
+    ::pha::il2cpp::Il2CppString* lightLayerName5;  // 0x60
+    ::pha::il2cpp::Il2CppString* lightLayerName6;  // 0x68
+    ::pha::il2cpp::Il2CppString* lightLayerName7;  // 0x70
     bool m_StripDebugVariants;  // 0x78
     bool m_StripUnusedPostProcessingVariants;  // 0x79
     bool m_StripUnusedVariants;  // 0x7a

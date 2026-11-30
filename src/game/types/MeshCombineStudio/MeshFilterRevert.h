@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) MeshCombineStudio_MeshFilterRevert : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_String* guid;  // 0x20
-    ::pha::game::System_String* meshName;  // 0x28
+    ::pha::il2cpp::Il2CppString* guid;  // 0x20
+    ::pha::il2cpp::Il2CppString* meshName;  // 0x28
 };
 
 static_assert(sizeof(MeshCombineStudio_MeshFilterRevert) == 0x30, "sizeof(MeshCombineStudio_MeshFilterRevert)");

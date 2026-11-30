@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) System_Linq_Lookup_Grouping_TKey__TElement_ : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* key;  // 0x10
     int32_t hashCode;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    Il2CppArray<::pha::game::System_Object*>* elements;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* elements;  // 0x20
     int32_t count;  // 0x28
     uint8_t _pad_0x2c[0x4];
     ::pha::game::System_Linq_Lookup_Grouping_TKey__TElement_* hashNext;  // 0x30

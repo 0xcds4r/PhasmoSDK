@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_HashSet_ModyAction_;
-struct System_String;
 
 struct alignas(8) Doozy_Runtime_Mody_ModyModule : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_String* ModuleName;  // 0x20
+    ::pha::il2cpp::Il2CppString* ModuleName;  // 0x20
     ::pha::game::System_Collections_Generic_HashSet_ModyAction_* m_ModuleActions;  // 0x28
     int32_t ModuleCurrentState;  // 0x30
     bool _initialized_k__BackingField;  // 0x34

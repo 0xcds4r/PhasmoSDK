@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct Recognissimo_Components_MicrophoneSpeechSource_RecordingSettings {
-    ::pha::game::System_String* deviceName;  // 0x0
+    ::pha::il2cpp::Il2CppString* deviceName;  // 0x0
     float timeSensitivity;  // 0x8
     uint8_t _tail_0xc[0x4];
 };

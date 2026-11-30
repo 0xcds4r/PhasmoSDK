@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_UIElements_Experimental_PointerMoveLinkTagEvent : ::pha::game::UnityEngine_UIElements_PointerEventBase_PointerMoveLinkTagEvent_ {
-    ::pha::game::System_String* _linkID_k__BackingField;  // 0x110
-    ::pha::game::System_String* _linkText_k__BackingField;  // 0x118
+    ::pha::il2cpp::Il2CppString* _linkID_k__BackingField;  // 0x110
+    ::pha::il2cpp::Il2CppString* _linkText_k__BackingField;  // 0x118
 };
 
 static_assert(sizeof(UnityEngine_UIElements_Experimental_PointerMoveLinkTagEvent) == 0x120, "sizeof(UnityEngine_UIElements_Experimental_PointerMoveLinkTagEvent)");

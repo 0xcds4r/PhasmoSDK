@@ -31,8 +31,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Globalization_TimeSpanParse_TimeSpanRawInfo : ::pha::il2cpp::Il2CppObject {
     uint8_t _lastSeenTTT;  // 0x10
     uint8_t _pad_0x11[0x3];
@@ -44,8 +42,8 @@ struct alignas(8) System_Globalization_TimeSpanParse_TimeSpanRawInfo : ::pha::il
     bool _posLocInit;  // 0x70
     bool _negLocInit;  // 0x71
     uint8_t _pad_0x72[0x6];
-    ::pha::game::System_String* _fullPosPattern;  // 0x78
-    ::pha::game::System_String* _fullNegPattern;  // 0x80
+    ::pha::il2cpp::Il2CppString* _fullPosPattern;  // 0x78
+    ::pha::il2cpp::Il2CppString* _fullNegPattern;  // 0x80
     ::pha::game::System_Globalization_TimeSpanParse_TimeSpanToken _numbers0;  // 0x88
     ::pha::game::System_Globalization_TimeSpanParse_TimeSpanToken _numbers1;  // 0xa8
     ::pha::game::System_Globalization_TimeSpanParse_TimeSpanToken _numbers2;  // 0xc8

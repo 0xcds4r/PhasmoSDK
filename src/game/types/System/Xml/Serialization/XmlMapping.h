@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_ArrayList;
-struct System_String;
 struct System_Xml_Serialization_ObjectMap;
 struct System_Xml_Serialization_SerializationSource;
 
@@ -38,9 +37,9 @@ struct alignas(8) System_Xml_Serialization_XmlMapping : ::pha::il2cpp::Il2CppObj
     int32_t format;  // 0x20
     uint8_t _pad_0x24[0x4];
     ::pha::game::System_Xml_Serialization_SerializationSource* source;  // 0x28
-    ::pha::game::System_String* _elementName;  // 0x30
-    ::pha::game::System_String* _namespace;  // 0x38
-    ::pha::game::System_String* key;  // 0x40
+    ::pha::il2cpp::Il2CppString* _elementName;  // 0x30
+    ::pha::il2cpp::Il2CppString* _namespace;  // 0x38
+    ::pha::il2cpp::Il2CppString* key;  // 0x40
 };
 
 static_assert(sizeof(System_Xml_Serialization_XmlMapping) == 0x48, "sizeof(System_Xml_Serialization_XmlMapping)");

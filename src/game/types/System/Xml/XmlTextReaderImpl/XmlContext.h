@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_XmlTextReaderImpl_XmlContext : ::pha::il2cpp::Il2CppObject {
     int32_t xmlSpace;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* xmlLang;  // 0x18
-    ::pha::game::System_String* defaultNamespace;  // 0x20
+    ::pha::il2cpp::Il2CppString* xmlLang;  // 0x18
+    ::pha::il2cpp::Il2CppString* defaultNamespace;  // 0x20
     ::pha::game::System_Xml_XmlTextReaderImpl_XmlContext* previousContext;  // 0x28
 };
 

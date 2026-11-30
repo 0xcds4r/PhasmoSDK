@@ -30,7 +30,6 @@ using il2cpp::Il2CppString;
 struct System_Net_Security_LocalCertificateSelectionCallback;
 struct System_Net_Security_RemoteCertificateValidationCallback;
 struct System_Security_Cryptography_X509Certificates_X509CertificateCollection;
-struct System_String;
 
 struct alignas(8) UnityWebSocketSharp_Net_ClientSslConfiguration : ::pha::il2cpp::Il2CppObject {
     bool _checkCertRevocation;  // 0x10
@@ -40,7 +39,7 @@ struct alignas(8) UnityWebSocketSharp_Net_ClientSslConfiguration : ::pha::il2cpp
     int32_t _enabledSslProtocols;  // 0x28
     uint8_t _pad_0x2c[0x4];
     ::pha::game::System_Net_Security_RemoteCertificateValidationCallback* _serverCertValidationCallback;  // 0x30
-    ::pha::game::System_String* _targetHost;  // 0x38
+    ::pha::il2cpp::Il2CppString* _targetHost;  // 0x38
 };
 
 static_assert(sizeof(UnityWebSocketSharp_Net_ClientSslConfiguration) == 0x40, "sizeof(UnityWebSocketSharp_Net_ClientSslConfiguration)");

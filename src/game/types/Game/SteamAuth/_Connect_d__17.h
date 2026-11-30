@@ -31,13 +31,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct SteamAuth;
-struct System_String;
 
 struct alignas(8) SteamAuth__Connect_d__17 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder_IStoreAuth_ConnectResult_ __t__builder;  // 0x18
-    ::pha::game::System_String* region;  // 0x30
+    ::pha::il2cpp::Il2CppString* region;  // 0x30
     ::pha::game::SteamAuth* __4__this;  // 0x38
     ::pha::game::System_Runtime_CompilerServices_YieldAwaitable_YieldAwaiter __u__1;  // 0x40
     uint8_t _tail_0x41[0x7];

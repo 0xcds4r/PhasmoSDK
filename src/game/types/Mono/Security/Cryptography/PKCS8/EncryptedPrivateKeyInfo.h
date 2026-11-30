@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Mono_Security_Cryptography_PKCS8_EncryptedPrivateKeyInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _algorithm;  // 0x10
+    ::pha::il2cpp::Il2CppString* _algorithm;  // 0x10
     Il2CppArray<uint8_t>* _salt;  // 0x18
     int32_t _iterations;  // 0x20
     uint8_t _pad_0x24[0x4];

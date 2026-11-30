@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Schema_DatatypeImplementation;
 
 struct alignas(8) System_Xml_Schema_DatatypeImplementation_SchemaDatatypeMap : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
     ::pha::game::System_Xml_Schema_DatatypeImplementation* type;  // 0x18
     int32_t parentIndex;  // 0x20
     uint8_t _tail_0x24[0x4];

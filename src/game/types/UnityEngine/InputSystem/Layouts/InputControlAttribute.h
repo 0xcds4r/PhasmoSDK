@@ -29,26 +29,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_InputSystem_Layouts_InputControlAttribute : ::pha::game::UnityEngine_PropertyAttribute {
-    ::pha::game::System_String* _layout_k__BackingField;  // 0x10
-    ::pha::game::System_String* _variants_k__BackingField;  // 0x18
-    ::pha::game::System_String* _name_k__BackingField;  // 0x20
-    ::pha::game::System_String* _format_k__BackingField;  // 0x28
-    ::pha::game::System_String* _usage_k__BackingField;  // 0x30
-    Il2CppArray<::pha::game::System_String*>* _usages_k__BackingField;  // 0x38
-    ::pha::game::System_String* _parameters_k__BackingField;  // 0x40
-    ::pha::game::System_String* _processors_k__BackingField;  // 0x48
-    ::pha::game::System_String* _alias_k__BackingField;  // 0x50
-    Il2CppArray<::pha::game::System_String*>* _aliases_k__BackingField;  // 0x58
-    ::pha::game::System_String* _useStateFrom_k__BackingField;  // 0x60
+    ::pha::il2cpp::Il2CppString* _layout_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _variants_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _name_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _format_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _usage_k__BackingField;  // 0x30
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _usages_k__BackingField;  // 0x38
+    ::pha::il2cpp::Il2CppString* _parameters_k__BackingField;  // 0x40
+    ::pha::il2cpp::Il2CppString* _processors_k__BackingField;  // 0x48
+    ::pha::il2cpp::Il2CppString* _alias_k__BackingField;  // 0x50
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _aliases_k__BackingField;  // 0x58
+    ::pha::il2cpp::Il2CppString* _useStateFrom_k__BackingField;  // 0x60
     uint32_t _bit_k__BackingField;  // 0x68
     uint32_t _offset_k__BackingField;  // 0x6c
     uint32_t _sizeInBits_k__BackingField;  // 0x70
     int32_t _arraySize_k__BackingField;  // 0x74
-    ::pha::game::System_String* _displayName_k__BackingField;  // 0x78
-    ::pha::game::System_String* _shortDisplayName_k__BackingField;  // 0x80
+    ::pha::il2cpp::Il2CppString* _displayName_k__BackingField;  // 0x78
+    ::pha::il2cpp::Il2CppString* _shortDisplayName_k__BackingField;  // 0x80
     bool _noisy_k__BackingField;  // 0x88
     bool _synthetic_k__BackingField;  // 0x89
     bool _dontReset_k__BackingField;  // 0x8a

@@ -33,19 +33,18 @@ struct System_Action_ConfigResponse_;
 struct System_Collections_Generic_Dictionary_string__RuntimeConfig_;
 struct System_Collections_Generic_List_Func_Dictionary_string__string___string__bool__;
 struct System_Collections_Generic_List_Func_RequestHeaderTuple__;
-struct System_String;
 struct Unity_Services_RemoteConfig_RuntimeConfig;
 struct Unity_Services_RemoteConfig_UnityAttributes;
 
 struct alignas(8) Unity_Services_RemoteConfig_ConfigManagerImpl : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Unity_Services_RemoteConfig_RuntimeConfig* _appConfig;  // 0x10
     ::pha::game::System_Collections_Generic_Dictionary_string__RuntimeConfig_* configs;  // 0x18
-    ::pha::game::System_String* _playerIdentityToken;  // 0x20
+    ::pha::il2cpp::Il2CppString* _playerIdentityToken;  // 0x20
     ::pha::game::Unity_Services_RemoteConfig_RemoteConfigRequest _remoteConfigRequest;  // 0x28
     ::pha::game::Unity_Services_RemoteConfig_UnityAttributes* _unityAttributes;  // 0xa0
     ::pha::game::System_Collections_Generic_List_Func_RequestHeaderTuple__* requestHeaderProviders;  // 0xa8
     ::pha::game::System_Collections_Generic_List_Func_Dictionary_string__string___string__bool__* rawResponseValidators;  // 0xb0
-    ::pha::game::System_String* cacheFile;  // 0xb8
+    ::pha::il2cpp::Il2CppString* cacheFile;  // 0xb8
     ::pha::game::System_Action_ConfigResponse_* FetchCompleted;  // 0xc0
 };
 

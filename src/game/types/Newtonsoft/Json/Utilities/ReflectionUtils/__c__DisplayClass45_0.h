@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) Newtonsoft_Json_Utilities_ReflectionUtils___c__DisplayClass45_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* method;  // 0x10
+    ::pha::il2cpp::Il2CppString* method;  // 0x10
     ::pha::game::System_Type* methodDeclaringType;  // 0x18
 };
 

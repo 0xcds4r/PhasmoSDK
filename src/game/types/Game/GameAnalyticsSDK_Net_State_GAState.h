@@ -31,29 +31,28 @@ struct GameAnalyticsSDK_Net_Utilities_JSONNode;
 struct System_Collections_Generic_Dictionary_string__int_;
 struct System_Collections_Generic_IDictionary_string__object_;
 struct System_Collections_Generic_List_IRemoteConfigsListener_;
-struct System_String;
 
 struct alignas(8) GameAnalyticsSDK_Net_State_GAState : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _userId;  // 0x10
-    ::pha::game::System_String* _identifier;  // 0x18
+    ::pha::il2cpp::Il2CppString* _userId;  // 0x10
+    ::pha::il2cpp::Il2CppString* _identifier;  // 0x18
     bool _initialized;  // 0x20
     uint8_t _pad_0x21[0x7];
     int64_t _sessionStart;  // 0x28
     int32_t _sessionNum;  // 0x30
     int32_t _transactionNum;  // 0x34
-    ::pha::game::System_String* _sessionId;  // 0x38
-    ::pha::game::System_String* _currentCustomDimension01;  // 0x40
-    ::pha::game::System_String* _currentCustomDimension02;  // 0x48
-    ::pha::game::System_String* _currentCustomDimension03;  // 0x50
+    ::pha::il2cpp::Il2CppString* _sessionId;  // 0x38
+    ::pha::il2cpp::Il2CppString* _currentCustomDimension01;  // 0x40
+    ::pha::il2cpp::Il2CppString* _currentCustomDimension02;  // 0x48
+    ::pha::il2cpp::Il2CppString* _currentCustomDimension03;  // 0x50
     ::pha::game::System_Collections_Generic_IDictionary_string__object_* _currentGlobalCustomEventFields;  // 0x58
-    ::pha::game::System_String* _gameKey;  // 0x60
-    ::pha::game::System_String* _gameSecret;  // 0x68
-    Il2CppArray<::pha::game::System_String*>* _availableCustomDimensions01;  // 0x70
-    Il2CppArray<::pha::game::System_String*>* _availableCustomDimensions02;  // 0x78
-    Il2CppArray<::pha::game::System_String*>* _availableCustomDimensions03;  // 0x80
-    Il2CppArray<::pha::game::System_String*>* _availableResourceCurrencies;  // 0x88
-    Il2CppArray<::pha::game::System_String*>* _availableResourceItemTypes;  // 0x90
-    ::pha::game::System_String* _build;  // 0x98
+    ::pha::il2cpp::Il2CppString* _gameKey;  // 0x60
+    ::pha::il2cpp::Il2CppString* _gameSecret;  // 0x68
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _availableCustomDimensions01;  // 0x70
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _availableCustomDimensions02;  // 0x78
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _availableCustomDimensions03;  // 0x80
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _availableResourceCurrencies;  // 0x88
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _availableResourceItemTypes;  // 0x90
+    ::pha::il2cpp::Il2CppString* _build;  // 0x98
     bool _useManualSessionHandling;  // 0xa0
     bool _isEventSubmissionEnabled;  // 0xa1
     bool _Enabled_k__BackingField;  // 0xa2
@@ -62,10 +61,10 @@ struct alignas(8) GameAnalyticsSDK_Net_State_GAState : ::pha::il2cpp::Il2CppObje
     bool _InitAuthorized_k__BackingField;  // 0xb0
     uint8_t _pad_0xb1[0x7];
     int64_t _ClientServerTimeOffset_k__BackingField;  // 0xb8
-    ::pha::game::System_String* _ConfigsHash_k__BackingField;  // 0xc0
-    ::pha::game::System_String* _AbId_k__BackingField;  // 0xc8
-    ::pha::game::System_String* _AbVariantId_k__BackingField;  // 0xd0
-    ::pha::game::System_String* _defaultUserId;  // 0xd8
+    ::pha::il2cpp::Il2CppString* _ConfigsHash_k__BackingField;  // 0xc0
+    ::pha::il2cpp::Il2CppString* _AbId_k__BackingField;  // 0xc8
+    ::pha::il2cpp::Il2CppString* _AbVariantId_k__BackingField;  // 0xd0
+    ::pha::il2cpp::Il2CppString* _defaultUserId;  // 0xd8
     ::pha::game::System_Collections_Generic_Dictionary_string__int_* progressionTries;  // 0xe0
     ::pha::game::GameAnalyticsSDK_Net_Utilities_JSONNode* sdkConfigDefault;  // 0xe8
     ::pha::game::GameAnalyticsSDK_Net_Utilities_JSONNode* sdkConfig;  // 0xf0

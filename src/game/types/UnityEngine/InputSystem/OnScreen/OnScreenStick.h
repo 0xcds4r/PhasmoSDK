@@ -30,14 +30,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_RaycastResult_;
-struct System_String;
 struct UnityEngine_EventSystems_PointerEventData;
 struct UnityEngine_InputSystem_InputAction;
 
 struct alignas(8) UnityEngine_InputSystem_OnScreen_OnScreenStick : ::pha::game::UnityEngine_InputSystem_OnScreen_OnScreenControl {
     float m_MovementRange;  // 0x38
     float m_DynamicOriginRange;  // 0x3c
-    ::pha::game::System_String* m_ControlPath;  // 0x40
+    ::pha::il2cpp::Il2CppString* m_ControlPath;  // 0x40
     int32_t m_Behaviour;  // 0x48
     bool m_UseIsolatedInputActions;  // 0x4c
     uint8_t _pad_0x4d[0x3];

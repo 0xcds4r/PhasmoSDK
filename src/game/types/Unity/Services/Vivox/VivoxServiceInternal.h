@@ -33,7 +33,6 @@ struct System_Action_VivoxParticipant_;
 struct System_Action_bool_;
 struct System_Action_string_;
 struct System_Collections_Generic_Dictionary_string__List_VivoxParticipant__;
-struct System_String;
 struct Unity_Services_Authentication_Internal_IAccessToken;
 struct Unity_Services_Authentication_Internal_IEnvironmentId;
 struct Unity_Services_Authentication_Internal_IPlayerId;
@@ -67,10 +66,10 @@ struct alignas(8) Unity_Services_Vivox_VivoxServiceInternal : ::pha::il2cpp::Il2
     bool _IsTestMode_k__BackingField;  // 0xb8
     uint8_t _pad_0xb9[0x7];
     ::pha::game::Unity_Services_Vivox_Client* _Client_k__BackingField;  // 0xc0
-    ::pha::game::System_String* _Server_k__BackingField;  // 0xc8
-    ::pha::game::System_String* _Domain_k__BackingField;  // 0xd0
-    ::pha::game::System_String* _Issuer_k__BackingField;  // 0xd8
-    ::pha::game::System_String* _Key_k__BackingField;  // 0xe0
+    ::pha::il2cpp::Il2CppString* _Server_k__BackingField;  // 0xc8
+    ::pha::il2cpp::Il2CppString* _Domain_k__BackingField;  // 0xd0
+    ::pha::il2cpp::Il2CppString* _Issuer_k__BackingField;  // 0xd8
+    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0xe0
     bool _IsEnvironmentCustom_k__BackingField;  // 0xe8
     uint8_t _pad_0xe9[0x7];
     ::pha::game::Unity_Services_Authentication_Internal_IAccessToken* _AccessTokenComponent_k__BackingField;  // 0xf0
@@ -83,7 +82,7 @@ struct alignas(8) Unity_Services_Vivox_VivoxServiceInternal : ::pha::il2cpp::Il2
     uint8_t _pad_0x11a[0x6];
     ::pha::game::Unity_Services_Vivox_ILoginSession* m_LoginSession;  // 0x120
     ::pha::game::System_Collections_Generic_Dictionary_string__List_VivoxParticipant__* m_ActiveChannels;  // 0x128
-    ::pha::game::System_String* m_LastChannelJoinedUri;  // 0x130
+    ::pha::il2cpp::Il2CppString* m_LastChannelJoinedUri;  // 0x130
 };
 
 static_assert(sizeof(Unity_Services_Vivox_VivoxServiceInternal) == 0x138, "sizeof(Unity_Services_Vivox_VivoxServiceInternal)");

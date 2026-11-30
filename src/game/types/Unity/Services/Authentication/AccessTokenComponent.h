@@ -30,13 +30,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Action_string_;
-struct System_String;
 
 struct alignas(8) Unity_Services_Authentication_AccessTokenComponent : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Action_string_* AccessTokenChanged;  // 0x10
     ::pha::game::System_Nullable_DateTime_ _RefreshTime_k__BackingField;  // 0x18
     ::pha::game::System_Nullable_DateTime_ _ExpiryTime_k__BackingField;  // 0x28
-    ::pha::game::System_String* m_AccessToken;  // 0x38
+    ::pha::il2cpp::Il2CppString* m_AccessToken;  // 0x38
 };
 
 static_assert(sizeof(Unity_Services_Authentication_AccessTokenComponent) == 0x40, "sizeof(Unity_Services_Authentication_AccessTokenComponent)");

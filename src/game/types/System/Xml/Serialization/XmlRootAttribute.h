@@ -29,14 +29,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_Serialization_XmlRootAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* dataType;  // 0x10
-    ::pha::game::System_String* elementName;  // 0x18
+    ::pha::il2cpp::Il2CppString* dataType;  // 0x10
+    ::pha::il2cpp::Il2CppString* elementName;  // 0x18
     bool isNullable;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_String* ns;  // 0x28
+    ::pha::il2cpp::Il2CppString* ns;  // 0x28
 };
 
 static_assert(sizeof(System_Xml_Serialization_XmlRootAttribute) == 0x30, "sizeof(System_Xml_Serialization_XmlRootAttribute)");

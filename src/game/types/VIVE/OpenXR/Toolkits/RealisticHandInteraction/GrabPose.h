@@ -31,10 +31,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabPose {
-    ::pha::game::System_String* grabPoseName;  // 0x0
+    ::pha::il2cpp::Il2CppString* grabPoseName;  // 0x0
     ::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabGesture handGrabGesture;  // 0x8
     uint8_t _pad_0x1c[0x4];
     Il2CppArray<::pha::unity::Quaternion*>* recordedGrabRotations;  // 0x20

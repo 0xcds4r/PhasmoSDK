@@ -29,7 +29,6 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__ProbeVolumePerSceneData_PerScenarioData_;
 struct System_Collections_Generic_List_ProbeVolumePerSceneData_SerializablePerScenarioDataItem_;
-struct System_String;
 struct UnityEngine_Rendering_ProbeVolumeAsset;
 struct UnityEngine_TextAsset;
 
@@ -41,8 +40,8 @@ struct alignas(8) UnityEngine_Rendering_ProbeVolumePerSceneData : ::pha::unity::
     ::pha::game::System_Collections_Generic_Dictionary_string__ProbeVolumePerSceneData_PerScenarioData_* scenarios;  // 0x40
     bool assetLoaded;  // 0x48
     uint8_t _pad_0x49[0x7];
-    ::pha::game::System_String* activeScenario;  // 0x50
-    ::pha::game::System_String* otherScenario;  // 0x58
+    ::pha::il2cpp::Il2CppString* activeScenario;  // 0x50
+    ::pha::il2cpp::Il2CppString* otherScenario;  // 0x58
 };
 
 static_assert(sizeof(UnityEngine_Rendering_ProbeVolumePerSceneData) == 0x60, "sizeof(UnityEngine_Rendering_ProbeVolumePerSceneData)");

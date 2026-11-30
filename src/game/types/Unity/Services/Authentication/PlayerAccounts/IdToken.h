@@ -29,18 +29,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Authentication_PlayerAccounts_IdToken : ::pha::game::Unity_Services_Authentication_PlayerAccounts_BaseJwt {
-    Il2CppArray<::pha::game::System_String*>* Audience;  // 0x20
-    ::pha::game::System_String* _Email_k__BackingField;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* Audience;  // 0x20
+    ::pha::il2cpp::Il2CppString* _Email_k__BackingField;  // 0x28
     bool _EmailVerified_k__BackingField;  // 0x30
     bool _IsPrivateEmail_k__BackingField;  // 0x31
     uint8_t _pad_0x32[0x6];
-    ::pha::game::System_String* Issuer;  // 0x38
-    ::pha::game::System_String* JwtId;  // 0x40
-    ::pha::game::System_String* _Nonce_k__BackingField;  // 0x48
-    ::pha::game::System_String* Subject;  // 0x50
+    ::pha::il2cpp::Il2CppString* Issuer;  // 0x38
+    ::pha::il2cpp::Il2CppString* JwtId;  // 0x40
+    ::pha::il2cpp::Il2CppString* _Nonce_k__BackingField;  // 0x48
+    ::pha::il2cpp::Il2CppString* Subject;  // 0x50
 };
 
 static_assert(sizeof(Unity_Services_Authentication_PlayerAccounts_IdToken) == 0x58, "sizeof(Unity_Services_Authentication_PlayerAccounts_IdToken)");

@@ -27,19 +27,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
 struct System_Runtime_Serialization_Formatters_Binary_BinaryTypeEnum;
-struct System_String;
 
 struct alignas(8) System_Runtime_Serialization_Formatters_Binary_BinaryObjectWithMapTyped : ::pha::il2cpp::Il2CppObject {
     int32_t binaryHeaderEnum;  // 0x10
     int32_t objectId;  // 0x14
-    ::pha::game::System_String* name;  // 0x18
+    ::pha::il2cpp::Il2CppString* name;  // 0x18
     int32_t numMembers;  // 0x20
     uint8_t _pad_0x24[0x4];
-    Il2CppArray<::pha::game::System_String*>* memberNames;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* memberNames;  // 0x28
     Il2CppArray<::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryTypeEnum*>* binaryTypeEnumA;  // 0x30
-    Il2CppArray<::pha::game::System_Object*>* typeInformationA;  // 0x38
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* typeInformationA;  // 0x38
     Il2CppArray<int32_t>* memberAssemIds;  // 0x40
     int32_t assemId;  // 0x48
     uint8_t _tail_0x4c[0x4];

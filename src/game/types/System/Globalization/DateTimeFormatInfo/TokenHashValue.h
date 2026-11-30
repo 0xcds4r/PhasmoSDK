@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Globalization_DateTimeFormatInfo_TokenHashValue : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* tokenString;  // 0x10
+    ::pha::il2cpp::Il2CppString* tokenString;  // 0x10
     int32_t tokenType;  // 0x18
     int32_t tokenValue;  // 0x1c
 };

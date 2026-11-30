@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Leaderboards_GetPlayerScoreOptions;
 struct Unity_Services_Leaderboards_Internal_LeaderboardsServiceInternal;
 struct Unity_Services_Leaderboards_Internal_Response_LeaderboardEntry_;
@@ -35,7 +34,7 @@ struct Unity_Services_Leaderboards_Models_LeaderboardEntry;
 
 struct alignas(8) Unity_Services_Leaderboards_Internal_LeaderboardsServiceInternal___c__DisplayClass5_0 : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Unity_Services_Leaderboards_Internal_LeaderboardsServiceInternal* __4__this;  // 0x10
-    ::pha::game::System_String* leaderboardId;  // 0x18
+    ::pha::il2cpp::Il2CppString* leaderboardId;  // 0x18
     ::pha::game::Unity_Services_Leaderboards_GetPlayerScoreOptions* options;  // 0x20
     ::pha::game::Unity_Services_Leaderboards_Internal_Response_LeaderboardEntry_* response;  // 0x28
     ::pha::game::Unity_Services_Leaderboards_Models_LeaderboardEntry* result;  // 0x30

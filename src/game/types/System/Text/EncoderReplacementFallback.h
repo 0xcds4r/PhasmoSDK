@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Text_EncoderReplacementFallback : ::pha::game::System_Text_EncoderFallback {
-    ::pha::game::System_String* _strDefault;  // 0x10
+    ::pha::il2cpp::Il2CppString* _strDefault;  // 0x10
 };
 
 static_assert(sizeof(System_Text_EncoderReplacementFallback) == 0x18, "sizeof(System_Text_EncoderReplacementFallback)");

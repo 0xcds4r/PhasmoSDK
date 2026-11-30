@@ -31,7 +31,6 @@ struct System_Collections_Generic_List_AzureOverrideProperty_;
 struct System_Collections_Generic_List_AzureWeatherProfile_;
 struct System_Reflection_FieldInfo;
 struct System_Reflection_PropertyInfo;
-struct System_String;
 struct UnityEngine_AzureSky_AzureOverrideObject;
 struct UnityEngine_AzureSky_AzureTimeController;
 struct UnityEngine_AzureSky_AzureWeatherProfile;
@@ -48,8 +47,8 @@ struct alignas(8) UnityEngine_AzureSky_AzureWeatherController : ::pha::unity::Mo
     float m_sunElevation;  // 0x54
     float m_moonElevation;  // 0x58
     uint8_t _pad_0x5c[0x4];
-    ::pha::game::System_String* m_componentName;  // 0x60
-    ::pha::game::System_String* m_propertyName;  // 0x68
+    ::pha::il2cpp::Il2CppString* m_componentName;  // 0x60
+    ::pha::il2cpp::Il2CppString* m_propertyName;  // 0x68
     float m_profileMultiplier;  // 0x70
     uint8_t _pad_0x74[0x4];
     ::pha::game::System_Reflection_FieldInfo* m_targetField;  // 0x78

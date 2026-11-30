@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_XR_OpenXR_Input_OpenXRInput_SerializedBinding : ::pha::il2cpp::Il2CppObject {
     uint64_t actionId;  // 0x10
-    ::pha::game::System_String* path;  // 0x18
+    ::pha::il2cpp::Il2CppString* path;  // 0x18
 };
 
 static_assert(sizeof(UnityEngine_XR_OpenXR_Input_OpenXRInput_SerializedBinding) == 0x20, "sizeof(UnityEngine_XR_OpenXR_Input_OpenXRInput_SerializedBinding)");

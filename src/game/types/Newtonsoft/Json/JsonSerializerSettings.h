@@ -56,7 +56,6 @@ struct System_Collections_IEqualityComparer;
 struct System_EventHandler_ErrorEventArgs_;
 struct System_Func_IReferenceResolver_;
 struct System_Globalization_CultureInfo;
-struct System_String;
 
 struct alignas(8) Newtonsoft_Json_JsonSerializerSettings : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Nullable_Formatting_ _formatting;  // 0x10
@@ -72,7 +71,7 @@ struct alignas(8) Newtonsoft_Json_JsonSerializerSettings : ::pha::il2cpp::Il2Cpp
     ::pha::game::System_Nullable_int_ _maxDepth;  // 0x58
     bool _maxDepthSet;  // 0x60
     uint8_t _pad_0x61[0x7];
-    ::pha::game::System_String* _dateFormatString;  // 0x68
+    ::pha::il2cpp::Il2CppString* _dateFormatString;  // 0x68
     bool _dateFormatStringSet;  // 0x70
     uint8_t _pad_0x71[0x7];
     ::pha::game::System_Nullable_TypeNameAssemblyFormatHandling_ _typeNameAssemblyFormatHandling;  // 0x78

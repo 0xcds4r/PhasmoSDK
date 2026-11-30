@@ -33,7 +33,6 @@ using il2cpp::Il2CppString;
 struct System_Net_IPEndPoint;
 struct System_Net_Sockets_Socket;
 struct System_Net_TlsStream;
-struct System_String;
 struct System_Text_StringBuilder;
 struct System_Uri;
 struct System_WeakReference;
@@ -46,19 +45,19 @@ struct alignas(8) System_Net_FtpControlStream : ::pha::game::System_Net_CommandS
     ::pha::game::System_Text_StringBuilder* _welcomeMessage;  // 0xa8
     ::pha::game::System_Text_StringBuilder* _exitMessage;  // 0xb0
     ::pha::game::System_WeakReference* _credentials;  // 0xb8
-    ::pha::game::System_String* _currentTypeSetting;  // 0xc0
+    ::pha::il2cpp::Il2CppString* _currentTypeSetting;  // 0xc0
     int64_t _contentLength;  // 0xc8
     ::pha::game::System_DateTime _lastModified;  // 0xd0
     bool _dataHandshakeStarted;  // 0xd8
     uint8_t _pad_0xd9[0x7];
-    ::pha::game::System_String* _loginDirectory;  // 0xe0
-    ::pha::game::System_String* _establishedServerDirectory;  // 0xe8
-    ::pha::game::System_String* _requestedServerDirectory;  // 0xf0
+    ::pha::il2cpp::Il2CppString* _loginDirectory;  // 0xe0
+    ::pha::il2cpp::Il2CppString* _establishedServerDirectory;  // 0xe8
+    ::pha::il2cpp::Il2CppString* _requestedServerDirectory;  // 0xf0
     ::pha::game::System_Uri* _responseUri;  // 0xf8
     uint8_t _loginState;  // 0x100
     uint8_t _pad_0x101[0x3];
     int32_t StatusCode;  // 0x104
-    ::pha::game::System_String* StatusLine;  // 0x108
+    ::pha::il2cpp::Il2CppString* StatusLine;  // 0x108
 };
 
 static_assert(sizeof(System_Net_FtpControlStream) == 0x110, "sizeof(System_Net_FtpControlStream)");

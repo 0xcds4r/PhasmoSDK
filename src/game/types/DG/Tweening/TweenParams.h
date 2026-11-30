@@ -30,11 +30,10 @@ using il2cpp::Il2CppString;
 struct DG_Tweening_EaseFunction;
 struct DG_Tweening_TweenCallback;
 struct DG_Tweening_TweenCallback_int_;
-struct System_String;
 
 struct alignas(8) DG_Tweening_TweenParams : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* id;  // 0x10
-    ::pha::game::System_String* stringId;  // 0x18
+    ::pha::il2cpp::Il2CppString* stringId;  // 0x18
     int32_t intId;  // 0x20
     uint8_t _pad_0x24[0x4];
     Il2CppObject* target;  // 0x28

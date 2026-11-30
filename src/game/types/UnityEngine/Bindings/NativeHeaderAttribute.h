@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_Bindings_NativeHeaderAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* _Header_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Header_k__BackingField;  // 0x10
 };
 
 static_assert(sizeof(UnityEngine_Bindings_NativeHeaderAttribute) == 0x18, "sizeof(UnityEngine_Bindings_NativeHeaderAttribute)");

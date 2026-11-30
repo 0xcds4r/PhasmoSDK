@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Recognissimo_Utils_Network_DownloadManager_DownloadedFileDescription : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Recognissimo_Utils_Network_RemoteFile source;  // 0x10
-    ::pha::game::System_String* localPath;  // 0x20
+    ::pha::il2cpp::Il2CppString* localPath;  // 0x20
 };
 
 static_assert(sizeof(Recognissimo_Utils_Network_DownloadManager_DownloadedFileDescription) == 0x28, "sizeof(Recognissimo_Utils_Network_DownloadManager_DownloadedFileDescription)");

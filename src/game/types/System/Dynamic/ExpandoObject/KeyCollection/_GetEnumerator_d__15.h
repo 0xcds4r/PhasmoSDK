@@ -28,12 +28,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Dynamic_ExpandoObject_KeyCollection;
-struct System_String;
 
 struct alignas(8) System_Dynamic_ExpandoObject_KeyCollection__GetEnumerator_d__15 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* __2__current;  // 0x18
+    ::pha::il2cpp::Il2CppString* __2__current;  // 0x18
     ::pha::game::System_Dynamic_ExpandoObject_KeyCollection* __4__this;  // 0x20
     int32_t _i_5__2;  // 0x28
     int32_t _n_5__3;  // 0x2c

@@ -30,7 +30,6 @@ using il2cpp::Il2CppString;
 struct MicrophoneHandler;
 struct PCVoice;
 struct Player;
-struct System_String;
 struct UnityEngine_Audio_AudioMixer;
 struct UnityEngine_Audio_AudioMixerSnapshot;
 struct Unity_Services_Vivox_VivoxParticipant;
@@ -59,7 +58,7 @@ struct PlayerAudio : ::pha::unity::MonoBehaviour {
     ::pha::game::PCVoice* pcVoice;  // 0x98
     bool isTalkingForVoiceRecognition;  // 0xa0
     uint8_t _pad_0xa1[0x7];
-    ::pha::game::System_String* unityPlayerID;  // 0xa8
+    ::pha::il2cpp::Il2CppString* unityPlayerID;  // 0xa8
     ::pha::game::UnityEngine_Audio_AudioMixerSnapshot* currentPlayerSnapshot;  // 0xb0
     ::pha::game::MicrophoneHandler* microphoneHandler;  // 0xb8
     bool isUsingMicrophoneHandler;  // 0xc0

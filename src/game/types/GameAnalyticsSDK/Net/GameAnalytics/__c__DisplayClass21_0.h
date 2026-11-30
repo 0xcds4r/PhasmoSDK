@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_IDictionary_string__object_;
-struct System_String;
 
 struct alignas(8) GameAnalyticsSDK_Net_GameAnalytics___c__DisplayClass21_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* eventId;  // 0x10
+    ::pha::il2cpp::Il2CppString* eventId;  // 0x10
     double value;  // 0x18
     ::pha::game::System_Collections_Generic_IDictionary_string__object_* customFields;  // 0x20
     bool mergeFields;  // 0x28

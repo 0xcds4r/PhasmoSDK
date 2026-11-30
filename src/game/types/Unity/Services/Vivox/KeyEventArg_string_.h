@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Vivox_KeyEventArg_string_ : ::pha::game::System_EventArgs {
-    ::pha::game::System_String* _Key_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0x10
 };
 
 static_assert(sizeof(Unity_Services_Vivox_KeyEventArg_string_) == 0x18, "sizeof(Unity_Services_Vivox_KeyEventArg_string_)");

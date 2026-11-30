@@ -32,7 +32,6 @@ using il2cpp::Il2CppString;
 struct Doozy_Runtime_Reactor_Internal_PropertyGetter_T1_;
 struct Doozy_Runtime_Reactor_Internal_PropertySetter_T1_;
 struct Doozy_Runtime_Reactor_Internal_ReactionCallback_T2_;
-struct System_Object;
 struct System_Type;
 
 struct alignas(8) Doozy_Runtime_Reactor_Internal_DynamicReaction_T1__T2_ : ::pha::game::Doozy_Runtime_Reactor_Internal_Reaction {
@@ -43,7 +42,7 @@ struct alignas(8) Doozy_Runtime_Reactor_Internal_DynamicReaction_T1__T2_ : ::pha
     Il2CppObject* CurrentValue;  // 0x110
     ::pha::game::Doozy_Runtime_Reactor_Internal_PropertyGetter_T1_* _getter_k__BackingField;  // 0x118
     ::pha::game::Doozy_Runtime_Reactor_Internal_PropertySetter_T1_* _setter_k__BackingField;  // 0x120
-    Il2CppArray<::pha::game::System_Object*>* _cycleValues_k__BackingField;  // 0x128
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _cycleValues_k__BackingField;  // 0x128
     ::pha::game::Doozy_Runtime_Reactor_Internal_ReactionCallback_T2_* OnValueChangedCallback;  // 0x130
 };
 

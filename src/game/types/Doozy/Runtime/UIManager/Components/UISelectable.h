@@ -33,7 +33,6 @@ using il2cpp::Il2CppString;
 struct Doozy_Runtime_UIManager_Events_UISelectionStateEvent;
 struct Doozy_Runtime_UIManager_Input_MultiplayerInfo;
 struct Doozy_Runtime_UIManager_UIBehaviours;
-struct System_String;
 struct UnityEngine_RectTransform;
 
 struct alignas(8) Doozy_Runtime_UIManager_Components_UISelectable : ::pha::game::UnityEngine_UI_Selectable {
@@ -45,7 +44,7 @@ struct alignas(8) Doozy_Runtime_UIManager_Components_UISelectable : ::pha::game:
     bool DeselectAfterPress;  // 0x11c
     uint8_t _pad_0x11d[0x3];
     ::pha::game::Doozy_Runtime_UIManager_Events_UISelectionStateEvent* OnSelectionStateChangedCallback;  // 0x120
-    ::pha::game::System_String* CurrentStateName;  // 0x128
+    ::pha::il2cpp::Il2CppString* CurrentStateName;  // 0x128
     ::pha::game::Doozy_Runtime_UIManager_UISelectableState NormalState;  // 0x130
     ::pha::game::Doozy_Runtime_UIManager_UISelectableState HighlightedState;  // 0x140
     ::pha::game::Doozy_Runtime_UIManager_UISelectableState PressedState;  // 0x150

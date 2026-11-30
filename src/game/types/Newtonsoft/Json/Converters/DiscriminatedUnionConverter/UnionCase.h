@@ -29,12 +29,11 @@ using il2cpp::Il2CppString;
 
 struct Newtonsoft_Json_Utilities_FSharpFunction;
 struct System_Reflection_PropertyInfo;
-struct System_String;
 
 struct alignas(8) Newtonsoft_Json_Converters_DiscriminatedUnionConverter_UnionCase : ::pha::il2cpp::Il2CppObject {
     int32_t Tag;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* Name;  // 0x18
+    ::pha::il2cpp::Il2CppString* Name;  // 0x18
     Il2CppArray<::pha::game::System_Reflection_PropertyInfo*>* Fields;  // 0x20
     ::pha::game::Newtonsoft_Json_Utilities_FSharpFunction* FieldReader;  // 0x28
     ::pha::game::Newtonsoft_Json_Utilities_FSharpFunction* Constructor;  // 0x30

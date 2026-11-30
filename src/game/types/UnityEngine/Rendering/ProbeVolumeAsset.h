@@ -30,7 +30,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Rendering_ProbeReferenceVolume_Cell;
 
 struct alignas(8) UnityEngine_Rendering_ProbeVolumeAsset : ::pha::game::UnityEngine_ScriptableObject {
@@ -44,7 +43,7 @@ struct alignas(8) UnityEngine_Rendering_ProbeVolumeAsset : ::pha::game::UnityEng
     ::pha::unity::Bounds globalBounds;  // 0x58
     int32_t bands;  // 0x70
     int32_t chunkSizeInBricks;  // 0x74
-    ::pha::game::System_String* m_AssetFullPath;  // 0x78
+    ::pha::il2cpp::Il2CppString* m_AssetFullPath;  // 0x78
     int32_t cellSizeInBricks;  // 0x80
     int32_t simplificationLevels;  // 0x84
     float minDistanceBetweenProbes;  // 0x88

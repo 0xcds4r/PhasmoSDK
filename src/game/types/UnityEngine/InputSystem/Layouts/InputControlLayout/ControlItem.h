@@ -34,15 +34,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct UnityEngine_InputSystem_Layouts_InputControlLayout_ControlItem {
     ::pha::game::UnityEngine_InputSystem_Utilities_InternedString _name_k__BackingField;  // 0x0
     ::pha::game::UnityEngine_InputSystem_Utilities_InternedString _layout_k__BackingField;  // 0x10
     ::pha::game::UnityEngine_InputSystem_Utilities_InternedString _variants_k__BackingField;  // 0x20
-    ::pha::game::System_String* _useStateFrom_k__BackingField;  // 0x30
-    ::pha::game::System_String* _displayName_k__BackingField;  // 0x38
-    ::pha::game::System_String* _shortDisplayName_k__BackingField;  // 0x40
+    ::pha::il2cpp::Il2CppString* _useStateFrom_k__BackingField;  // 0x30
+    ::pha::il2cpp::Il2CppString* _displayName_k__BackingField;  // 0x38
+    ::pha::il2cpp::Il2CppString* _shortDisplayName_k__BackingField;  // 0x40
     ::pha::game::UnityEngine_InputSystem_Utilities_ReadOnlyArray_InternedString_ _usages_k__BackingField;  // 0x48
     ::pha::game::UnityEngine_InputSystem_Utilities_ReadOnlyArray_InternedString_ _aliases_k__BackingField;  // 0x58
     ::pha::game::UnityEngine_InputSystem_Utilities_ReadOnlyArray_NamedValue_ _parameters_k__BackingField;  // 0x68

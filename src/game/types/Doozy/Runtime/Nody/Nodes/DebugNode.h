@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Doozy_Runtime_Nody_Nodes_DebugNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
-    ::pha::game::System_String* Message;  // 0xb0
+    ::pha::il2cpp::Il2CppString* Message;  // 0xb0
 };
 
 static_assert(sizeof(Doozy_Runtime_Nody_Nodes_DebugNode) == 0xb8, "sizeof(Doozy_Runtime_Nody_Nodes_DebugNode)");

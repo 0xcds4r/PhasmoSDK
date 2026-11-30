@@ -29,7 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_AudioClip;
 struct UnityEngine_MeshRenderer;
 
@@ -39,7 +38,7 @@ struct SaltShaker : ::pha::game::Equipment {
     ::pha::game::UnityEngine_MeshRenderer* saltHelperVisual;  // 0x180
     int32_t uses;  // 0x188
     uint8_t _pad_0x18c[0x4];
-    ::pha::game::System_String* poolName;  // 0x190
+    ::pha::il2cpp::Il2CppString* poolName;  // 0x190
     ::pha::unity::GameObject* lidObject;  // 0x198
     Il2CppArray<::pha::unity::GameObject*>* visuals;  // 0x1a0
     static il2cpp::Class StaticClass() {

@@ -39,7 +39,6 @@ struct System_Action_InputEventPtr__InputDevice_;
 struct System_Collections_Generic_Dictionary_InputControl__float_;
 struct System_Func_InputControl__InputEventPtr__float_;
 struct System_Func_InputControl__string_;
-struct System_String;
 struct System_Text_StringBuilder;
 struct System_Type;
 struct UnityEngine_InputSystem_InputAction;
@@ -51,14 +50,14 @@ struct alignas(8) UnityEngine_InputSystem_InputActionRebindingExtensions_Rebindi
     ::pha::game::UnityEngine_InputSystem_Utilities_InternedString m_ExpectedLayout;  // 0x80
     int32_t m_IncludePathCount;  // 0x90
     uint8_t _pad_0x94[0x4];
-    Il2CppArray<::pha::game::System_String*>* m_IncludePaths;  // 0x98
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_IncludePaths;  // 0x98
     int32_t m_ExcludePathCount;  // 0xa0
     uint8_t _pad_0xa4[0x4];
-    Il2CppArray<::pha::game::System_String*>* m_ExcludePaths;  // 0xa8
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_ExcludePaths;  // 0xa8
     int32_t m_TargetBindingIndex;  // 0xb0
     uint8_t _pad_0xb4[0x4];
-    ::pha::game::System_String* m_BindingGroupForNewBinding;  // 0xb8
-    ::pha::game::System_String* m_CancelBinding;  // 0xc0
+    ::pha::il2cpp::Il2CppString* m_BindingGroupForNewBinding;  // 0xb8
+    ::pha::il2cpp::Il2CppString* m_CancelBinding;  // 0xc0
     float m_MagnitudeThreshold;  // 0xc8
     uint8_t _pad_0xcc[0x4];
     Il2CppArray<float>* m_Scores;  // 0xd0

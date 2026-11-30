@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Font;
 struct UnityEngine_GUIContent;
 struct UnityEngine_GUIStyle;
@@ -56,10 +55,10 @@ struct alignas(8) MeshCombineStudio_MCS_FPSCounter : ::pha::unity::MonoBehaviour
     uint8_t _pad_0x6c[0x4];
     double tStamp;  // 0x70
     double tStampTemp;  // 0x78
-    ::pha::game::System_String* currentFPSText;  // 0x80
-    ::pha::game::System_String* avgFPSText;  // 0x88
-    ::pha::game::System_String* minFPSText;  // 0x90
-    ::pha::game::System_String* maxFSPText;  // 0x98
+    ::pha::il2cpp::Il2CppString* currentFPSText;  // 0x80
+    ::pha::il2cpp::Il2CppString* avgFPSText;  // 0x88
+    ::pha::il2cpp::Il2CppString* minFPSText;  // 0x90
+    ::pha::il2cpp::Il2CppString* maxFSPText;  // 0x98
     ::pha::game::UnityEngine_GUIStyle* bigStyle;  // 0xa0
     ::pha::game::UnityEngine_GUIStyle* bigStyleShadow;  // 0xa8
     ::pha::game::UnityEngine_GUIStyle* smallStyle;  // 0xb0

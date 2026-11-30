@@ -29,21 +29,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_CloudCode_Subscriptions_MessageReceivedEvent : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* data_base64;  // 0x10
-    ::pha::game::System_String* time;  // 0x18
-    ::pha::game::System_String* _Message_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* data_base64;  // 0x10
+    ::pha::il2cpp::Il2CppString* time;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Message_k__BackingField;  // 0x20
     ::pha::game::System_DateTime _Time_k__BackingField;  // 0x28
-    ::pha::game::System_String* _SpecVersion_k__BackingField;  // 0x30
-    ::pha::game::System_String* _Id_k__BackingField;  // 0x38
-    ::pha::game::System_String* _Source_k__BackingField;  // 0x40
-    ::pha::game::System_String* _Type_k__BackingField;  // 0x48
-    ::pha::game::System_String* _ProjectId_k__BackingField;  // 0x50
-    ::pha::game::System_String* _EnvironmentId_k__BackingField;  // 0x58
-    ::pha::game::System_String* _CorrelationId_k__BackingField;  // 0x60
-    ::pha::game::System_String* _MessageType_k__BackingField;  // 0x68
+    ::pha::il2cpp::Il2CppString* _SpecVersion_k__BackingField;  // 0x30
+    ::pha::il2cpp::Il2CppString* _Id_k__BackingField;  // 0x38
+    ::pha::il2cpp::Il2CppString* _Source_k__BackingField;  // 0x40
+    ::pha::il2cpp::Il2CppString* _Type_k__BackingField;  // 0x48
+    ::pha::il2cpp::Il2CppString* _ProjectId_k__BackingField;  // 0x50
+    ::pha::il2cpp::Il2CppString* _EnvironmentId_k__BackingField;  // 0x58
+    ::pha::il2cpp::Il2CppString* _CorrelationId_k__BackingField;  // 0x60
+    ::pha::il2cpp::Il2CppString* _MessageType_k__BackingField;  // 0x68
 };
 
 static_assert(sizeof(Unity_Services_CloudCode_Subscriptions_MessageReceivedEvent) == 0x70, "sizeof(Unity_Services_CloudCode_Subscriptions_MessageReceivedEvent)");

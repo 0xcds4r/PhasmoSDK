@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Xml_XmlSqlBinaryReader_NamespaceDecl : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* prefix;  // 0x10
-    ::pha::game::System_String* uri;  // 0x18
+    ::pha::il2cpp::Il2CppString* prefix;  // 0x10
+    ::pha::il2cpp::Il2CppString* uri;  // 0x18
     ::pha::game::System_Xml_XmlSqlBinaryReader_NamespaceDecl* scopeLink;  // 0x20
     ::pha::game::System_Xml_XmlSqlBinaryReader_NamespaceDecl* prevLink;  // 0x28
     int32_t scope;  // 0x30

@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Mono_SafeStringMarshal : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* str;  // 0x10
+    ::pha::il2cpp::Il2CppString* str;  // 0x10
     intptr_t marshaled_string;  // 0x18
 };
 

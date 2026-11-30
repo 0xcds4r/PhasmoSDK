@@ -28,16 +28,15 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_ArrayList;
-struct System_String;
 
 struct alignas(8) Mono_Security_PKCS7_SignerInfo : ::pha::il2cpp::Il2CppObject {
     uint8_t version;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_String* hashAlgorithm;  // 0x18
+    ::pha::il2cpp::Il2CppString* hashAlgorithm;  // 0x18
     ::pha::game::System_Collections_ArrayList* authenticatedAttributes;  // 0x20
     ::pha::game::System_Collections_ArrayList* unauthenticatedAttributes;  // 0x28
     Il2CppArray<uint8_t>* signature;  // 0x30
-    ::pha::game::System_String* issuer;  // 0x38
+    ::pha::il2cpp::Il2CppString* issuer;  // 0x38
     Il2CppArray<uint8_t>* serial;  // 0x40
     Il2CppArray<uint8_t>* ski;  // 0x48
 };

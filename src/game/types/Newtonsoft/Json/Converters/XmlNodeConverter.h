@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Newtonsoft_Json_Converters_XmlNodeConverter : ::pha::game::Newtonsoft_Json_JsonConverter {
-    ::pha::game::System_String* _DeserializeRootElementName_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _DeserializeRootElementName_k__BackingField;  // 0x10
     bool _WriteArrayAttribute_k__BackingField;  // 0x18
     bool _OmitRootObject_k__BackingField;  // 0x19
     bool _EncodeSpecialCharacters_k__BackingField;  // 0x1a

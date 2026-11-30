@@ -30,8 +30,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Data_ForeignKeyConstraint : ::pha::game::System_Data_Constraint {
     int32_t _deleteRule;  // 0x38
     int32_t _updateRule;  // 0x3c
@@ -39,11 +37,11 @@ struct alignas(8) System_Data_ForeignKeyConstraint : ::pha::game::System_Data_Co
     uint8_t _pad_0x44[0x4];
     ::pha::game::System_Data_DataKey _childKey;  // 0x48
     ::pha::game::System_Data_DataKey _parentKey;  // 0x50
-    ::pha::game::System_String* _constraintName;  // 0x58
-    Il2CppArray<::pha::game::System_String*>* _parentColumnNames;  // 0x60
-    Il2CppArray<::pha::game::System_String*>* _childColumnNames;  // 0x68
-    ::pha::game::System_String* _parentTableName;  // 0x70
-    ::pha::game::System_String* _parentTableNamespace;  // 0x78
+    ::pha::il2cpp::Il2CppString* _constraintName;  // 0x58
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _parentColumnNames;  // 0x60
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _childColumnNames;  // 0x68
+    ::pha::il2cpp::Il2CppString* _parentTableName;  // 0x70
+    ::pha::il2cpp::Il2CppString* _parentTableNamespace;  // 0x78
 };
 
 static_assert(sizeof(System_Data_ForeignKeyConstraint) == 0x80, "sizeof(System_Data_ForeignKeyConstraint)");

@@ -29,14 +29,13 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__string_;
 struct System_Security_Claims_ClaimsIdentity;
-struct System_String;
 
 struct alignas(8) System_Security_Claims_Claim : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_issuer;  // 0x10
-    ::pha::game::System_String* m_originalIssuer;  // 0x18
-    ::pha::game::System_String* m_type;  // 0x20
-    ::pha::game::System_String* m_value;  // 0x28
-    ::pha::game::System_String* m_valueType;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_issuer;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_originalIssuer;  // 0x18
+    ::pha::il2cpp::Il2CppString* m_type;  // 0x20
+    ::pha::il2cpp::Il2CppString* m_value;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_valueType;  // 0x30
     Il2CppArray<uint8_t>* m_userSerializationData;  // 0x38
     ::pha::game::System_Collections_Generic_Dictionary_string__string_* m_properties;  // 0x40
     Il2CppObject* m_propertyLock;  // 0x48

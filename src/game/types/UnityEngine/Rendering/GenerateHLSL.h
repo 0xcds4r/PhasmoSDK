@@ -29,8 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_Rendering_GenerateHLSL : ::pha::game::System_Attribute {
     int32_t packingRules;  // 0x10
     bool containsPackedFields;  // 0x14
@@ -43,7 +41,7 @@ struct alignas(8) UnityEngine_Rendering_GenerateHLSL : ::pha::game::System_Attri
     uint8_t _pad_0x1e[0x2];
     int32_t constantRegister;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_String* sourcePath;  // 0x28
+    ::pha::il2cpp::Il2CppString* sourcePath;  // 0x28
 };
 
 static_assert(sizeof(UnityEngine_Rendering_GenerateHLSL) == 0x30, "sizeof(UnityEngine_Rendering_GenerateHLSL)");

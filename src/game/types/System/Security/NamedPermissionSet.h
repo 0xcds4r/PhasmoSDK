@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Security_NamedPermissionSet : ::pha::game::System_Security_PermissionSet {
-    ::pha::game::System_String* name;  // 0x30
-    ::pha::game::System_String* description;  // 0x38
+    ::pha::il2cpp::Il2CppString* name;  // 0x30
+    ::pha::il2cpp::Il2CppString* description;  // 0x38
 };
 
 static_assert(sizeof(System_Security_NamedPermissionSet) == 0x40, "sizeof(System_Security_NamedPermissionSet)");

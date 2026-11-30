@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_Serialization_FormerlySerializedAsAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* m_oldName;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_oldName;  // 0x10
 };
 
 static_assert(sizeof(UnityEngine_Serialization_FormerlySerializedAsAttribute) == 0x18, "sizeof(UnityEngine_Serialization_FormerlySerializedAsAttribute)");

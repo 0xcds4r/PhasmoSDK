@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Wire_Protocol_Internal_Publication;
 struct Unity_Services_Wire_Protocol_Internal_Unsubscribe;
 
 struct alignas(8) Unity_Services_Wire_Protocol_Internal_Push : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* channel;  // 0x10
+    ::pha::il2cpp::Il2CppString* channel;  // 0x10
     ::pha::game::Unity_Services_Wire_Protocol_Internal_Publication* pub;  // 0x18
     ::pha::game::Unity_Services_Wire_Protocol_Internal_Unsubscribe* unsubscribe;  // 0x20
 };

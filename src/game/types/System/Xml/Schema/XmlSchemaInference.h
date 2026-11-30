@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_ArrayList;
-struct System_String;
 struct System_Xml_NameTable;
 struct System_Xml_Schema_XmlSchema;
 struct System_Xml_Schema_XmlSchemaSet;
@@ -40,7 +39,7 @@ struct alignas(8) System_Xml_Schema_XmlSchemaInference : ::pha::il2cpp::Il2CppOb
     ::pha::game::System_Xml_Schema_XmlSchemaSet* schemaSet;  // 0x18
     ::pha::game::System_Xml_XmlReader* xtr;  // 0x20
     ::pha::game::System_Xml_NameTable* nametable;  // 0x28
-    ::pha::game::System_String* TargetNamespace;  // 0x30
+    ::pha::il2cpp::Il2CppString* TargetNamespace;  // 0x30
     ::pha::game::System_Xml_XmlNamespaceManager* NamespaceManager;  // 0x38
     ::pha::game::System_Collections_ArrayList* schemaList;  // 0x40
     int32_t occurrence;  // 0x48

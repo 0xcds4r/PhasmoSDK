@@ -31,12 +31,11 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_VolumeParameter_;
 struct System_Collections_ObjectModel_ReadOnlyCollection_VolumeParameter_;
-struct System_String;
 
 struct UnityEngine_Rendering_VolumeComponent : ::pha::game::UnityEngine_ScriptableObject {
     bool active;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::System_String* _displayName_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _displayName_k__BackingField;  // 0x20
     ::pha::game::System_Collections_Generic_List_VolumeParameter_* parameterList;  // 0x28
     ::pha::game::System_Collections_ObjectModel_ReadOnlyCollection_VolumeParameter_* m_ParameterReadOnlyCollection;  // 0x30
 };

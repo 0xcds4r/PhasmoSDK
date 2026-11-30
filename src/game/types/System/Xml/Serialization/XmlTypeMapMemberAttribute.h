@@ -29,12 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Serialization_XmlTypeMapping;
 
 struct alignas(8) System_Xml_Serialization_XmlTypeMapMemberAttribute : ::pha::game::System_Xml_Serialization_XmlTypeMapMember {
-    ::pha::game::System_String* _attributeName;  // 0x58
-    ::pha::game::System_String* _namespace;  // 0x60
+    ::pha::il2cpp::Il2CppString* _attributeName;  // 0x58
+    ::pha::il2cpp::Il2CppString* _namespace;  // 0x60
     int32_t _form;  // 0x68
     uint8_t _pad_0x6c[0x4];
     ::pha::game::System_Xml_Serialization_XmlTypeMapping* _mappedType;  // 0x70

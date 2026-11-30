@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Profiling_Memory_MemorySnapshotMetadata : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Description_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Description_k__BackingField;  // 0x10
     Il2CppArray<uint8_t>* _Data_k__BackingField;  // 0x18
 };
 

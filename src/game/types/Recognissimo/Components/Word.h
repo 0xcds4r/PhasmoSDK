@@ -27,14 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Recognissimo_Components_Word : ::pha::il2cpp::Il2CppObject {
     float conf;  // 0x10
     float start;  // 0x14
     float end;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_String* word;  // 0x20
+    ::pha::il2cpp::Il2CppString* word;  // 0x20
 };
 
 static_assert(sizeof(Recognissimo_Components_Word) == 0x28, "sizeof(Recognissimo_Components_Word)");

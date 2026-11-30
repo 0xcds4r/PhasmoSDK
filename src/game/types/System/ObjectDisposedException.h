@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_ObjectDisposedException : ::pha::game::System_InvalidOperationException {
-    ::pha::game::System_String* _objectName;  // 0x90
+    ::pha::il2cpp::Il2CppString* _objectName;  // 0x90
 };
 
 static_assert(sizeof(System_ObjectDisposedException) == 0x98, "sizeof(System_ObjectDisposedException)");

@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct Newtonsoft_Json_JsonPosition {
     int32_t Type;  // 0x0
     int32_t Position;  // 0x4
-    ::pha::game::System_String* PropertyName;  // 0x8
+    ::pha::il2cpp::Il2CppString* PropertyName;  // 0x8
     bool HasIndex;  // 0x10
     uint8_t _tail_0x11[0x7];
 };

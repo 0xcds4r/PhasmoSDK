@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 struct System_Xml_Serialization_XmlSerializationWriteCallback;
 
 struct alignas(8) System_Xml_Serialization_XmlSerializationWriter_WriteCallbackInfo : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Type* Type;  // 0x10
-    ::pha::game::System_String* TypeName;  // 0x18
-    ::pha::game::System_String* TypeNs;  // 0x20
+    ::pha::il2cpp::Il2CppString* TypeName;  // 0x18
+    ::pha::il2cpp::Il2CppString* TypeNs;  // 0x20
     ::pha::game::System_Xml_Serialization_XmlSerializationWriteCallback* Callback;  // 0x28
 };
 

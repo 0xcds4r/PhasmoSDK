@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) System_Runtime_Serialization_Formatters_Binary_SizedArray : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Object*>* objects;  // 0x10
-    Il2CppArray<::pha::game::System_Object*>* negObjects;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* objects;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* negObjects;  // 0x18
 };
 
 static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_SizedArray) == 0x20, "sizeof(System_Runtime_Serialization_Formatters_Binary_SizedArray)");

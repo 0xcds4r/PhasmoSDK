@@ -29,14 +29,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_CloudSave_Internal_Models_SetItemBatchBody;
 
 struct alignas(8) Unity_Services_CloudSave_Internal_Data_SetPrivateCustomItemBatchRequest : ::pha::game::Unity_Services_CloudSave_Internal_Data_DataApiBaseRequest {
-    ::pha::game::System_String* _ProjectId_k__BackingField;  // 0x10
-    ::pha::game::System_String* _CustomId_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _ProjectId_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _CustomId_k__BackingField;  // 0x18
     ::pha::game::Unity_Services_CloudSave_Internal_Models_SetItemBatchBody* _SetItemBatchBody_k__BackingField;  // 0x20
-    ::pha::game::System_String* PathAndQueryParams;  // 0x28
+    ::pha::il2cpp::Il2CppString* PathAndQueryParams;  // 0x28
 };
 
 static_assert(sizeof(Unity_Services_CloudSave_Internal_Data_SetPrivateCustomItemBatchRequest) == 0x30, "sizeof(Unity_Services_CloudSave_Internal_Data_SetPrivateCustomItemBatchRequest)");

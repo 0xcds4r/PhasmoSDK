@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Runtime_Remoting_Messaging_CADMethodCallMessage : ::pha::game::System_Runtime_Remoting_Messaging_CADMessageBase {
-    ::pha::game::System_String* _uri;  // 0x38
+    ::pha::il2cpp::Il2CppString* _uri;  // 0x38
 };
 
 static_assert(sizeof(System_Runtime_Remoting_Messaging_CADMethodCallMessage) == 0x40, "sizeof(System_Runtime_Remoting_Messaging_CADMethodCallMessage)");

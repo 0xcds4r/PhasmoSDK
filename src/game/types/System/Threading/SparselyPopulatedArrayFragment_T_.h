@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) System_Threading_SparselyPopulatedArrayFragment_T_ : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Object*>* _elements;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _elements;  // 0x10
     int32_t _freeCount;  // 0x18
     uint8_t _pad_0x1c[0x4];
     ::pha::game::System_Threading_SparselyPopulatedArrayFragment_T_* _next;  // 0x20

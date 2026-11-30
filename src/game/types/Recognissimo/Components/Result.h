@@ -29,11 +29,10 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_Word_;
 struct System_Collections_Generic_List_string_;
-struct System_String;
 
 struct alignas(8) Recognissimo_Components_Result : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_List_Word_* result;  // 0x10
-    ::pha::game::System_String* text;  // 0x18
+    ::pha::il2cpp::Il2CppString* text;  // 0x18
     ::pha::game::System_Collections_Generic_List_string_* alternatives;  // 0x20
 };
 

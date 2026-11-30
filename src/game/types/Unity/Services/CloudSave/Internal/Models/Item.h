@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_CloudSave_Internal_Http_IDeserializable;
 struct Unity_Services_CloudSave_Internal_Models_ModifiedMetadata;
 
 struct alignas(8) Unity_Services_CloudSave_Internal_Models_Item : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Key_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0x10
     ::pha::game::Unity_Services_CloudSave_Internal_Http_IDeserializable* _Value_k__BackingField;  // 0x18
-    ::pha::game::System_String* _WriteLock_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _WriteLock_k__BackingField;  // 0x20
     ::pha::game::Unity_Services_CloudSave_Internal_Models_ModifiedMetadata* _Modified_k__BackingField;  // 0x28
     ::pha::game::Unity_Services_CloudSave_Internal_Models_ModifiedMetadata* _Created_k__BackingField;  // 0x30
 };

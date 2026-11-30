@@ -28,12 +28,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_ArrayList;
-struct System_String;
 struct System_Xml_Serialization_ReflectionHelper;
 struct System_Xml_Serialization_XmlAttributeOverrides;
 
 struct alignas(8) System_Xml_Serialization_XmlReflectionImporter : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* initialDefaultNamespace;  // 0x10
+    ::pha::il2cpp::Il2CppString* initialDefaultNamespace;  // 0x10
     ::pha::game::System_Xml_Serialization_XmlAttributeOverrides* attributeOverrides;  // 0x18
     ::pha::game::System_Collections_ArrayList* includedTypes;  // 0x20
     ::pha::game::System_Xml_Serialization_ReflectionHelper* helper;  // 0x28

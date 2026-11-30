@@ -30,10 +30,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_HashSet_string_;
-struct System_String;
 
 struct alignas(8) UnityEngine_InputSystem_InputSettings : ::pha::game::UnityEngine_ScriptableObject {
-    Il2CppArray<::pha::game::System_String*>* m_SupportedDevices;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_SupportedDevices;  // 0x18
     int32_t m_UpdateMode;  // 0x20
     int32_t m_ScrollDeltaBehavior;  // 0x24
     int32_t m_MaxEventBytesPerUpdate;  // 0x28

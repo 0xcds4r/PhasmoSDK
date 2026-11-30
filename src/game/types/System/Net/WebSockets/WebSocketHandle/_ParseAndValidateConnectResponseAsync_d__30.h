@@ -33,7 +33,6 @@ using il2cpp::Il2CppString;
 
 struct System_IO_Stream;
 struct System_Net_WebSockets_ClientWebSocketOptions;
-struct System_String;
 
 struct alignas(8) System_Net_WebSockets_WebSocketHandle__ParseAndValidateConnectResponseAsync_d__30 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
@@ -41,13 +40,13 @@ struct alignas(8) System_Net_WebSockets_WebSocketHandle__ParseAndValidateConnect
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder_string_ __t__builder;  // 0x18
     ::pha::game::System_IO_Stream* stream;  // 0x30
     ::pha::game::System_Threading_CancellationToken cancellationToken;  // 0x38
-    ::pha::game::System_String* expectedSecWebSocketAccept;  // 0x40
+    ::pha::il2cpp::Il2CppString* expectedSecWebSocketAccept;  // 0x40
     ::pha::game::System_Net_WebSockets_ClientWebSocketOptions* options;  // 0x48
     bool _foundUpgrade_5__2;  // 0x50
     bool _foundConnection_5__3;  // 0x51
     bool _foundSecWebSocketAccept_5__4;  // 0x52
     uint8_t _pad_0x53[0x5];
-    ::pha::game::System_String* _subprotocol_5__5;  // 0x58
+    ::pha::il2cpp::Il2CppString* _subprotocol_5__5;  // 0x58
     ::pha::game::System_Runtime_CompilerServices_ConfiguredTaskAwaitable_ConfiguredTaskAwaiter_string_ __u__1;  // 0x60
 };
 

@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Resources_NeutralResourcesLanguageAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* _CultureName_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _CultureName_k__BackingField;  // 0x10
     int32_t _Location_k__BackingField;  // 0x18
     uint8_t _tail_0x1c[0x4];
 };

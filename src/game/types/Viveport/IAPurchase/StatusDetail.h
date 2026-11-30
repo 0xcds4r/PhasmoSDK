@@ -27,13 +27,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Viveport_IAPurchase_StatusDetailTransaction;
 
 struct alignas(8) Viveport_IAPurchase_StatusDetail : ::pha::il2cpp::Il2CppObject {
     int64_t _date_next_charge_k__BackingField;  // 0x10
     Il2CppArray<::pha::game::Viveport_IAPurchase_StatusDetailTransaction*>* _transactions_k__BackingField;  // 0x18
-    ::pha::game::System_String* _cancel_reason_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _cancel_reason_k__BackingField;  // 0x20
 };
 
 static_assert(sizeof(Viveport_IAPurchase_StatusDetail) == 0x28, "sizeof(Viveport_IAPurchase_StatusDetail)");

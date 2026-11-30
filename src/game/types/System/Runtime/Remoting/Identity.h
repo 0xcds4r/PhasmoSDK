@@ -30,10 +30,9 @@ using il2cpp::Il2CppString;
 struct System_Runtime_Remoting_Contexts_DynamicPropertyCollection;
 struct System_Runtime_Remoting_Messaging_IMessageSink;
 struct System_Runtime_Remoting_ObjRef;
-struct System_String;
 
 struct alignas(8) System_Runtime_Remoting_Identity : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _objectUri;  // 0x10
+    ::pha::il2cpp::Il2CppString* _objectUri;  // 0x10
     ::pha::game::System_Runtime_Remoting_Messaging_IMessageSink* _channelSink;  // 0x18
     ::pha::game::System_Runtime_Remoting_Messaging_IMessageSink* _envoySink;  // 0x20
     ::pha::game::System_Runtime_Remoting_Contexts_DynamicPropertyCollection* _clientDynamicProperties;  // 0x28

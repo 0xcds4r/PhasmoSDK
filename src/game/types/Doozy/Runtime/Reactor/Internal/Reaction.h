@@ -30,7 +30,6 @@ using il2cpp::Il2CppString;
 struct Doozy_Runtime_Reactor_Internal_ReactionCallback;
 struct Doozy_Runtime_Reactor_ReactionSettings;
 struct Doozy_Runtime_Reactor_Ticker_Heartbeat;
-struct System_String;
 
 struct alignas(8) Doozy_Runtime_Reactor_Internal_Reaction : ::pha::il2cpp::Il2CppObject {
     int32_t _state_k__BackingField;  // 0x10
@@ -67,7 +66,7 @@ struct alignas(8) Doozy_Runtime_Reactor_Internal_Reaction : ::pha::il2cpp::Il2Cp
     bool _hasObjectId_k__BackingField;  // 0xbc
     uint8_t _pad_0xbd[0x3];
     Il2CppObject* _objectId_k__BackingField;  // 0xc0
-    ::pha::game::System_String* _stringId_k__BackingField;  // 0xc8
+    ::pha::il2cpp::Il2CppString* _stringId_k__BackingField;  // 0xc8
     bool _hasStringId_k__BackingField;  // 0xd0
     uint8_t _pad_0xd1[0x3];
     int32_t _intId_k__BackingField;  // 0xd4

@@ -27,16 +27,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Schema_SchemaAttDef;
 struct System_Xml_Schema_SchemaElementDecl;
 struct System_Xml_XmlQualifiedName;
 
 struct alignas(8) System_Xml_Schema_XdrBuilder_DeclBaseInfo : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Xml_XmlQualifiedName* _Name;  // 0x10
-    ::pha::game::System_String* _Prefix;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Prefix;  // 0x18
     ::pha::game::System_Xml_XmlQualifiedName* _TypeName;  // 0x20
-    ::pha::game::System_String* _TypePrefix;  // 0x28
+    ::pha::il2cpp::Il2CppString* _TypePrefix;  // 0x28
     Il2CppObject* _Default;  // 0x30
     Il2CppObject* _Revises;  // 0x38
     uint32_t _MaxOccurs;  // 0x40

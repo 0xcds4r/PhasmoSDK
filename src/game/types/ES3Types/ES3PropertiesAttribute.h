@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) ES3Types_ES3PropertiesAttribute : ::pha::game::System_Attribute {
-    Il2CppArray<::pha::game::System_String*>* members;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* members;  // 0x10
 };
 
 static_assert(sizeof(ES3Types_ES3PropertiesAttribute) == 0x18, "sizeof(ES3Types_ES3PropertiesAttribute)");

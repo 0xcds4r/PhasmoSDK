@@ -29,17 +29,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Schema_XmlSchemaObject;
 
 struct alignas(8) System_Xml_Schema_XmlSchemaException : ::pha::game::System_SystemException {
-    ::pha::game::System_String* res;  // 0x90
-    Il2CppArray<::pha::game::System_String*>* args;  // 0x98
-    ::pha::game::System_String* sourceUri;  // 0xa0
+    ::pha::il2cpp::Il2CppString* res;  // 0x90
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* args;  // 0x98
+    ::pha::il2cpp::Il2CppString* sourceUri;  // 0xa0
     int32_t lineNumber;  // 0xa8
     int32_t linePosition;  // 0xac
     ::pha::game::System_Xml_Schema_XmlSchemaObject* sourceSchemaObject;  // 0xb0
-    ::pha::game::System_String* message;  // 0xb8
+    ::pha::il2cpp::Il2CppString* message;  // 0xb8
 };
 
 static_assert(sizeof(System_Xml_Schema_XmlSchemaException) == 0xc0, "sizeof(System_Xml_Schema_XmlSchemaException)");

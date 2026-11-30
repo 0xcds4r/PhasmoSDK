@@ -27,20 +27,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Globalization_RegionInfo : ::pha::il2cpp::Il2CppObject {
     int32_t regionId;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* iso2Name;  // 0x18
-    ::pha::game::System_String* iso3Name;  // 0x20
-    ::pha::game::System_String* win3Name;  // 0x28
-    ::pha::game::System_String* englishName;  // 0x30
-    ::pha::game::System_String* nativeName;  // 0x38
-    ::pha::game::System_String* currencySymbol;  // 0x40
-    ::pha::game::System_String* isoCurrencySymbol;  // 0x48
-    ::pha::game::System_String* currencyEnglishName;  // 0x50
-    ::pha::game::System_String* currencyNativeName;  // 0x58
+    ::pha::il2cpp::Il2CppString* iso2Name;  // 0x18
+    ::pha::il2cpp::Il2CppString* iso3Name;  // 0x20
+    ::pha::il2cpp::Il2CppString* win3Name;  // 0x28
+    ::pha::il2cpp::Il2CppString* englishName;  // 0x30
+    ::pha::il2cpp::Il2CppString* nativeName;  // 0x38
+    ::pha::il2cpp::Il2CppString* currencySymbol;  // 0x40
+    ::pha::il2cpp::Il2CppString* isoCurrencySymbol;  // 0x48
+    ::pha::il2cpp::Il2CppString* currencyEnglishName;  // 0x50
+    ::pha::il2cpp::Il2CppString* currencyNativeName;  // 0x58
 };
 
 static_assert(sizeof(System_Globalization_RegionInfo) == 0x60, "sizeof(System_Globalization_RegionInfo)");

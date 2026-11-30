@@ -30,17 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 struct UnityEngine_InputSystem_Layouts_InputControlLayout_ControlItem;
 
 struct alignas(8) UnityEngine_InputSystem_Layouts_InputControlLayout_Builder : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _name_k__BackingField;  // 0x10
-    ::pha::game::System_String* _displayName_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _name_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _displayName_k__BackingField;  // 0x18
     ::pha::game::System_Type* _type_k__BackingField;  // 0x20
     ::pha::game::UnityEngine_InputSystem_Utilities_FourCC _stateFormat_k__BackingField;  // 0x28
     int32_t _stateSizeInBytes_k__BackingField;  // 0x2c
-    ::pha::game::System_String* m_ExtendsLayout;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_ExtendsLayout;  // 0x30
     ::pha::game::System_Nullable_bool_ _updateBeforeRender_k__BackingField;  // 0x38
     uint8_t _pad_0x3a[0x2];
     int32_t m_ControlCount;  // 0x3c

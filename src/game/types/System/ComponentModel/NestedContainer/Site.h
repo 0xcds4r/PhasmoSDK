@@ -29,10 +29,9 @@ using il2cpp::Il2CppString;
 
 struct System_ComponentModel_IComponent;
 struct System_ComponentModel_IContainer;
-struct System_String;
 
 struct alignas(8) System_ComponentModel_NestedContainer_Site : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _name;  // 0x10
+    ::pha::il2cpp::Il2CppString* _name;  // 0x10
     ::pha::game::System_ComponentModel_IComponent* _Component_k__BackingField;  // 0x18
     ::pha::game::System_ComponentModel_IContainer* _Container_k__BackingField;  // 0x20
 };

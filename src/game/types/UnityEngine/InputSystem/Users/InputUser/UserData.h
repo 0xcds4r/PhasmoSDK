@@ -31,13 +31,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_InputSystem_IInputActionCollection;
 
 struct alignas(8) UnityEngine_InputSystem_Users_InputUser_UserData : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Nullable_InputUserAccountHandle_ platformUserAccountHandle;  // 0x10
-    ::pha::game::System_String* platformUserAccountName;  // 0x28
-    ::pha::game::System_String* platformUserAccountId;  // 0x30
+    ::pha::il2cpp::Il2CppString* platformUserAccountName;  // 0x28
+    ::pha::il2cpp::Il2CppString* platformUserAccountId;  // 0x30
     int32_t deviceCount;  // 0x38
     int32_t deviceStartIndex;  // 0x3c
     ::pha::game::UnityEngine_InputSystem_IInputActionCollection* actions;  // 0x40

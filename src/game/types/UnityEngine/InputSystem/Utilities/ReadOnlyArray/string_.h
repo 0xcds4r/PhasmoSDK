@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_InputSystem_Utilities_ReadOnlyArray_string_ : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_String*>* m_Array;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_Array;  // 0x10
     int32_t m_StartIndex;  // 0x18
     int32_t m_Length;  // 0x1c
 };

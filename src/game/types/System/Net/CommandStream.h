@@ -32,7 +32,6 @@ using il2cpp::Il2CppString;
 struct System_Net_CommandStream_PipelineEntry;
 struct System_Net_ResponseDescription;
 struct System_Net_WebRequest;
-struct System_String;
 struct System_Text_Decoder;
 struct System_Text_Encoding;
 
@@ -49,8 +48,8 @@ struct alignas(8) System_Net_CommandStream : ::pha::game::System_Net_NetworkStre
     bool _doSend;  // 0x5d
     uint8_t _pad_0x5e[0x2];
     ::pha::game::System_Net_ResponseDescription* _currentResponseDescription;  // 0x60
-    ::pha::game::System_String* _abortReason;  // 0x68
-    ::pha::game::System_String* _buffer;  // 0x70
+    ::pha::il2cpp::Il2CppString* _abortReason;  // 0x68
+    ::pha::il2cpp::Il2CppString* _buffer;  // 0x70
     ::pha::game::System_Text_Encoding* _encoding;  // 0x78
     ::pha::game::System_Text_Decoder* _decoder;  // 0x80
 };

@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Action_string_;
-struct System_String;
 struct Unity_Services_Authentication_IAuthenticationCache;
 
 struct alignas(8) Unity_Services_Authentication_PlayerIdComponent : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* m_PlayerId;  // 0x10
+    ::pha::il2cpp::Il2CppString* m_PlayerId;  // 0x10
     ::pha::game::System_Action_string_* PlayerIdChanged;  // 0x18
     ::pha::game::Unity_Services_Authentication_IAuthenticationCache* m_Cache;  // 0x20
 };

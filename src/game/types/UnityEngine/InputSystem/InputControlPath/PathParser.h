@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct UnityEngine_InputSystem_InputControlPath_PathParser {
-    ::pha::game::System_String* path;  // 0x0
+    ::pha::il2cpp::Il2CppString* path;  // 0x0
     int32_t length;  // 0x8
     int32_t leftIndexInPath;  // 0xc
     int32_t rightIndexInPath;  // 0x10

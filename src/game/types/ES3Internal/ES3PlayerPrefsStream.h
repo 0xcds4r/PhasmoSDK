@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) ES3Internal_ES3PlayerPrefsStream : ::pha::game::System_IO_MemoryStream {
-    ::pha::game::System_String* path;  // 0x50
+    ::pha::il2cpp::Il2CppString* path;  // 0x50
     bool append;  // 0x58
     bool isWriteStream;  // 0x59
     bool isDisposed;  // 0x5a

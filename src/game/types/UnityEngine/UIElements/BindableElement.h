@@ -29,12 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_UIElements_IBinding;
 
 struct alignas(8) UnityEngine_UIElements_BindableElement : ::pha::game::UnityEngine_UIElements_VisualElement {
     ::pha::game::UnityEngine_UIElements_IBinding* _binding_k__BackingField;  // 0x3c8
-    ::pha::game::System_String* _bindingPath_k__BackingField;  // 0x3d0
+    ::pha::il2cpp::Il2CppString* _bindingPath_k__BackingField;  // 0x3d0
 };
 
 static_assert(sizeof(UnityEngine_UIElements_BindableElement) == 0x3d8, "sizeof(UnityEngine_UIElements_BindableElement)");

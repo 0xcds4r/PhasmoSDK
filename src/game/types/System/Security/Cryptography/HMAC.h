@@ -30,12 +30,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Security_Cryptography_HashAlgorithm;
-struct System_String;
 
 struct alignas(8) System_Security_Cryptography_HMAC : ::pha::game::System_Security_Cryptography_KeyedHashAlgorithm {
     int32_t blockSizeValue;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_String* m_hashName;  // 0x38
+    ::pha::il2cpp::Il2CppString* m_hashName;  // 0x38
     ::pha::game::System_Security_Cryptography_HashAlgorithm* m_hash1;  // 0x40
     ::pha::game::System_Security_Cryptography_HashAlgorithm* m_hash2;  // 0x48
     Il2CppArray<uint8_t>* m_inner;  // 0x50

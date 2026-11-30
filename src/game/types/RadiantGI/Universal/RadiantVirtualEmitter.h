@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Material;
 
 struct alignas(8) RadiantGI_Universal_RadiantVirtualEmitter : ::pha::unity::MonoBehaviour {
@@ -36,7 +35,7 @@ struct alignas(8) RadiantGI_Universal_RadiantVirtualEmitter : ::pha::unity::Mono
     uint8_t _pad_0x31[0x7];
     ::pha::unity::Renderer* targetRenderer;  // 0x38
     ::pha::game::UnityEngine_Material* material;  // 0x40
-    ::pha::game::System_String* emissionPropertyName;  // 0x48
+    ::pha::il2cpp::Il2CppString* emissionPropertyName;  // 0x48
     int32_t materialIndex;  // 0x50
     float intensity;  // 0x54
     float range;  // 0x58

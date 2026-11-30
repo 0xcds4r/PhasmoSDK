@@ -27,14 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_Animation;
 struct UnityEngine_Animator;
 
 struct alignas(8) RootMotion_FinalIK_InteractionObject_AnimatorEvent : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityEngine_Animator* animator;  // 0x10
     ::pha::game::UnityEngine_Animation* animation;  // 0x18
-    ::pha::game::System_String* animationState;  // 0x20
+    ::pha::il2cpp::Il2CppString* animationState;  // 0x20
     float crossfadeTime;  // 0x28
     int32_t layer;  // 0x2c
     bool resetNormalizedTime;  // 0x30

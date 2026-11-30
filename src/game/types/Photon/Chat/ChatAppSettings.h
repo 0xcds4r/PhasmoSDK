@@ -27,16 +27,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Photon_Chat_ChatAppSettings : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* AppIdChat;  // 0x10
-    ::pha::game::System_String* AppVersion;  // 0x18
-    ::pha::game::System_String* FixedRegion;  // 0x20
-    ::pha::game::System_String* Server;  // 0x28
+    ::pha::il2cpp::Il2CppString* AppIdChat;  // 0x10
+    ::pha::il2cpp::Il2CppString* AppVersion;  // 0x18
+    ::pha::il2cpp::Il2CppString* FixedRegion;  // 0x20
+    ::pha::il2cpp::Il2CppString* Server;  // 0x28
     uint16_t Port;  // 0x30
     uint8_t _pad_0x32[0x6];
-    ::pha::game::System_String* ProxyServer;  // 0x38
+    ::pha::il2cpp::Il2CppString* ProxyServer;  // 0x38
     uint8_t Protocol;  // 0x40
     bool EnableProtocolFallback;  // 0x41
     uint8_t NetworkLogging;  // 0x42

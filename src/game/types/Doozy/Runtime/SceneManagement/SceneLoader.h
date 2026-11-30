@@ -30,7 +30,6 @@ using il2cpp::Il2CppString;
 struct Doozy_Runtime_Common_Events_FloatEvent;
 struct Doozy_Runtime_Mody_ModyEvent;
 struct System_Collections_Generic_List_Progressor_;
-struct System_String;
 struct UnityEngine_AsyncOperation;
 
 struct alignas(8) Doozy_Runtime_SceneManagement_SceneLoader : ::pha::unity::MonoBehaviour {
@@ -49,7 +48,7 @@ struct alignas(8) Doozy_Runtime_SceneManagement_SceneLoader : ::pha::unity::Mono
     ::pha::game::System_Collections_Generic_List_Progressor_* Progressors;  // 0x60
     float SceneActivationDelay;  // 0x68
     int32_t SceneBuildIndex;  // 0x6c
-    ::pha::game::System_String* SceneName;  // 0x70
+    ::pha::il2cpp::Il2CppString* SceneName;  // 0x70
     bool SelfDestructAfterSceneLoaded;  // 0x78
     uint8_t _pad_0x79[0x3];
     int32_t m_CurrentState;  // 0x7c

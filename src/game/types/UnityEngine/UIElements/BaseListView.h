@@ -31,7 +31,6 @@ using il2cpp::Il2CppString;
 
 struct System_Action;
 struct System_Action_IEnumerable_int__;
-struct System_String;
 struct UnityEngine_UIElements_Button;
 struct UnityEngine_UIElements_Foldout;
 struct UnityEngine_UIElements_Label;
@@ -42,7 +41,7 @@ struct alignas(8) UnityEngine_UIElements_BaseListView : ::pha::game::UnityEngine
     bool m_ShowBoundCollectionSize;  // 0x4b8
     bool m_ShowFoldoutHeader;  // 0x4b9
     uint8_t _pad_0x4ba[0x6];
-    ::pha::game::System_String* m_HeaderTitle;  // 0x4c0
+    ::pha::il2cpp::Il2CppString* m_HeaderTitle;  // 0x4c0
     ::pha::game::System_Action_IEnumerable_int__* itemsAdded;  // 0x4c8
     ::pha::game::System_Action_IEnumerable_int__* itemsRemoved;  // 0x4d0
     ::pha::game::System_Action* itemsSourceSizeChanged;  // 0x4d8
@@ -60,7 +59,7 @@ struct alignas(8) UnityEngine_UIElements_BaseListView : ::pha::game::UnityEngine
     int32_t m_ReorderMode;  // 0x530
     uint8_t _pad_0x534[0x4];
     ::pha::game::System_Action* reorderModeChanged;  // 0x538
-    ::pha::game::System_String* m_MaxMultiEditStr;  // 0x540
+    ::pha::il2cpp::Il2CppString* m_MaxMultiEditStr;  // 0x540
 };
 
 static_assert(sizeof(UnityEngine_UIElements_BaseListView) == 0x548, "sizeof(UnityEngine_UIElements_BaseListView)");

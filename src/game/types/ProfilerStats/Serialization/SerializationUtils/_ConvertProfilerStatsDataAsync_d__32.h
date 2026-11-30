@@ -30,19 +30,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) ProfilerStats_Serialization_SerializationUtils__ConvertProfilerStatsDataAsync_d__32 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder_Tuple_bool__string__ __t__builder;  // 0x18
-    ::pha::game::System_String* fromFilePath;  // 0x30
+    ::pha::il2cpp::Il2CppString* fromFilePath;  // 0x30
     int32_t toFileType;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_String* toFolder;  // 0x40
+    ::pha::il2cpp::Il2CppString* toFolder;  // 0x40
     bool overrideExisting;  // 0x48
     uint8_t _pad_0x49[0x7];
-    ::pha::game::System_String* _toFilePath_5__2;  // 0x50
+    ::pha::il2cpp::Il2CppString* _toFilePath_5__2;  // 0x50
     ::pha::game::System_Runtime_CompilerServices_TaskAwaiter_bool_ __u__1;  // 0x58
 };
 

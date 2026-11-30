@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_CodeDom_Compiler_GeneratedCodeAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* tool;  // 0x10
-    ::pha::game::System_String* version;  // 0x18
+    ::pha::il2cpp::Il2CppString* tool;  // 0x10
+    ::pha::il2cpp::Il2CppString* version;  // 0x18
 };
 
 static_assert(sizeof(System_CodeDom_Compiler_GeneratedCodeAttribute) == 0x20, "sizeof(System_CodeDom_Compiler_GeneratedCodeAttribute)");

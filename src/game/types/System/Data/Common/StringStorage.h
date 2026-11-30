@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Data_Common_StringStorage : ::pha::game::System_Data_Common_DataStorage {
-    Il2CppArray<::pha::game::System_String*>* _values;  // 0x50
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _values;  // 0x50
 };
 
 static_assert(sizeof(System_Data_Common_StringStorage) == 0x58, "sizeof(System_Data_Common_StringStorage)");

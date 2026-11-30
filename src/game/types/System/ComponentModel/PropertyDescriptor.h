@@ -31,13 +31,12 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Hashtable;
 struct System_ComponentModel_TypeConverter;
-struct System_Object;
 struct System_Type;
 
 struct alignas(8) System_ComponentModel_PropertyDescriptor : ::pha::game::System_ComponentModel_MemberDescriptor {
     ::pha::game::System_ComponentModel_TypeConverter* _converter;  // 0x60
     ::pha::game::System_Collections_Hashtable* _valueChangedHandlers;  // 0x68
-    Il2CppArray<::pha::game::System_Object*>* _editors;  // 0x70
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _editors;  // 0x70
     Il2CppArray<::pha::game::System_Type*>* _editorTypes;  // 0x78
     int32_t _editorCount;  // 0x80
     uint8_t _tail_0x84[0x4];

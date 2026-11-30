@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Security_Cryptography_X509Certificates_X500DistinguishedName : ::pha::game::System_Security_Cryptography_AsnEncodedData {
-    ::pha::game::System_String* name;  // 0x20
+    ::pha::il2cpp::Il2CppString* name;  // 0x20
     Il2CppArray<uint8_t>* canonEncoding;  // 0x28
 };
 

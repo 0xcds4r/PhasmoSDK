@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_string_;
-struct System_String;
 
 struct alignas(8) Unity_Services_Vivox_LoginOptions : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _PlayerId_k__BackingField;  // 0x10
-    ::pha::game::System_String* _DisplayName_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _PlayerId_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _DisplayName_k__BackingField;  // 0x18
     bool _EnableTTS_k__BackingField;  // 0x20
     uint8_t _pad_0x21[0x7];
     ::pha::game::System_Collections_Generic_List_string_* _BlockedUserList_k__BackingField;  // 0x28

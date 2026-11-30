@@ -34,19 +34,18 @@ struct Photon_Chat_ChatPeer;
 struct Photon_Chat_IChatClientListener;
 struct System_Collections_Generic_Dictionary_string__ChatChannel_;
 struct System_Collections_Generic_HashSet_string_;
-struct System_String;
 
 struct alignas(8) Photon_Chat_ChatClient : ::pha::il2cpp::Il2CppObject {
     bool _EnableProtocolFallback_k__BackingField;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_String* _NameServerAddress_k__BackingField;  // 0x18
-    ::pha::game::System_String* _FrontendAddress_k__BackingField;  // 0x20
-    ::pha::game::System_String* chatRegion;  // 0x28
-    ::pha::game::System_String* ProxyServerAddress;  // 0x30
+    ::pha::il2cpp::Il2CppString* _NameServerAddress_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _FrontendAddress_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* chatRegion;  // 0x28
+    ::pha::il2cpp::Il2CppString* ProxyServerAddress;  // 0x30
     int32_t _State_k__BackingField;  // 0x38
     int32_t _DisconnectedCause_k__BackingField;  // 0x3c
-    ::pha::game::System_String* _AppVersion_k__BackingField;  // 0x40
-    ::pha::game::System_String* _AppId_k__BackingField;  // 0x48
+    ::pha::il2cpp::Il2CppString* _AppVersion_k__BackingField;  // 0x40
+    ::pha::il2cpp::Il2CppString* _AppId_k__BackingField;  // 0x48
     ::pha::game::Photon_Chat_AuthenticationValues* _AuthValues_k__BackingField;  // 0x50
     int32_t MessageLimit;  // 0x58
     int32_t PrivateChatHistoryLength;  // 0x5c

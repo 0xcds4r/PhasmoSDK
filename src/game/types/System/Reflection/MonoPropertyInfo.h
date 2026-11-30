@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Reflection_MethodInfo;
-struct System_String;
 struct System_Type;
 
 struct System_Reflection_MonoPropertyInfo {
     ::pha::game::System_Type* parent;  // 0x0
     ::pha::game::System_Type* declaring_type;  // 0x8
-    ::pha::game::System_String* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
     ::pha::game::System_Reflection_MethodInfo* get_method;  // 0x18
     ::pha::game::System_Reflection_MethodInfo* set_method;  // 0x20
     int32_t attrs;  // 0x28

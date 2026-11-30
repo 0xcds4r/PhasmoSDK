@@ -29,15 +29,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Schema_SchemaAttDef;
 struct System_Xml_Schema_XmlSchemaSimpleType;
 struct System_Xml_XmlQualifiedName;
 
 struct alignas(8) System_Xml_Schema_XmlSchemaAttribute : ::pha::game::System_Xml_Schema_XmlSchemaAnnotated {
-    ::pha::game::System_String* defaultValue;  // 0x50
-    ::pha::game::System_String* fixedValue;  // 0x58
-    ::pha::game::System_String* name;  // 0x60
+    ::pha::il2cpp::Il2CppString* defaultValue;  // 0x50
+    ::pha::il2cpp::Il2CppString* fixedValue;  // 0x58
+    ::pha::il2cpp::Il2CppString* name;  // 0x60
     int32_t form;  // 0x68
     int32_t use;  // 0x6c
     ::pha::game::System_Xml_XmlQualifiedName* refName;  // 0x70

@@ -30,12 +30,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Data_DataSet;
-struct System_String;
 struct System_Xml_XmlElement;
 
 struct alignas(8) System_Data_XDRSchema : ::pha::game::System_Data_XMLSchema {
-    ::pha::game::System_String* _schemaName;  // 0x10
-    ::pha::game::System_String* _schemaUri;  // 0x18
+    ::pha::il2cpp::Il2CppString* _schemaName;  // 0x10
+    ::pha::il2cpp::Il2CppString* _schemaUri;  // 0x18
     ::pha::game::System_Xml_XmlElement* _schemaRoot;  // 0x20
     ::pha::game::System_Data_DataSet* __ds;  // 0x28
 };

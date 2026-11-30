@@ -29,27 +29,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Uri;
 
 struct alignas(8) UnityWebSocketSharp_Net_Cookie : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _comment;  // 0x10
+    ::pha::il2cpp::Il2CppString* _comment;  // 0x10
     ::pha::game::System_Uri* _commentUri;  // 0x18
     bool _discard;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_String* _domain;  // 0x28
+    ::pha::il2cpp::Il2CppString* _domain;  // 0x28
     ::pha::game::System_DateTime _expires;  // 0x30
     bool _httpOnly;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::game::System_String* _name;  // 0x40
-    ::pha::game::System_String* _path;  // 0x48
-    ::pha::game::System_String* _port;  // 0x50
+    ::pha::il2cpp::Il2CppString* _name;  // 0x40
+    ::pha::il2cpp::Il2CppString* _path;  // 0x48
+    ::pha::il2cpp::Il2CppString* _port;  // 0x50
     Il2CppArray<int32_t>* _ports;  // 0x58
-    ::pha::game::System_String* _sameSite;  // 0x60
+    ::pha::il2cpp::Il2CppString* _sameSite;  // 0x60
     bool _secure;  // 0x68
     uint8_t _pad_0x69[0x7];
     ::pha::game::System_DateTime _timeStamp;  // 0x70
-    ::pha::game::System_String* _value;  // 0x78
+    ::pha::il2cpp::Il2CppString* _value;  // 0x78
     int32_t _version;  // 0x80
     uint8_t _tail_0x84[0x4];
 };

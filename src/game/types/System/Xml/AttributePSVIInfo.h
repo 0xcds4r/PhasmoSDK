@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Schema_XmlSchemaInfo;
 
 struct alignas(8) System_Xml_AttributePSVIInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* localName;  // 0x10
-    ::pha::game::System_String* namespaceUri;  // 0x18
+    ::pha::il2cpp::Il2CppString* localName;  // 0x10
+    ::pha::il2cpp::Il2CppString* namespaceUri;  // 0x18
     Il2CppObject* typedAttributeValue;  // 0x20
     ::pha::game::System_Xml_Schema_XmlSchemaInfo* attributeSchemaInfo;  // 0x28
 };

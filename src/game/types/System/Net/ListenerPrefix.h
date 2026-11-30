@@ -28,14 +28,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Net_HttpListener;
-struct System_String;
 
 struct alignas(8) System_Net_ListenerPrefix : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* original;  // 0x10
-    ::pha::game::System_String* host;  // 0x18
+    ::pha::il2cpp::Il2CppString* original;  // 0x10
+    ::pha::il2cpp::Il2CppString* host;  // 0x18
     uint16_t port;  // 0x20
     uint8_t _pad_0x22[0x6];
-    ::pha::game::System_String* path;  // 0x28
+    ::pha::il2cpp::Il2CppString* path;  // 0x28
     bool secure;  // 0x30
     uint8_t _pad_0x31[0x7];
     ::pha::game::System_Net_HttpListener* Listener;  // 0x38

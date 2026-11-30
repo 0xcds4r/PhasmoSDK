@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Reflection_MethodInfo;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Reflection_MonoEventInfo : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Type* declaring_type;  // 0x10
     ::pha::game::System_Type* reflected_type;  // 0x18
-    ::pha::game::System_String* name;  // 0x20
+    ::pha::il2cpp::Il2CppString* name;  // 0x20
     ::pha::game::System_Reflection_MethodInfo* add_method;  // 0x28
     ::pha::game::System_Reflection_MethodInfo* remove_method;  // 0x30
     ::pha::game::System_Reflection_MethodInfo* raise_method;  // 0x38

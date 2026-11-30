@@ -28,15 +28,14 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_StylePropertyAnimationSystem_ElementPropertyPair__int_;
-struct System_Object;
 struct UnityEngine_UIElements_StyleSheets_StylePropertyId;
 struct UnityEngine_UIElements_VisualElement;
 
 struct alignas(8) UnityEngine_UIElements_StylePropertyAnimationSystem_AnimationDataSet_TTimingData__TStyleData_ : ::pha::il2cpp::Il2CppObject {
     Il2CppArray<::pha::game::UnityEngine_UIElements_VisualElement*>* elements;  // 0x10
     Il2CppArray<::pha::game::UnityEngine_UIElements_StyleSheets_StylePropertyId*>* properties;  // 0x18
-    Il2CppArray<::pha::game::System_Object*>* timing;  // 0x20
-    Il2CppArray<::pha::game::System_Object*>* style;  // 0x28
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* timing;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* style;  // 0x28
     int32_t count;  // 0x30
     uint8_t _pad_0x34[0x4];
     ::pha::game::System_Collections_Generic_Dictionary_StylePropertyAnimationSystem_ElementPropertyPair__int_* indices;  // 0x38

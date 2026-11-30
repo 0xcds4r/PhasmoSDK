@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct RedScarf_EasyCSV_CsvTable;
-struct System_String;
 struct UnityEngine_TextAsset;
 
 struct alignas(8) RedScarf_EasyCSV_Demo_CsvTest : ::pha::unity::MonoBehaviour {
@@ -36,12 +35,12 @@ struct alignas(8) RedScarf_EasyCSV_Demo_CsvTest : ::pha::unity::MonoBehaviour {
     ::pha::game::RedScarf_EasyCSV_CsvTable* table;  // 0x28
     int32_t row;  // 0x30
     int32_t column;  // 0x34
-    ::pha::game::System_String* rowStr;  // 0x38
-    ::pha::game::System_String* columnStr;  // 0x40
-    ::pha::game::System_String* readValue;  // 0x48
-    ::pha::game::System_String* writeValue;  // 0x50
-    ::pha::game::System_String* rowDataStr;  // 0x58
-    ::pha::game::System_String* rowID;  // 0x60
+    ::pha::il2cpp::Il2CppString* rowStr;  // 0x38
+    ::pha::il2cpp::Il2CppString* columnStr;  // 0x40
+    ::pha::il2cpp::Il2CppString* readValue;  // 0x48
+    ::pha::il2cpp::Il2CppString* writeValue;  // 0x50
+    ::pha::il2cpp::Il2CppString* rowDataStr;  // 0x58
+    ::pha::il2cpp::Il2CppString* rowID;  // 0x60
     int32_t buttonWidth;  // 0x68
     uint8_t _tail_0x6c[0x4];
 };

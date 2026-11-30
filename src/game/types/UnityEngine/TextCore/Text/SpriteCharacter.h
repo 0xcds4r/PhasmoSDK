@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_TextCore_Text_SpriteCharacter : ::pha::game::UnityEngine_TextCore_Text_TextElement {
-    ::pha::game::System_String* m_Name;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_Name;  // 0x30
 };
 
 static_assert(sizeof(UnityEngine_TextCore_Text_SpriteCharacter) == 0x38, "sizeof(UnityEngine_TextCore_Text_SpriteCharacter)");

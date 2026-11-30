@@ -29,7 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_EventSystems_PointerEventData;
 
 struct UnityEngine_EventSystems_StandaloneInputModule : ::pha::game::UnityEngine_EventSystems_PointerInputModule {
@@ -40,10 +39,10 @@ struct UnityEngine_EventSystems_StandaloneInputModule : ::pha::game::UnityEngine
     ::pha::unity::Vector2 m_MousePosition;  // 0x80
     ::pha::unity::GameObject* m_CurrentFocusedGameObject;  // 0x88
     ::pha::game::UnityEngine_EventSystems_PointerEventData* m_InputPointerEvent;  // 0x90
-    ::pha::game::System_String* m_HorizontalAxis;  // 0x98
-    ::pha::game::System_String* m_VerticalAxis;  // 0xa0
-    ::pha::game::System_String* m_SubmitButton;  // 0xa8
-    ::pha::game::System_String* m_CancelButton;  // 0xb0
+    ::pha::il2cpp::Il2CppString* m_HorizontalAxis;  // 0x98
+    ::pha::il2cpp::Il2CppString* m_VerticalAxis;  // 0xa0
+    ::pha::il2cpp::Il2CppString* m_SubmitButton;  // 0xa8
+    ::pha::il2cpp::Il2CppString* m_CancelButton;  // 0xb0
     float m_InputActionsPerSecond;  // 0xb8
     float m_RepeatDelay;  // 0xbc
     bool m_ForceModuleActive;  // 0xc0

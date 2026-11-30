@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Security_Cryptography_X509Certificates_X509SubjectKeyIdentifierExtension : ::pha::game::System_Security_Cryptography_X509Certificates_X509Extension {
     Il2CppArray<uint8_t>* _subjectKeyIdentifier;  // 0x28
-    ::pha::game::System_String* _ski;  // 0x30
+    ::pha::il2cpp::Il2CppString* _ski;  // 0x30
     int32_t _status;  // 0x38
     uint8_t _tail_0x3c[0x4];
 };

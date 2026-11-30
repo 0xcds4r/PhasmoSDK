@@ -28,12 +28,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Func_TValueType__TFieldValue_;
-struct System_String;
 struct UnityEngine_UIElements_BaseCompositeField_FieldDescription_WriteDelegate_TValueType__TField__TFieldValue_;
 
 struct alignas(8) UnityEngine_UIElements_BaseCompositeField_FieldDescription_Vector4__FloatField__float_ : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
-    ::pha::game::System_String* ussName;  // 0x18
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* ussName;  // 0x18
     ::pha::game::System_Func_TValueType__TFieldValue_* read;  // 0x20
     ::pha::game::UnityEngine_UIElements_BaseCompositeField_FieldDescription_WriteDelegate_TValueType__TField__TFieldValue_* write;  // 0x28
 };

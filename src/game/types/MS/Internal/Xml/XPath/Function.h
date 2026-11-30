@@ -30,14 +30,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_AstNode_;
-struct System_String;
 
 struct alignas(8) MS_Internal_Xml_XPath_Function : ::pha::game::MS_Internal_Xml_XPath_AstNode {
     int32_t _functionType;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Collections_Generic_List_AstNode_* _argumentList;  // 0x18
-    ::pha::game::System_String* _name;  // 0x20
-    ::pha::game::System_String* _prefix;  // 0x28
+    ::pha::il2cpp::Il2CppString* _name;  // 0x20
+    ::pha::il2cpp::Il2CppString* _prefix;  // 0x28
 };
 
 static_assert(sizeof(MS_Internal_Xml_XPath_Function) == 0x30, "sizeof(MS_Internal_Xml_XPath_Function)");

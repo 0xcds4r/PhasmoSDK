@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Dynamic_SetMemberBinder : ::pha::game::System_Dynamic_DynamicMetaObjectBinder {
-    ::pha::game::System_String* _Name_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x18
     bool _IgnoreCase_k__BackingField;  // 0x20
     uint8_t _tail_0x21[0x7];
 };

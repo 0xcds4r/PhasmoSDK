@@ -39,16 +39,15 @@ struct System_Data_MergeFailedEventHandler;
 struct System_Data_PropertyCollection;
 struct System_EventHandler;
 struct System_Globalization_CultureInfo;
-struct System_String;
 
 struct alignas(8) System_Data_DataSet : ::pha::game::System_ComponentModel_MarshalByValueComponent {
     ::pha::game::System_Data_DataViewManager* _defaultViewManager;  // 0x20
     ::pha::game::System_Data_DataTableCollection* _tableCollection;  // 0x28
     ::pha::game::System_Data_DataRelationCollection* _relationCollection;  // 0x30
     ::pha::game::System_Data_PropertyCollection* _extendedProperties;  // 0x38
-    ::pha::game::System_String* _dataSetName;  // 0x40
-    ::pha::game::System_String* _datasetPrefix;  // 0x48
-    ::pha::game::System_String* _namespaceURI;  // 0x50
+    ::pha::il2cpp::Il2CppString* _dataSetName;  // 0x40
+    ::pha::il2cpp::Il2CppString* _datasetPrefix;  // 0x48
+    ::pha::il2cpp::Il2CppString* _namespaceURI;  // 0x50
     bool _enforceConstraints;  // 0x58
     bool _caseSensitive;  // 0x59
     uint8_t _pad_0x5a[0x6];
@@ -61,7 +60,7 @@ struct alignas(8) System_Data_DataSet : ::pha::game::System_ComponentModel_Marsh
     bool _fEnableCascading;  // 0x6d
     bool _fIsSchemaLoading;  // 0x6e
     uint8_t _pad_0x6f[0x1];
-    ::pha::game::System_String* _mainTableName;  // 0x70
+    ::pha::il2cpp::Il2CppString* _mainTableName;  // 0x70
     int32_t _remotingFormat;  // 0x78
     uint8_t _pad_0x7c[0x4];
     Il2CppObject* _defaultViewManagerLock;  // 0x80

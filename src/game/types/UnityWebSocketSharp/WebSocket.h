@@ -39,7 +39,6 @@ struct System_EventHandler_MessageEventArgs_;
 struct System_IO_MemoryStream;
 struct System_IO_Stream;
 struct System_Net_Sockets_TcpClient;
-struct System_String;
 struct System_Threading_ManualResetEvent;
 struct System_Uri;
 struct UnityWebSocketSharp_Logger;
@@ -51,7 +50,7 @@ struct UnityWebSocketSharp_Net_WebSockets_WebSocketContext;
 
 struct alignas(8) UnityWebSocketSharp_WebSocket : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityWebSocketSharp_Net_AuthenticationChallenge* _authChallenge;  // 0x10
-    ::pha::game::System_String* _base64Key;  // 0x18
+    ::pha::il2cpp::Il2CppString* _base64Key;  // 0x18
     bool _client;  // 0x20
     uint8_t _pad_0x21[0x7];
     ::pha::game::System_Action* _closeContext;  // 0x28
@@ -63,7 +62,7 @@ struct alignas(8) UnityWebSocketSharp_WebSocket : ::pha::il2cpp::Il2CppObject {
     bool _emitOnPing;  // 0x50
     bool _enableRedirection;  // 0x51
     uint8_t _pad_0x52[0x6];
-    ::pha::game::System_String* _extensions;  // 0x58
+    ::pha::il2cpp::Il2CppString* _extensions;  // 0x58
     bool _extensionsRequested;  // 0x60
     uint8_t _pad_0x61[0x7];
     Il2CppObject* _forMessageEventQueue;  // 0x68
@@ -81,12 +80,12 @@ struct alignas(8) UnityWebSocketSharp_WebSocket : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_Queue_MessageEventArgs_* _messageEventQueue;  // 0xa8
     uint32_t _nonceCount;  // 0xb0
     uint8_t _pad_0xb4[0x4];
-    ::pha::game::System_String* _origin;  // 0xb8
+    ::pha::il2cpp::Il2CppString* _origin;  // 0xb8
     ::pha::game::System_Threading_ManualResetEvent* _pongReceived;  // 0xc0
     bool _preAuth;  // 0xc8
     uint8_t _pad_0xc9[0x7];
-    ::pha::game::System_String* _protocol;  // 0xd0
-    Il2CppArray<::pha::game::System_String*>* _protocols;  // 0xd8
+    ::pha::il2cpp::Il2CppString* _protocol;  // 0xd0
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _protocols;  // 0xd8
     bool _protocolsRequested;  // 0xe0
     uint8_t _pad_0xe1[0x7];
     ::pha::game::UnityWebSocketSharp_Net_NetworkCredential* _proxyCredentials;  // 0xe8

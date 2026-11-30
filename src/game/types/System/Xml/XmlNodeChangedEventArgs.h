@@ -29,7 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_XmlNode;
 
 struct alignas(8) System_Xml_XmlNodeChangedEventArgs : ::pha::game::System_EventArgs {
@@ -38,8 +37,8 @@ struct alignas(8) System_Xml_XmlNodeChangedEventArgs : ::pha::game::System_Event
     ::pha::game::System_Xml_XmlNode* node;  // 0x18
     ::pha::game::System_Xml_XmlNode* oldParent;  // 0x20
     ::pha::game::System_Xml_XmlNode* newParent;  // 0x28
-    ::pha::game::System_String* oldValue;  // 0x30
-    ::pha::game::System_String* newValue;  // 0x38
+    ::pha::il2cpp::Il2CppString* oldValue;  // 0x30
+    ::pha::il2cpp::Il2CppString* newValue;  // 0x38
 };
 
 static_assert(sizeof(System_Xml_XmlNodeChangedEventArgs) == 0x40, "sizeof(System_Xml_XmlNodeChangedEventArgs)");

@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_object_;
-struct System_Object;
 
 struct alignas(8) Photon_Pun_PhotonStream : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_List_object_* writeData;  // 0x10
-    Il2CppArray<::pha::game::System_Object*>* readData;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* readData;  // 0x18
     int32_t currentItem;  // 0x20
     bool _IsWriting_k__BackingField;  // 0x24
     uint8_t _tail_0x25[0x3];

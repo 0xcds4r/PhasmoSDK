@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Vivox_Client;
 struct Unity_Services_Vivox_vx_req_connector_create_t;
 struct Unity_Services_Vivox_vx_resp_connector_create_t;
@@ -36,7 +35,7 @@ struct alignas(8) Unity_Services_Vivox_Client___c__DisplayClass24_0 : ::pha::il2
     ::pha::game::Unity_Services_Vivox_vx_resp_connector_create_t* response;  // 0x10
     ::pha::game::Unity_Services_Vivox_vx_req_connector_create_t* request;  // 0x18
     ::pha::game::Unity_Services_Vivox_Client* __4__this;  // 0x20
-    ::pha::game::System_String* connectorHandle;  // 0x28
+    ::pha::il2cpp::Il2CppString* connectorHandle;  // 0x28
 };
 
 static_assert(sizeof(Unity_Services_Vivox_Client___c__DisplayClass24_0) == 0x30, "sizeof(Unity_Services_Vivox_Client___c__DisplayClass24_0)");

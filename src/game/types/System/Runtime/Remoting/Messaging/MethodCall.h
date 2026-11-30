@@ -28,18 +28,16 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_IDictionary;
-struct System_Object;
 struct System_Reflection_MethodBase;
 struct System_Runtime_Remoting_Identity;
 struct System_Runtime_Remoting_Messaging_LogicalCallContext;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Remoting_Messaging_MethodCall : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _uri;  // 0x10
-    ::pha::game::System_String* _typeName;  // 0x18
-    ::pha::game::System_String* _methodName;  // 0x20
-    Il2CppArray<::pha::game::System_Object*>* _args;  // 0x28
+    ::pha::il2cpp::Il2CppString* _uri;  // 0x10
+    ::pha::il2cpp::Il2CppString* _typeName;  // 0x18
+    ::pha::il2cpp::Il2CppString* _methodName;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _args;  // 0x28
     Il2CppArray<::pha::game::System_Type*>* _methodSignature;  // 0x30
     ::pha::game::System_Reflection_MethodBase* _methodBase;  // 0x38
     ::pha::game::System_Runtime_Remoting_Messaging_LogicalCallContext* _callContext;  // 0x40

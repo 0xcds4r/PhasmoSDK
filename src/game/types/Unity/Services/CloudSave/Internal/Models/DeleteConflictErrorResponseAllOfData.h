@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_CloudSave_Internal_Models_DeleteConflictErrorResponseAllOfData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _Key_k__BackingField;  // 0x10
-    ::pha::game::System_String* _AttemptedWriteLock_k__BackingField;  // 0x18
-    ::pha::game::System_String* _ExistingWriteLock_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _AttemptedWriteLock_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _ExistingWriteLock_k__BackingField;  // 0x20
 };
 
 static_assert(sizeof(Unity_Services_CloudSave_Internal_Models_DeleteConflictErrorResponseAllOfData) == 0x28, "sizeof(Unity_Services_CloudSave_Internal_Models_DeleteConflictErrorResponseAllOfData)");

@@ -30,11 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Security_Principal_IIdentity;
-struct System_String;
 
 struct alignas(8) System_Security_Principal_GenericPrincipal : ::pha::game::System_Security_Claims_ClaimsPrincipal {
     ::pha::game::System_Security_Principal_IIdentity* m_identity;  // 0x28
-    Il2CppArray<::pha::game::System_String*>* m_roles;  // 0x30
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_roles;  // 0x30
 };
 
 static_assert(sizeof(System_Security_Principal_GenericPrincipal) == 0x38, "sizeof(System_Security_Principal_GenericPrincipal)");

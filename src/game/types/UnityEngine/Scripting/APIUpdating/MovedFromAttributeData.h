@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct UnityEngine_Scripting_APIUpdating_MovedFromAttributeData {
-    ::pha::game::System_String* className;  // 0x0
-    ::pha::game::System_String* nameSpace;  // 0x8
-    ::pha::game::System_String* assembly;  // 0x10
+    ::pha::il2cpp::Il2CppString* className;  // 0x0
+    ::pha::il2cpp::Il2CppString* nameSpace;  // 0x8
+    ::pha::il2cpp::Il2CppString* assembly;  // 0x10
     bool classHasChanged;  // 0x18
     bool nameSpaceHasChanged;  // 0x19
     bool assemblyHasChanged;  // 0x1a

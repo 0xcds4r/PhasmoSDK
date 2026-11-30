@@ -30,11 +30,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct UnityEngine_InputSystem_InputActionRebindingExtensions_ParameterOverride {
-    ::pha::game::System_String* objectRegistrationName;  // 0x0
-    ::pha::game::System_String* parameter;  // 0x8
+    ::pha::il2cpp::Il2CppString* objectRegistrationName;  // 0x0
+    ::pha::il2cpp::Il2CppString* parameter;  // 0x8
     ::pha::game::UnityEngine_InputSystem_InputBinding bindingMask;  // 0x10
     ::pha::game::UnityEngine_InputSystem_Utilities_PrimitiveValue value;  // 0x68
 };

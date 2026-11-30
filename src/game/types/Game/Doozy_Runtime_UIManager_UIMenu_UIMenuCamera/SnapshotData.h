@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Doozy_Runtime_UIManager_UIMenu_UIMenuCamera_SnapshotData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _fileName_k__BackingField;  // 0x10
-    ::pha::game::System_String* _path_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _fileName_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _path_k__BackingField;  // 0x18
     Il2CppArray<uint8_t>* _bytes_k__BackingField;  // 0x20
 };
 

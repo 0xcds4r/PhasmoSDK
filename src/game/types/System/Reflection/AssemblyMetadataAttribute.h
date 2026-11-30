@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Reflection_AssemblyMetadataAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* _Key_k__BackingField;  // 0x10
-    ::pha::game::System_String* _Value_k__BackingField;  // 0x18
+    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _Value_k__BackingField;  // 0x18
 };
 
 static_assert(sizeof(System_Reflection_AssemblyMetadataAttribute) == 0x20, "sizeof(System_Reflection_AssemblyMetadataAttribute)");

@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Recognissimo_Components_MicrophoneSpeechSource;
-struct System_String;
 struct UnityEngine_AudioClip;
 
 struct MicrophoneHandler : ::pha::il2cpp::Il2CppObject {
@@ -39,7 +38,7 @@ struct MicrophoneHandler : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityEngine_AudioClip* unityMicrophoneClip;  // 0x28
     bool useUnityMicrophone;  // 0x30
     uint8_t _pad_0x31[0x7];
-    ::pha::game::System_String* currentDeviceName;  // 0x38
+    ::pha::il2cpp::Il2CppString* currentDeviceName;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MicrophoneHandler");
         return klass;

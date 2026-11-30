@@ -29,17 +29,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) MS_Internal_Xml_XPath_XPathScanner : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _xpathExpr;  // 0x10
+    ::pha::il2cpp::Il2CppString* _xpathExpr;  // 0x10
     int32_t _xpathExprIndex;  // 0x18
     int32_t _kind;  // 0x1c
     uint16_t _currentChar;  // 0x20
     uint8_t _pad_0x22[0x6];
-    ::pha::game::System_String* _name;  // 0x28
-    ::pha::game::System_String* _prefix;  // 0x30
-    ::pha::game::System_String* _stringValue;  // 0x38
+    ::pha::il2cpp::Il2CppString* _name;  // 0x28
+    ::pha::il2cpp::Il2CppString* _prefix;  // 0x30
+    ::pha::il2cpp::Il2CppString* _stringValue;  // 0x38
     double _numberValue;  // 0x40
     bool _canBeFunction;  // 0x48
     uint8_t _pad_0x49[0x7];

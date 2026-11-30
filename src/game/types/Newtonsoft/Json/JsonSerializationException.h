@@ -29,12 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Newtonsoft_Json_JsonSerializationException : ::pha::game::Newtonsoft_Json_JsonException {
     int32_t _LineNumber_k__BackingField;  // 0x90
     int32_t _LinePosition_k__BackingField;  // 0x94
-    ::pha::game::System_String* _Path_k__BackingField;  // 0x98
+    ::pha::il2cpp::Il2CppString* _Path_k__BackingField;  // 0x98
 };
 
 static_assert(sizeof(Newtonsoft_Json_JsonSerializationException) == 0xa0, "sizeof(Newtonsoft_Json_JsonSerializationException)");

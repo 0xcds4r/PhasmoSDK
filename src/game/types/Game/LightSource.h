@@ -32,7 +32,6 @@ struct LightSwitch;
 struct Noise;
 struct System_Collections_Generic_List_Color_;
 struct System_Collections_Generic_List_Renderer_;
-struct System_String;
 struct UnityEngine_Animator;
 struct UnityEngine_AudioClip;
 struct UnityEngine_Light;
@@ -52,9 +51,9 @@ struct LightSource : ::pha::unity::MonoBehaviour {
     float maxIntensity;  // 0x78
     bool isRed;  // 0x7c
     uint8_t _pad_0x7d[0x3];
-    ::pha::game::System_String* shaderEmissionBoolKeyword;  // 0x80
-    ::pha::game::System_String* shaderEmissionColourKeyword;  // 0x88
-    ::pha::game::System_String* shaderEmissionIntKeyword;  // 0x90
+    ::pha::il2cpp::Il2CppString* shaderEmissionBoolKeyword;  // 0x80
+    ::pha::il2cpp::Il2CppString* shaderEmissionColourKeyword;  // 0x88
+    ::pha::il2cpp::Il2CppString* shaderEmissionIntKeyword;  // 0x90
     bool blinking;  // 0x98
     uint8_t _pad_0x99[0x3];
     float blinkTimer;  // 0x9c

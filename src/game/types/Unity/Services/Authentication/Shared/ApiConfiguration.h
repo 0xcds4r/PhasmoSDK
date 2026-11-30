@@ -28,19 +28,18 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_IDictionary_string__string_;
-struct System_String;
 
 struct alignas(8) Unity_Services_Authentication_Shared_ApiConfiguration : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_IDictionary_string__string_* _DefaultHeaders_k__BackingField;  // 0x10
     int32_t _Timeout_k__BackingField;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_String* _UserAgent_k__BackingField;  // 0x20
-    ::pha::game::System_String* _AccessToken_k__BackingField;  // 0x28
-    ::pha::game::System_String* _basePath;  // 0x30
+    ::pha::il2cpp::Il2CppString* _UserAgent_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _AccessToken_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* _basePath;  // 0x30
     ::pha::game::System_Collections_Generic_IDictionary_string__string_* _apiKey;  // 0x38
     ::pha::game::System_Collections_Generic_IDictionary_string__string_* _apiKeyPrefix;  // 0x40
-    ::pha::game::System_String* _dateTimeFormat;  // 0x48
-    ::pha::game::System_String* _tempFolderPath;  // 0x50
+    ::pha::il2cpp::Il2CppString* _dateTimeFormat;  // 0x48
+    ::pha::il2cpp::Il2CppString* _tempFolderPath;  // 0x50
 };
 
 static_assert(sizeof(Unity_Services_Authentication_Shared_ApiConfiguration) == 0x58, "sizeof(Unity_Services_Authentication_Shared_ApiConfiguration)");

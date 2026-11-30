@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_Rendering_PackingAttribute : ::pha::game::System_Attribute {
-    Il2CppArray<::pha::game::System_String*>* displayNames;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* displayNames;  // 0x10
     Il2CppArray<float>* range;  // 0x18
     int32_t packingScheme;  // 0x20
     int32_t offsetInSource;  // 0x24
@@ -41,7 +39,7 @@ struct alignas(8) UnityEngine_Rendering_PackingAttribute : ::pha::game::System_A
     bool sRGBDisplay;  // 0x2d
     bool checkIsNormalized;  // 0x2e
     uint8_t _pad_0x2f[0x1];
-    ::pha::game::System_String* preprocessor;  // 0x30
+    ::pha::il2cpp::Il2CppString* preprocessor;  // 0x30
 };
 
 static_assert(sizeof(UnityEngine_Rendering_PackingAttribute) == 0x38, "sizeof(UnityEngine_Rendering_PackingAttribute)");

@@ -35,7 +35,6 @@ struct System_Runtime_Serialization_Formatters_Binary_SerObjectInfoInit;
 struct System_Runtime_Serialization_IFormatterConverter;
 struct System_Runtime_Serialization_ISerializationSurrogate;
 struct System_Runtime_Serialization_ObjectManager;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ReadObjectInfo : ::pha::il2cpp::Il2CppObject {
@@ -49,7 +48,7 @@ struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ReadObjectInfo 
     bool isTyped;  // 0x2e
     bool bSimpleAssembly;  // 0x2f
     ::pha::game::System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache* cache;  // 0x30
-    Il2CppArray<::pha::game::System_String*>* wireMemberNames;  // 0x38
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* wireMemberNames;  // 0x38
     Il2CppArray<::pha::game::System_Type*>* wireMemberTypes;  // 0x40
     int32_t lastPosition;  // 0x48
     uint8_t _pad_0x4c[0x4];

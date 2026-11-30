@@ -30,10 +30,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Newtonsoft_Json_Serialization_JsonProperty;
-struct System_String;
 
 struct alignas(8) Newtonsoft_Json_Serialization_JsonSerializerInternalReader_CreatorPropertyContext : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Name;  // 0x10
+    ::pha::il2cpp::Il2CppString* Name;  // 0x10
     ::pha::game::Newtonsoft_Json_Serialization_JsonProperty* Property;  // 0x18
     ::pha::game::Newtonsoft_Json_Serialization_JsonProperty* ConstructorProperty;  // 0x20
     ::pha::game::System_Nullable_JsonSerializerInternalReader_PropertyPresence_ Presence;  // 0x28

@@ -31,7 +31,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_string__int_;
-struct System_String;
 struct System_Xml_IXmlNamespaceResolver;
 struct System_Xml_SecureStringHasher;
 struct System_Xml_XmlRawWriter;
@@ -61,7 +60,7 @@ struct alignas(8) System_Xml_XmlWellFormedWriter : ::pha::game::System_Xml_XmlWr
     int32_t specAttr;  // 0x78
     uint8_t _pad_0x7c[0x4];
     ::pha::game::System_Xml_XmlWellFormedWriter_AttributeValueCache* attrValueCache;  // 0x80
-    ::pha::game::System_String* curDeclPrefix;  // 0x88
+    ::pha::il2cpp::Il2CppString* curDeclPrefix;  // 0x88
     Il2CppArray<::pha::game::System_Xml_XmlWellFormedWriter_State*>* stateTable;  // 0x90
     int32_t currentState;  // 0x98
     bool checkCharacters;  // 0x9c

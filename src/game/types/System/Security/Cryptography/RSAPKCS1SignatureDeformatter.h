@@ -30,11 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Security_Cryptography_RSA;
-struct System_String;
 
 struct alignas(8) System_Security_Cryptography_RSAPKCS1SignatureDeformatter : ::pha::game::System_Security_Cryptography_AsymmetricSignatureDeformatter {
     ::pha::game::System_Security_Cryptography_RSA* rsa;  // 0x10
-    ::pha::game::System_String* hashName;  // 0x18
+    ::pha::il2cpp::Il2CppString* hashName;  // 0x18
 };
 
 static_assert(sizeof(System_Security_Cryptography_RSAPKCS1SignatureDeformatter) == 0x20, "sizeof(System_Security_Cryptography_RSAPKCS1SignatureDeformatter)");

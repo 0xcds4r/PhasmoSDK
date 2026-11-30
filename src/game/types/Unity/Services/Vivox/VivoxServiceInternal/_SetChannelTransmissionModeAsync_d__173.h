@@ -30,14 +30,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Vivox_VivoxServiceInternal;
 
 struct alignas(8) Unity_Services_Vivox_VivoxServiceInternal__SetChannelTransmissionModeAsync_d__173 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder __t__builder;  // 0x18
-    ::pha::game::System_String* channelName;  // 0x30
+    ::pha::il2cpp::Il2CppString* channelName;  // 0x30
     int32_t transmissionMode;  // 0x38
     uint8_t _pad_0x3c[0x4];
     ::pha::game::Unity_Services_Vivox_VivoxServiceInternal* __4__this;  // 0x40

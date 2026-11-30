@@ -42,7 +42,6 @@ struct System_Net_TimerThread_Callback;
 struct System_Net_TimerThread_Queue;
 struct System_Net_WebHeaderCollection;
 struct System_Security_Cryptography_X509Certificates_X509CertificateCollection;
-struct System_String;
 struct System_Uri;
 
 struct alignas(8) System_Net_FtpWebRequest : ::pha::game::System_Net_WebRequest {
@@ -50,7 +49,7 @@ struct alignas(8) System_Net_FtpWebRequest : ::pha::game::System_Net_WebRequest 
     ::pha::game::System_Net_ICredentials* _authInfo;  // 0x40
     ::pha::game::System_Uri* _uri;  // 0x48
     ::pha::game::System_Net_FtpMethodInfo* _methodInfo;  // 0x50
-    ::pha::game::System_String* _renameTo;  // 0x58
+    ::pha::il2cpp::Il2CppString* _renameTo;  // 0x58
     bool _getRequestStreamStarted;  // 0x60
     bool _getResponseStarted;  // 0x61
     uint8_t _pad_0x62[0x6];

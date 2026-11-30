@@ -28,13 +28,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Queue_string_;
-struct System_String;
 
 struct RemoveScores : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_String* projectId;  // 0x20
-    ::pha::game::System_String* environmentId;  // 0x28
-    ::pha::game::System_String* leaderboardId;  // 0x30
-    ::pha::game::System_String* basicAuthValue;  // 0x38
+    ::pha::il2cpp::Il2CppString* projectId;  // 0x20
+    ::pha::il2cpp::Il2CppString* environmentId;  // 0x28
+    ::pha::il2cpp::Il2CppString* leaderboardId;  // 0x30
+    ::pha::il2cpp::Il2CppString* basicAuthValue;  // 0x38
     int32_t offset;  // 0x40
     int32_t limit;  // 0x44
     bool includeMetadata;  // 0x48

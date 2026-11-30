@@ -30,14 +30,13 @@ using il2cpp::Il2CppString;
 struct System_Collections_Generic_Dictionary_int__int_;
 struct System_Collections_Generic_Dictionary_int__string_;
 struct System_Linq_Expressions_Interpreter_Interpreter;
-struct System_String;
 
 struct alignas(8) System_Linq_Expressions_Interpreter_LightLambda_DebugViewPrinter : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Linq_Expressions_Interpreter_Interpreter* _interpreter;  // 0x10
     ::pha::game::System_Collections_Generic_Dictionary_int__int_* _tryStart;  // 0x18
     ::pha::game::System_Collections_Generic_Dictionary_int__string_* _handlerEnter;  // 0x20
     ::pha::game::System_Collections_Generic_Dictionary_int__int_* _handlerExit;  // 0x28
-    ::pha::game::System_String* _indent;  // 0x30
+    ::pha::il2cpp::Il2CppString* _indent;  // 0x30
 };
 
 static_assert(sizeof(System_Linq_Expressions_Interpreter_LightLambda_DebugViewPrinter) == 0x38, "sizeof(System_Linq_Expressions_Interpreter_LightLambda_DebugViewPrinter)");

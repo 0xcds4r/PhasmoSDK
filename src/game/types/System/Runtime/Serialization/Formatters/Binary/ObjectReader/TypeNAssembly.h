@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ObjectReader_TypeNAssembly : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Type* type;  // 0x10
-    ::pha::game::System_String* assemblyName;  // 0x18
+    ::pha::il2cpp::Il2CppString* assemblyName;  // 0x18
 };
 
 static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_ObjectReader_TypeNAssembly) == 0x20, "sizeof(System_Runtime_Serialization_Formatters_Binary_ObjectReader_TypeNAssembly)");

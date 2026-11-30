@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) FileBasedPrefsSaveFileModel_StringItem : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Key;  // 0x10
-    ::pha::game::System_String* Value;  // 0x18
+    ::pha::il2cpp::Il2CppString* Key;  // 0x10
+    ::pha::il2cpp::Il2CppString* Value;  // 0x18
 };
 
 static_assert(sizeof(FileBasedPrefsSaveFileModel_StringItem) == 0x20, "sizeof(FileBasedPrefsSaveFileModel_StringItem)");

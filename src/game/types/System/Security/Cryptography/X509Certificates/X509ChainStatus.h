@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Security_Cryptography_X509Certificates_X509ChainStatus : ::pha::il2cpp::Il2CppObject {
     int32_t status;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_String* info;  // 0x18
+    ::pha::il2cpp::Il2CppString* info;  // 0x18
 };
 
 static_assert(sizeof(System_Security_Cryptography_X509Certificates_X509ChainStatus) == 0x20, "sizeof(System_Security_Cryptography_X509Certificates_X509ChainStatus)");

@@ -31,12 +31,11 @@ struct Mono_Security_PKCS7_ContentInfo;
 struct Mono_Security_PKCS7_SignerInfo;
 struct Mono_Security_X509_X509CertificateCollection;
 struct System_Collections_ArrayList;
-struct System_String;
 
 struct alignas(8) Mono_Security_PKCS7_SignedData : ::pha::il2cpp::Il2CppObject {
     uint8_t version;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_String* hashAlgorithm;  // 0x18
+    ::pha::il2cpp::Il2CppString* hashAlgorithm;  // 0x18
     ::pha::game::Mono_Security_PKCS7_ContentInfo* contentInfo;  // 0x20
     ::pha::game::Mono_Security_X509_X509CertificateCollection* certs;  // 0x28
     ::pha::game::System_Collections_ArrayList* crls;  // 0x30

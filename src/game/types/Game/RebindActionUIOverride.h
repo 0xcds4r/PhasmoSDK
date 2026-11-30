@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_InputSystem_InputActionReference;
 
 struct RebindActionUIOverride : ::pha::unity::MonoBehaviour {
     ::pha::game::UnityEngine_InputSystem_InputActionReference* m_Action;  // 0x20
-    ::pha::game::System_String* m_BindingId;  // 0x28
+    ::pha::il2cpp::Il2CppString* m_BindingId;  // 0x28
     int32_t m_SupportedPlatform;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RebindActionUIOverride");

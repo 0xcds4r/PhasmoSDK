@@ -33,21 +33,20 @@ struct PlayerEquipment;
 struct StoreItem;
 struct System_Action;
 struct System_Collections_Generic_List_PlayerEquipment_;
-struct System_String;
 
 struct Network_PlayerSpot : ::pha::il2cpp::Il2CppObject {
     bool playerReady;  // 0x10
     uint8_t _pad_0x11[0x3];
     int32_t _playerCharacterIndex;  // 0x14
     ::pha::game::Photon_Realtime_Player* photonPlayer;  // 0x18
-    ::pha::game::System_String* unityPlayerID;  // 0x20
+    ::pha::il2cpp::Il2CppString* unityPlayerID;  // 0x20
     int32_t experience;  // 0x28
     int32_t level;  // 0x2c
     int32_t prestige;  // 0x30
     uint8_t _pad_0x34[0xc];
     float playerVolume;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::game::System_String* accountName;  // 0x48
+    ::pha::il2cpp::Il2CppString* accountName;  // 0x48
     bool isKicked;  // 0x50
     bool isHacker;  // 0x51
     bool isBlocked;  // 0x52

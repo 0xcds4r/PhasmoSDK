@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct Unity_Services_Vivox_Presence {
     int32_t Status;  // 0x0
     uint8_t _pad_0x4[0x4];
-    ::pha::game::System_String* Message;  // 0x8
+    ::pha::il2cpp::Il2CppString* Message;  // 0x8
 };
 
 static_assert(sizeof(Unity_Services_Vivox_Presence) == 0x10, "sizeof(Unity_Services_Vivox_Presence)");

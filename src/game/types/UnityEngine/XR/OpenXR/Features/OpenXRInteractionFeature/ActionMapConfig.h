@@ -29,16 +29,15 @@ using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_OpenXRInteractionFeature_ActionConfig_;
 struct System_Collections_Generic_List_OpenXRInteractionFeature_DeviceConfig_;
-struct System_String;
 
 struct alignas(8) UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature_ActionMapConfig : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* name;  // 0x10
-    ::pha::game::System_String* localizedName;  // 0x18
+    ::pha::il2cpp::Il2CppString* name;  // 0x10
+    ::pha::il2cpp::Il2CppString* localizedName;  // 0x18
     ::pha::game::System_Collections_Generic_List_OpenXRInteractionFeature_DeviceConfig_* deviceInfos;  // 0x20
     ::pha::game::System_Collections_Generic_List_OpenXRInteractionFeature_ActionConfig_* actions;  // 0x28
-    ::pha::game::System_String* desiredInteractionProfile;  // 0x30
-    ::pha::game::System_String* manufacturer;  // 0x38
-    ::pha::game::System_String* serialNumber;  // 0x40
+    ::pha::il2cpp::Il2CppString* desiredInteractionProfile;  // 0x30
+    ::pha::il2cpp::Il2CppString* manufacturer;  // 0x38
+    ::pha::il2cpp::Il2CppString* serialNumber;  // 0x40
 };
 
 static_assert(sizeof(UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature_ActionMapConfig) == 0x48, "sizeof(UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature_ActionMapConfig)");

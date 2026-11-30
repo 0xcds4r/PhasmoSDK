@@ -32,13 +32,12 @@ struct Photon_Realtime_Player;
 struct PlayerAudio;
 struct System_Collections_Generic_List_VivoxParticipant_;
 struct System_Collections_Generic_List_string_;
-struct System_String;
 
 struct VivoxVoiceManager : ::pha::unity::MonoBehaviour {
     bool isInitialised;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_String* localChannelName;  // 0x28
-    ::pha::game::System_String* globalChannelName;  // 0x30
+    ::pha::il2cpp::Il2CppString* localChannelName;  // 0x28
+    ::pha::il2cpp::Il2CppString* globalChannelName;  // 0x30
     ::pha::game::System_Collections_Generic_List_string_* blockedPlayers;  // 0x38
     ::pha::game::System_Collections_Generic_List_VivoxParticipant_* allParticipants;  // 0x40
     static il2cpp::Class StaticClass() {

@@ -28,14 +28,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_List_string_;
-struct System_String;
 
 struct System_Xml_Xsl_Runtime_StringConcat {
-    ::pha::game::System_String* s1;  // 0x0
-    ::pha::game::System_String* s2;  // 0x8
-    ::pha::game::System_String* s3;  // 0x10
-    ::pha::game::System_String* s4;  // 0x18
-    ::pha::game::System_String* delimiter;  // 0x20
+    ::pha::il2cpp::Il2CppString* s1;  // 0x0
+    ::pha::il2cpp::Il2CppString* s2;  // 0x8
+    ::pha::il2cpp::Il2CppString* s3;  // 0x10
+    ::pha::il2cpp::Il2CppString* s4;  // 0x18
+    ::pha::il2cpp::Il2CppString* delimiter;  // 0x20
     ::pha::game::System_Collections_Generic_List_string_* strList;  // 0x28
     int32_t idxStr;  // 0x30
     uint8_t _tail_0x34[0x4];

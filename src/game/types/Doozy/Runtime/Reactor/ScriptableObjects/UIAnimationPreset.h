@@ -30,11 +30,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Doozy_Runtime_Reactor_Animations_UIAnimationSettings;
-struct System_String;
 
 struct alignas(8) Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPreset : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::System_String* Category;  // 0x18
-    ::pha::game::System_String* PresetName;  // 0x20
+    ::pha::il2cpp::Il2CppString* Category;  // 0x18
+    ::pha::il2cpp::Il2CppString* PresetName;  // 0x20
     ::pha::game::Doozy_Runtime_Reactor_Animations_UIAnimationSettings* Settings;  // 0x28
 };
 

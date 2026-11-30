@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Runtime_CompilerServices_TupleElementNamesAttribute : ::pha::game::System_Attribute {
-    Il2CppArray<::pha::game::System_String*>* _transformNames;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _transformNames;  // 0x10
 };
 
 static_assert(sizeof(System_Runtime_CompilerServices_TupleElementNamesAttribute) == 0x18, "sizeof(System_Runtime_CompilerServices_TupleElementNamesAttribute)");

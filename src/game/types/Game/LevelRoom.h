@@ -31,7 +31,6 @@ struct Door;
 struct Player;
 struct System_Collections_Generic_List_Collider_;
 struct System_Collections_Generic_List_LightSwitch_;
-struct System_String;
 struct UnityEngine_AudioReverbZone;
 struct UnityEngine_BoxCollider;
 
@@ -46,7 +45,7 @@ struct LevelRoom : ::pha::unity::MonoBehaviour {
     ::pha::game::UnityEngine_BoxCollider* evidenceSpawnOverride;  // 0x50
     int32_t floorType;  // 0x58
     uint8_t _pad_0x5c[0x4];
-    ::pha::game::System_String* roomName;  // 0x60
+    ::pha::il2cpp::Il2CppString* roomName;  // 0x60
     float temperature;  // 0x68
     float maximumTemperature;  // 0x6c
     float minimumTemperature;  // 0x70

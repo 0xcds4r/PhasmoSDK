@@ -38,7 +38,6 @@ struct System_Collections_Generic_LinkedList_SimulationItem_;
 struct System_Collections_Generic_Queue_PeerBase_MyAction_;
 struct System_Diagnostics_Stopwatch;
 struct System_Random;
-struct System_String;
 
 struct alignas(8) ExitGames_Client_Photon_PeerBase : ::pha::il2cpp::Il2CppObject {
     ::pha::game::ExitGames_Client_Photon_PhotonPeer* photonPeer;  // 0x10
@@ -46,8 +45,8 @@ struct alignas(8) ExitGames_Client_Photon_PeerBase : ::pha::il2cpp::Il2CppObject
     uint8_t usedTransportProtocol;  // 0x20
     uint8_t _pad_0x21[0x7];
     ::pha::game::ExitGames_Client_Photon_IPhotonSocket* PhotonSocket;  // 0x28
-    ::pha::game::System_String* _ServerAddress_k__BackingField;  // 0x30
-    ::pha::game::System_String* _ProxyServerAddress_k__BackingField;  // 0x38
+    ::pha::il2cpp::Il2CppString* _ServerAddress_k__BackingField;  // 0x30
+    ::pha::il2cpp::Il2CppString* _ProxyServerAddress_k__BackingField;  // 0x38
     uint8_t peerConnectionState;  // 0x40
     uint8_t _pad_0x41[0x3];
     int32_t ByteCountLastOperation;  // 0x44
@@ -73,7 +72,7 @@ struct alignas(8) ExitGames_Client_Photon_PeerBase : ::pha::il2cpp::Il2CppObject
     int64_t bytesIn;  // 0x98
     Il2CppObject* PhotonToken;  // 0xa0
     Il2CppObject* CustomInitData;  // 0xa8
-    ::pha::game::System_String* AppId;  // 0xb0
+    ::pha::il2cpp::Il2CppString* AppId;  // 0xb0
     ::pha::game::ExitGames_Client_Photon_EventData* reusableEventData;  // 0xb8
     ::pha::game::System_Diagnostics_Stopwatch* watch;  // 0xc0
     int32_t timeoutInt;  // 0xc8

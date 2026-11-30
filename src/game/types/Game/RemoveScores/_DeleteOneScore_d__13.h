@@ -28,14 +28,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct RemoveScores;
-struct System_String;
 struct UnityEngine_Networking_UnityWebRequest;
 
 struct alignas(8) RemoveScores__DeleteOneScore_d__13 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppObject* __2__current;  // 0x18
-    ::pha::game::System_String* playerId;  // 0x20
+    ::pha::il2cpp::Il2CppString* playerId;  // 0x20
     ::pha::game::RemoveScores* __4__this;  // 0x28
     ::pha::game::UnityEngine_Networking_UnityWebRequest* _request_5__2;  // 0x30
 };

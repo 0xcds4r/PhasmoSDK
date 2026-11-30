@@ -37,8 +37,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) Newtonsoft_Json_JsonPropertyAttribute : ::pha::game::System_Attribute {
@@ -56,10 +54,10 @@ struct alignas(8) Newtonsoft_Json_JsonPropertyAttribute : ::pha::game::System_At
     ::pha::game::System_Nullable_ReferenceLoopHandling_ _itemReferenceLoopHandling;  // 0x58
     ::pha::game::System_Nullable_TypeNameHandling_ _itemTypeNameHandling;  // 0x60
     ::pha::game::System_Type* _ItemConverterType_k__BackingField;  // 0x68
-    Il2CppArray<::pha::game::System_Object*>* _ItemConverterParameters_k__BackingField;  // 0x70
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _ItemConverterParameters_k__BackingField;  // 0x70
     ::pha::game::System_Type* _NamingStrategyType_k__BackingField;  // 0x78
-    Il2CppArray<::pha::game::System_Object*>* _NamingStrategyParameters_k__BackingField;  // 0x80
-    ::pha::game::System_String* _PropertyName_k__BackingField;  // 0x88
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _NamingStrategyParameters_k__BackingField;  // 0x80
+    ::pha::il2cpp::Il2CppString* _PropertyName_k__BackingField;  // 0x88
 };
 
 static_assert(sizeof(Newtonsoft_Json_JsonPropertyAttribute) == 0x90, "sizeof(Newtonsoft_Json_JsonPropertyAttribute)");

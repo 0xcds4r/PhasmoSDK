@@ -29,10 +29,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Security_SecurityException : ::pha::game::System_SystemException {
-    ::pha::game::System_String* permissionState;  // 0x90
+    ::pha::il2cpp::Il2CppString* permissionState;  // 0x90
 };
 
 static_assert(sizeof(System_Security_SecurityException) == 0x98, "sizeof(System_Security_SecurityException)");

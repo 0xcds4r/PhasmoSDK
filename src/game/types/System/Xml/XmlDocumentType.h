@@ -29,15 +29,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Schema_SchemaInfo;
 struct System_Xml_XmlNamedNodeMap;
 
 struct alignas(8) System_Xml_XmlDocumentType : ::pha::game::System_Xml_XmlLinkedNode {
-    ::pha::game::System_String* name;  // 0x20
-    ::pha::game::System_String* publicId;  // 0x28
-    ::pha::game::System_String* systemId;  // 0x30
-    ::pha::game::System_String* internalSubset;  // 0x38
+    ::pha::il2cpp::Il2CppString* name;  // 0x20
+    ::pha::il2cpp::Il2CppString* publicId;  // 0x28
+    ::pha::il2cpp::Il2CppString* systemId;  // 0x30
+    ::pha::il2cpp::Il2CppString* internalSubset;  // 0x38
     bool namespaces;  // 0x40
     uint8_t _pad_0x41[0x7];
     ::pha::game::System_Xml_XmlNamedNodeMap* entities;  // 0x48

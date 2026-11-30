@@ -27,7 +27,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_HumanBone;
 struct UnityEngine_SkeletonBone;
 
@@ -42,7 +41,7 @@ struct alignas(8) UnityEngine_HumanDescription : ::pha::il2cpp::Il2CppObject {
     float m_LegStretch;  // 0x34
     float m_FeetSpacing;  // 0x38
     float m_GlobalScale;  // 0x3c
-    ::pha::game::System_String* m_RootMotionBoneName;  // 0x40
+    ::pha::il2cpp::Il2CppString* m_RootMotionBoneName;  // 0x40
     bool m_HasTranslationDoF;  // 0x48
     bool m_HasExtraRoot;  // 0x49
     bool m_SkeletonHasParents;  // 0x4a

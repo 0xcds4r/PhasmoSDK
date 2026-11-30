@@ -34,10 +34,9 @@ struct RootMotion_FinalIK_InteractionSystem_InteractionDelegate;
 struct RootMotion_FinalIK_InteractionSystem_InteractionEventDelegate;
 struct System_Collections_Generic_List_InteractionTrigger_;
 struct System_Collections_Generic_List_int_;
-struct System_String;
 
 struct alignas(8) RootMotion_FinalIK_InteractionSystem : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_String* targetTag;  // 0x20
+    ::pha::il2cpp::Il2CppString* targetTag;  // 0x20
     float fadeInTime;  // 0x28
     float speed;  // 0x2c
     float resetToDefaultsSpeed;  // 0x30

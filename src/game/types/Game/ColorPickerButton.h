@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ColorPicker;
-struct System_String;
 struct UnityEngine_UI_Button;
 
 struct ColorPickerButton : ::pha::unity::MonoBehaviour {
@@ -37,7 +36,7 @@ struct ColorPickerButton : ::pha::unity::MonoBehaviour {
     ::pha::unity::Color defaultColor;  // 0x30
     int32_t playerID;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::game::System_String* saveString;  // 0x48
+    ::pha::il2cpp::Il2CppString* saveString;  // 0x48
     Il2CppArray<::pha::game::UnityEngine_UI_Button*>* otherButtons;  // 0x50
     ::pha::unity::Color chosenColor;  // 0x58
     bool inited;  // 0x68

@@ -29,7 +29,6 @@ using il2cpp::Il2CppString;
 
 struct ExitGames_Client_Photon_Hashtable;
 struct Photon_Realtime_Room;
-struct System_String;
 
 struct alignas(8) Photon_Realtime_Player : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Photon_Realtime_Room* _RoomReference_k__BackingField;  // 0x10
@@ -37,8 +36,8 @@ struct alignas(8) Photon_Realtime_Player : ::pha::il2cpp::Il2CppObject {
     bool IsLocal;  // 0x1c
     bool _HasRejoined_k__BackingField;  // 0x1d
     uint8_t _pad_0x1e[0x2];
-    ::pha::game::System_String* nickName;  // 0x20
-    ::pha::game::System_String* _UserId_k__BackingField;  // 0x28
+    ::pha::il2cpp::Il2CppString* nickName;  // 0x20
+    ::pha::il2cpp::Il2CppString* _UserId_k__BackingField;  // 0x28
     bool _IsInactive_k__BackingField;  // 0x30
     uint8_t _pad_0x31[0x7];
     ::pha::game::ExitGames_Client_Photon_Hashtable* _CustomProperties_k__BackingField;  // 0x38

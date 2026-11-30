@@ -36,7 +36,6 @@ struct Mono_Security_Interface_ICertificateValidator;
 struct Mono_Security_Interface_MonoLocalCertificateSelectionCallback;
 struct Mono_Security_Interface_MonoRemoteCertificateValidationCallback;
 struct System_Security_Cryptography_X509Certificates_X509CertificateCollection;
-struct System_String;
 
 struct alignas(8) Mono_Security_Interface_MonoTlsSettings : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Mono_Security_Interface_MonoRemoteCertificateValidationCallback* _RemoteCertificateValidationCallback_k__BackingField;  // 0x10
@@ -44,10 +43,10 @@ struct alignas(8) Mono_Security_Interface_MonoTlsSettings : ::pha::il2cpp::Il2Cp
     ::pha::game::System_Nullable_DateTime_ _CertificateValidationTime_k__BackingField;  // 0x20
     ::pha::game::System_Security_Cryptography_X509Certificates_X509CertificateCollection* _TrustAnchors_k__BackingField;  // 0x30
     Il2CppObject* _UserSettings_k__BackingField;  // 0x38
-    Il2CppArray<::pha::game::System_String*>* _CertificateSearchPaths_k__BackingField;  // 0x40
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _CertificateSearchPaths_k__BackingField;  // 0x40
     bool _SendCloseNotify_k__BackingField;  // 0x48
     uint8_t _pad_0x49[0x7];
-    Il2CppArray<::pha::game::System_String*>* _ClientCertificateIssuers_k__BackingField;  // 0x50
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* _ClientCertificateIssuers_k__BackingField;  // 0x50
     bool _DisallowUnauthenticatedCertificateRequest_k__BackingField;  // 0x58
     uint8_t _pad_0x59[0x7];
     ::pha::game::System_Nullable_TlsProtocols_ _EnabledProtocols_k__BackingField;  // 0x60

@@ -27,12 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Leaderboards_Internal_Models_AddLeaderboardScore : ::pha::il2cpp::Il2CppObject {
     double _Score_k__BackingField;  // 0x10
     Il2CppObject* _Metadata_k__BackingField;  // 0x18
-    ::pha::game::System_String* _VersionId_k__BackingField;  // 0x20
+    ::pha::il2cpp::Il2CppString* _VersionId_k__BackingField;  // 0x20
 };
 
 static_assert(sizeof(Unity_Services_Leaderboards_Internal_Models_AddLeaderboardScore) == 0x28, "sizeof(Unity_Services_Leaderboards_Internal_Models_AddLeaderboardScore)");

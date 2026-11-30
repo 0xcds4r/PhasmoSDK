@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) System_Threading_ThreadPoolWorkQueue_SparseArray_T_ : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Object*>* m_array;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* m_array;  // 0x10
 };
 
 static_assert(sizeof(System_Threading_ThreadPoolWorkQueue_SparseArray_T_) == 0x18, "sizeof(System_Threading_ThreadPoolWorkQueue_SparseArray_T_)");

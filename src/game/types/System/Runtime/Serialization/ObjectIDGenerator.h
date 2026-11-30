@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Object;
-
 struct alignas(8) System_Runtime_Serialization_ObjectIDGenerator : ::pha::il2cpp::Il2CppObject {
     int32_t m_currentCount;  // 0x10
     int32_t m_currentSize;  // 0x14
     Il2CppArray<int64_t>* m_ids;  // 0x18
-    Il2CppArray<::pha::game::System_Object*>* m_objs;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* m_objs;  // 0x20
 };
 
 static_assert(sizeof(System_Runtime_Serialization_ObjectIDGenerator) == 0x28, "sizeof(System_Runtime_Serialization_ObjectIDGenerator)");

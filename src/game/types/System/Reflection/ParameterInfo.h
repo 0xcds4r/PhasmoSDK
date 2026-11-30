@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Reflection_MemberInfo;
-struct System_String;
 struct System_Type;
 
 struct alignas(8) System_Reflection_ParameterInfo : ::pha::il2cpp::Il2CppObject {
@@ -37,7 +36,7 @@ struct alignas(8) System_Reflection_ParameterInfo : ::pha::il2cpp::Il2CppObject 
     ::pha::game::System_Type* ClassImpl;  // 0x18
     Il2CppObject* DefaultValueImpl;  // 0x20
     ::pha::game::System_Reflection_MemberInfo* MemberImpl;  // 0x28
-    ::pha::game::System_String* NameImpl;  // 0x30
+    ::pha::il2cpp::Il2CppString* NameImpl;  // 0x30
     int32_t PositionImpl;  // 0x38
     uint8_t _tail_0x3c[0x4];
 };

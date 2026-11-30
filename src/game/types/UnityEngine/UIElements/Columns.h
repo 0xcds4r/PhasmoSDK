@@ -34,7 +34,6 @@ struct System_Action_Column__int__int_;
 struct System_Action_ColumnsDataType_;
 struct System_Collections_Generic_IList_Column_;
 struct System_Collections_Generic_List_Column_;
-struct System_String;
 
 struct alignas(8) UnityEngine_UIElements_Columns : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Collections_Generic_IList_Column_* m_Columns;  // 0x10
@@ -47,7 +46,7 @@ struct alignas(8) UnityEngine_UIElements_Columns : ::pha::il2cpp::Il2CppObject {
     bool m_Resizable;  // 0x31
     bool m_ResizePreview;  // 0x32
     uint8_t _pad_0x33[0x5];
-    ::pha::game::System_String* m_PrimaryColumnName;  // 0x38
+    ::pha::il2cpp::Il2CppString* m_PrimaryColumnName;  // 0x38
     ::pha::game::System_Action_ColumnsDataType_* changed;  // 0x40
     ::pha::game::System_Action_Column__int_* columnAdded;  // 0x48
     ::pha::game::System_Action_Column_* columnRemoved;  // 0x50

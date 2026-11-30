@@ -27,13 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Net_DigestHeaderParser : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* header;  // 0x10
+    ::pha::il2cpp::Il2CppString* header;  // 0x10
     int32_t length;  // 0x18
     int32_t pos;  // 0x1c
-    Il2CppArray<::pha::game::System_String*>* values;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* values;  // 0x20
 };
 
 static_assert(sizeof(System_Net_DigestHeaderParser) == 0x28, "sizeof(System_Net_DigestHeaderParser)");

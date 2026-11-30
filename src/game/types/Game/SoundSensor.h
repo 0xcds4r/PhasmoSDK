@@ -31,7 +31,6 @@ using il2cpp::Il2CppString;
 
 struct SoundSensor_SensorShape;
 struct System_Collections_Generic_List_Noise_;
-struct System_String;
 
 struct SoundSensor : ::pha::game::Equipment {
     int32_t id;  // 0x170
@@ -50,7 +49,7 @@ struct SoundSensor : ::pha::game::Equipment {
     int32_t currentSize;  // 0x1c0
     bool isMuted;  // 0x1c4
     uint8_t _pad_0x1c5[0x3];
-    ::pha::game::System_String* roomName;  // 0x1c8
+    ::pha::il2cpp::Il2CppString* roomName;  // 0x1c8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SoundSensor");
         return klass;

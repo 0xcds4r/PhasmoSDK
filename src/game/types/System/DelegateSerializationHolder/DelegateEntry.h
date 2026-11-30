@@ -27,15 +27,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_DelegateSerializationHolder_DelegateEntry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* type;  // 0x10
-    ::pha::game::System_String* assembly;  // 0x18
+    ::pha::il2cpp::Il2CppString* type;  // 0x10
+    ::pha::il2cpp::Il2CppString* assembly;  // 0x18
     Il2CppObject* target;  // 0x20
-    ::pha::game::System_String* targetTypeAssembly;  // 0x28
-    ::pha::game::System_String* targetTypeName;  // 0x30
-    ::pha::game::System_String* methodName;  // 0x38
+    ::pha::il2cpp::Il2CppString* targetTypeAssembly;  // 0x28
+    ::pha::il2cpp::Il2CppString* targetTypeName;  // 0x30
+    ::pha::il2cpp::Il2CppString* methodName;  // 0x38
     ::pha::game::System_DelegateSerializationHolder_DelegateEntry* delegateEntry;  // 0x40
 };
 

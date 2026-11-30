@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_IList_VivoxMessage_;
-struct System_String;
 
 struct alignas(8) System_Collections_Generic_KeyValuePair_string__IList_VivoxMessage__ : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* key;  // 0x10
+    ::pha::il2cpp::Il2CppString* key;  // 0x10
     ::pha::game::System_Collections_Generic_IList_VivoxMessage_* value;  // 0x18
 };
 

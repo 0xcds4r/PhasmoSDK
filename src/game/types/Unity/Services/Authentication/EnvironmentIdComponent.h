@@ -27,10 +27,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) Unity_Services_Authentication_EnvironmentIdComponent : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* _EnvironmentId_k__BackingField;  // 0x10
+    ::pha::il2cpp::Il2CppString* _EnvironmentId_k__BackingField;  // 0x10
 };
 
 static_assert(sizeof(Unity_Services_Authentication_EnvironmentIdComponent) == 0x18, "sizeof(Unity_Services_Authentication_EnvironmentIdComponent)");

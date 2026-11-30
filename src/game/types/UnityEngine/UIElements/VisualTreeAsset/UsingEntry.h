@@ -27,12 +27,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct UnityEngine_UIElements_VisualTreeAsset;
 
 struct UnityEngine_UIElements_VisualTreeAsset_UsingEntry {
-    ::pha::game::System_String* alias;  // 0x0
-    ::pha::game::System_String* path;  // 0x8
+    ::pha::il2cpp::Il2CppString* alias;  // 0x0
+    ::pha::il2cpp::Il2CppString* path;  // 0x8
     ::pha::game::UnityEngine_UIElements_VisualTreeAsset* asset;  // 0x10
 };
 

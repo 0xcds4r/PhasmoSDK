@@ -31,31 +31,30 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ProfilerStats_Serialization_TransformDataHeader;
-struct System_String;
 
 struct alignas(8) ProfilerStats_Serialization_StatsDataHeader : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* Platform;  // 0x10
-    ::pha::game::System_String* AppVersion;  // 0x18
-    ::pha::game::System_String* BuildGUID;  // 0x20
-    ::pha::game::System_String* CompanyName;  // 0x28
-    ::pha::game::System_String* ProductName;  // 0x30
-    ::pha::game::System_String* InstallerName;  // 0x38
-    ::pha::game::System_String* UnityVersion;  // 0x40
+    ::pha::il2cpp::Il2CppString* Platform;  // 0x10
+    ::pha::il2cpp::Il2CppString* AppVersion;  // 0x18
+    ::pha::il2cpp::Il2CppString* BuildGUID;  // 0x20
+    ::pha::il2cpp::Il2CppString* CompanyName;  // 0x28
+    ::pha::il2cpp::Il2CppString* ProductName;  // 0x30
+    ::pha::il2cpp::Il2CppString* InstallerName;  // 0x38
+    ::pha::il2cpp::Il2CppString* UnityVersion;  // 0x40
     int32_t BuildType;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::System_String* DeviceIdentifier;  // 0x50
+    ::pha::il2cpp::Il2CppString* DeviceIdentifier;  // 0x50
     int32_t TargetFramerate;  // 0x58
     int32_t VSyncCount;  // 0x5c
     int32_t ScreenWidth;  // 0x60
     int32_t ScreenHeight;  // 0x64
-    ::pha::game::System_String* FullscreenMode;  // 0x68
+    ::pha::il2cpp::Il2CppString* FullscreenMode;  // 0x68
     int64_t StartTimeTicks;  // 0x70
     ::pha::game::System_DateTime StartTime;  // 0x78
     int32_t ValueUpdateInterval;  // 0x80
     int32_t ValueCacheSize;  // 0x84
     int32_t StateCount;  // 0x88
     uint8_t _pad_0x8c[0x4];
-    Il2CppArray<::pha::game::System_String*>* States;  // 0x90
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* States;  // 0x90
     ::pha::game::ProfilerStats_StatInfo RecordedTimeSinceStartups;  // 0x98
     ::pha::game::ProfilerStats_StatInfo RecordedDeltaTimes;  // 0xd8
     int32_t StatsCount;  // 0x118

@@ -29,11 +29,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Xml_Schema_XmlSchemaAttribute;
 
 struct alignas(8) System_Xml_Schema_SchemaAttDef : ::pha::game::System_Xml_Schema_SchemaDeclBase {
-    ::pha::game::System_String* defExpanded;  // 0x60
+    ::pha::il2cpp::Il2CppString* defExpanded;  // 0x60
     int32_t lineNum;  // 0x68
     int32_t linePos;  // 0x6c
     int32_t valueLineNum;  // 0x70

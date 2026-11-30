@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) UnityEngine_InputSystem_PlayerInput_ActionEvent : ::pha::game::UnityEngine_Events_UnityEvent_InputAction_CallbackContext_ {
-    ::pha::game::System_String* m_ActionId;  // 0x30
-    ::pha::game::System_String* m_ActionName;  // 0x38
+    ::pha::il2cpp::Il2CppString* m_ActionId;  // 0x30
+    ::pha::il2cpp::Il2CppString* m_ActionName;  // 0x38
 };
 
 static_assert(sizeof(UnityEngine_InputSystem_PlayerInput_ActionEvent) == 0x40, "sizeof(UnityEngine_InputSystem_PlayerInput_ActionEvent)");

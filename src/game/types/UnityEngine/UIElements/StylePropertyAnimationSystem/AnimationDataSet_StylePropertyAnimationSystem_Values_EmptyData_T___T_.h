@@ -28,7 +28,6 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Collections_Generic_Dictionary_StylePropertyAnimationSystem_ElementPropertyPair__int_;
-struct System_Object;
 struct UnityEngine_UIElements_StylePropertyAnimationSystem_Values_EmptyData_T_;
 struct UnityEngine_UIElements_StyleSheets_StylePropertyId;
 struct UnityEngine_UIElements_VisualElement;
@@ -37,7 +36,7 @@ struct UnityEngine_UIElements_StylePropertyAnimationSystem_AnimationDataSet_Styl
     Il2CppArray<::pha::game::UnityEngine_UIElements_VisualElement*>* elements;  // 0x0
     Il2CppArray<::pha::game::UnityEngine_UIElements_StyleSheets_StylePropertyId*>* properties;  // 0x8
     Il2CppArray<::pha::game::UnityEngine_UIElements_StylePropertyAnimationSystem_Values_EmptyData_T_*>* timing;  // 0x10
-    Il2CppArray<::pha::game::System_Object*>* style;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppObject*>* style;  // 0x18
     int32_t count;  // 0x20
     uint8_t _pad_0x24[0x4];
     ::pha::game::System_Collections_Generic_Dictionary_StylePropertyAnimationSystem_ElementPropertyPair__int_* indices;  // 0x28

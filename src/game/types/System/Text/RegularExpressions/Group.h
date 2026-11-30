@@ -29,7 +29,6 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct System_Text_RegularExpressions_CaptureCollection;
 
 struct alignas(8) System_Text_RegularExpressions_Group : ::pha::game::System_Text_RegularExpressions_Capture {
@@ -37,7 +36,7 @@ struct alignas(8) System_Text_RegularExpressions_Group : ::pha::game::System_Tex
     int32_t _capcount;  // 0x28
     uint8_t _pad_0x2c[0x4];
     ::pha::game::System_Text_RegularExpressions_CaptureCollection* _capcoll;  // 0x30
-    ::pha::game::System_String* _Name_k__BackingField;  // 0x38
+    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x38
 };
 
 static_assert(sizeof(System_Text_RegularExpressions_Group) == 0x40, "sizeof(System_Text_RegularExpressions_Group)");

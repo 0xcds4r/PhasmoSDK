@@ -32,7 +32,6 @@ using il2cpp::Il2CppString;
 struct Recognissimo_Utils_Network_DownloadFailedCallback;
 struct Recognissimo_Utils_Network_DownloadManager;
 struct Recognissimo_Utils_Network_DownloadManager___c__DisplayClass5_0;
-struct System_String;
 struct UnityEngine_Networking_DownloadHandlerFile;
 
 struct alignas(8) Recognissimo_Utils_Network_DownloadManager__DownloadFile_d__5 : ::pha::il2cpp::Il2CppObject {
@@ -42,9 +41,9 @@ struct alignas(8) Recognissimo_Utils_Network_DownloadManager__DownloadFile_d__5 
     ::pha::game::Recognissimo_Utils_Network_DownloadFailedCallback* downloadFailedCallback;  // 0x20
     ::pha::game::Recognissimo_Utils_Network_DownloadManager* __4__this;  // 0x28
     ::pha::game::Recognissimo_Utils_Network_RemoteFile remote;  // 0x30
-    ::pha::game::System_String* prefix;  // 0x40
+    ::pha::il2cpp::Il2CppString* prefix;  // 0x40
     ::pha::game::Recognissimo_Utils_Network_DownloadManager___c__DisplayClass5_0* __8__1;  // 0x48
-    ::pha::game::System_String* _saveFilePath_5__2;  // 0x50
+    ::pha::il2cpp::Il2CppString* _saveFilePath_5__2;  // 0x50
     ::pha::game::UnityEngine_Networking_DownloadHandlerFile* _downloadHandler_5__3;  // 0x58
 };
 

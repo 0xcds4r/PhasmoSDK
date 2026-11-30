@@ -27,11 +27,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
 struct Unity_Services_Wire_Internal_Subscription;
 
 struct System_Collections_Generic_KeyValuePair_string__Subscription_ {
-    ::pha::game::System_String* key;  // 0x0
+    ::pha::il2cpp::Il2CppString* key;  // 0x0
     ::pha::game::Unity_Services_Wire_Internal_Subscription* value;  // 0x8
 };
 

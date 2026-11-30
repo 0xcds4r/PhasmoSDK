@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Enum_ValuesAndNames : ::pha::il2cpp::Il2CppObject {
     Il2CppArray<uint64_t>* Values;  // 0x10
-    Il2CppArray<::pha::game::System_String*>* Names;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* Names;  // 0x18
 };
 
 static_assert(sizeof(System_Enum_ValuesAndNames) == 0x20, "sizeof(System_Enum_ValuesAndNames)");

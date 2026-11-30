@@ -31,7 +31,6 @@ struct System_Collections_ArrayList;
 struct System_Collections_Hashtable;
 struct System_Converter_Type__string_;
 struct System_Data_DataSet;
-struct System_String;
 struct System_Xml_XmlDocument;
 struct System_Xml_XmlElement;
 
@@ -47,9 +46,9 @@ struct alignas(8) System_Data_XmlTreeGen : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Xml_XmlElement* _sRoot;  // 0x50
     int32_t _prefixCount;  // 0x58
     int32_t _schFormat;  // 0x5c
-    ::pha::game::System_String* _filePath;  // 0x60
-    ::pha::game::System_String* _fileName;  // 0x68
-    ::pha::game::System_String* _fileExt;  // 0x70
+    ::pha::il2cpp::Il2CppString* _filePath;  // 0x60
+    ::pha::il2cpp::Il2CppString* _fileName;  // 0x68
+    ::pha::il2cpp::Il2CppString* _fileExt;  // 0x70
     ::pha::game::System_Xml_XmlElement* _dsElement;  // 0x78
     ::pha::game::System_Xml_XmlElement* _constraintSeparator;  // 0x80
     ::pha::game::System_Converter_Type__string_* _targetConverter;  // 0x88

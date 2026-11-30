@@ -29,13 +29,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) ProfilerStats_CustomProfilerRecorderAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* Category;  // 0x10
-    ::pha::game::System_String* Name;  // 0x18
-    ::pha::game::System_String* DisplayName;  // 0x20
-    ::pha::game::System_String* Unit;  // 0x28
+    ::pha::il2cpp::Il2CppString* Category;  // 0x10
+    ::pha::il2cpp::Il2CppString* Name;  // 0x18
+    ::pha::il2cpp::Il2CppString* DisplayName;  // 0x20
+    ::pha::il2cpp::Il2CppString* Unit;  // 0x28
 };
 
 static_assert(sizeof(ProfilerStats_CustomProfilerRecorderAttribute) == 0x30, "sizeof(ProfilerStats_CustomProfilerRecorderAttribute)");

@@ -31,12 +31,11 @@ using il2cpp::Il2CppString;
 
 struct AmplifyShaderPack_ASPReadme_ASPBlock;
 struct AmplifyShaderPack_ASPReadme_ASPSection;
-struct System_String;
 struct UnityEngine_Texture2D;
 
 struct alignas(8) AmplifyShaderPack_ASPReadme : ::pha::game::UnityEngine_ScriptableObject {
     ::pha::game::UnityEngine_Texture2D* Icon;  // 0x18
-    ::pha::game::System_String* Title;  // 0x20
+    ::pha::il2cpp::Il2CppString* Title;  // 0x20
     ::pha::game::AmplifyShaderPack_ASPReadme_ASPSection* Description;  // 0x28
     ::pha::game::AmplifyShaderPack_ASPReadme_ASPSection* PropertiesHeader;  // 0x30
     Il2CppArray<::pha::game::AmplifyShaderPack_ASPReadme_ASPSection*>* Properties;  // 0x38

@@ -29,11 +29,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Runtime_Versioning_TargetFrameworkAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_String* _frameworkName;  // 0x10
-    ::pha::game::System_String* _frameworkDisplayName;  // 0x18
+    ::pha::il2cpp::Il2CppString* _frameworkName;  // 0x10
+    ::pha::il2cpp::Il2CppString* _frameworkDisplayName;  // 0x18
 };
 
 static_assert(sizeof(System_Runtime_Versioning_TargetFrameworkAttribute) == 0x20, "sizeof(System_Runtime_Versioning_TargetFrameworkAttribute)");

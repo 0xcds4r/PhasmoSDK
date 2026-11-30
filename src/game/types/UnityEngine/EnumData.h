@@ -28,15 +28,14 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Enum;
-struct System_String;
 struct System_Type;
 
 struct UnityEngine_EnumData {
     Il2CppArray<::pha::game::System_Enum*>* values;  // 0x0
     Il2CppArray<int32_t>* flagValues;  // 0x8
-    Il2CppArray<::pha::game::System_String*>* displayNames;  // 0x10
-    Il2CppArray<::pha::game::System_String*>* names;  // 0x18
-    Il2CppArray<::pha::game::System_String*>* tooltip;  // 0x20
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* displayNames;  // 0x10
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* names;  // 0x18
+    Il2CppArray<::pha::il2cpp::Il2CppString*>* tooltip;  // 0x20
     bool flags;  // 0x28
     uint8_t _pad_0x29[0x7];
     ::pha::game::System_Type* underlyingType;  // 0x30

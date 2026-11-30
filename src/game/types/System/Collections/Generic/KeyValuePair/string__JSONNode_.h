@@ -28,10 +28,9 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct GameAnalyticsSDK_Net_Utilities_JSONNode;
-struct System_String;
 
 struct alignas(8) System_Collections_Generic_KeyValuePair_string__JSONNode_ : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* key;  // 0x10
+    ::pha::il2cpp::Il2CppString* key;  // 0x10
     ::pha::game::GameAnalyticsSDK_Net_Utilities_JSONNode* value;  // 0x18
 };
 

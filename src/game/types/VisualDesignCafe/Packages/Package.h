@@ -30,17 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) VisualDesignCafe_Packages_Package : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::System_String* _displayName;  // 0x18
-    ::pha::game::System_String* _description;  // 0x20
+    ::pha::il2cpp::Il2CppString* _displayName;  // 0x18
+    ::pha::il2cpp::Il2CppString* _description;  // 0x20
     ::pha::game::VisualDesignCafe_Packages_Version _version;  // 0x28
     bool _downloadInBackground;  // 0x40
     uint8_t _pad_0x41[0x3];
     int32_t _priority;  // 0x44
-    ::pha::game::System_String* _documentationUrl;  // 0x48
-    ::pha::game::System_String* _demoScene;  // 0x50
+    ::pha::il2cpp::Il2CppString* _documentationUrl;  // 0x48
+    ::pha::il2cpp::Il2CppString* _demoScene;  // 0x50
     bool _pingAsset;  // 0x58
     uint8_t _tail_0x59[0x7];
 };

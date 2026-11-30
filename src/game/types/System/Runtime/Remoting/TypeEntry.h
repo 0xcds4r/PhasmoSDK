@@ -27,11 +27,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_String;
-
 struct alignas(8) System_Runtime_Remoting_TypeEntry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_String* assembly_name;  // 0x10
-    ::pha::game::System_String* type_name;  // 0x18
+    ::pha::il2cpp::Il2CppString* assembly_name;  // 0x10
+    ::pha::il2cpp::Il2CppString* type_name;  // 0x18
 };
 
 static_assert(sizeof(System_Runtime_Remoting_TypeEntry) == 0x20, "sizeof(System_Runtime_Remoting_TypeEntry)");

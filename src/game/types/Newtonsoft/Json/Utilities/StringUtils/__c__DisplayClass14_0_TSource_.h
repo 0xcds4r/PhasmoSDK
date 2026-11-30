@@ -28,11 +28,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct System_Func_TSource__string_;
-struct System_String;
 
 struct alignas(8) Newtonsoft_Json_Utilities_StringUtils___c__DisplayClass14_0_TSource_ : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_Func_TSource__string_* valueSelector;  // 0x10
-    ::pha::game::System_String* testValue;  // 0x18
+    ::pha::il2cpp::Il2CppString* testValue;  // 0x18
 };
 
 static_assert(sizeof(Newtonsoft_Json_Utilities_StringUtils___c__DisplayClass14_0_TSource_) == 0x20, "sizeof(Newtonsoft_Json_Utilities_StringUtils___c__DisplayClass14_0_TSource_)");
