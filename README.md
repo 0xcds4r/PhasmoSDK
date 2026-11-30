@@ -308,12 +308,23 @@ recovered names, and `tools/report_changes.py` writes the structural diff to
 `.latest_dumps/deobfuscated/report.txt` (types added/removed, per-class field and
 method changes).
 
-This is **analysis tooling only**: `src/game/` still comes from the reference
-build. A regenerated layout does not compile yet — field alignment in heavily
-changed classes (e.g. `Player`, where fields were both added and removed) is not
-reliable enough to trust, and the converter still produces ~100 overlapping
-fields. `Sdk::Validate()` therefore rejects the obfuscated build via missing
-field names instead of silently reading wrong offsets.
+A full regeneration was exercised end to end (`convert_latest.py` →
+`generate_sdk.py` with `PHA_ANALYSIS_ROOT=.latest_dumps/model`): it produces
+18,648 type headers that compile, but the result is **not shipped** because the
+recovered names are not trustworthy in changed classes:
+
+* 124 fields still overlap and are dropped, so their offsets are missing;
+* of 8,788 generated method wrappers, 2,887 carry an obviously wrong name
+  (e.g. `void_`, `bool_`) because the signature-only pairing misfires where the
+  update changed a method's parameters;
+* per class the recovery is uneven: `Player` gets 8 of 49 methods and almost no
+  field names, while unchanged classes recover fully.
+
+So `src/game/` still comes from the reference build, and `Sdk::Validate()`
+rejects the obfuscated build through missing field names instead of silently
+reading wrong offsets. Completing the switch needs better per-class alignment
+(anchors on unique signatures + manual overrides for the few dozen important
+game classes), after which the pipeline above can be re-run unchanged.
 
 ## Requirements
 
